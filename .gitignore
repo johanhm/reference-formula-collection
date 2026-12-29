@@ -1,1 +1,16 @@
-#/public
+# Local dependencies and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.typst/
+# Local/intermediate build outputs (release/reference.pdf is intentionally tracked)
+build/
+output/
+*.tmp
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,331 @@
+{
+  "schema_version": 1,
+  "parts": [
+    {
+      "number": 1,
+      "title": "Foundations",
+      "chapters": [
+        {
+          "number": 1,
+          "title": "Mathematical logic, sets, axioms & proof",
+          "status": "draft",
+          "pages": [
+            "src/chapters/01-foundations/foundations.typ"
+          ]
+        },
+        {
+          "number": 2,
+          "title": "Scientific notation, SI units & dimensional analysis",
+          "status": "planned",
+          "pages": []
+        },
+        {
+          "number": 3,
+          "title": "Constants, symbols & mathematical notation",
+          "status": "planned",
+          "pages": []
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Engineering mathematics",
+      "chapters": [
+        {
+          "number": 4,
+          "title": "Algebra & elementary functions",
+          "status": "draft",
+          "pages": [
+            "src/chapters/04-algebra-functions/functions.typ"
+          ]
+        },
+        {
+          "number": 5,
+          "title": "Geometry & trigonometry",
+          "status": "planned",
+          "pages": []
+        },
+        {
+          "number": 6,
+          "title": "Complex numbers",
+          "status": "planned",
+          "pages": []
+        },
+        {
+          "number": 7,
+          "title": "Linear algebra, vectors & tensors",
+          "status": "planned",
+          "pages": []
+        },
+        {
+          "number": 8,
+          "title": "Sequences, series & approximations",
+          "status": "planned",
+          "pages": []
+        },
+        {
+          "number": 9,
+          "title": "Single-variable calculus",
+          "status": "planned",
+          "pages": []
+        },
+        {
+          "number": 10,
+          "title": "Multivariable & vector calculus",
+          "status": "planned",
+          "pages": []
+        },
+        {
+          "number": 11,
+          "title": "Ordinary & partial differential equations",
+          "status": "planned",
+          "pages": []
+        },
+        {
+          "number": 12,
+          "title": "Fourier, Laplace & Z transforms",
+          "status": "planned",
+          "pages": []
+        },
+        {
+          "number": 13,
+          "title": "Probability & statistics",
+          "status": "planned",
+          "pages": []
+        },
+        {
+          "number": 14,
+          "title": "Numerical methods, errors & optimization",
+          "status": "planned",
+          "pages": []
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Classical physics & solid mechanics",
+      "chapters": [
+        {
+          "number": 15,
+          "title": "Kinematics & dynamics",
+          "status": "planned",
+          "pages": []
+        },
+        {
+          "number": 16,
+          "title": "Statics & equilibrium",
+          "status": "draft",
+          "pages": [
+            "src/chapters/16-statics/statics.typ"
+          ]
+        },
+        {
+          "number": 17,
+          "title": "Work, energy, momentum & momentum conservation",
+          "status": "planned",
+          "pages": []
+        },
+        {
+          "number": 18,
+          "title": "Mechanics of materials (strength of materials)",
+          "status": "planned",
+          "pages": []
+        },
+        {
+          "number": 19,
+          "title": "Elasticity, plasticity & fracture mechanics",
+          "status": "planned",
+          "pages": []
+        },
+        {
+          "number": 20,
+          "title": "Vibrations, resonance & acoustics",
+          "status": "planned",
+          "pages": []
+        },
+        {
+          "number": 21,
+          "title": "Waves & optics",
+          "status": "planned",
+          "pages": []
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Thermal & fluid engineering",
+      "chapters": [
+        {
+          "number": 22,
+          "title": "Thermodynamics",
+          "status": "planned",
+          "pages": []
+        },
+        {
+          "number": 23,
+          "title": "Heat & mass transfer",
+          "status": "planned",
+          "pages": []
+        },
+        {
+          "number": 24,
+          "title": "Fluid mechanics",
+          "status": "planned",
+          "pages": []
+        },
+        {
+          "number": 25,
+          "title": "Compressible flow & aerodynamics",
+          "status": "planned",
+          "pages": []
+        },
+        {
+          "number": 26,
+          "title": "Pumps, turbines & fluid machines",
+          "status": "planned",
+          "pages": []
+        },
+        {
+          "number": 27,
+          "title": "Combustion, engines & thermodynamic cycles",
+          "status": "planned",
+          "pages": []
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Electrical & systems engineering",
+      "chapters": [
+        {
+          "number": 28,
+          "title": "Electrostatics & electromagnetism",
+          "status": "planned",
+          "pages": []
+        },
+        {
+          "number": 29,
+          "title": "DC & AC circuits",
+          "status": "planned",
+          "pages": []
+        },
+        {
+          "number": 30,
+          "title": "Electronics & semiconductors",
+          "status": "planned",
+          "pages": []
+        },
+        {
+          "number": 31,
+          "title": "Electrical machines & power systems",
+          "status": "planned",
+          "pages": []
+        },
+        {
+          "number": 32,
+          "title": "Signals & digital signal processing",
+          "status": "planned",
+          "pages": []
+        },
+        {
+          "number": 33,
+          "title": "Control theory & system identification",
+          "status": "planned",
+          "pages": []
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Materials & modern physics",
+      "chapters": [
+        {
+          "number": 34,
+          "title": "Engineering chemistry & electrochemistry",
+          "status": "planned",
+          "pages": []
+        },
+        {
+          "number": 35,
+          "title": "Materials science, microstructures & phase diagrams",
+          "status": "planned",
+          "pages": []
+        },
+        {
+          "number": 36,
+          "title": "Special & general relativity",
+          "status": "planned",
+          "pages": []
+        },
+        {
+          "number": 37,
+          "title": "Quantum mechanics & atomic physics",
+          "status": "planned",
+          "pages": []
+        },
+        {
+          "number": 38,
+          "title": "Nuclear physics & radiation",
+          "status": "planned",
+          "pages": []
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Computing & engineering methods",
+      "chapters": [
+        {
+          "number": 39,
+          "title": "Algorithms, data structures & complexity (Big O)",
+          "status": "planned",
+          "pages": []
+        },
+        {
+          "number": 40,
+          "title": "Discrete mathematics & information theory",
+          "status": "planned",
+          "pages": []
+        },
+        {
+          "number": 41,
+          "title": "Measurement, uncertainty & experimental design",
+          "status": "planned",
+          "pages": []
+        },
+        {
+          "number": 42,
+          "title": "Finite element analysis & computational fluid dynamics",
+          "status": "planned",
+          "pages": []
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Reference appendices",
+      "chapters": [
+        {
+          "number": 43,
+          "title": "Physical constants & conversion tables",
+          "status": "planned",
+          "pages": []
+        },
+        {
+          "number": 44,
+          "title": "Mathematical identities & special functions",
+          "status": "planned",
+          "pages": []
+        },
+        {
+          "number": 45,
+          "title": "Complete alphabetical terminology, symbol & formula index",
+          "status": "draft",
+          "pages": [
+            "src/appendices/terminology.typ"
+          ]
+        }
+      ]
+    }
+  ]
+}
