@@ -1,5 +1,6 @@
 """Generate the printable canonical term index and calculate chapter page ranges."""
 from collections import defaultdict
+from functools import cache
 from pathlib import Path
 import argparse, json, math, re, unicodedata
 
@@ -33,45 +34,39 @@ def canonical(candidates):
         "chapters":list(dict.fromkeys(t["chapter"] for t in candidates)),
     }
 
+COLUMN = 262  # usable column height, mm
+
+def lines(text, points, width):
+    """Estimate the printed lines of proportional type; width in mm."""
+    em = sum(.29 if c in " iljtfI.,;:'’|()[]/·" else .84 if c in "mwMWΣ—⇒" else .66 if c.isupper() or c.isdigit() and points > 9 else .5 for c in text)
+    return max(1, math.ceil(em * points * .3528 * 1.05 / width))
+
 def height(t):
-    # Conservative mm estimate: title + one line reference + wrapped body + rule/gaps.
-    title_lines=max(1,math.ceil((len(t["term"])+len(t["symbol"])+2)/48))
-    body_lines=max(1,math.ceil(len(t["definition"])/64))
-    ref_lines=max(1,math.ceil((len(" · ".join(str(p) for p in t["locations"]))+9)/82))
-    return 3.8*title_lines+3.45*body_lines+2.7*ref_lines+2.05
+    """Printed height of one entry in mm: title, definition, rule and gaps."""
+    title = lines(t["term"] + " " + t["symbol"], 9.6, 80 - 4 * len(t["locations"]))
+    return 7.25 + 3.3 * (title - 1) + 3.05 * (lines(t["definition"], 8.6, 93) - 1)
+
+
+@cache
+def sheet_code(path):
+    """Return the sheet code printed in the page header, for example 30R4."""
+    body = (ROOT / path).read_text(encoding="utf-8")
+    header = re.search(r'#page-header\(\s*"[^"]*"\s*,\s*"[^"]*"\s*,\s*"([^"]+)"', body)
+    return header.group(1) if header else "", body
+
 
 def reference_page(chapter, ref):
-    """Resolve source identifiers to their actual printed sheet, not chapter start.
+    """Resolve a glossary reference to its printed page.
 
-    Historic catalogue identifiers may be chapter.panel, sheet.panel,
-    sheet-panel, or chapter/filename/panel. The PDF deliberately displays
-    only a uniform page-number link, so these internal conventions stay internal.
+    A reference is a sheet code (03E) or a sheet code with a panel (30R4-05).
+    The panel must exist on that sheet, so renamed or removed panels fail here.
     """
-    pages = [(ROOT / path).read_text(encoding="utf-8") for path in chapter["pages"]]
-    if len(pages) == 1:
-        return chapter["page_start"]
-    candidates = []
-    for i, (path, body) in enumerate(zip(chapter["pages"], pages)):
-        stem = Path(path).stem
-        header = re.search(r'#page-header\(\s*"[^"]*"\s*,\s*"[^"]*"\s*,\s*"([^"]+)"', body)
-        code = header.group(1) if header else ""
-        if f'"{ref}"' in body or (code and (ref == code or ref.startswith(code + "-") or ref.startswith(code + ".")) and code != f"{chapter['number']:02d}"):
-            candidates.append(i)
-        elif "/" in ref and ref.split("/")[1] == stem:
-            candidates.append(i)
-    candidates = sorted(set(candidates))
-    if len(candidates) == 1:
-        return chapter["page_start"] + candidates[0]
-    # Some original sheets display only local panel numbers; their catalogue
-    # references retain the chapter prefix. Constants 43.01–04 are one table.
-    m = re.fullmatch(r"(\d{2})\.(\d{2})", ref)
-    if m:
-        n = int(m[2])
-        if chapter["number"] == 43 and 1 <= n <= 4:
-            return chapter["page_start"]
-        if 34 <= chapter["number"] <= 44 and 1 <= n <= 8:
-            return chapter["page_start"]
-    raise ValueError(f"Unresolved glossary location {ref!r} in chapter {chapter['number']}; candidates={candidates}")
+    code, _, panel = ref.partition("-")
+    found = [i for i, path in enumerate(chapter["pages"])
+             if (sheet := sheet_code(path))[0] == code and (not panel or f'"{ref}"' in sheet[1])]
+    if len(found) == 1:
+        return chapter["page_start"] + found[0]
+    raise ValueError(f"Unresolved glossary location {ref!r} in chapter {chapter['number']}; candidates={found}")
 
 
 def build_index(catalog):
@@ -95,12 +90,12 @@ def build_index(catalog):
     cols=[]; col=[]; used=0
     for t in entries:
         h=height(t)
-        if col and used+h>334:
+        if col and used+h>COLUMN:
             cols.append(col);col=[];used=0
         col.append(t);used+=h
     if col:cols.append(col)
     pages=[{"left":cols[i],"right":cols[i+1] if i+1<len(cols) else []} for i in range(0,len(cols),2)]
-    glossary = next(c for c in chapters if c["number"] == 45)
+    glossary = chapters[-1]  # The alphabetical index always closes the book.
     glossary["page_count"] = len(pages)
     for t in entries:
         t["page_start"] = t["locations"][0]

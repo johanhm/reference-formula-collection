@@ -1,14 +1,33 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#let fcard(n,title,formula,facts,fig,caption) = card(n,title,formula,facts,image("../../../assets/chapters/42/" + fig + ".svg",height:33.6mm,width:100%,fit:"contain"),caption)
-#page-header("ENGINEERING METHODS","Weak Form & Flow Equations","42B","Galerkin FEM · transport · numerical verification")
-#grid(columns:(1fr,1fr),gutter:2mm,row-gutter:0mm,
- fcard("42B-01", "Strong to weak form", [$ -nabla dot (k nabla u)=f $], [Multiply by test v, integrate by parts: $integral_Omega k nabla u dot nabla v dif V=integral_Omega f v dif V+integral_(Gamma_N) g v dif A$. v=0 on Dirichlet boundary; $g=k nabla u dot n$.], "supplement-01", "Example admissible functions vanish at both essential boundaries."),
- fcard("42B-02", "Galerkin element matrix", [$ K_(i j)^e=integral_(Omega_e) (nabla N_i)^T k nabla N_j dif V $], [Trial and test basis same. Diffusion k>0 gives symmetric positive definite system with sufficient essential conditions. $F_i^e=integral N_i f dif V$ plus natural flux.], "supplement-02", "Local basis contributes to global stiffness and load."),
- fcard("42B-03", "Isoparametric integration", [$ integral_(Omega_e) g dif V approx sum_q w_q g(x(xi_q)) abs(det J_q) $], [Reference-element mapping $x=sum_i N_i (xi)x_i$; $J=(partial x)/(partial xi)$. Two-point Gauss in 1D integrates polynomial degree ≤3 exactly on reference interval.], "supplement-03", "Gauss nodes ±1/√3 on reference interval."),
- fcard("42B-04", "Incompressible Navier–Stokes", [$ rho(partial_t bold(u)+bold(u) dot nabla bold(u))=-nabla p+mu nabla^2 bold(u)+rho bold(f) $], [$nabla dot bold(u)=0$; Newtonian fluid, constant density/viscosity; u [m/s], p [Pa], μ [Pa·s], body acceleration f [m/s²].], "supplement-04", "Momentum changes due to pressure, viscous and body forces."),
- fcard("42B-05", "Scalar convection–diffusion", [$ partial_t (rho phi)+nabla dot (rho bold(u) phi)=nabla dot (Gamma nabla phi)+S_phi $], [Conservative transport for scalar φ with diffusivity coefficient Γ; if φ mass fraction, Γ=ρD [kg/(m·s)] and Sφ [kg/(m³·s)].], "supplement-05", "Face fluxes enter and leave adjacent cell volumes."),
- fcard("42B-06", "Finite-volume face flux", [$ F_e=rho u_e A_e phi_"up", quad D_e=Gamma_e A_e (phi_E-phi_P)/(delta x) $], [1D uniform mesh; face normal +x. Upwind φ=P if u_e≥0, E otherwise. Net conservative flux = F−D. Low-order upwind introduces numerical diffusion.], "supplement-06", "Same interface flux with opposite signs in adjacent cells."),
- fcard("42B-07", "Explicit diffusion stability", [$ u_i^(n+1)=u_i^n+r(u_(i-1)^n-2u_i^n+u_(i+1)^n), quad r=alpha Delta t/(Delta x)^2 $], [Forward Euler, centered diffusion in 1D constant α [m²/s]; von Neumann stability $0<=r<=1/2$. In d equal-spaced dimensions: r≤1/(2d).], "supplement-07", "Explicit three-point update from previous time level."),
- fcard("42B-08", "Richardson extrapolation", [$ Q_0 approx Q_f+(Q_f-Q_c)/(r^p-1) $], [Grid ratio $r=h_c/h_f>1$, known asymptotic order p, same model and boundaries. With equal r, $p approx (ln(abs((Q_3-Q_2)/(Q_2-Q_1))))/(ln r)$ for monotone asymptotic data, 1 finest.], "supplement-08", "Illustrative second-order approach to mesh-independent Q₀."),
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("COMPUTING & ENGINEERING METHODS", "Flow Simulation & Validation", "42B", "Finite volumes · schemes · time step · turbulence · trust in results")
+#sheet(
+  fig-card("42B-01", "Finite-volume balance",
+    [$ (dif)/(dif t) integral_V rho phi dif V + sum_f (rho u_n A phi)_f = sum_f (Gamma A (partial phi)/(partial n))_f + S V $],
+    [For each control volume: storage + convection = diffusion + source. $phi$ is the transported quantity (1 for mass, velocity for momentum), $u_n$ the outward normal speed at face $f$, $Gamma$ the diffusion coefficient [kg\/(m s)], $S$ the source.],
+    [Conservation is exact, even on a coarse mesh.]),
+  fig-card("42B-02", "Upwind or central?",
+    [$ "Pe" = (rho u Delta x)/Gamma, quad phi_"face" = phi_P "(upwind)", quad 1/2 (phi_P + phi_E) "(central)" $],
+    [Central values are second-order accurate but oscillate for cell Péclet numbers above 2. First-order upwind takes the upstream value: stable, but it smears like extra viscosity. Use second-order upwind for final results.],
+    [Thin layer in front of a wall at a cell Péclet number of 4.]),
+  fig-card("42B-03", "Time step limits",
+    [$ "Co" = (abs(u) Delta t)/(Delta x) <= 1, quad r = (alpha Delta t)/(Delta x)^2 <= 1/2 $],
+    [Limits of simple explicit schemes in 1D: Courant number for flow, diffusion number for conduction. Fast sound waves count too: use $abs(u) + c$. Implicit schemes stay stable with larger steps but may blur fast events.],
+    [The fluid that arrives at the new point must start inside the gray area.]),
+  fig-card("42B-04", "Navier–Stokes & turbulence models",
+    [$ rho((partial bold(u))/(partial t) + bold(u) dot nabla bold(u)) = -nabla p + mu nabla^2 bold(u) + rho bold(f), quad nabla dot bold(u) = 0 $],
+    [Constant density. Direct simulation (DNS) costs about $"Re"^3$; large-eddy simulation (LES) models only small eddies. RANS gives the mean flow: $k$–$epsilon$ for free flow, $k$–$omega$ SST near walls and for separation.],
+    [Energy of the eddies from large (left) to small (right).]),
+  fig-card("42B-05", "Wall distance & boundary-layer mesh",
+    [$ y^+ = (u_tau y)/nu, quad u_tau = sqrt(tau_w/rho), quad u^+ = u/u_tau = 1/0.41 ln y^+ + 5.0 $],
+    [Resolve the wall: first cell at $y^+ approx 1$ and 10–20 layers, each at most 1.2 times thicker. Or use wall functions: first cell at $y^+ = 30$ to 300. Air at 20 m\/s, 1 m behind the leading edge: $y^+ = 1$ is 0.018 mm.],
+    [Smooth wall, $tau_w$ wall shear stress; dashed: the two simple laws, solid: real profile.]),
+  fig-card("42B-06", "Residual & solver convergence",
+    [$ bold(r) = bold(b) - bold(A) bold(x), quad epsilon = norm(bold(r))/norm(bold(b)) $],
+    [The residual shows how well the equations of this mesh are solved, not whether mesh or model is good. Stop when it has fallen by three to four decades, the wanted result is steady, and mass in equals mass out.],
+    [Heat conduction solved with the Gauss–Seidel method.]),
+  wide-card("42B-07", "Can I trust this simulation?",
+    [$ E = S - D, quad U_"val"^2 = U_"num"^2 + U_"input"^2 + U_D^2, quad abs(E) <= U_"val" $],
+    [$S$ simulation result, $D$ measured value, $U$ their uncertainties from numerics, input data and test. If the difference $E$ is smaller than $U_"val"$, the model error is hidden in the noise. If it is larger, the model itself needs work.],
+    [A colored picture is not a result: ask for numbers, uncertainty and checks.]),
 )
-#page-footer([Conditions and sign conventions as stated per card; figures are explanatory.])
+#page-footer([Method: ASME V&V 20, _Standard for Verification and Validation in Computational Fluid Dynamics and Heat Transfer_. Flow basics: see 24. Uncertainty: see 41A.])

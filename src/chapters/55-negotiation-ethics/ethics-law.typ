@@ -1,0 +1,33 @@
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("BUSINESS, PEOPLE & SAFETY", "Ethics, Law & Contracts", "55C", "Product rules · liability · patents · delivery terms · privacy")
+#sheet(
+  wide-card("55C-01", "From law to product: the European way",
+    [$ "standard met" => "law presumed met" $],
+    [EU laws state the goals; harmonized standards describe one accepted way to reach them. Standards are voluntary until a law or a contract demands them. Other countries differ: type approval, or self-certification in the USA (FMVSS).],
+    [Typical steps for a machine or an electrical product. Titles: see 62.]),
+  fig-card("55C-02", "Product liability",
+    [$ "defect" + "damage" + "causal link" => "liability" $],
+    [In the EU the manufacturer is liable even without fault, for software as well: Directive (EU) 2024/2853, products placed on the market after 8 December 2026. Documents written today are your evidence in ten years.],
+    [Four duties of a manufacturer.]),
+  fig-card("55C-03", "Patent timeline",
+    [$ "new" and "inventive" and "industrially usable" $],
+    [A patent forbids others to use the invention, country by country. It does not allow you to use it: an older, broader patent may block you. Search early in patent databases, and note who invented what and when.],
+    [First filing, foreign filing and PCT route.]),
+  fig-card("55C-04", "Rights to ideas",
+    [$ "idea alone" -> "no protection" $],
+    [Copyright arises by itself, the others by application or by secrecy. Inventions made at work mostly belong to the employer. Sign a non-disclosure agreement before you talk to outsiders.],
+    [Duration in the EU; details differ by country.]),
+  fig-card("55C-05", "Who carries risk & cost on the way?",
+    [$ "risk passes at" thick circle.filled.small $],
+    [Six of the eleven Incoterms® 2020 rules of the International Chamber of Commerce. Name rule, place and year: "FCA Gothenburg, Incoterms® 2020". They do not settle payment, ownership or liability: the contract must.],
+    [Gray: seller's risk. Dashed: seller pays, buyer's risk.]),
+  fig-card("55C-06", "Privacy: personal data",
+    [$ "personal data" = "anything linked to a person" $],
+    [Regulation (EU) 2016/679, the General Data Protection Regulation (GDPR). Names, but also vehicle numbers, positions, voices and IP addresses. Plan protection from the start; ask before you put customer data into an AI service.],
+    [Main principles of the regulation.]),
+  fig-card("55C-07", "Engineering ethics",
+    [$ "safety of people" > "contract" > "schedule" $],
+    [All engineering codes put public safety, health and welfare first. Be honest about uncertainty, sign only what you checked, reveal conflicts of interest, and refuse gifts that could influence you. Pressure is a reason to slow down.],
+    [Questions before a decision, and the way to speak up.]),
+)
+#page-footer([Orientation, not legal advice: laws differ by country and change. Safety of machines: see 58A. Software licenses: see 39F. Full titles: see 62.])

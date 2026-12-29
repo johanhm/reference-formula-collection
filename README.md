@@ -1,10 +1,12 @@
 # Reference Formula Collection
 
-A compact, print-first reference for university mathematics, physics, mechanical engineering, electrical engineering and computing. A4, classical serif type, black and white, concise formulas with their conditions, and useful plots or engineering diagrams.
+A compact, print-first reference for mathematics, physics, chemistry, mechanical and electrical engineering, computing, economics and the working life of an engineer. A4, classical serif type, black and white: every card holds a formula or rule, its conditions and a plot or drawing.
 
 **[Download the latest published PDF](../../releases/latest/download/reference.pdf)** · [All releases](../../releases) · [CI builds](../../actions/workflows/build-pdf.yml)
 
-The [chapter catalog](catalog.json) tracks all 45 implemented chapter areas, source pages, glossary terms, references, and PDF page ranges. This is a practical first-pass university engineering reference, intended to be expanded and independently reviewed.
+The [chapter catalog](catalog.json) tracks all 63 chapters in 11 parts, with source pages, glossary terms, references and PDF page ranges. This is a practical first-pass engineering reference, intended to be expanded and independently reviewed.
+
+Every sheet has a code such as **33C**, printed at the top right, and every card a number such as **33C-02**. Cross-references in the text use these codes. The alphabetical index at the end links more than 1,500 terms to their printed pages.
 
 ## Build
 Install Typst CLI 0.15.1 or the pinned typst-py 0.15.2 compiler binding (which embeds Typst 0.15.1). The vector figures are checked in, so no additional Python packages are needed for an ordinary PDF compile.
@@ -56,11 +58,17 @@ catalog.json               # Ordered scope and coverage status
 src/
   style/page.typ            # Shared Typst print design
   frontmatter.typ           # Compact contents and coverage
-  chapters/                 # Numeric, dependency-ordered subject folders
+  chapters/NN-slug/         # Authored sheets, numbered in reading order
   appendices/terminology.typ # Alphabetical glossary; grows with chapters
-assets/                     # Reproducible vector plots and engineering diagrams
+assets/chapters/NN/         # Reproducible vector figures, one per card (33C-02.svg)
 REFERENCES.md              # Chapter-specific sources
-scripts/                    # Figure generation and catalog validation
+scripts/
+  figkit.py                 # Small drawing kit: axes, curves, arrows, boxes, labels
+  symbolkit.py              # Grid of drawing symbols for chapter 61
+  generate_NN_*.py          # Figures of chapter NN; writes figures only
+  generate_all_figures.py   # Runs all generators in parallel
+  refresh_index.py          # Page ranges and alphabetical index
+  check_catalog.py          # Validates chapters, sheet codes and index
 build/reference.pdf         # Local build output (ignored; CI provides PDF artifact)
 AGENTS.md                   # Editorial and engineering rules for contributors
 ```

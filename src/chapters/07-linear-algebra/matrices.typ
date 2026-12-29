@@ -1,37 +1,33 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#page-header("MATHEMATICS","Matrices & Factorizations","07B","Linear systems · spectral decomposition · least squares")
-#let c(n,t,f,d,s) = card(n,t,f,d,block(width:100%,height:32mm,inset:1mm)[#set text(size:9pt); #s],[])
-#let g(n,t,f,d,p,caption) = card(n,t,f,d,image("../../../assets/chapters/07/"+p+".svg",width:100%,height:33mm,fit:"contain"),caption)
-#grid(columns:(1fr,1fr),gutter:2mm,row-gutter:0mm,
-c("07.09","Matrix operations",[$ (A B)_(i j)=sum_(k=1)^n A_(i k) B_(k j) $],
-[$A$ is $m times n$, $B$ is $n times p$; product $m times p$. Generally $A B!=B A$.],
-[$(A B)^T=B^T A^T$; $(A B)^dagger=B^dagger A^dagger$.\
-$tr(A)=sum_i A_(i i)$ for square matrices.\
-$tr(A B)=tr(B A)$ for conforming products.\
-Identity $I$ has diagonal 1, off-diagonal 0.]),
-g("07.10","Determinant and inverse",[$ det(mat(a,b;c,d))=a d-b c $],
-[Signed area scale in 2D; signed volume scale in 3D. Inverse exists iff square matrix has nonzero determinant.],"det",[Linear map of square into parallelogram; area factor 2.]),
-c("07.11","Rank and linear systems",[$ A x=b, quad dim ker A=n-"rank"(A) $],
-[$A$ maps $RR^n$ to $RR^m$. Rank = dimension of image = number of independent columns.],
-[Consistent iff $b$ belongs to column space.\
-Unique solution iff consistent and $ker A={0}$.\
-For nonsingular square $A$, $x=A^(-1)b$; solve by factorization, not explicit inverse.\
-Row reduction: interchange, scale by nonzero scalar, add multiples of other rows.]),
-g("07.12","Eigenvalues and eigenvectors",[$ A v=lambda v, quad det(A-lambda I)=0 $],
-[$v!=0$; square matrix. Eigenvector directions are invariant; eigenvalue can be negative, zero or complex.],"eigen",[Diagonal map with eigenvalues 2 and 0.5.]),
-c("07.13","Diagonalization",[$ A=V Lambda V^(-1) $],
-[Requires full set of linearly independent eigenvectors (columns of $V$). Hermitian matrices admit orthonormal eigenbasis and real eigenvalues.],
-[$A^k=V Lambda^k V^(-1)$ for nonnegative integers.\
-$A$ symmetric (real): $A=Q Lambda Q^T$.\
-Positive definite: $x^T A x>0$ for all nonzero real $x$ when $A$ symmetric; equivalent to all eigenvalues positive.]),
-c("07.14","LU, QR and Cholesky",[$ P A=L U, quad A=Q R, quad A=L L^T $],
-[LU with row pivoting; QR with orthonormal columns and upper triangular $R$; Cholesky for real symmetric positive definite $A$.],
-[$P$ permutation; $L$ lower, $U$ upper triangular. LU solves repeated right-hand sides via substitution.\
-QR is suitable for least squares with full column rank. Cholesky is efficient with SPD systems.\
-Pivoting avoids division by zero and reduces numerical error.]),
-g("07.15","Least squares",[$ hat(x)=arg min_x norm(A x-b)_2^2 $],
-[Normal equations $A^T A hat(x)=A^T b$ (real); unique for full column rank. QR/SVD often preferable.],"least_squares",[Residuals on fitted line minimize squared vertical errors.]),
-g("07.16","Singular value decomposition",[$ A=U Sigma V^dagger $],
-[Any real/complex rectangular matrix; $U,V$ unitary, $Sigma$ rectangular diagonal with singular values $sigma_j>=0$ sorted descending.],"svd",[A maps unit circle to ellipse; radii are singular values.])
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("MATHEMATICS", "Matrices & Linear Systems", "07B", "Transformations · determinant · rank · eigenvalues · factorizations")
+#sheet(
+  wide-card("07B-01", "A matrix is a transformation",
+    [$ A bold(x) = x_1 bold(a)_1 + x_2 bold(a)_2 + dots, quad A (alpha bold(x) + beta bold(y)) = alpha A bold(x) + beta A bold(y) $],
+    [The columns $bold(a)_j$ of $A$ are the images of the basis vectors, so a matrix can be read as a picture. Straight lines stay straight, parallel lines stay parallel and the origin stays fixed. A shift needs an extra coordinate (see 46A).],
+    [Dashed: the unit square before. Gray: after. Arrows: the columns of the matrix. cos and sin stand for 0.87 and 0.5.]),
+  fig-card("07B-02", "Matrix product",
+    [$ (A B)_(i j) = sum_(k=1)^n A_(i k) B_(k j) $],
+    [Row of $A$ times column of $B$. $A B$ means first $B$, then $A$, so in general $A B != B A$. $(A B)^T = B^T A^T$ and $(A B)^(-1) = B^(-1) A^(-1)$. The trace $tr(A) = sum_i A_(i i)$ obeys $tr(A B) = tr(B A)$.],
+    [Each entry of the result is one dot product.]),
+  fig-card("07B-03", "Determinant & inverse",
+    [$ det mat(a, b; c, d) = a d - b c, quad mat(a, b; c, d)^(-1) = 1/(a d - b c) mat(d, -b; -c, a) $],
+    [The determinant is the factor by which areas (2D) or volumes (3D) grow; a negative sign means mirrored. The inverse exists only if $det A != 0$. $det(A B) = det A dot det B$ and $det(A^(-1)) = 1\/det A$.],
+    [Images of the unit square under four matrices.]),
+  fig-card("07B-04", "Rank & linear systems",
+    [$ A bold(x) = bold(b), quad "rank"(A) + dim ker(A) = n $],
+    [The columns span all reachable $bold(b)$ (column space); the rank is its dimension. A solution exists only if $bold(b)$ lies in it, and is unique only if the null space $ker(A)$ is ${0}$. Otherwise add any null-space vector to one solution.],
+    [$A$ with rows (1, 2) and (2, 4), rank 1: each line on the left goes to one point.]),
+  fig-card("07B-05", "Eigenvalues & eigenvectors",
+    [$ A bold(v) = lambda bold(v) quad (bold(v) != 0), quad det(A - lambda I) = 0 $],
+    [An eigenvector keeps its direction; $lambda$ is its stretch and can be negative or complex (rotation). For 2 × 2: $lambda = t\/2 plus.minus sqrt(t^2\/4 - d)$ with trace $t$ and determinant $d$. Gives natural frequencies, principal stresses and stability.],
+    [$A$ with rows (1.5, 0.5) and (0.5, 1.5). Thick arrows only change length.]),
+  fig-card("07B-06", "Diagonalization & quadratic forms",
+    [$ A = V Lambda V^(-1), quad A^k = V Lambda^k V^(-1), quad bold(x)^T A bold(x) = sum_i lambda_i y_i^2 $],
+    [Needs $n$ independent eigenvectors as columns of $V$. A real symmetric matrix always has orthonormal ones, $V^(-1) = V^T$, and real $lambda$; then $bold(y) = V^T bold(x)$. Positive definite: $bold(x)^T A bold(x) > 0$ for all $bold(x) != 0$, exactly if all $lambda > 0$.],
+    [Lines of equal $bold(x)^T A bold(x)$ with the eigenvectors as axes; dashed is negative.]),
+  fig-card("07B-07", "LU, QR & Cholesky",
+    [$ P A = L U, quad A = Q R, quad A = L L^T $],
+    [Factor once, then solve each new $bold(b)$ with quick triangular steps ($n^2$ operations each). The row swaps $P$ avoid division by small numbers; $Q$ has orthonormal columns. Do not compute $A^(-1)$ just to solve $A bold(x) = bold(b)$.],
+    [Gray: nonzero part. $A$ is $n times n$, for QR $m times n$. Counts are leading terms.]),
 )
-#page-footer([SVD gives pseudoinverse $A^+=V Sigma^+ U^dagger$; invert only nonzero singular values.])
+#page-footer([Solution methods and their errors on a computer: see 14. SVD, least squares and condition number: see 07C.])

@@ -1,42 +1,33 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#page-header("FOUNDATIONS", "Relations, Maps & Proof", "01B", "Selected rules of inference and structure")
-#let c(n,t,f,d,s) = card(n,t,f,d,block(width:100%,height:32mm,inset:1mm)[#set text(size:9pt); #s],[])
-#grid(columns:(1fr,1fr),gutter:2mm,row-gutter:0mm,
-c("01.01","Implication and inference",[$ P, P=>Q quad therefore Q $],
-[Modus ponens. Modus tollens: from $P=>Q$ and $not Q$, infer $not P$.],
-[*Sufficient:* $P$ implies $Q$. *Necessary:* $Q$ is required for $P$. The converse $Q=>P$ is not generally equivalent.\
-Example: $x>2$ implies $x>0$; $x>0$ does not imply $x>2$.]),
-c("01.02","Quantifier order",[$ forall x exists y : P(x,y) $],
-[Changing quantifier order changes the claim; a witness may depend on the universally quantified variable.],
-[For real numbers, $forall x exists y : y>x$ is true (choose $y=x+1$). The swapped claim $exists y forall x : y>x$ is false.\
-Negating a universal quantifier gives an existential quantifier with negated predicate.]),
-c("01.03","Set operations and cardinality",[$ abs(A∪B)=abs(A)+abs(B)-abs(A∩B) $],
-[Finite sets only. Complement $A^c=U∖A$ relative to universe $U$.],
-[$(A∪B)^c=A^c∩B^c$\
-$(A∩B)^c=A^c∪B^c$\
-$cal(P)(A)={B | B subset.eq A}$ (power set).\
-For finite $A$, $abs(cal(P)(A))=2^abs(A)$.]),
-c("01.04","Relations and equivalence",[$ a tilde b quad <=> quad f(a)=f(b) $],
-[An equivalence relation is reflexive, symmetric and transitive. The induced classes partition the set.],
-[$[a]={b | b tilde a}$. Classes are disjoint or equal.\
-Example: integers modulo $m>0$: $a tilde b$ iff $m$ divides $a-b$.\
-A partial order is reflexive, antisymmetric and transitive; unlike a total order, comparability is not required.]),
-c("01.05","Function composition and inverse",[$ (g compose f)(x)=g(f(x)) $],
-[If $f:A->B$ and $g:B->C$, composition maps $A$ to $C$.],
-[Identity $id_A (x)=x$. A bijection $f$ admits inverse $f^(-1)$ such that $f^(-1) compose f=id_A$, $f compose f^(-1)=id_B$.\
-A function can be one-to-one without being onto. Restrict its codomain to its image to obtain an onto map.]),
-c("01.06","Bounds and extrema",[$ sup A = "least upper bound" $],
-[If nonempty $A subset.eq RR$ is bounded above, $sup A$ exists; analogously $inf A$ for a lower bound.],
-[Example: $A=(0,1)$ has $inf A=0$, $sup A=1$, but no minimum or maximum.\
-An extremum, if attained, is a member of the set. An upper bound need not be the least upper bound.]),
-c("01.07","Induction and recursion",[$ P(0) and (forall n>=0:P(n)=>P(n+1)) $],
-[Induction concludes $forall n in NN:P(n)$. Strong induction assumes all preceding cases.],
-[Example: $sum_(k=1)^n k=n(n+1)/2$. Base: both sides zero at $n=0$. Step: add $n+1$ to obtain $(n+1)(n+2)/2$.\
-Recursion specifies successive values; induction proves a property of them.]),
-c("01.08","Counterexamples and existence",[$ not(forall x:P(x)) <=> exists x:not P(x) $],
-[One valid counterexample disproves a universal claim; checking finitely many cases does not establish an infinite claim.],
-[Example: $x^2>=x$ fails at $x=1/2$.\
-Existence proof: exhibit a witness or infer its existence. Uniqueness proof: show any two witnesses must coincide.\
-A proof by contradiction derives a contradiction from assuming the claim false.])
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("FOUNDATIONS", "Relations, Maps & Proof", "01B", "Inference · quantifier order · counting · functions · bounds · induction")
+#sheet(
+  fig-card("01B-01", "Implication & inference",
+    [$ (P => Q), P quad therefore quad Q; quad quad (P => Q), not Q quad therefore quad not P $],
+    [$P$ is sufficient for $Q$, and $Q$ is necessary for $P$. The two valid conclusions are called modus ponens and modus tollens. From “$Q$ is true” alone, nothing follows about $P$.],
+    [Everything above 2 is above 0, but not the other way round.]),
+  fig-card("01B-02", "Order of quantifiers",
+    [$ exists y forall x : P(x, y) quad => quad forall x exists y : P(x, y) $],
+    [The arrow does not work backwards. “For every $x$ there is a larger $y$” is true for real numbers: take $y = x + 1$. “There is one $y$ larger than every $x$” is false. In the first claim, $y$ may depend on $x$.],
+    [A dot marks a pair for which $P(x, y)$ is true.]),
+  fig-card("01B-03", "Counting sets & subsets",
+    [$ abs(A union B) = abs(A) + abs(B) - abs(A inter B), quad abs(cal(P)(A)) = 2^(abs(A)) $],
+    [For finite sets; $abs(A)$ is the number of elements. Adding both sizes counts the overlap twice, so subtract it once. The power set $cal(P)(A)$ is the set of all subsets: each element is either in or out, which gives the factor 2.],
+    [Left: 12 and 9 elements with 4 in common. Right: the 8 subsets of {a, b, c}.]),
+  fig-card("01B-04", "Equivalence & order",
+    [$ a equiv b thin (mod m) quad <=> quad m "divides" a - b $],
+    [An equivalence relation is reflexive, symmetric and transitive; it splits a set into separate classes. A partial order is reflexive, antisymmetric and transitive. Two elements may then have no order between them.],
+    [Left: three classes modulo 3. Right: divisors of 12, larger ones on top.]),
+  wide-card("01B-05", "Functions as maps",
+    [$ f: A -> B, quad (g compose f)(x) = g(f(x)), quad f^(-1) (f(x)) = x $],
+    [A function gives exactly one output in $B$ for every input in $A$. Only a bijective function has an inverse on all of $B$. The inverse $f^(-1)$ is not the reciprocal $1\/f$. In general $g compose f != f compose g$.],
+    [Arrows show which output belongs to each input.]),
+  fig-card("01B-06", "Bounds, supremum & maximum",
+    [$ sup A = min {u : a <= u "for all" a in A} $],
+    [The supremum is the least upper bound, the infimum the greatest lower bound. Every nonempty set of real numbers that is bounded above has a supremum. It is a maximum only if it belongs to the set itself.],
+    [Open interval above, closed interval below. Hatched: all bounds.]),
+  fig-card("01B-07", "Mathematical induction",
+    [$ P(0) and [forall n : P(n) => P(n + 1)] quad => quad forall n in NN : P(n) $],
+    [Prove the first case, then prove that each case forces the next one. Strong induction may use all earlier cases. Example: $1 + 2 + dots + n = n(n + 1)\/2$; adding $n + 1$ to both sides gives the formula for $n + 1$.],
+    [Dominoes for the idea; a staircase of squares for the example.]),
 )
-#page-footer([Classical first-order logic; see 01A for truth tables and selected real-field axioms.])
+#page-footer([Truth tables, sets and number systems: see 01A. Symbols: see 01C. Functions and their graphs: see 04.])

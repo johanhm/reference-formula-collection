@@ -1,14 +1,33 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#let ec(n, title, formula, facts, plot, caption) = card(n, title, formula, facts, image("../../../assets/chapters/32/" + plot + ".svg", width: 100%, height: 33.6mm, fit: "contain"), caption)
-#page-header("ELECTRICAL & SYSTEMS ENGINEERING", "Digital filters & spectra", "32B", "Transfer functions · stability · frequency response")
-#grid(columns: (1fr, 1fr), gutter: 2mm, row-gutter: 0mm,
-  ec("32B-01", "Z transform and transfer", [$ X(z)=sum_n x[n]z^(-n), quad H(z)=Y(z)/X(z) $], [Specify region of convergence; DTFT on $z=e^(j Omega)$ only if unit circle included. Rational H under zero initial conditions.], "32B-01", "Stable causal example poles inside unit circle."),
-  ec("32B-02", "FIR digital filter", [$ y[n]=sum_(k=0)^M b_k x[n-k], quad H(z)=sum_(k=0)^M b_k z^(-k) $], [No recursion, finite impulse length M+1; stable for finite coefficients. Symmetric coefficients yield linear phase.], "32B-02", "Example: length-five moving average."),
-  ec("32B-03", "IIR digital filter", [$ y[n]=sum_(k=0)^M b_k x[n-k]-sum_(k=1)^N a_k y[n-k] $], [$a_0=1$, rational H. Causal stable iff all uncancelled poles inside unit circle. Numerical quantization may alter poles.], "32B-03", "One-pole IIR response, a=0.7."),
-  ec("32B-04", "Moving-average response", [$ abs(H(e^(j Omega)))=abs((sin(N Omega/2))/(N sin(Omega/2))) $], [N equal weights 1/N. DC limit 1; group delay (N−1)/2 samples; zeros at $Omega=2pi k/N$ except DC multiples of 2π.], "32B-04", "N=5; periodic nulls reject specific frequencies."),
-  ec("32B-05", "Frequency in discrete time", [$ Omega=2 pi f/f_s, quad H(e^(j Omega))=sum_n h[n]e^(-j Omega n) $], [$Omega$ [rad/sample], normalized to f_s. Magnitude in dB $20 log_10 abs(H)$; phase unwrap before differentiation.], "32B-05", "Illustrative low-pass magnitude on Nyquist interval."),
-  ec("32B-06", "Group delay", [$ tau_g (Omega)=-(dif arg H(e^(j Omega)))/(dif Omega) $], [Units samples; convert to seconds by multiplying $T_s$. Linear-phase FIR group delay constant away from magnitude zeros.], "32B-06", "Phase slope −2 → delay two samples."),
-  ec("32B-07", "PSD periodogram (two-sided)", [$ S_(x x) [k]=abs(X_w [k])^2/(f_s sum_n w[n]^2) $], [Windowed DFT; units amplitude²/Hz, white-noise density independent of bin width. One-sided double interior bins only.], "32B-07", "Example noisy periodogram; averaging lowers variance."),
-  ec("32B-08", "Decimation and interpolation", [$ y[n]=x[M n], quad f_("out")=f_s/M $], [Low-pass anti-alias before downsample M; interpolation upsample L by inserting zeros, filter images, scale appropriate gain.], "32B-08", "Integer decimation chain; cutoff ≤ fs/(2M)."),
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("ELECTRICAL & SYSTEMS ENGINEERING", "Digital Filters & Spectra", "32B", "z-plane · FIR and IIR · frequency response · noise density · decimation")
+#sheet(
+  wide-card("32B-01", "Poles in the z-plane",
+    [$ X(z) = sum_n x[n] z^(-n), quad H(z) = Y(z)/X(z), quad p = r e^(plus.minus j Omega_0) => r^n cos(Omega_0 n) $],
+    [$z^(-1)$ is a delay of one sample. Each pole $p$ adds one term to the impulse response: its radius sets the decay, its angle the oscillation. A causal filter is stable if all poles lie inside the unit circle.],
+    [Impulse responses that belong to the pole positions a to e.]),
+  fig-card("32B-02", "FIR filter",
+    [$ y[n] = sum_(k=0)^M b_k x[n-k], quad H(z) = sum_(k=0)^M b_k z^(-k) $],
+    [Finite impulse response: a weighted average of the last $M + 1$ inputs. Always stable. Symmetric coefficients delay all frequencies equally, so the pulse shape survives. Sharp filters need many coefficients.],
+    [Structure for $M = 3$: three delays, four multipliers.]),
+  fig-card("32B-03", "IIR filter",
+    [$ y[n] = sum_(k=0)^M b_k x[n-k] - sum_(k=1)^N a_k y[n-k] $],
+    [Infinite impulse response: old outputs are fed back. It needs few operations but can become unstable and shifts phases unequally. The simplest one is the digital RC filter with $a = e^(-T_s\/tau)$ and time constant $tau$.],
+    [First order: $y[n] = (1 - a) x[n] + a y[n-1]$, so $b_0 = 1 - a$ and $a_1 = -a$.]),
+  fig-card("32B-04", "Moving average & group delay",
+    [$ abs(H) = abs((sin(N Omega\/2))/(N sin(Omega\/2))), quad tau_g = -(dif arg H)/(dif Omega) = (N-1)/2 $],
+    [Mean of the last $N$ samples. Group delay $tau_g$ [samples] is the delay of the signal shape. It suppresses $f_s\/N$ and its multiples completely: average over whole periods of the disturbance, such as 20 ms for 50 Hz.],
+    [Left: gain for five samples. Right: noisy step (thin) and nine-point mean (thick).]),
+  fig-card("32B-05", "Frequency response from poles & zeros",
+    [$ Omega = (2 pi f)/f_s, quad abs(H(e^(j Omega))) = abs(b_0) (product abs(e^(j Omega) - z_i))/(product abs(e^(j Omega) - p_i)) $],
+    [Move a point along the unit circle from 0 to $f_s\/2$ (180°). Its distance to the zeros $z_i$ (circles) divided by the distance to the poles $p_i$ (crosses) is the gain. $Omega$ is the angle per sample [rad].],
+    [Band-pass with poles at radius 0.85, ±50°, and zeros at 0° and 180°.]),
+  fig-card("32B-06", "Power spectral density",
+    [$ S[k] = (2 abs(X_w [k])^2)/(f_s sum_n w[n]^2), quad "rms"^2 = sum_k S[k] Delta f $],
+    [One-sided density [V²/Hz] of a real signal with window $w$ (no factor 2 at 0 and $f_s\/2$). The noise level does not depend on record length. A longer record alone does not smooth it: average many segments (Welch).],
+    [White noise of 1 V rms at 1 kHz sample rate gives 0.002 V²/Hz.]),
+  fig-card("32B-07", "Decimation & oversampling",
+    [$ f_"new" = f_s/M, quad f_"cutoff" < f_s/(2 M), quad Delta "SNR" = 10 log_10 M "dB" $],
+    [Filter first, then keep every $M$-th sample. Sampling faster and averaging lowers white noise: four times faster gains one bit. Interpolation works the other way: insert zeros, then filter with gain $M$.],
+    [$M = 4$: the useful band stays, the noise above it is removed first.]),
 )
-#page-footer([SI units unless stated; diagrams idealized. Formula conditions are specified per card.])
+#page-footer([$j$ imaginary unit, $Omega$ [rad/sample]. Filter families and biquads: see 32C. Which filter to use: see 32D. Z transform rules: see 12.])

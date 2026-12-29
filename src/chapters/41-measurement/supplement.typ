@@ -1,14 +1,33 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#let fcard(n,title,formula,facts,fig,caption) = card(n,title,formula,facts,image("../../../assets/chapters/41/" + fig + ".svg",height:33.6mm,width:100%,fit:"contain"),caption)
-#page-header("ENGINEERING METHODS","Experimental Measurement","41D","Uncertainty evaluation · decisions · design")
-#grid(columns:(1fr,1fr),gutter:2mm,row-gutter:0mm,
- fcard("41D-01", "Sensor response time", [$ y(t)=y_f+(y_0-y_f)e^(-t/tau), quad t_(90)=(ln 10)tau $], [First-order response to input step; time constant τ [s], 90% response time from step onset. Model assumes no delay or higher-order dynamics.], "supplement-01", "Step response is 90% complete at t/τ≈2.303."),
- fcard("41D-02", "Digital quantization", [$ u_q=Delta/sqrt(12) $], [Resolution step Δ; error uniformly distributed on ±Δ/2 when sufficiently varying relative to quantizer thresholds. Constant inputs can have fixed quantization error.], "supplement-02", "Measurement rounded to nearest instrument step."),
- fcard("41D-03", "Hysteresis error", [$ e_H=max_x abs(y_("up") (x)-y_("down") (x)) $], [Maximum difference in output at same applied reference approached from opposite directions; steady readings at specified conditions. Report output units or fraction of span.], "supplement-03", "Up/down response mismatch at common input."),
- fcard("41D-04", "Paired difference", [$ d_i=x_i-y_i, quad u(overline(d))=s_d/sqrt(n) $], [Independent paired differences; retain pairing, not independent samples. Approx 95% normal-population interval $overline(d) plus.minus t_(.975,n-1) u(overline(d))$.], "supplement-04", "Connected observations belong to the same pair."),
- fcard("41D-05", "Agreement: Bland–Altman", [$ d_i=x_i-y_i, quad a_i=(x_i+y_i)/2, quad L O A=overline(d) plus.minus 1.96 s_d $], [Agreement limits cover roughly 95% of individual paired differences if normal and homoscedastic. Not confidence interval of mean bias; inspect trend vs pair average.], "supplement-05", "Difference versus pair average; bias and agreement limits."),
- fcard("41D-06", "Drift and correction", [$ x_"corr"=x_"ind"-hat(b)(t), quad u_c^2=u_"ind"^2+u_b^2 $], [Bias b(t) estimated using reference checks. Variance sum assumes independent terms; include model uncertainty and covariance otherwise. Record time and conditions.], "supplement-06", "Illustrative reference checks and drift model."),
- fcard("41D-07", "Linearity and span", [$ S=y_(max)-y_(min), quad e_L=max_x abs(y(x)-y_("ref") (x)) $], [Span S in output units; linearity error relative to specified reference straight line (endpoint, best-fit etc.). Report $100e_L/S$ % span, S>0.], "supplement-07", "Maximum deviation from chosen linear reference."),
- fcard("41D-08", "Guarded acceptance", [$ L+g<=y<=U-g $], [Two-sided tolerance [L,U], guard band g≥0 chosen by agreed risk/decision rule; measurement uncertainty and tolerances are distinct. Not always g=expanded uncertainty.], "supplement-08", "Guard band reduces acceptance interval."),
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("COMPUTING & ENGINEERING METHODS", "Sensors & Signal Chain", "41B", "Conditioning · conversion · noise · calibration · drift")
+#sheet(
+  wide-card("41B-01", "The measurement chain",
+    [$ S = S_1 S_2 S_3 ..., quad (u_S/S)^2 = sum_i (u_(S_i)/S_i)^2 $],
+    [The sensitivity $S$ is output change divided by input change; the stages multiply. Independent relative gain errors add as squares. Amplify close to the sensor, before noise is picked up, and filter before the converter, because aliasing cannot be removed later.],
+    [Example: force sensor with a full scale of 1000 N, from the bridge to the number on the screen.]),
+  fig-card("41B-02", "Converter resolution",
+    [$ q = "FSR"/2^N, quad u_q = q/sqrt(12), quad "SNR" = 6.02 N + 1.76 "dB" $],
+    [$q$ is one step (LSB), FSR the full-scale range, $N$ the number of bits. SNR holds for a full-scale sine and rounding error only. Real noise leaves fewer effective bits: ENOB = (SINAD − 1.76 dB)\/6.02 dB.],
+    [Left: 3-bit converter. More bits do not repair a noisy or drifting sensor.]),
+  fig-card("41B-03", "Signal-to-noise ratio & averaging",
+    [$ "SNR"_"dB" = 10 log_10 (P_s/P_n) = 20 log_10 (V_s/V_n), quad V_(n,"avg") = V_n/sqrt(n) $],
+    [$P$ power, $V$ rms voltage of signal and noise, for the same load and bandwidth. Averaging $n$ repeated records gains 3 dB per doubling, if the noise is random. Offset and synchronous interference remain.],
+    [Same sine before (dashed: true signal) and after averaging.]),
+  fig-card("41B-04", "Sensor response time",
+    [$ y(t) = y_oo + (y_0 - y_oo) e^(-t\/tau), quad t_90 = tau ln 10 approx 2.3 tau $],
+    [First-order sensor after a step, for example a thermometer moved from air into water. Wait $5 tau$ before reading. For a slowly rising quantity the reading lags by $tau$, so its error is $tau$ times the rate of change.],
+    [Time to come close to the final value.]),
+  fig-card("41B-05", "Linearity & hysteresis",
+    [$ e_L = (max abs(y - y_"line"))/"span", quad e_H = (max abs(y_"up" - y_"down"))/"span" $],
+    [In percent of the span (highest minus lowest output). The reference line may join the end points or be a best fit; ask which one. Hysteresis has its cause in friction, play or magnetic material.],
+    [Error strongly enlarged; good sensors stay below 0.1–0.5%.]),
+  fig-card("41B-06", "Calibration & correction",
+    [$ y = a + b x, quad hat(x) = (y - a)/b $],
+    [Apply known values $x$, record the indication $y$, fit the curve and use it backwards. Calibration finds the deviation and its uncertainty; adjusting is a separate step. Never use the curve outside its range.],
+    [Offset $a$ and gain $b$ from six reference points.]),
+  fig-card("41B-07", "Drift & calibration interval",
+    [$ x_"corr" = x_"ind" - hat(b)(t), quad u^2 = u_"ind"^2 + u_b^2 $],
+    [The bias $hat(b)$, known from checks against a reference, is subtracted from the indication; its own uncertainty $u_b$ remains and grows with time. Recalibrate before drift plus uncertainty reaches the permitted error.],
+    [Four checks against a reference, then a forecast.]),
 )
-#page-footer([Conditions and sign conventions as stated per card; figures are explanatory.])
+#page-footer([Bridge circuits, amplifier noise: see 30. Sampling and aliasing: see 32A. Propagation in matrix form: see 13B.])

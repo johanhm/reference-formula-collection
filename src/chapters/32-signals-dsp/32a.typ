@@ -1,14 +1,33 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#let ec(n, title, formula, facts, plot, caption) = card(n, title, formula, facts, image("../../../assets/chapters/32/" + plot + ".svg", width: 100%, height: 33.6mm, fit: "contain"), caption)
-#page-header("ELECTRICAL & SYSTEMS ENGINEERING", "Signals & sampling", "32A", "Continuous and discrete · spectra and convolution")
-#grid(columns: (1fr, 1fr), gutter: 2mm, row-gutter: 0mm,
-  ec("32A-01", "Signal energy and power", [$ E=integral_(-infinity)^infinity abs(x(t))^2 dif t, quad P=lim_(T->infinity) 1/T integral_(-T/2)^(T/2) abs(x)^2 dif t $], [Signal-energy units amplitude²·s; mean-square power amplitude² (physical watts only with impedance normalization). Discrete use sums.], "32A-01", "Finite-energy pulse (area under curve)."),
-  ec("32A-02", "Sampling theorem", [$ x[n]=x(n T_s), quad f_s=1/T_s, quad f_s>2 B $], [Uniform samples, bandlimited baseband signal |f|≤B [Hz]. Ideal reconstruction by sinc; anti-alias filtering before ADC.], "32A-02", "Samples at equal time spacing."),
-  ec("32A-03", "Aliasing", [$ f_("alias")=abs(f-k f_s), quad f_("alias")<=f_s/2 $], [Choose integer k folding real-tone frequency into Nyquist band. Frequencies separated by integer $f_s$ share samples.], "32A-03", "At ωt = 0, π/2, π, 3π/2, 2π, samples coincide."),
-  ec("32A-04", "LTI convolution", [$ y[n]=sum_(k=-infinity)^infinity x[k] h[n-k] $], [Linear time-invariant discrete system; h impulse response. Continuous analog uses convolution integral. Output superposition of shifted impulses.], "32A-04", "Convolution combines input with impulse response."),
-  ec("32A-05", "Fourier transform", [$ X(f)=integral_(-infinity)^infinity x(t)e^(-j 2 pi f t) dif t $], [Inverse uses $+j 2 pi f t$ and integration over f. Real signal: $X(-f)=X(f)^*$. Transform units amplitude·s.], "32A-05", "Real cosine: symmetric spectral lines."),
-  ec("32A-06", "DFT and inverse", [$ X[k]=sum_(n=0)^(N-1) x[n] e^(-j 2pi k n/N) $], [$x[n]=1/N sum_k X[k]e^(j 2pi k n/N)$. Bin spacing $Delta f=f_s/N$; bins above N/2 map to negative frequencies.], "32A-06", "N=8, real one-bin cosine gives conjugate pair."),
-  ec("32A-07", "Parseval & correlation", [$ sum_n abs(x[n])^2=1/N sum_k abs(X[k])^2 $], [N-point DFT convention above. Cross-correlation $r_(x y) [l]=sum_n x[n+l] y[n]^*$; autocorrelation $y=x$.], "32A-07", "Autocorrelation of a length-three unit pulse."),
-  ec("32A-08", "Spectral leakage & windowing", [#text(size: 10.5pt)[$ x_w [n]=x[n]w[n], quad w_("Hann") [n]=1/2(1-cos(2pi n/(N-1))) $]], [Symmetric Hann, N>1. Reduces sidelobes at cost of mainlobe width; correct coherent gain for tone amplitude. Zero-padding interpolates bins.], "32A-08", "Time-domain windows."),
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("ELECTRICAL & SYSTEMS ENGINEERING", "Signals & Sampling", "32A", "Sampling · aliasing · energy · convolution · spectrum · correlation")
+#sheet(
+  wide-card("32A-01", "From sensor to samples and back",
+    [$ f_s = 1/T_s > 2 B, quad x(t) = sum_n x[n] op("sinc")((t - n T_s)/T_s) $],
+    [Highest frequency $B$ [Hz], Nyquist rate $2 B$. Sampled faster than that, the samples hold everything and an ideal low-pass (sinc) restores the curve. Real filters need room between $B$ and $f_s\/2$: choose 2.5 to 10 times $B$.],
+    [The two low-pass filters are analog. Here $op("sinc") u = sin(pi u)\/(pi u)$; the dotted line is the original signal.]),
+  fig-card("32A-02", "Aliasing",
+    [$ f_"alias" = abs(f - k f_s) <= f_s/2, quad k "integer" $],
+    [Frequencies that differ by a multiple of $f_s$ give identical samples. A tone above half the sample rate appears at a wrong, lower frequency, and no software can repair it. Only a filter before the converter helps.],
+    [9 Hz sampled at 10 Hz looks like 1 Hz; right: every frequency folds into 0–5 Hz.]),
+  fig-card("32A-03", "Energy, power & Parseval",
+    [$ E = sum_n abs(x[n])^2 = 1/N sum_k abs(X[k])^2, quad P = E/N $],
+    [Energy can be counted in time or in frequency with the same result. $P$ is the mean square, and $sqrt(P)$ the rms value. Continuous signals use integrals. For a voltage, divide by the resistance to get joules and watts.],
+    [Pulse of four ones in $N = 16$ samples.]),
+  fig-card("32A-04", "Convolution",
+    [$ y[n] = sum_k x[k] h[n - k] $],
+    [Output of every linear time-invariant system; $h$ is its response to a single unit sample. With $N$ inputs and $M$ response values the output has $N + M - 1$ values. In the frequency domain it becomes a product: $Y = H X$.],
+    [Three input samples, decaying response, sum of three copies.]),
+  fig-card("32A-05", "Fourier transform",
+    [$ X(f) = integral_(-oo)^oo x(t) e^(-j 2 pi f t) dif t, quad x(t) = integral_(-oo)^oo X(f) e^(j 2 pi f t) dif f $],
+    [Splits a signal into frequencies [Hz]. Real signals have $X(-f) = X(f)^*$. A pulse that is half as long has a spectrum twice as wide: short events need bandwidth. Properties and pairs: see 12.],
+    [Rectangular pulse and its spectrum $T op("sinc")(f T)$.]),
+  fig-card("32A-06", "Discrete Fourier transform & leakage",
+    [$ X[k] = sum_(n=0)^(N-1) x[n] e^(-j 2 pi k n\/N), quad Delta f = f_s/N $],
+    [A tone of amplitude $A$ on a bin gives $abs(X) = A N\/2$. Between two bins its energy leaks into all of them; a window reduces this (see 12). Only a longer record improves the resolution $Delta f$, not zero padding.],
+    [$N = 32$ samples, amplitude scaled by $2\/N$.]),
+  fig-card("32A-07", "Correlation",
+    [$ r_(x y) [l] = sum_n x[n + l] y[n]^*, quad r_(x x) [0] = E $],
+    [Compares two signals at every shift $l$. The peak of the cross-correlation gives a delay, for example of an echo. The autocorrelation $r_(x x)$ shows periods that noise hides, because the noise only matches itself at zero shift.],
+    [A sine of period 25 with twice its rms value of noise.]),
 )
-#page-footer([SI units unless stated; diagrams idealized. Formula conditions are specified per card.])
+#page-footer([$x^*$ complex conjugate. Fourier, Laplace and Z transforms: see 12. Converter resolution: see 30J. Spectrogram and matched filter: see 32D.])

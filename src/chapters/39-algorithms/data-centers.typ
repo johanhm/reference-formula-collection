@@ -1,0 +1,33 @@
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("COMPUTING & ENGINEERING METHODS", "Data Centers, Cloud & Security", "39G", "Power · cooling · availability · scaling · backup · operation")
+#sheet(
+  wide-card("39G-01", "Inside a data center",
+    [$ "PUE" = P_"total"/P_"computers", quad dot(V) = P/(rho c_p Delta T) $],
+    [Nearly all electrical power becomes heat, so power and cooling decide the size. Power usage effectiveness (PUE): 1.0 would be ideal, very good sites reach 1.1 to 1.2. Dense AI racks above about 40 kW need liquid cooling.],
+    [Two independent power paths, cold and hot aisles, heat sent outside or into a heating network.]),
+  fig-card("39G-02", "Availability",
+    [$ A = "MTBF"/("MTBF" + "MTTR") $],
+    [Mean time between failures (MTBF), mean time to repair (MTTR). Series connection makes it worse, a parallel spare much better, but only if both do not fail for the same reason: same power, same software, same operator.],
+    [Two parts, each available 99% of the time.]),
+  fig-card("39G-03", "Scaling & load",
+    [$ N = ceil(lambda/(mu rho_"max")) + 1 $],
+    [$lambda$ requests per second, $mu$ per server, $rho_"max"$ planned load (about 0.6 to 0.7), one spare (N + 1). Bigger servers are simple but limited; more servers need programs that keep no private memory of the user.],
+    [Waiting time grows like $rho\/(1 - rho)$ (51B).]),
+  fig-card("39G-04", "Cloud: who manages what?",
+    [$ "cloud" = "rent instead of buy" $],
+    [Rent when the load changes or you start small; own when the load is constant and large. The more the provider manages, the less work and the less freedom. A container shares the operating system, a virtual machine brings its own.],
+    [IaaS, PaaS and SaaS: infrastructure, platform, software as a service.]),
+  fig-card("39G-05", "Backup & recovery",
+    [$ "3" - "2" - "1 rule" $],
+    [Recovery point objective (RPO): how much work may be lost. Recovery time objective (RTO): how long may it take. A copy that updates at once is no backup: it copies the mistake too. Practice the restore, or you have no backup.],
+    [From the last backup until normal operation.]),
+  fig-card("39G-06", "Running a service",
+    [$ "budget" = (1 - "target") times "time" $],
+    [Nobody configures hundreds of servers by hand: files describe their state (infrastructure as code) and tools such as Terraform or Kubernetes apply it. Measure delay, traffic, errors and load; wake people only if they must act.],
+    [Error budget for a target of 99.9%.]),
+  fig-card("39G-07", "Encryption & passwords",
+    [$ H = L log_2 N $],
+    [$H$ bits for $L$ random symbols out of $N$. TLS (https) exchanges a session key with public keys, then uses fast AES. Use a password manager and a second factor, give each user minimum rights, update quickly.],
+    [Public-key principle and brute-force times (average is half).]),
+)
+#page-footer([Reliability of systems: see 30. Queues: see 51B. Modular arithmetic behind public keys: see 40A. Cooling and heat transfer: see 23.])

@@ -1,0 +1,33 @@
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("BUSINESS, PEOPLE & SAFETY", "Teams & Leadership", "54B", "Leading · team phases · trust · delegation · change")
+#sheet(
+  wide-card("54B-01", "Situational leadership",
+    [$ "style" = f("skill", "willingness") $],
+    [Hersey and Blanchard: no style is always best. Leading means creating clarity (goal, reason, limits), making others successful and deciding when it is needed. Ask yourself first: can they not, may they not, or do they not want to?],
+    [Four styles for four stages of development.]),
+  fig-card("54B-02", "Phases of a team",
+    [$ "forming" -> "storming" -> "norming" -> "performing" $],
+    [Tuckman's model. The dip is normal, not a failure: talk openly about roles and rules instead of avoiding conflict. A new member or a new goal starts the cycle again, usually in a shorter form.],
+    [Performance over time and what the leader does.]),
+  fig-card("54B-03", "Trust",
+    [$ T = (C + R + I)/S $],
+    [Trust equation by Maister, Green and Galford: a memory aid, not a measurement. The denominator has the strongest effect: people forgive missing knowledge, but not hidden self-interest. Admit an error early.],
+    [What raises and what lowers trust.]),
+  fig-card("54B-04", "Seven levels of delegation",
+    [$ "delegate" = "goal" + "limits" + "level" $],
+    [Agree on the level before the work starts; most trouble comes from two people who assume different levels. Say what result you need and why, not how to do it. Responsibility for the result stays with the leader.],
+    [Delegation levels after Jurgen Appelo.]),
+  fig-card("54B-05", "Safe to speak, high standards",
+    [$ "learning" = "safety" times "standards" $],
+    [Psychological safety (Amy Edmondson) means that questions, doubts and mistakes can be named without punishment. It does not replace high standards. The leader starts: "I may be missing something, what do you see?"],
+    [Four climates in a team.]),
+  fig-card("54B-06", "Is the group wiser than one?",
+    [$ P_n = sum_(k > n\/2)^n binom(n, k) p^k (1 - p)^(n - k) $],
+    [Condorcet: a majority beats its members only if each is right with $p > 0.5$ and judges independently. So collect opinions in writing first, let the boss speak last, and name one person to argue against (groupthink).],
+    [Chance of a correct majority decision.]),
+  fig-card("54B-07", "Leading change",
+    [$ D times V times F > R $],
+    [Dissatisfaction with today $D$, vision $V$ and first steps $F$ must together beat the resistance $R$ (Beckhard and Harris). If one of them is zero, nothing moves. Resistance contains information: ask what it protects.],
+    [Typical mood during a change; people differ in speed.]),
+)
+#page-footer([Feedback and conflict: see 52B. Models of people are simplifications: use them to ask better questions, not to label anybody. Motivation: see 54A.])

@@ -1,45 +1,37 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#page-header("ENGINEERING METHODS", "Measurement & Uncertainty", "41.02", "Evaluating and reporting uncertainty")
-#grid(columns: (1fr, 1fr), gutter: 1mm, row-gutter: 0mm,
-  card("01", "Type A and Type B", [$ u_A=s/sqrt(n), quad u_B=U_"cert"/k $], [
-  Type A: statistical analysis of observations, e.g. repeat test. \
-  Type B: other information (certificate, bounds, resolution). \
-  Both are standard uncertainties; A/B denotes evaluation method, not random/systematic.
-  ], image("../../../assets/chapters/41/supplement-41.02.01.svg", width: 100%, height: 33.6mm, fit: "contain"), [Two methods of evaluating standard uncertainty]),
-  card("02", "Type B: bounded input", [$ u_"rect"=a/sqrt(3), quad u_"tri"=a/sqrt(6), quad u_"res"=q/sqrt(12) $], [
-  Uniform or symmetric triangular model on $[-a,a]$. \
-  Rounding step $q$: uniform error on $[-q/2,q/2]$. \
-  Certificate: $u=U/k$ if the stated factor is known.
-  ], image("../../../assets/chapters/41/supplement-41.02.02.svg", width: 100%, height: 33.6mm, fit: "contain"), [Same bounds, distinct standard uncertainties]),
-  card("03", "Correlated components", [$ u_+^2=u_1^2+u_2^2+2 rho u_1 u_2, quad u_-^2=u_1^2+u_2^2-2 rho u_1 u_2 $], [
-  For sum or difference, $rho=(op("cov")(x_1,x_2))/(u_1 u_2)$. \
-  Shared calibration may cancel in a difference. \
-  $rho$ must belong to a valid covariance matrix.
-  ], image("../../../assets/chapters/41/supplement-41.02.03.svg", width: 100%, height: 33.6mm, fit: "contain"), [Equal unit uncertainties: positive or negative correlation]),
-  card("04", "Sensitivity and budget ranking", [$ c_i=frac(partial f, partial x_i), quad w_i=(c_i u_i)^2/u_c^2 $], [
-  $c_i$ in output units / input units; $c_i u_i$ in output units. \
-  $w_i$ is fractional variance share only if uncorrelated. \
-  Largest share identifies useful improvements, not necessarily largest raw $u_i$.
-  ], image("../../../assets/chapters/41/supplement-41.02.04.svg", width: 100%, height: 33.6mm, fit: "contain"), [Independent contributions: 0.6² + 0.8² = 1]),
-  card("05", "Effective degrees of freedom", [$ nu_"eff" approx u_c^4/(sum_i (c_i u_i)^4/nu_i) $], [
-  Welch–Satterthwaite, independent components. \
-  Repeated iid mean: $nu_i=n-1$; well-known Type B: large $nu_i$. \
-  For approximately normal output use $k=t_(1-alpha/2,nu_"eff")$.
-  ], image("../../../assets/chapters/41/supplement-41.02.05.svg", width: 100%, height: 33.6mm, fit: "contain"), [Tabulated 95% t-factor, linearly interpolated]),
-  card("06", "Coverage versus confidence", [$ P(Y in [y-U,y+U]) approx p, quad U=k u_c $], [
-  Coverage describes the assigned measurand distribution. \
-  Frequentist confidence describes repeated interval procedure coverage. \
-  Normal $k=1.96$ gives 95%; use quantiles for skewed outputs.
-  ], image("../../../assets/chapters/41/supplement-41.02.06.svg", width: 100%, height: 33.6mm, fit: "contain"), [Equal standard deviation; different coverage at same k]),
-  card("07", "Repeatability & reproducibility", [$ s_R^2=s_r^2+s_"between"^2 $], [
-  Repeatability: same method, instrument, operator, site, short time. \
-  Reproducibility: changed site/operator/system as specified. \
-  Variance sum assumes independent random effects and stable process.
-  ], image("../../../assets/chapters/41/supplement-41.02.07.svg", width: 100%, height: 33.6mm, fit: "contain"), [Between-condition effects broaden spread]),
-  card("08", "Calibration and traceability", [$ x_"corr"=x_"ind"+Delta x, quad u(x_"corr")>=0 $], [
-  Additive correction example; calibration relates indications to references and uncertainties, not adjustment. \
-  Traceability needs documented unbroken calibration chain, each with uncertainty. \
-  Record method, reference, environmental conditions and dates.
-  ], image("../../../assets/chapters/41/supplement-41.02.08.svg", width: 100%, height: 33.6mm, fit: "contain"), [Metrological traceability of a result]),
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card
+#page-header("COMPUTING & ENGINEERING METHODS", "Decisions & Process Quality", "41C", "Traceability · reporting · gauge study · control chart · capability")
+#sheet(
+  fig-card("41C-01", "Traceability",
+    [$ u_"result"^2 = sum_"steps" u_i^2, quad "TUR" = T/U gt.tilde 4 $],
+    [An unbroken chain of documented calibrations connects a reading to the SI, and every step adds its uncertainty. Common target for the test uncertainty ratio: tolerance $plus.minus T$ at least four times $plus.minus U$.],
+    [Chain for direct voltage with typical relative uncertainties.]),
+  fig-card("41C-02", "Rounding & reporting",
+    [$ y = 14.4037 "W", med U = 0.1059 "W" quad => quad (14.40 plus.minus 0.11) "W", med k = 2 $],
+    [Give the uncertainty with at most two significant digits and the result to the same decimal place. Round once, at the very end, and keep all digits until then. More digits only pretend an accuracy that is not there.],
+    [Number line in steps of 0.01 W; the bar is the reported interval.]),
+  fig-card("41C-03", "Gauge study (repeatability & reproducibility)",
+    [$ sigma_"gauge"^2 = sigma_"repeat"^2 + sigma_"operator"^2, quad "%GRR" = 100 sigma_"gauge"/sigma_"total" $],
+    [Repeatability: same operator, part and device within a short time. Reproducibility: another operator, place or day. Usual limits: below 10% good, 10–30% acceptable for some uses, above 30% not suitable.],
+    [Five parts, three operators: this gauge is at the limit.]),
+  fig-card("41C-04", "Do two methods agree?",
+    [$ d_i = x_i - y_i, quad overline(d) plus.minus 1.96 s_d, quad u(overline(d)) = s_d/sqrt(n) $],
+    [Measure the same parts with both methods and plot the difference of each pair against its average (Bland–Altman). About 95% of single differences lie within the limits. A high correlation does not prove agreement.],
+    [Constant offset, no trend: a simple correction is possible.]),
+  fig-card("41C-05", "Decision with a guard band",
+    [$ T_L + g <= y <= T_U - g, quad g = U $],
+    [A value close to a tolerance limit may belong to a bad part. The guard band $g$ narrows the acceptance zone; with $g = U$ (95%) the risk for an accepted value to be out of tolerance is at most about 2.5%. Agree on the rule beforehand.],
+    [Lower and upper tolerance limits $T_L$ and $T_U$.]),
+  fig-card("41C-06", "Control chart",
+    [$ "UCL, LCL" = overline(overline(x)) plus.minus 3 sigma/sqrt(n) $],
+    [Mean of $n$ parts per sample over time. React to a point outside, or to eight in a row on one side. A stable process gives one false alarm in about 370 points. The limits come from the process, never from the tolerance.],
+    [The process shifted after sample 16.]),
+  fig-card("41C-07", "Process capability",
+    [$ C_p = ("USL" - "LSL")/(6 sigma), quad C_(p k) = (min("USL" - mu, mu - "LSL"))/(3 sigma) $],
+    [USL, LSL: specification limits. $C_p$ compares tolerance and spread, $C_(p k)$ also punishes a shifted mean. Often 1.33 is required, 1.67 for critical features. Valid only for a stable, roughly normal process.],
+    [Same spread; the dashed process is no longer centered.]),
+  fig-card("41C-08", "Outliers",
+    [$ z_i = abs(x_i - "median")/(1.4826 "MAD") > 3.5, quad "MAD" = "median" abs(x_i - "median") $],
+    [Mean and standard deviation are pulled by the outlier itself; median and MAD are not. A rule only marks suspicious values. Delete a value only for a known technical reason, and say so in the report.],
+    [With 10 values no point can lie more than 2.85 $s$ from the mean.]),
 )
-#page-footer([See chapter 13 for statistical foundations; NIST TN 1297, VIM and NIST/SEMATECH handbook for methods.])
+#page-footer([Charts: ISO 7870-2, _Control charts — Part 2: Shewhart control charts_. Laboratories: ISO/IEC 17025, _General requirements for the competence of testing and calibration laboratories_.])

@@ -1,14 +1,37 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#let fcard(n,title,formula,facts,fig,caption) = card(n,title,formula,facts,image("../../../assets/chapters/40/" + fig + ".svg",height:33.6mm,width:100%,fit:"contain"),caption)
-#page-header("COMPUTING","Discrete Math & Information","40","Counting · graphs · logic · coding")
-#grid(columns:(1fr,1fr),gutter:2mm,row-gutter:0mm,
- fcard("01", "Power sets", [$ abs(P(S))=2^n "for" abs(S)=n $], [Each of n distinct elements is either included or not. Empty set and whole set are subsets. Domain: finite n≥0.], "powerset", [Number of subsets versus size of base set]),
- fcard("02", "Permutations & combinations", [$ P(n,k)=(n!)/((n-k)!), quad binom(n,k)=n!/(k!(n-k)!) $], [Distinct objects, sampling without replacement; order matters for permutations but not combinations. Integers $0<=k<=n$.], "combinatorics", [Number of orderings versus selections of three]),
- fcard("03", "Graph degree", [$ sum_(v in V) deg(v)=2 abs(E) $], [For finite undirected graph, each edge contributes two endpoints; self-loop counts twice. Directed graph total in-degree equals total out-degree.], "graph", [Undirected graph; each edge counted twice]),
- fcard("04", "Boolean algebra", [$ A and (B or C)=(A and B) or (A and C) $], [For Boolean values 0 and 1, AND is multiplication, OR is max, NOT flips bits. De Morgan identities in chapter 01.], "boolean", [Two-input AND gate flow]),
- fcard("05", "Shannon entropy", [$ H(X)=-sum_i p_i log_2 p_i $], [Discrete distribution, $sum p_i=1$ and $0 log 0=0$ by limit. Entropy ≥0; for m equiprobable outcomes H=log₂m.], "entropy", [Binary entropy, maximum at p=½]),
- fcard("06", "Mutual information", [$ I(X;Y)=H(X)+H(Y)-H(X,Y) $], [Discrete jointly distributed variables; nonnegative, zero iff independent. Conditional entropy $H(X ∣ Y)=H(X,Y)-H(Y)$.], "information", [Information diagram: overlapping uncertainty]),
- fcard("07", "Hamming distance", [$ d_H (x,y)=sum_(i=1)^n 1_(x_i!=y_i) $], [Equal-length strings over same alphabet. Code with minimum distance d detects up to d−1 errors and corrects up to floor((d−1)/2).], "hamming", [Each unequal coordinate contributes one]),
- fcard("08", "Modular arithmetic", [$ a equiv b "mod" m <=> m divides a-b $], [Positive integer modulus m. Residues can be represented by 0 to m−1; preserve congruence under addition and multiplication.], "modulo", [Residue classes modulo 8]),
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card
+#page-header("COMPUTING & ENGINEERING METHODS", "Discrete Mathematics", "40A", "Counting · graphs · integers")
+#sheet(
+  fig-card("40A-01", "Subsets & power set",
+    [$ abs(cal(P)(S)) = 2^n = sum_(k=0)^n binom(n, k), quad n = abs(S) $],
+    [Every element is either in or out, so each subset is one binary number with $n$ bits. The empty set and $S$ itself are subsets too. 20 yes/no options already give about one million combinations to test.],
+    [All subsets of ${a, b, c}$.]),
+  fig-card("40A-02", "Counting selections",
+    [$ P(n, k) = (n!)/((n - k)!), quad binom(n, k) = (n!)/(k! (n - k)!) $],
+    [Choose $k$ of $n$ different things. Ask two questions: does the order matter, and may a thing be taken twice? The last case is "stars and bars": it also counts the ways to put $k$ equal balls into $n$ labeled boxes.],
+    [Example with $n = 3$ letters and $k = 2$ picks.]),
+  fig-card("40A-03", "Inclusion–exclusion",
+    [$ abs(A union B union C) = sum abs("one") - sum abs("pairs") + abs(A inter B inter C) $],
+    [Adding the sets counts every overlap twice, so subtract the pairs; the triple overlap is then missing and is added back. For two sets: $abs(A) + abs(B) - abs(A inter B)$. The signs keep alternating for more sets.],
+    [Numbers 1–100 divisible by 2, 3 or 5: $103 - 32 + 3 = 74$.]),
+  fig-card("40A-04", "Graphs & trees",
+    [$ sum_(v in V) deg(v) = 2 abs(E), quad "tree:" abs(E) = abs(V) - 1 $],
+    [Each edge has two ends, so the degrees add up to twice the number of edges. A tree is connected without cycles: one single path joins any two vertices. Every connected graph has a spanning tree; Kruskal finds the cheapest.],
+    [Degrees in the circles; bold: one spanning tree.]),
+  fig-card("40A-05", "Adjacency matrix & walks",
+    [$ A_(i j) = 1 "for an edge" i -> j, quad (A^k)_(i j) = "number of walks with" k "steps" $],
+    [A walk may visit a vertex more than once. The matrix suits dense graphs; for few edges store lists. With link probabilities instead of ones the same powers describe a Markov chain, the idea behind ranking web pages.],
+    [Two walks of length 2 lead from 1 to 4.]),
+  fig-card("40A-06", "Modular arithmetic",
+    [$ a equiv b space (mod m) quad <=> quad m | (a - b) $],
+    [Numbers with the same remainder count as equal, and you may reduce after every addition or multiplication. A counter with $w$ bits works modulo $2^w$: this is integer overflow. Used in checksums and cryptography.],
+    [The number line wound around a circle with $m = 8$.]),
+  fig-card("40A-07", "Euclid’s algorithm & modular inverse",
+    [$ gcd(a, b) = gcd(b, a mod b), quad a u + b v = gcd(a, b) $],
+    [Replace the larger number by the remainder until it is zero; this takes few steps even for huge numbers. Working backwards gives $u$ and $v$. If $gcd(a, m) = 1$, then $u$ is the inverse of $a$ modulo $m$, needed for RSA keys.],
+    [Cut off the largest square again and again: gcd(34, 20) = 2.]),
+  fig-card("40A-08", "Chinese remainder theorem",
+    [$ x equiv a_i space (mod m_i), quad x equiv sum_i a_i M_i y_i space (mod M), quad M_i y_i equiv 1 space (mod m_i) $],
+    [For moduli without common factors, the remainders identify $x$ uniquely modulo $M = product_i m_i$; $M_i = M\/m_i$. Splits large calculations into small independent ones and resolves the range ambiguity of radars and encoders.],
+    [Remainders 2 (mod 3) and 3 (mod 5) mean $x = 8$ (mod 15).]),
 )
-#page-footer([See chapter conditions and reference index; plotted examples are explanatory, not engineering design data.])
+#page-footer([$|$ in 40A-06 means "divides". Sets and logic: see 01. Matrices: see 07. Markov chains: see 13E. Graph algorithms: see 39.])

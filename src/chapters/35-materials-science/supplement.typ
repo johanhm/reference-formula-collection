@@ -1,13 +1,33 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#page-header("MATERIALS", "Crystal Defects & Phase Behavior", "35", "Crystallography · diffusion · transformations · mechanical selection")
-#grid(columns: (1fr,1fr), gutter: 2mm, row-gutter: 0mm,
-  card("35.09", "Crystal spacing & diffraction", [$ d_(h k l)=a/sqrt(h^2+k^2+l^2); quad n lambda=2 d sin theta $], [Plane spacing for cubic lattice with Miller indices (h k l), nonzero triple. Bragg law for elastic diffraction; theta angle with plane, measured diffraction angle 2theta.], image("../../../assets/chapters/35/supplement-09.svg", width: 100%, height: 33.6mm, fit: "contain"), [Cubic crystal spacing (continuous trend through integer indices)]),
-  card("35.10", "Packing and atom geometry", [$ "APF"=Z (4 pi r^3/3)/V_("cell") $], [Ideal touching spheres, cubic $V_("cell")=a^3$: SC $a=2r$; BCC $sqrt(3)a=4r$; FCC $sqrt(2)a=4r$. HCP ideal close packing also 0.7405; coordination 12.], image("../../../assets/chapters/35/supplement-10.svg", width: 100%, height: 33.6mm, fit: "contain"), [Ideal sphere model (discrete types)]),
-  card("35.11", "Thermal vacancies", [$ N_v/N=exp(-Q_v/(k_B T)) $], [Dilute equilibrium vacancy model neglects formation entropy prefactor; vacancy formation energy $Q_v$ J per atom, $k_B$ J/K. Quenching can retain nonequilibrium defects.], image("../../../assets/chapters/35/supplement-11.svg", width: 100%, height: 33.6mm, fit: "contain"), [Illustrative Qv/kB = 9000 K]),
-  card("35.12", "Dislocation strengthening", [$ tau_y=tau_0+alpha G b sqrt(rho_d) $], [Taylor dislocation-density model. G shear modulus Pa; b Burgers magnitude m; $rho_d$ dislocation line length/volume m⁻²; alpha dimensionless fitted factor.], image("../../../assets/chapters/35/supplement-12.svg", width: 100%, height: 33.6mm, fit: "contain"), [G=80 GPa, b=.25 nm, α=.3]),
-  card("35.13", "Diffusion from a surface", [$ (C(x,t)-C_0)/(C_s-C_0)="erfc"(x/(2 sqrt(D t))) $], [Semi-infinite solid, constant diffusivity, initially C₀ and fixed surface concentration Cₛ at x=0. Penetration scale grows as $sqrt(D t)$.], image("../../../assets/chapters/35/supplement-13.svg", width: 100%, height: 33.6mm, fit: "contain"), [Diffusion-controlled surface treatment]),
-  card("35.14", "Binary eutectic diagram", [$ L -> alpha+beta quad (T=T_E, C=C_E) $], [Equilibrium cooling: liquidus separates single liquid; solidus bounds completely solid material. At eutectic T, liquid of eutectic composition transforms into two solid phases. Below eutectic, use lever rule on α+β tie line.], image("../../../assets/chapters/35/supplement-14.svg", width: 100%, height: 33.6mm, fit: "contain"), [Schematic binary eutectic; no specific alloy data]),
-  card("35.15", "Steady creep", [$ dot(epsilon)_s=A sigma^n e^(-Q_c/(R T)) $], [Norton–Arrhenius law for secondary creep in a specified deformation mechanism; stress Pa, T K, $Q_c$ J/mol. Constants fitted to material. Not valid for all creep stages.], image("../../../assets/chapters/35/supplement-15.svg", width: 100%, height: 33.6mm, fit: "contain"), [Primary transient, secondary steady, tertiary accelerating (schematic)]),
-  card("35.16", "Specific stiffness & strength", [$ M_s=E/rho; quad M_f=sigma_y/rho $], [For equal length axially loaded members with mass objective, higher E/ρ improves stiffness per mass; higher yield stress/ρ improves strength per mass. Bending geometry uses different indices.], image("../../../assets/chapters/35/supplement-16.svg", width: 100%, height: 33.6mm, fit: "contain"), [Constant specific-stiffness lines; not actual material data]),
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("MATERIALS & CHEMISTRY", "Diffusion, Phases & Heat Treatment", "35B", "Diffusion · nucleation · phase diagrams · steel")
+#sheet(
+  fig-card("35B-01", "Fick’s laws of diffusion",
+    [$ J = -D (partial C)/(partial x), quad (partial C)/(partial t) = D (partial^2 C)/(partial x^2) $],
+    [Flux $J$ [mol/(m² s)] goes from high to low concentration $C$ [mol/m³]. The second law holds for constant $D$ [m²/s] without reaction. A spot spreads by about $sqrt(2 D t)$, so ten times the distance takes a hundred times longer.],
+    [A thin layer of atoms spreads out; the total amount stays the same.]),
+  fig-card("35B-02", "Diffusion & temperature",
+    [$ D = D_0 e^(-Q_d\/(R T)) $],
+    [Activation energy $Q_d$ [J/mol], temperature $T$ in kelvin. A straight line in this plot, as long as the mechanism does not change. Small carbon atoms slip through the gaps; iron atoms must wait for a vacancy.],
+    [Typical data for solid metals, from hot (left) to cold (right).]),
+  fig-card("35B-03", "Diffusion from a surface",
+    [$ (C(x,t) - C_0)/(C_s - C_0) = "erfc"(x/(2 sqrt(D t))) $],
+    [Thick body with starting value $C_0$ and constant surface value $C_s$; erfc is the complementary error function (see 60). Used for case hardening of steel and for doping silicon. Depth grows with $sqrt(D t)$.],
+    [Carburizing at 950 °C, $D = 1.1 times 10^(-11)$ m²/s, surface kept at 1.0% carbon.]),
+  fig-card("35B-04", "Nucleation: why undercooling matters",
+    [$ Delta G(r) = 4 pi r^2 gamma - 4/3 pi r^3 Delta g, quad r^* = (2 gamma)/(Delta g) $],
+    [A new phase starts as a tiny particle. Its surface costs energy ($gamma$ [J/m²]), its volume gains energy ($Delta g$ [J/m³]). Below $r^*$ it dissolves. Faster cooling gives smaller $r^*$ and finer grains.],
+    [Round particle; energy in units of the barrier $Delta G^*$.]),
+  wide-card("35B-05", "Phase diagram & lever rule",
+    [$ f_alpha = (C_beta - C_0)/(C_beta - C_alpha), quad f_beta = 1 - f_alpha $],
+    [In a two-phase field draw a horizontal line at the temperature. Its ends give the composition of each phase, its arms give the amounts. $C_0$ is the overall composition. Valid at equilibrium, that is, slow cooling. At the eutectic point the liquid turns into two solids at once: lowest melting point, so ideal for solder.],
+    [Lead–tin, the classic solder system. Curves drawn through accepted key points: 19%, 61.9% and 97.5% tin at 183 °C.]),
+  fig-card("35B-06", "Iron–carbon diagram",
+    [$ f_"pearlite" = (C_0 - 0.022)/(0.76 - 0.022) quad (C_0 <= 0.76%) $],
+    [Up to 2.14% carbon all of it dissolves in hot austenite $gamma$ (FCC): this is steel, and it can be forged. Below 727 °C it becomes soft ferrite plus pearlite, a layered mix with hard Fe₃C. 0.45% carbon gives 58% pearlite.],
+    [Simplified: the narrow fields near pure iron are left out. Slow cooling.]),
+  fig-card("35B-07", "Hardening of steel (TTT diagram)",
+    [$ X(t) = 1 - e^(-k t^n) quad "(Avrami equation)" $],
+    [Austenite needs time to transform; $X$ is the transformed share. If cooling passes the "nose" of the curve in time, carbon stays trapped and very hard, brittle martensite forms. Tempering at 150–650 °C makes it tough again.],
+    [Eutectoid steel (0.76% C), schematic. Gray: transformation in progress.]),
 )
-#page-footer([SI units unless stated. Schematics and model examples illustrate relationships, not material-specific design allowables.])
+#page-footer([Percent means mass percent. The erfc profile also describes heat flow into a thick wall: see 23. Welding and casting: see 45B.])

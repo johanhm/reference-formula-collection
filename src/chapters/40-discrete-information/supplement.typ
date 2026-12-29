@@ -1,14 +1,37 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#let fcard(n,title,formula,facts,fig,caption) = card(n,title,formula,facts,image("../../../assets/chapters/40/" + fig + ".svg",height:33.6mm,width:100%,fit:"contain"),caption)
-#page-header("COMPUTING","Discrete Structures & Coding","40B","Counting · networks · number theory · communication")
-#grid(columns:(1fr,1fr),gutter:2mm,row-gutter:0mm,
- fcard("40B-01", "Inclusion–exclusion", [$ abs(A union B)=abs(A)+abs(B)-abs(A inter B) $], [Finite sets. For three sets: add singles, subtract pair intersections, add triple intersection. General alternating intersection sum.], "supplement-01", "Subtract overlap once to avoid double counting."),
- fcard("40B-02", "Combinations with repetition", [$ abs({(x_1,dots,x_k): sum x_i=n})=binom(n+k-1,k-1) $], [Nonnegative integer solutions, n≥0, k≥1. Stars and bars; strictly positive xᵢ use C(n−1,k−1) when n≥k.], "supplement-02", "Six indistinguishable objects in three labeled boxes."),
- fcard("40B-03", "Trees and spanning trees", [$ abs(E)=abs(V)-1 $], [Finite undirected tree = connected acyclic graph; unique simple path between any two vertices. Connected graph has spanning tree. Forest: E=V−c components.], "supplement-03", "Seven vertices, six edges, no cycles."),
- fcard("40B-04", "Adjacency matrix and walks", [$ (A^k)_(i j)= "number of walks of length" k "from" i "to" j $], [Unweighted graph, Aᵢⱼ=1 for edge i→j (multiplicity for multigraph). Walks may revisit vertices; paths need not.], "supplement-04", "Two length-2 walks from 1 to 4."),
- fcard("40B-05", "Euclidean algorithm & inverse", [$ gcd(a,b)=gcd(b,a mod b) $], [Integers b>0, modulus m>1. Extended algorithm: au+bv=gcd(a,b). Inverse a⁻¹ mod m exists iff gcd(a,m)=1; equals u mod m for b=m.], "supplement-05", "Example 3·3=9≡1 (mod 8)."),
- fcard("40B-06", "Chinese remainder theorem", [$ x equiv a_i mod m_i, quad M=product_i m_i $], [For pairwise coprime positive moduli, solution unique modulo M. Construct $x=sum_i a_i M_i y_i$ mod M, $M_i=M/m_i$, $M_i y_i equiv 1 mod m_i$.], "supplement-06", "Unique solution x≡5 mod 6."),
- fcard("40B-07", "Prefix coding", [$ sum_i 2^(-l_i)<=1, quad H(X)<=overline(l)<H(X)+1 $], [Kraft inequality for binary prefix code lengths. Huffman achieves bound on expected length for optimal single-symbol binary prefix codes (finite distribution).], "supplement-07", "A=0, B=10, C=11; no codeword prefixes another."),
- fcard("40B-08", "AWGN channel capacity", [$ C=B log_2 (1+S/N) $], [Shannon capacity for bandwidth B [Hz], additive white Gaussian noise, average power constraint. S/N in linear ratio; C [bit/s] is asymptotic reliable rate.], "supplement-08", "Theoretical spectral efficiency, not a practical modulation curve."),
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card
+#page-header("COMPUTING & ENGINEERING METHODS", "Logic, Information & Coding", "40B", "Bits · entropy · compression · error correction · capacity")
+#sheet(
+  fig-card("40B-01", "Boolean algebra & gates",
+    [$ A (B + C) = A B + A C, quad overline(A B) = overline(A) + overline(B), quad overline(A + B) = overline(A) thin overline(B) $],
+    [Values 0 and 1; $A B$ is AND, $A + B$ OR, a bar NOT, and $A xor B$ is 1 when the inputs differ. De Morgan's rules allow every circuit to be built from NAND gates only. Simplify with a truth table or a Karnaugh map.],
+    [Half adder: two gates add two bits.]),
+  fig-card("40B-02", "Number bases & two’s complement",
+    [$ N = sum_(i=0)^(w-1) d_i b^i, quad N_"signed" = -d_(w-1) 2^(w-1) + sum_(i=0)^(w-2) d_i 2^i $],
+    [Digits $d_i$ in base $b$: 2 binary, 10 decimal, 16 hexadecimal; one hex digit is four bits. In two's complement the top bit counts negative. Range $-2^(w-1)$ to $2^(w-1) - 1$. To change the sign, invert all bits and add 1.],
+    [The same eight bits read as unsigned and as signed number.]),
+  fig-card("40B-03", "Shannon entropy",
+    [$ H(X) = -sum_i p_i log_2 p_i, quad 0 <= H <= log_2 m $],
+    [Average information per symbol [bit], and the limit for lossless compression of independent symbols. A sure event tells nothing; $m$ equally likely values give the maximum $log_2 m$. Terms with $p_i = 0$ count as 0.],
+    [Binary source: a coin that lands heads with probability $p$.]),
+  fig-card("40B-04", "Mutual information",
+    [$ I(X; Y) = H(X) + H(Y) - H(X, Y) = H(X) - H(X | Y) $],
+    [How many bits one variable tells about the other. It is never negative and is zero only for independent variables; unlike correlation, it also sees nonlinear relations. The conditional entropy $H(X | Y)$ is what remains unknown.],
+    [Bits sent over a link that flips 10% of them.]),
+  fig-card("40B-05", "Prefix codes & Huffman",
+    [$ sum_i 2^(-l_i) <= 1, quad H(X) <= overline(l) < H(X) + 1 $],
+    [No code word (length $l_i$) begins another, so no separators are needed. Huffman: join the two rarest symbols again and again; this gives the shortest mean length $overline(l) = sum p_i l_i$ with whole bits per symbol. Used in ZIP and JPEG.],
+    [2.00 bits per symbol; entropy 1.98; a fixed length needs 3.]),
+  fig-card("40B-06", "Hamming distance",
+    [$ d_H (x, y) = sum_(i=1)^n [x_i != y_i], quad "detect" d - 1, quad "correct" floor((d - 1)/2) $],
+    [Number of positions in which two words of equal length differ. $d$ is the smallest distance between code words: errors are noticed unless they lead to another code word, and corrected while the sent word stays nearest.],
+    [Code {000, 111} with $d = 3$: every single error is corrected.]),
+  fig-card("40B-07", "Hamming code",
+    [$ 2^r >= k + r + 1, quad (n, k) = (7, 4), (15, 11), (31, 26), dots $],
+    [$r$ check bits protect $k$ data bits ($n = k + r$) against one wrong bit. Each makes the number of ones in its circle even; the failed checks point at the wrong bit. One more parity bit also detects double errors (ECC memory).],
+    [Example: checks 1 and 3 fail, check 2 is satisfied, so $d_2$ is wrong.]),
+  fig-card("40B-08", "Channel capacity",
+    [$ C = B log_2 (1 + S/N), quad E_b / N_0 > ln 2 = -1.59 "dB" $],
+    [Highest rate $C$ [bit/s] with almost no errors for bandwidth $B$ [Hz], signal-to-noise power ratio $S\/N$ and white Gaussian noise. The energy per bit $E_b$ must exceed the noise density $N_0$ by this limit. Modern codes come within 1 dB.],
+    [Dots: QPSK to 256-QAM without coding at a bit error rate of $10^(-5)$.]),
 )
-#page-footer([Conditions and sign conventions as stated per card; figures are explanatory.])
+#page-footer([Logic symbols: see 01. Statistics and Bayes: see 13. Radio links and modulation: see 28C. CMOS gates: see 30.])

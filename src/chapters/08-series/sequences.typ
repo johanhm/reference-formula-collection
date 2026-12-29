@@ -1,35 +1,37 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#page-header("MATHEMATICS","Sequences & Series","08A","Convergence · geometric and power series")
-#let c(n,t,f,d,s) = card(n,t,f,d,block(width:100%,height:32mm,inset:1mm)[#set text(size:9pt); #s],[])
-#let g(n,t,f,d,p,caption) = card(n,t,f,d,image("../../../assets/chapters/08/"+p+".svg",width:100%,height:33mm,fit:"contain"),caption)
-#grid(columns:(1fr,1fr),gutter:2mm,row-gutter:0mm,
-g("08.01","Sequence and limit",[$ lim_(n->infinity) a_n=L $],
-[For each $epsilon>0$ there is $N$ such that $n>=N$ implies $abs(a_n-L)<epsilon$.],"sequence",[Sequence $1/n$ approaches zero.]),
-c("08.02","Arithmetic progression",[$ a_n=a_1+(n-1)d $],
-[Constant difference $d$. Finite sum $S_n=n(a_1+a_n)/2$.],
-[$sum_(k=1)^n k=n(n+1)/2$;\
-$sum_(k=1)^n k^2=n(n+1)(2n+1)/6$.\
-$sum_(k=1)^n k^3=(n(n+1)/2)^2$.\
-A nonconstant arithmetic sequence cannot converge to a finite limit.]),
-g("08.03","Geometric progression",[$ sum_(k=0)^(n-1) a r^k=a(1-r^n)/(1-r) $],
-[$r!=1$; if $r=1$, sum $n a$. Infinite geometric series converges to $a/(1-r)$ for $abs(r)<1$.],"geometric",[Partial sums with $a=1$, $r=1/2$ and $r=-1/2$.]),
-g("08.04","Infinite series and p-test",[$ sum_(n=1)^infinity n^(-p) $],
-[Converges iff real $p>1$. Necessary condition for convergence of any series: $a_n->0$, not sufficient.],"pseries",[Partial sums for $p=1$ (diverges), $p=2$ (converges).]),
-c("08.05","Comparison and integral tests",[$ 0<=a_n<=b_n $],
-[If nonnegative $sum b_n$ converges then $sum a_n$ converges; if $sum a_n$ diverges then $sum b_n$ diverges.],
-[Limit comparison: if $a_n,b_n>0$ and $a_n/b_n->c in (0,infinity)$, both have same convergence behavior.\
-Integral test: $f(n)=a_n$ for eventually positive continuous decreasing $f$, series converges iff $integral_1^infinity f(x) dif x$ converges.]),
-c("08.06","Ratio and root tests",[$ L=lim abs(a_(n+1)/a_n), quad R=limsup root(n,abs(a_n)) $],
-[When ratio limit exists and terms eventually nonzero; root test uses limsup. Either test gives absolute convergence when result $<1$, divergence when $>1$.],
-[Result equal to one is inconclusive.\
-Absolute convergence: $sum abs(a_n)$ converges, hence $sum a_n$ converges.\
-Conditional convergence: series converges but series of absolute values diverges.]),
-g("08.07","Alternating series",[$ sum_(n=1)^infinity (-1)^(n-1)b_n $],
-[If $b_n>=0$ decreases to 0, series converges. Truncation error after $n$ terms satisfies $abs(R_n)<=b_(n+1)$.],"alternating",[Alternating harmonic partial sums bracket $ln 2$.]),
-c("08.08","Power series and radius",[$ f(x)=sum_(n=0)^infinity c_n (x-a)^n $],
-[Absolutely convergent for $abs(x-a)<R$, divergent for $abs(x-a)>R$. Endpoints require separate tests.],
-[$1/R=limsup root(n,abs(c_n))$ (Cauchy–Hadamard).\
-Inside radius, may differentiate and integrate termwise.\
-For complex $z$, interval becomes disk $abs(z-a)<R$. If $R=infinity$, converges everywhere; if $R=0$, only center.])
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card
+#page-header("MATHEMATICS", "Sequences & Series", "08A", "Limits · sums · convergence tests · power series")
+#sheet(
+  fig-card("08A-01", "Sequence & limit",
+    [$ lim_(n -> oo) a_n = L $],
+    [For every tolerance $epsilon > 0$ there is an index $N$ such that $abs(a_n - L) < epsilon$ for all $n >= N$. Without such an $L$ the sequence diverges. Useful limits: $(1 + x\/n)^n -> e^x$, $n^(1\/n) -> 1$ and $x^n\/n! -> 0$.],
+    [$a_n = 1 + (-0.8)^n$ approaches its limit from both sides.]),
+  fig-card("08A-02", "Arithmetic sequence & power sums",
+    [$ a_n = a_1 + (n - 1) d, quad sum_(k=1)^n a_k = n/2 (a_1 + a_n) $],
+    [Constant difference $d$ between neighbors. For $k = 1$ to $n$: $sum k = n(n+1)\/2$, $sum k^2 = n(n+1)(2n+1)\/6$, $sum k^3 = [n(n+1)\/2]^2$. Such sums count, for example, the steps of nested loops.],
+    [Two equal staircases form a rectangle.]),
+  fig-card("08A-03", "Geometric series",
+    [$ sum_(k=0)^(n-1) a r^k = a (1 - r^n)/(1 - r), quad sum_(k=0)^oo a r^k = a/(1 - r) quad (abs(r) < 1) $],
+    [Constant ratio $r$ between neighbors; for $r = 1$ the finite sum is $n a$. Interest, echoes, repeated losses and sampled decays are of this kind. For $abs(r) >= 1$ (and $a != 0$) there is no finite limit.],
+    [Left: $a = r = 1\/2$. Right: partial sums with $a = 1$.]),
+  fig-card("08A-04", "Infinite series & power test",
+    [$ sum_(n=1)^oo a_n = lim_(n -> oo) S_n, quad sum_(n=1)^oo 1/n^p "converges only for" p > 1 $],
+    [A series is the limit of its partial sums $S_n$. Terms must go to zero, but that is not enough: the harmonic series ($p = 1$) passes every limit, although it needs more than 12 000 terms to reach 10.],
+    [Partial sums of $1\/n^p$.]),
+  fig-card("08A-05", "Comparison & integral test",
+    [$ 0 <= a_n <= b_n: quad sum b_n "converges" => sum a_n "converges" $],
+    [If the smaller series diverges, so does the larger. If $a_n\/b_n -> c$ with $0 < c < oo$, both behave alike. Integral test: for positive, falling $f$, the sum $sum f(n)$ and the integral $integral_1^oo f(x) dif x$ converge or diverge together.],
+    [So the sum of all $1\/k^2$ stays below 2; its value is 1.645.]),
+  fig-card("08A-06", "Ratio & root test",
+    [$ L = lim_(n -> oo) abs(a_(n+1)/a_n) quad "or" quad L = limsup_(n -> oo) root(n, abs(a_n)) $],
+    [$L < 1$: the series converges absolutely, that is, even with all signs made positive. $L > 1$: it diverges. $L = 1$: no answer, use another test. A series that converges only thanks to its signs converges conditionally.],
+    [Ratio of neighboring terms for four series.]),
+  fig-card("08A-07", "Alternating series",
+    [$ S = sum_(n=1)^oo (-1)^(n-1) b_n, quad abs(S - S_n) <= b_(n+1) $],
+    [Converges if the $b_n >= 0$ fall steadily to zero (Leibniz test). The error is never larger than the first term left out, so it is easy to know when to stop. The example converges only conditionally, and slowly.],
+    [$1 - 1\/2 + 1\/3 - 1\/4 + dots = ln 2$.]),
+  fig-card("08A-08", "Power series & radius",
+    [$ f(x) = sum_(n=0)^oo c_n (x - a)^n, quad 1/R = limsup_(n -> oo) root(n, abs(c_n)) $],
+    [Converges absolutely for $abs(x - a) < R$, diverges for $abs(x - a) > R$; test the edge separately. Inside, differentiate and integrate term by term. A Taylor series reaches to the nearest singular point in the complex plane.],
+    [$1\/(1 + x^2)$ is smooth, yet its series around 0 fails beyond $abs(x) = 1$.]),
 )
-#page-footer([Series convergence concerns the sequence of partial sums; sequence convergence is a separate concept.])
+#page-footer([Convergence of a series means convergence of its partial sums, not only of its terms. Fourier series: see 12.])

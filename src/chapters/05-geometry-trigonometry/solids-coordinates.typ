@@ -1,0 +1,33 @@
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("MATHEMATICS", "Solids & Coordinate Systems", "05C", "Volume · solid angle · rotation · polar coordinates · planes")
+#sheet(
+  wide-card("05C-01", "Volumes & surface areas",
+    [$ V_"prism" = G h, quad V_"pyramid" = 1/3 G h, quad V = integral_0^h A(z) dif z $],
+    [$G$ is the base area and $h$ the height at a right angle to it. A solid that ends in a point has one third of the volume of the prism around it, even if it leans. The integral adds up thin slices of area $A(z)$. The slant height of the cone is $s = sqrt(r^2 + h^2)$. Example: 1 m of pipe with 100 mm inner diameter holds 7.85 L.],
+    [$A$: total surface including base and top. Torus: $R$ reaches to the center of the tube.]),
+  fig-card("05C-02", "Truncated cone",
+    [$ V = (pi h)/3 (R^2 + R r + r^2), quad A_"side" = pi (R + r) s $],
+    [The slant height is $s = sqrt((R - r)^2 + h^2)$. Special cases are the cone with $r = 0$ and the cylinder with $r = R$. Mean end area times $h$ gives too much volume; this formula is exact. Used for hoppers, buckets and pipe reducers.],
+    [Volume relative to the full cylinder of radius $R$.]),
+  fig-card("05C-03", "Spherical cap & solid angle",
+    [$ Omega = A/r^2 = 2 pi (1 - cos theta), quad V_"cap" = (pi h^2)/3 (3 r - h) $],
+    [A solid angle is the part of a unit sphere's surface that a cone cuts out, in steradian (sr). All directions together are $4 pi approx$ 12.57 sr. The cap has the curved area $A = 2 pi r h$. Used for light, antennas and radiation.],
+    [$theta$: half the opening angle of the cone.]),
+  fig-card("05C-04", "Conic sections from one equation",
+    [$ r(theta) = p/(1 + e cos theta) $],
+    [The origin is a focus and $p$ is the distance from it to the curve at $theta = 90°$. The eccentricity $e$ alone sets the shape. Orbits follow this equation: satellites have $e < 1$, a probe that leaves the Earth for good has $e >= 1$.],
+    [Cuts through a double cone, and the same four curves around one focus.]),
+  fig-card("05C-05", "Rotation in the plane",
+    [$ x' = x cos theta - y sin theta, quad y' = x sin theta + y cos theta $],
+    [Turns a point counterclockwise by $theta$ about the origin; lengths and angles stay the same. Rotate about another point by shifting it to the origin first and back afterwards. The same as multiplying by $e^(i theta)$, see 06A.],
+    [Rotating the point is not the same as rotating the axes.]),
+  fig-card("05C-06", "Polar, cylindrical & spherical",
+    [$ (x, y) = (r cos phi, r sin phi), quad r = sqrt(x^2 + y^2), quad phi = "atan2"(y, x) $],
+    [Add $z$ to get cylindrical coordinates. Spherical: $x = r sin theta cos phi$, $y = r sin theta sin phi$, $z = r cos theta$, with $r$ from the origin. Many books and programs swap $theta$ and $phi$, so check the definition first.],
+    [$phi$: angle around the $z$-axis; $theta$: angle from the $z$-axis.]),
+  fig-card("05C-07", "Line & plane in space",
+    [$ bold(r)(t) = bold(r)_0 + t bold(u), quad D = abs(a x_0 + b y_0 + c z_0 - d)/sqrt(a^2 + b^2 + c^2) $],
+    [$bold(u)$ is the direction of the line and $bold(n) = (a, b, c)$ the normal of the plane. $D$ is the distance of the point $P = (x_0, y_0, z_0)$ from the plane. The line is parallel to the plane if $bold(n) dot bold(u) = 0$. The cross product gives $bold(n)$, see 07.],
+    [$P$ is projected along the normal onto the plane.]),
+)
+#page-footer([Area and volume elements for integration in these coordinates: see 10C. Rotations and other linear maps as matrices: see 07B. Vectors: see 07A.])

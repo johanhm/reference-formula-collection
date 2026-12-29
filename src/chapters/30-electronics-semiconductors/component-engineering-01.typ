@@ -1,14 +1,37 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#let fcard(n,title,formula,facts,fig,caption) = card(n,title,formula,facts,image("../../../assets/chapters/30/" + fig + ".svg",height:33.6mm,width:100%,fit:"contain"),caption)
-#page-header("COMPONENT ENGINEERING","Component reliability","30R1","Life distributions · failure-rate estimates")
-#grid(columns:(1fr,1fr),gutter:2mm,row-gutter:0mm,
- fcard("30R1-01", "FIT and exponential life", [$ lambda="FIT" times 10^(-9) "h"^(-1), quad R(t)=e^(-lambda t) $], [FIT = expected failures per 10⁹ device-hours under stated conditions. Constant hazard: MTTF=1/λ [h]; MTBF=1/λ for exponential operating intervals between repairable-system failures. Not a guaranteed service life.], "component-engineering-01-01", "Exponential survival; no aging implied."),
- fcard("30R1-02", "Weibull lifetime", [$ R(t)=e^(-(t/eta)^beta), quad h(t)=beta/eta (t/eta)^(beta-1) $], [η scale [h or cycles], β shape >0; t≥0. $beta<1$ declining hazard; =1 constant; >1 rising. η at 63.2% cumulative failure.], "component-engineering-01-02", "Same scale, different shape factors."),
- fcard("30R1-03", "Mission profile", [$ R=exp(-sum_i lambda_i t_i), quad lambda_"series"=sum_j lambda_j $], [Piecewise constant hazards over exposure segments. Series reliability with independent component failures; not redundancy or common-cause failures.], "component-engineering-01-03", "Mission segmented by temperature, state or stress."),
- fcard("30R1-04", "Zero-failure confidence bound", [$ lambda_U=-ln(alpha)/T_"eq" $], [One-sided confidence 1−α, zero failures, constant rate Poisson/exponential model. Equivalent total device-hours T_eq; at 95%, λ_U≈3/T_eq. Zero failures ≠ zero risk.], "component-engineering-01-04", "More equivalent exposure lowers the upper bound."),
- fcard("30R1-05", "Arrhenius acceleration", [$ A F=exp(E_a/k_B (1/T_u-1/T_s)) $], [AF=life(use)/life(stress); T in kelvin, $T_s>T_u$. E_a [eV], k_B=8.61733×10⁻⁵ eV/K. Mechanism-specific; no extrapolation across new mechanisms.], "component-engineering-01-05", "Example: use 55°C, Ea=0.7 eV."),
- fcard("30R1-06", "Coffin–Manson fatigue", [$ Delta epsilon_p/2=epsilon_f^prime (2 N_f)^c $], [Plastic strain amplitude, reversals 2N_f; c negative. Empirical strain-life relation, calibrated material/temperature/cycle profile. Solder joint creep needs suitable models.], "component-engineering-01-06", "Illustrative strain–life power law."),
- fcard("30R1-07", "Humidity acceleration", [$ A F=(("RH"_s)/("RH"_u))^n exp(E_a/k_B (1/T_u-1/T_s)) $], [Peck-type empirical life ratio: RH as same units (fraction or %), n fitted, T [K]. Same moisture-driven mechanism and bias; condensation invalidates simple model.], "component-engineering-01-07", "Humidity factor only, fixed temperature."),
- fcard("30R1-08", "Accumulated fatigue damage", [$ D=sum_i n_i/N_i, quad D approx 1 "at failure" $], [Miner linear sum; n_i actual cycles, N_i calibrated life at level i. Sequence effects, dwell, creep, stress interactions can invalidate; validate against representative profiles.], "component-engineering-01-08", "Illustrative damage fractions across cycle bins."),
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card
+#page-header("COMPONENT ENGINEERING", "Component Reliability", "30R1", "Bathtub curve · FIT · Weibull · accelerated tests · mission profile")
+#sheet(
+  fig-card("30R1-01", "Bathtub curve",
+    [$ h(t) = f(t)/R(t), quad R(t) = exp(-integral_0^t h(tau) dif tau) $],
+    [The hazard rate $h$ [1/h] is the failure rate of the parts that still work; $f$ is the failure density. Screening and burn-in remove early failures. Choose the part so that wear-out starts after the required life.],
+    [Three causes add up; the solid line is what the customer sees.]),
+  fig-card("30R1-02", "FIT, MTTF and survival",
+    [$ 1 "FIT" = 10^(-9) "/h", quad R(t) = e^(-lambda t), quad "MTTF" = 1/lambda $],
+    [Valid for a constant failure rate $lambda$ [1/h]; rates of parts in series add. MTTF is not a service life. A board with 100 parts of 10 FIT has 1000 FIT: 0.8% of the boards fail within 8000 hours of driving.],
+    [Mean time to failure is far beyond the useful life of real parts.]),
+  fig-card("30R1-03", "Weibull life analysis",
+    [$ F(t) = 1 - e^(-(t\/eta)^beta), quad B_10 = eta (0.105)^(1\/beta) $],
+    [On Weibull paper the failed share $F$ becomes a straight line. The slope $beta$ names the cause: below 1 early defects, 1 random, above 1 wear-out. $eta$ is the life with 63.2% failed, $B_10$ the life with 10% failed.],
+    [Life test of 12 parts, simulated with $beta = 3$ and $eta = 2000$ cycles.]),
+  fig-card("30R1-04", "What a test without failures proves",
+    [$ lambda_U = (chi^2_(1-alpha, thin 2 r + 2))/(2 T), quad lambda_U = (-ln alpha)/T "for" r = 0 $],
+    [Upper bound of the failure rate with confidence $1 - alpha$ after $T$ equivalent device hours and $r$ failures; $T$ = parts × test hours × acceleration factor. Zero failures give 0.92/$T$ at 60% and 3.0/$T$ at 95%, never zero risk.],
+    [Three lots of 77 parts, 1000 h at 125 °C, compared with 55 °C at 0.7 eV.]),
+  fig-card("30R1-05", "Temperature: Arrhenius",
+    [$ A_F = exp[E_a/k (1/T_"use" - 1/T_"stress")] $],
+    [Life in use divided by life in test, with $T$ in kelvin and $k = 8.617 dot 10^(-5)$ eV/K. The activation energy $E_a$ belongs to one failure mechanism; 0.7 eV is a common assumption. Near 70 °C it means: 10 °C hotter, half the life.],
+    [Use at 55 °C. Do not test so hot that a new mechanism appears.]),
+  fig-card("30R1-06", "Temperature cycling: Coffin–Manson",
+    [$ N_f = C (Delta epsilon_p)^(-m), quad A_F = ((Delta T_"test")/(Delta T_"use"))^m $],
+    [Each cycle strains joined materials by $Delta epsilon_p$ (plastic strain range). Typical $m$: 1–3 solder, 3–5 bond wires, 6–9 brittle cracks. Norris–Landzberg adds cycle frequency and highest temperature, because hot solder also creeps.],
+    [Test −55 to 150 °C; use with 60 K swing.]),
+  fig-card("30R1-07", "Humidity: Peck",
+    [$ A_F = ((R H_"test")/(R H_"use"))^n exp[E_a/k (1/T_"use" - 1/T_"stress")] $],
+    [Life under moisture and voltage, with relative humidity $R H$ in %. Typical values are $n = 3$ and $E_a = 0.7$–0.8 eV. The model describes corrosion of the chip through the package; it is not valid with condensed water.],
+    [Service time covered by 1000 h at 85 °C and 85% ($n = 3$, 0.7 eV).]),
+  fig-card("30R1-08", "Mission profile & Miner damage",
+    [$ D = sum_i n_i/N_i <= 1, quad t_"test" = sum_i t_i/A_(F, i) $],
+    [A mission profile lists how many hours $t_i$ or cycles $n_i$ occur at each level; $N_i$ is the life at that level. Miner's rule adds the used shares. Few hot hours often cost more life than thousands of mild ones.],
+    [8000 h in the vehicle equal 845 h at 125 °C (0.7 eV): a 1000 h test covers them.]),
 )
-#page-footer([Illustrations and example parameters are non-normative; use current official standards, datasheets and agreed requirements.])
+#page-footer([Example data are illustrative. Distributions: see 13C. Solder fatigue: see 30R5. Failure models in detail: JEDEC JEP122, Failure Mechanisms and Models for Semiconductor Devices.])

@@ -1,14 +1,37 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#let fcard(n,title,formula,facts,fig,caption) = card(n,title,formula,facts,image("../../../assets/chapters/34/" + fig + ".svg",height:33.6mm,width:100%,fit:"contain"),caption)
-#page-header("CHEMISTRY","Chemistry & Electrochemistry","34","Stoichiometry · solutions · electrochemical cells")
-#grid(columns:(1fr,1fr),gutter:2mm,row-gutter:0mm,
- fcard("01", "Stoichiometry", [$ n_i=n_(i,0)+nu_i xi $], [Signed stoichiometric number $nu_i$: negative for a reactant, positive for a product. Reaction extent $xi$ in mol. Atom and charge balances must hold.], "stoichiometry", [Balanced example: hydrogen and oxygen to water]),
- fcard("02", "Molar concentration", [$ c=n/V, quad n=m/M $], [Amount $n$ in mol, mass $m$, molar mass $M$. SI concentration mol/m³; mol/L is common. Dilution: $c_1 V_1=c_2 V_2$ if solute is conserved.], "concentration", [One mole diluted into different volumes]),
- fcard("03", "Gibbs reaction energy", [$ Delta G=Delta H-T Delta S $], [At constant temperature and pressure, a spontaneous direction lowers system Gibbs energy. Quantities must refer to the same amount of reaction.], "gibbs", [Illustration: fixed enthalpy, varying entropy term]),
- fcard("04", "Chemical equilibrium", [$ Delta_r G=R T ln(Q/K) $], [Reaction quotient $Q$ uses dimensionless activities; $K$ is equilibrium value at temperature $T$. Forward reaction favored if $Q<K$.], "equilibrium", [Change of reaction energy about equilibrium]),
- fcard("05", "Acid–base chemistry", [$ "pH"=-log_10 a_("H"^+) $], [Hydrogen-ion activity is dimensionless. In dilute ideal solutions activity approximates concentration relative to standard state. At 25 °C pure water is near pH 7.], "ph", [Hydrogen-ion activity from 10⁻¹⁰ to 1]),
- fcard("06", "First-order kinetics", [$ c(t)=c_0 e^(-k t), quad t_(1/2)=(ln 2)/k $], [First-order rate law $(dif c)/(dif t)=-k c$ with constant $k$ [s⁻¹]. For chemical reaction rate constants, temperature and mechanism matter.], "kinetics", [Concentration decay for a first-order reaction]),
- fcard("07", "Nernst equation", [$ E=E^circle-(R T)/(z F) ln Q $], [Reversible cell potential; $z$ electrons transferred, $F$ Faraday constant, $Q$ dimensionless. Use balanced overall reaction; activities, not raw concentrations.], "nernst", [Example: 298.15 K, one electron transferred]),
- fcard("08", "Faraday's law", [$ n_e=Q_e/F, quad m=(M I t)/(z F) $], [Charge $Q_e=I t$ for constant current. Mass formula assumes 100% current efficiency and a single $z$-electron process. $F=N_A e$.], "faraday", [Electron amount at a constant 1 A]),
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card
+#page-header("MATERIALS & CHEMISTRY", "Reactions & Equilibrium", "34A", "Amounts · energy · equilibrium · solubility · reaction rate")
+#sheet(
+  fig-card("34A-01", "Stoichiometry",
+    [$ n_i = n_(i,0) + nu_i xi, quad n = m/M $],
+    [Stoichiometric number $nu_i$: negative for used substances, positive for products. Extent $xi$ [mol] tells how far the reaction has run. The reactant that runs out first limits the yield. $M$ is molar mass [kg/mol].],
+    [2 H₂ + O₂ → 2 H₂O with 3 mol H₂ and 1 mol O₂: oxygen is the limit.]),
+  fig-card("34A-02", "Concentration & dilution",
+    [$ c = n/V, quad c_1 V_1 = c_2 V_2 $],
+    [Amount $n$ [mol] per volume $V$ of solution. The SI unit is mol/m³; chemists use mol/L, which is 1000 times larger. Diluting changes the volume but not the dissolved amount.],
+    [Four times the volume gives a quarter of the concentration.]),
+  fig-card("34A-03", "Gibbs energy: which way does it run?",
+    [$ Delta G = Delta H - T Delta S $],
+    [At constant temperature and pressure a change runs by itself only if $Delta G < 0$. $Delta H$ is the heat taken up [J/mol], $Delta S$ the gain in entropy [J/(mol K)]. The sign flips at $T = Delta H\/Delta S$. Speed is another matter.],
+    [Standard values at 1 bar; $Delta H$ and $Delta S$ taken as constant.]),
+  fig-card("34A-04", "Chemical equilibrium",
+    [$ Delta_r G = R T ln Q/K, quad K = product_i a_i^(nu_i) "at equilibrium" $],
+    [Activity $a_i$ is an effective concentration without unit. $Q$ has the same form as $K$ but uses the present activities. At equilibrium both directions still run, at equal speed.],
+    [Reaction A ⇌ B with $K = 3$: the lowest point is at 75% B.]),
+  fig-card("34A-05", "Equilibrium & temperature",
+    [$ Delta_r G^degree = -R T ln K, quad ln K_2/K_1 = -(Delta_r H^degree)/R (1/T_2 - 1/T_1) $],
+    [Van ’t Hoff equation for nearly constant $Delta_r H^degree$. Heating favors the direction that absorbs heat, pressure the side with fewer gas molecules (Le Chatelier’s principle). Ammonia plants work at 700 K only for speed.],
+    [$K$ from the standard enthalpy and entropy of both reactions.]),
+  fig-card("34A-06", "Solubility product",
+    [$ K_"sp" = a_("M"^+) a_("X"^-), quad s = sqrt(K_"sp"), quad s approx K_"sp"/c $],
+    [For a 1:1 salt MX touching its solid; $s$ is the solubility in mol/L. The last form holds if one of the ions is already present at $c >> s$. Solid forms as soon as the ion product exceeds $K_"sp"$.],
+    [Silver chloride at 25 °C, $K_"sp" = 1.8 times 10^(-10)$, activity = concentration.]),
+  fig-card("34A-07", "Rate law & half-life",
+    [$ r = k c_A^m c_B^n, quad c = c_0 e^(-k t) "(first order)", quad t_(1\/2) = (ln 2)/k $],
+    [$r$ is the reaction rate [mol/(m³ s)]. The orders $m$ and $n$ are measured, not read from the equation. Zero order: $c = c_0 - k t$; second order: $1\/c = 1\/c_0 + k t$. Only first order has a fixed half-life.],
+    [Same start and same initial rate for all three orders.]),
+  fig-card("34A-08", "Activation energy (Arrhenius)",
+    [$ k = A e^(-E_a\/(R T)), quad ln k_2/k_1 = E_a/R (1/T_1 - 1/T_2) $],
+    [Only molecules with at least the energy $E_a$ [J/mol] get over the barrier. $A$ has the unit of $k$. For $E_a approx 50$ kJ/mol, 10 K more doubles the rate at room temperature. The same law describes aging (see 30R1).],
+    [Heat lifts many more molecules above the barrier.]),
 )
-#page-footer([See chapter conditions and reference index; plotted examples are explanatory, not engineering design data.])
+#page-footer([$R = 8.314$ J/(mol K). The symbol ° marks the standard state: 1 bar, 1 mol/L. Thermodynamics: see 22. Catalysts: see 34D.])

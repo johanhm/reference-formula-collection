@@ -1,0 +1,33 @@
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("FUNDAMENTAL FIELDS & UNIVERSE", "Cosmology", "44B", "Expansion · redshift · background radiation · dark matter")
+#sheet(
+  wide-card("44B-01", "History of the universe",
+    [$ T prop 1/a, quad t approx 1 "s" dot ((10^(10) "K")/T)^2 quad "(radiation era)" $],
+    [Standard hot Big Bang model: expansion from a hot, dense state, not an explosion into empty space. Well tested from about one second onwards; earlier stages rely on particle physics, and the very start is unknown.],
+    [Each step to the right is a factor of 1000 in time. Bottom row: radiation temperature.]),
+  fig-card("44B-02", "Hubble–Lemaître law",
+    [$ v = H_0 d, quad 1/H_0 approx 14 "Gyr" $],
+    [Nearby galaxies ($z << 1$), after removing local motion. $H_0 approx 67$ to 73 km/s per Mpc: two methods disagree, which is an open problem. 1 Mpc = 3.086 × 10²² m = 3.26 million light-years.],
+    [Slope is the expansion rate today.]),
+  fig-card("44B-03", "Friedmann equation",
+    [$ (dot(a)/a)^2 = H_0^2 (Omega_r/a^4 + Omega_m/a^3 + Omega_Lambda) $],
+    [Flat, homogeneous and isotropic universe; $a=1$ today. $Omega$ are density fractions: matter thins out with volume, radiation also loses energy by stretching, and dark energy stays constant.],
+    [$Omega_m = 0.315$, $Omega_Lambda = 0.685$ against matter only; same $H_0$.]),
+  fig-card("44B-04", "Cosmological redshift",
+    [$ 1 + z = lambda_"obs"/lambda_"emit" = 1/a_"emit" $],
+    [Waves stretch with space while they travel. $z=1$ means the universe was half its present scale. Not the same as a Doppler shift, though both agree for small $z$.],
+    [Example with a stretch factor of three.]),
+  fig-card("44B-05", "Cosmic microwave background",
+    [$ T(z) = T_0 (1+z), quad T_0 = 2.725 "K" $],
+    [Light released when atoms formed at $z approx 1090$, about 380 000 years after the start. Nearly perfect Planck spectrum; variations of about 1 part in 100 000 are the seeds of galaxies.],
+    [Planck curve for 2.725 K.]),
+  fig-card("44B-06", "Evidence for dark matter",
+    [$ v(r) = sqrt((G M(r))/r) $],
+    [Circular orbit in a roughly spherical mass distribution; $M(r)$ is the mass inside $r$. Flat curves need $M prop r$ far beyond the visible stars. Lensing and the CMB agree. The nature of dark matter is unknown.],
+    [Illustrative galaxy: disc 6 × 10¹⁰ solar masses plus a halo.]),
+  fig-card("44B-07", "What the universe contains",
+    [$ rho_c = (3 H_0^2)/(8 pi G) approx 8.5 times 10^(-27) "kg/m"^3 $],
+    [Critical density for flat space: about five hydrogen atoms per cubic meter. Dark energy drives accelerating expansion; its cause is unknown. Radiation today is only about 0.01%.],
+    [Fractions from Planck satellite results (2018).]),
+)
+#page-footer([Parameters rounded from Planck 2018 ($H_0 = 67.4$ km/s per Mpc). au: astronomical unit; Gyr: 10⁹ years; Mpc: megaparsec.])

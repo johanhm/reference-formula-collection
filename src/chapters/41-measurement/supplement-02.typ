@@ -1,45 +1,33 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#page-header("ENGINEERING METHODS", "Measurement & Uncertainty", "41.03", "Experiment design and model validation")
-#grid(columns: (1fr, 1fr), gutter: 1mm, row-gutter: 0mm,
-  card("01", "Randomize, replicate, block", [$ y_(i j)=mu+tau_i+b_j+epsilon_(i j) $], [
-  Randomization reduces confounding with time/order; independent replication estimates error. \
-  Block nuisance conditions before allocating treatments. \
-  Additive randomized block model assumes no treatment–block interaction.
-  ], image("../../../assets/chapters/41/supplement-41.03.01.svg", width: 100%, height: 33.6mm, fit: "contain"), [Randomized order of treatments inside each complete block]),
-  card("02", "Factorial main & interaction effects", [$ E_A=overline(y)_(A+)-overline(y)_(A-), quad E_(A B)=overline(y)_(A B+)-overline(y)_(A B-) $], [
-  Balanced coded levels $x_i in {-1,+1}$. \
-  In regression with ±1 coding, $beta_A=E_A/2$. \
-  Interaction: effect of A changes with B; nonparallel lines.
-  ], image("../../../assets/chapters/41/supplement-41.03.02.svg", width: 100%, height: 33.6mm, fit: "contain"), [Nonparallel lines reveal A × B interaction]),
-  card("03", "Balanced two-way ANOVA", [$ op("SS")_T=op("SS")_A+op("SS")_B+op("SS")_(A B)+op("SS")_E $], [
-  Fixed factors A, B with $a,b$ levels; $r$ independent replicates/cell. \
-  Corrected total df $a b r-1$; A: $a-1$; B: $b-1$. \
-  AB: $(a-1)(b-1)$; error: $a b(r-1)$.
-  ], image("../../../assets/chapters/41/supplement-41.03.03.svg", width: 100%, height: 33.6mm, fit: "contain"), [Illustrative partition of observed variation]),
-  card("04", "ANOVA F test", [$ F_A=(op("SS")_A/(a-1))/(op("SS")_E/(a b(r-1))) $], [
-  Null: all A effects equal zero; use appropriate numerator and denominator df. \
-  Fixed balanced design, independent normal equal-variance errors. \
-  Inspect interaction first; significance does not imply practical importance.
-  ], image("../../../assets/chapters/41/supplement-41.03.04.svg", width: 100%, height: 33.6mm, fit: "contain"), [Large F values fall in right rejection tail]),
-  card("05", "Quadratic response surface", [$ hat(y)=beta_0+sum_i beta_i x_i+sum_i beta_(i i)x_i^2+sum_(i<j) beta_(i j)x_i x_j $], [
-  Coded continuous factors; assess curvature with center points. \
-  Axial + factorial + center runs estimate quadratic model. \
-  Stationary point: gradient zero; Hessian classifies optimum.
-  ], image("../../../assets/chapters/41/supplement-41.03.05.svg", width: 100%, height: 33.6mm, fit: "contain"), [Central composite design: corners, axial and center points]),
-  card("06", "Lack of fit vs pure error", [$ op("SS")_E=op("SS")_"LOF"+op("SS")_"PE", quad F=(op("SS")_"LOF"/op("df")_"LOF")/(op("SS")_"PE"/op("df")_"PE") $], [
-  With $m$ distinct settings, $N$ observations, $p$ fitted parameters: \
-  df PE=$N-m$, df LOF=$m-p$; require both positive. \
-  Independent homoscedastic normal errors for usual F inference.
-  ], image("../../../assets/chapters/41/supplement-41.03.06.svg", width: 100%, height: 33.6mm, fit: "contain"), [Replication separates residual scatter from systematic misspecification]),
-  card("07", "Residual diagnostics", [$ e_i=y_i-hat(y_i), quad r_i=e_i/(s sqrt(1-h_(i i))) $], [
-  For full-rank OLS, $h_(i i)$ diagonal of hat matrix; $s^2=op("SSE")/(N-p)$. \
-  Plot residuals versus fitted values and run order; look for trend or changing spread. \
-  Check independence, outliers, normality for inference.
-  ], image("../../../assets/chapters/41/supplement-41.03.07.svg", width: 100%, height: 33.6mm, fit: "contain"), [Fanning residual spread suggests heteroscedasticity]),
-  card("08", "Weighted least squares", [$ hat(beta)=(X^T W X)^(-1) X^T W y, quad w_i=1/sigma_i^2 $], [
-  Linear model, known relative variances, independent errors, full column rank. \
-  Fit with QR or stable solve rather than explicit inverse. \
-  For correlated errors use generalized LS, $W=Sigma^(-1)$.
-  ], image("../../../assets/chapters/41/supplement-41.03.08.svg", width: 100%, height: 33.6mm, fit: "contain"), [Weights decrease as measurement variance increases]),
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("COMPUTING & ENGINEERING METHODS", "Experiments & Model Checks", "41D", "Factorial design · blocks · variance analysis · fits · residuals")
+#sheet(
+  wide-card("41D-01", "Factorial experiment",
+    [$ "runs" = 2^k r, quad E_A = overline(y)_(A+) - overline(y)_(A-), quad E_(A B) = 1/2 (E_A|_(B+) - E_A|_(B-)) $],
+    [$k$ factors at a low (−) and a high (+) level, $r$ repeats. Every run is used for every effect, so eight runs show all main effects and interactions of three factors. Changing one factor at a time would miss the interaction. Add center points to detect curvature.],
+    [The gain from a high temperature depends on the pressure, here an interaction effect of +8.]),
+  fig-card("41D-02", "Randomize, repeat, block",
+    [$ y_(i j) = mu + tau_i + b_j + epsilon_(i j) $],
+    [Mean $mu$, treatment effect $tau_i$, block effect $b_j$, noise $epsilon_(i j)$. Random order keeps slow trends such as warming up from looking like an effect. Repeats show the noise. Put known differences (day, batch) into blocks.],
+    [Randomized complete block design.]),
+  fig-card("41D-03", "Analysis of variance (ANOVA)",
+    [$ F = ("SS"_"between"\/(a-1))/("SS"_"within"\/(N-a)), quad "SS"_"total" = "SS"_"between" + "SS"_"within" $],
+    [SS: sum of squared deviations, $a$ groups, $N$ values. $F$ compares the variation between group means with the scatter inside the groups; about 1 means no visible effect. Needs independent, normal errors of equal variance.],
+    [Same group means in both panels. With two factors SS splits into A, B, A × B and error.]),
+  fig-card("41D-04", "Response surface",
+    [$ hat(y) = beta_0 + sum_i beta_i x_i + sum_i beta_(i i) x_i^2 + sum_(i<j) beta_(i j) x_i x_j $],
+    [Quadratic model near an optimum; the optimum is where all slopes are zero. Repeated center points give the pure error, the noise without any model. Residuals clearly larger than this mean lack of fit.],
+    [Central composite design for two factors.]),
+  fig-card("41D-05", "Straight line with uncertainty",
+    [$ hat(y) = a + b x, quad s^2 = 1/(n-2) sum_i e_i^2, quad s_b = s \/ sqrt(sum_i (x_i - overline(x))^2) $],
+    [Least squares line with residuals $e_i$, scatter $s$ around it and standard uncertainty $s_b$ of the slope. Widely spread $x$ values give a precise slope. The band opens quickly outside the data: extrapolation is risky.],
+    [Ten points; short vertical lines are the residuals.]),
+  fig-card("41D-06", "Residual plots",
+    [$ e_i = y_i - hat(y)_i, quad r_i = e_i/(s sqrt(1 - h_(i i))) $],
+    [Always plot the residuals; a high $R^2$ does not prove that the model is right. $r_i$ is the residual in standard deviations: check values beyond ±3. The leverage $h_(i i)$ is large for points far from the center of the data.],
+    [Four typical pictures and what to do.]),
+  fig-card("41D-07", "Weighted fit",
+    [$ hat(bold(beta)) = (bold(X)^T bold(W) bold(X))^(-1) bold(X)^T bold(W) bold(y), quad w_i = 1/sigma_i^2 $],
+    [Precise points get more weight; $bold(W)$ is diagonal with the $w_i$. Check: $chi^2 = sum w_i e_i^2$ divided by the number of points minus parameters should be near 1. Much larger: wrong model or error bars too small.],
+    [Bars show ±1 standard uncertainty of each point.]),
 )
-#page-footer([See chapter 13 for statistical foundations; NIST TN 1297, VIM and NIST/SEMATECH handbook for methods.])
+#page-footer([Tests, distributions and sample size: see 13C and 13D. Least squares as a matrix problem: see 07. Fits in system identification: see 33B.])

@@ -1,14 +1,33 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#let fcard(n,title,formula,facts,fig,caption) = card(n,title,formula,facts,image("../../../assets/chapters/30/" + fig + ".svg",height:33.6mm,width:100%,fit:"contain"),caption)
-#page-header("COMPONENT ENGINEERING","Packaging & failure mechanisms","30R5","Assembly exposure · board reliability")
-#grid(columns:(1fr,1fr),gutter:2mm,row-gutter:0mm,
- fcard("30R5-01", "Moisture sensitivity level", [$ "floor exposure" <= "allowed floor life" $], [J-STD-020 classifies package moisture/reflow sensitivity; J-STD-033 governs handling/storage/drying. Use exact MSL, bag label and exposure conditions; do not infer bake recipe.], "component-engineering-05-01", "Track exposure before assembling moisture-sensitive packages."),
- fcard("30R5-02", "Reflow and popcorning", [$ "moisture" + "rapid heating" -> "internal stress" $], [Moisture absorbed into polymers can vaporize during heating, delaminating or cracking package. Check package-specific peak/dwell limits and complete assembly profile; no generic recipe.], "component-engineering-05-02", "Schematic package cross-section and internal damage."),
- fcard("30R5-03", "Solder joint thermal fatigue", [$ Delta gamma approx (Delta alpha Delta T L)/h $], [Illustrative shear-strain scaling for mismatch Δα [1/K], temperature excursion [K], distance from neutral point L and joint height h. Creep and fatigue require validated models.], "component-engineering-05-03", "Thermal expansion mismatch shears joints."),
- fcard("30R5-04", "Tin whiskers", [$ "conductive whisker" -> "intermittent or hard short" $], [Metal filaments may grow from plating without liquid electrolyte; distinguish from electrochemical dendrites. Verify finish, mitigation, whisker evidence and application risk.], "component-engineering-05-04", "Illustrative filament bridging neighboring conductors."),
- fcard("30R5-05", "Electrochemical migration", [$ J_("ion") approx z F c mu E $], [Qualitative electromigration drift current density: z ion charge number, F Faraday constant, c [mol/m³], mobility μ as drift speed/field; requires electrolyte, bias and contaminant pathway. Diffusion also matters.], "component-engineering-05-05", "Schematic dendritic growth across contaminated surface."),
- fcard("30R5-06", "Device versus system ESD", [$ E_C=1/2 C V^2 $], [Stored energy [J] does not alone describe stress: HBM/CDM component discharge source impedances and waveforms differ from system IEC 61000-4-2. Use defined handling controls and relevant immunity test.], "component-engineering-05-06", "Model and test level are not interchangeable."),
- fcard("30R5-07", "Creepage and clearance", [$ d_"creep": "surface", quad d_"clear": "through air" $], [Insulation coordination depends on voltage, overvoltage, pollution, material CTI, altitude, insulation type and applicable standard. IEC 60664-1 framework; no universal mm/kV.], "component-engineering-05-07", "Distinct surface and shortest-air paths (schematic)."),
- fcard("30R5-08", "Board-level failure analysis", [$ "symptom" -> "isolate" -> "mechanism" -> "correct" $], [Preserve sample/lot and environment; nondestructive inspection before destructive work when feasible. X-ray, acoustic microscopy, cross-section and electrical checks complement each other.], "component-engineering-05-08", "Evidence-based mechanism identification and corrective action."),
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("COMPONENT ENGINEERING", "Packaging & Failure Mechanisms", "30R5", "Moisture · soldering · fatigue · whiskers · migration · insulation")
+#sheet(
+  wide-card("30R5-01", "Assembly standards at a glance",
+    [$ "material" + "process" + "environment" -> "failure mechanism" $],
+    [Most failures after assembly are not electrical design errors. They come from moisture, heat, stress and dirt that the part met in the factory or in the vehicle. These documents set the common rules.],
+    [Full titles of the documents behind the cards of this sheet.]),
+  fig-card("30R5-02", "Moisture sensitivity level",
+    [$ sum t_"open" <= "floor life of the level" $],
+    [Plastic packages absorb water from the air. The floor life counts all time outside the dry bag; dry storage below 5% humidity can stop the clock, and baking (often at 125 °C) resets it. A humidity card in the bag shows if it leaked.],
+    [Levels of J-STD-020; level 1 is tested at 30 °C and 85% humidity.]),
+  fig-card("30R5-03", "Reflow soldering & popcorning",
+    [$ T_"peak" <= T_"package limit", quad p_"steam" (260 degree"C") = 47 "bar" $],
+    [Water inside a wet package turns to steam and separates chip, frame and plastic. Often nothing is visible and the part fails later in the field. Obey the floor life and the lowest peak temperature limit on the board.],
+    [Typical profile for tin–silver–copper solder, melting at 217–220 °C.]),
+  fig-card("30R5-04", "Solder joint fatigue",
+    [$ gamma approx (L Delta alpha Delta T)/h $],
+    [Shear strain $gamma$ from the difference in expansion $Delta alpha$ [1/K]; $L$ distance from the part center, $h$ joint height. Life falls roughly with $gamma^2$. Large ceramic parts are critical: prefer smaller sizes or flexible leads.],
+    [Ceramic resistor 6.4 mm long. The outermost joints crack first.]),
+  fig-card("30R5-05", "Tin whiskers",
+    [$ R = (rho l)/A, quad l "up to several mm" $],
+    [Tin crystals grow slowly out of stressed, lead-free plating, without water or voltage. They short neighboring pins, sometimes only for a moment, and at high voltage they can start an arc.],
+    [Whiskers bridge the gap between two leads.]),
+  fig-card("30R5-06", "Electrochemical migration",
+    [$ "anode:" M -> M^(z+) + z e^-, quad "cathode:" M^(z+) + z e^- -> M $],
+    [Metal $M$ dissolves at the positive conductor, crosses a thin water film and grows back as a tree. The field $E = V\/d$ and flux residue speed it up; minutes can be enough. Cleaning, coating and larger distance help.],
+    [Silver and copper migrate most easily.]),
+  fig-card("30R5-07", "Clearance & creepage",
+    [$ d_"creep" = k V_"rms", quad d_"creep" >= d_"clear" $],
+    [Clearance is set by the highest voltage peak and by altitude; creepage by the steady rms voltage, dirt and the tracking index CTI of the material. Reinforced insulation needs twice the creepage of basic insulation.],
+    [Values: basic insulation, normal indoor pollution (degree 2), IEC 60664-1.]),
 )
-#page-footer([Illustrations and example parameters are non-normative; use current official standards, datasheets and agreed requirements.])
+#page-footer([Examples explain the mechanism; use the agreed standard for limits. Fatigue law: see 30R1. Corrosion basics: see 34. Failure analysis: see 30R8.])

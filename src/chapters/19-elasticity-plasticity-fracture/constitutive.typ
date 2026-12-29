@@ -1,14 +1,33 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#let mc(n,title,formula,facts,diagram,caption) = card(n,title,formula,facts,image("../../../assets/chapters/19/" + diagram + ".svg",height:33.6mm,width:100%,fit:"contain"),caption)
-#page-header("MECHANICS", "Elasticity & plasticity", "19", "Constitutive laws · stress transformation · fracture")
-#grid(columns:(1fr,1fr),gutter:2mm,row-gutter:0mm,
- mc("01","Elastic isotropic constants",[$ G=E/(2(1+nu)), quad K=E/(3(1-2nu)) $],[Isotropic linear elasticity; $E,G,K$ Pa; Poisson ratio $nu=-epsilon_y/epsilon_x$ uniaxial. Stability: $-1<nu<0.5$.],"constitutive-01",[Shear modulus relative to Young’s modulus.]),
- mc("02","Three-dimensional Hooke law",[$ epsilon_x=(sigma_x-nu(sigma_y+sigma_z))/E $],[Cyclic permutations for y,z; $gamma_(x y)=tau_(x y)/G$. Isotropic, small strain, no thermal strain; stresses in Pa.],"constitutive-02",[Normal stresses couple via Poisson deformation.]),
- mc("03","Plane stress transformation",[$ sigma_(1,2)=(sigma_x+sigma_y)/2 plus.minus sqrt(((sigma_x-sigma_y)/2)^2+tau_(x y)^2) $],[Principal stresses [Pa] make shear zero. Maximum in-plane shear equals circle radius; $tan(2theta_p)=2tau_(x y)/(sigma_x-sigma_y)$.],"constitutive-03",[Mohr circle: stress transformed by twice physical angle.]),
- mc("04","Von Mises yield criterion",[$ sigma_v=sqrt(sigma_x^2-sigma_x sigma_y+sigma_y^2+3tau_(x y)^2) $],[Plane stress, ductile isotropic metal; yielding begins when equivalent stress reaches uniaxial yield strength. Not a brittle criterion.],"constitutive-04",[Plane-stress yield locus, zero shear in principal axes.]),
- mc("05","Plasticity & hardening",[$ epsilon=epsilon_e+epsilon_p, quad sigma=E epsilon_e $],[Small strain elastic–plastic decomposition. Yield stress may evolve with plastic strain. Unloading slope E for ideal rate-independent model.],"constitutive-05",[Linear elasticity followed by plastic hardening.]),
- mc("06","True versus engineering stress",[$ sigma_t=F/A, quad epsilon_t=ln(L/L_0) $],[Uniform deformation, actual area A. Before necking with constant volume: $sigma_t=sigma_e dot (1+epsilon_e)$, $epsilon_t=ln(1+epsilon_e)$.],"constitutive-06",[True strain accumulates incremental stretches.]),
- mc("07","Mode-I stress intensity",[$ K_I=Y sigma sqrt(pi a), quad K_I>=K_(I c) $],[Crack length parameter a [m]; geometry factor Y. Linear elastic fracture mechanics, small-scale yielding; toughness [MPa√m] depends on constraint.],"constitutive-07",[Edge crack opening under tensile remote stress.]),
- mc("08","Paris fatigue crack growth",[$ (dif a)/(dif N)=C (Delta K)^m $],[Stable fatigue growth regime only; $Delta K=K_max-K_min$. C, m fitted for material, environment and load ratio. Not threshold or final rupture.],"constitutive-08",[Illustrative growth law; not material design data.]),
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("MECHANICS", "Elasticity & Plasticity", "19A", "Material laws · Mohr's circle · yield criteria · notches")
+#sheet(
+  fig-card("19A-01", "Elastic constants",
+    [$ nu=-epsilon_y/epsilon_x, quad G=E/(2 (1+nu)), quad K=E/(3 (1-2 nu)) $],
+    [Young's modulus $E$, shear modulus $G$ and bulk modulus $K$ in Pa; Poisson's ratio $nu$ says how much a pulled bar gets thinner. In an isotropic material two constants fix all others. $nu=0.5$ means constant volume (rubber).],
+    [A stretched bar contracts sideways; rounded material data.]),
+  fig-card("19A-02", "Hooke's law in three dimensions",
+    [$ epsilon_x=1/E (sigma_x-nu (sigma_y+sigma_z))+alpha Delta T, quad gamma_(x y)=tau_(x y)/G $],
+    [Swap the letters for $y$ and $z$. Isotropic, small strain. Thin sheet: plane stress, $sigma_z=0$, but it still changes thickness. Thick part held along $z$: plane strain, $epsilon_z=0$, and $sigma_z=nu (sigma_x+sigma_y)$ builds up.],
+    [First index: face of the cube; second index: direction.]),
+  wide-card("19A-03", "Plane stress & Mohr's circle",
+    [$ sigma_(1,2)=(sigma_x+sigma_y)/2 plus.minus sqrt(((sigma_x-sigma_y)/2)^2+tau_(x y)^2), quad tan 2 theta_p=(2 tau_(x y))/(sigma_x-sigma_y) $],
+    [Stress depends on the direction of the cut. In the principal directions $sigma_1$, $sigma_2$ there is no shear; the highest in-plane shear is the circle radius, 45° away. Turning the element by $theta$ moves the point by $2 theta$ on the circle. Brittle parts crack at right angles to $sigma_1$.],
+    [Example in MPa: $sigma_x$ = 100, $sigma_y$ = 20, $tau_(x y)$ = 30. Shear is plotted downward, so both rotations have the same sense.]),
+  fig-card("19A-04", "Yield criteria: von Mises & Tresca",
+    [$ sigma_v=sqrt(sigma_x^2-sigma_x sigma_y+sigma_y^2+3 tau_(x y)^2), quad sigma_T=sigma_max-sigma_min $],
+    [Ductile metal starts to yield when the equivalent stress reaches the yield strength $sigma_y$ of the tensile test. Tresca (highest shear stress; include $sigma_3=0$) is safer by up to 15%. Pressure alike from all sides causes no yielding.],
+    [Safe inside the curve; axes scaled by the yield strength.]),
+  fig-card("19A-05", "Plastic strain & hardening",
+    [$ epsilon=epsilon_e+epsilon_p, quad sigma=E epsilon_e $],
+    [After yielding, only the elastic part $epsilon_e$ springs back; $epsilon_p$ remains. Unloading runs parallel to the first line. On reloading the yield point is higher: work hardening. Bent sheet springs back for this reason (see 45B).],
+    [Loaded to 1.2% strain, unloaded, loaded again.]),
+  fig-card("19A-06", "True & engineering stress",
+    [$ sigma_t=F/A=sigma (1+epsilon), quad epsilon_t=ln L/L_0=ln (1+epsilon) $],
+    [True values use the current area and length; needed for metal forming and simulation. The conversions hold until necking starts. For the hardening law $sigma_t=K epsilon_t^n$ the neck begins exactly at $epsilon_t=n$.],
+    [Example $K$ = 600 MPa, $n$ = 0.2; dotted part after necking.]),
+  fig-card("19A-07", "Stress concentration",
+    [$ K_t=sigma_"peak"/sigma_"nominal", quad K_t=1+2 sqrt(a/rho) $],
+    [Holes, grooves and sharp corners raise the local stress. Second form: elliptical hole across the load, half-length $a$ and tip radius $rho$; round hole $K_t=3$. Use generous radii. Decisive for fatigue and for brittle materials.],
+    [Wide plate with a small round hole under tension.]),
 )
-#page-footer([Material equations require measured properties, temperature and loading regime; verify assumptions before design.])
+#page-footer([Isotropic, linear elastic unless stated. Real design uses measured data for the actual temperature and loading rate. Tensor view: see 07C.])

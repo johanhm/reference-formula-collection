@@ -1,0 +1,33 @@
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("ELECTRICAL & SYSTEMS ENGINEERING", "Sensor & Signal Conditioning", "30J", "Bridge · instrumentation amplifier · filters · current sensing · ADC")
+#sheet(
+  wide-card("30J-01", "From sensor bridge to digital value",
+    [$ v_d = V_"ex" (Delta R)/R, quad v_o = V_"ref" + G v_d, quad G = 1 + (2 R_1)/R_G $],
+    [Four active arms give the full signal, for example in a pressure or force sensor. The instrumentation amplifier has a high input resistance and rejects the common voltage $V_"ex"\/2$; one resistor $R_G$ sets the gain. Use the bridge supply also as ADC reference: then supply changes cancel (ratiometric).],
+    [Example: 10 mV signal, $R_1$ = 10 kΩ, $R_G$ = 100.5 Ω, so $G$ = 200 and 2 V output swing; filter corner 15.9 kHz.]),
+  fig-card("30J-02", "Integrator & differentiator",
+    [$ v_o = -1/(R C) integral v_i dif t, quad v_o = -R C (dif v_i)/(dif t) $],
+    [The input current through $R$ charges $C$, because the minus input stays at 0 V. A real integrator drifts away from offset, so add a large resistor across $C$ or a reset switch. A differentiator amplifies noise: limit its bandwidth.],
+    [Integrator with square-wave input.]),
+  fig-card("30J-03", "Active low-pass filter (Sallen–Key)",
+    [$ omega_0 = 1/(R sqrt(C_1 C_2)), quad Q = 1/2 sqrt(C_1/C_2) $],
+    [Second order: −40 dB per decade. $C_1 = 2 C_2$ gives $Q$ = 0.71 (Butterworth, flattest pass band). 10 kΩ, 2.2 nF and 1.1 nF: 10.2 kHz. Choose an op amp with GBW of at least $100 Q f_0$, otherwise damping fails at high frequency.],
+    [Equal resistors, gain one.]),
+  fig-card("30J-04", "Transimpedance amplifier",
+    [$ v_o = I R_f, quad C_f approx sqrt(C_"in"/(2 pi R_f "GBW")) $],
+    [Turns the current of a photodiode into a voltage. The input capacitance $C_"in"$ (diode and amplifier) makes the circuit ring; this $C_f$ gives about 50° phase margin and 1.4 times more a flat response. Bandwidth: about $1\/(2 pi R_f C_f)$.],
+    [100 kΩ, 50 pF, GBW = 10 MHz: $C_f$ = 2.8 pF.]),
+  fig-card("30J-05", "Temperature sensor (NTC) & divider",
+    [$ R_T = R_25 e^(B (1\/T - 1\/T_25)), quad v = V (R_T)/(R_T + R_p) $],
+    [Temperatures in kelvin, $T_25$ = 298.15 K; $B$ is typically 3400 to 4000 K. Choose the pull-up $R_p$ near $R_T$ in the middle of the range. Reserve voltages near 0 V and near supply to detect a short circuit or a broken wire.],
+    [10 kΩ NTC, $B$ = 3435 K, 10 kΩ pull-up to 5 V.]),
+  fig-card("30J-06", "Current sensing with a shunt",
+    [$ v_s = I R_s, quad P = I^2 R_s $],
+    [Kelvin connection: separate sense traces at the resistor edge keep solder and copper drop out. 100 µΩ at 100 A gives 10 mV and 1 W. Low side is simple but lifts the load ground; high side also sees shorts to ground.],
+    [Four-terminal connection and the two positions.]),
+  fig-card("30J-07", "Analog-to-digital conversion",
+    [$ Delta = V_"FS"/2^N, quad "SNR" = 6.02 N + 1.76 "dB" $],
+    [$Delta$ is the smallest step, $V_"FS"$ the full range; rounding noise is $Delta\/sqrt(12)$. 12 bits reach at most 74 dB. $C_S$ needs $(N + 1) ln 2 approx 9$ time constants to settle: use low source resistance or a large $C$.],
+    [Sampling input; ideal transfer curve of 3 bits.]),
+)
+#page-footer([Op-amp stages and errors: see 30B and 30D. Sampling theorem and aliasing: see 32A. Sensors and calibration: see 41B. Measurement uncertainty: see 41A.])

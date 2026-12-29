@@ -1,0 +1,33 @@
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("BUSINESS, PEOPLE & SAFETY", "Innovation", "56A", "S-curves · disruption · design process · readiness · inventing")
+#sheet(
+  wide-card("56A-01", "S-curves: how technology replaces technology",
+    [$ P(t) = P_"max"/(1 + e^(-k (t - t_0))) $],
+    [Innovation is an idea that is used and creates value; without use it is only an invention. Every technology has a physical limit $P_"max"$. The successor usually starts worse, so the leader ignores it for too long (Foster).],
+    [Left: two generations of a product. Right: innovation is more than technology.]),
+  fig-card("56A-02", "Disruptive innovation",
+    [$ dot(P)_"technology" > dot(P)_"need" $],
+    [Christensen: established companies serve their best customers and become better than most people need. A simple, cheap product wins the forgotten customers first and then improves.],
+    [Examples: digital camera, smartphone camera, cheap 3D printer.]),
+  fig-card("56A-03", "Three questions for every idea",
+    [$ "idea" = "desirable" and "feasible" and "viable" $],
+    [Engineers like to start with "can we build it?" and skip the first question. The usual reason for failure is not technology: nobody needed the product. Test the circle that is most doubtful first.],
+    [All three must be true at the same time.]),
+  fig-card("56A-04", "Double diamond",
+    [$ "open" -> "close" -> "open" -> "close" $],
+    [Design process of the British Design Council: collect widely, then choose; twice. First understand the problem, only then think about solutions. While collecting ideas do not criticize; while choosing be strict.],
+    [Two times diverging and converging.]),
+  fig-card("56A-05", "Innovation funnel",
+    [$ N_"start" = N_"success"/(p_1 p_2 ... p_k) $],
+    [$p_i$ share that passes gate $i$. Most ideas must fail, so let them fail early and cheaply: costs grow about tenfold with every stage. At each gate decide with criteria that were fixed before.],
+    [Illustrative numbers: 0.30 · 0.27 · 0.38 · 0.33 = 1%.]),
+  fig-card("56A-06", "Technology readiness level (TRL)",
+    [$ "TRL" 1 -> 9 $],
+    [Scale from NASA, used for research funding and in ISO 16290 (title in 62). It measures how far a technology is proven, not whether anybody buys it. Moving from 4 to 7 is expensive and often lacks money.],
+    [What must be shown at each level.]),
+  fig-card("56A-07", "Inventing with a method (TRIZ)",
+    [$ "ideality" = (sum "benefits")/(sum "costs" + sum "harm") $],
+    [Altshuller studied patents: good inventions remove a contradiction instead of accepting a compromise, mostly with one of 40 repeating principles. Ask what gets worse when you improve something, then try them.],
+    [Six of the 40 inventive principles.]),
+)
+#page-footer([Adoption of a new product (Bass model): see 51A. Patents: see 55C. Risk of projects: see 52C. Optimal amount of testing: see 55B.])

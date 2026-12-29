@@ -1,0 +1,33 @@
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("COMPONENT ENGINEERING", "Sourcing & Problem Solving", "30R8", "Second source · selection · audit · cost · failure analysis · 8D")
+#sheet(
+  wide-card("30R8-01", "Second source comparison",
+    [$ "form, fit, function:" quad "same footprint" eq.not "same behavior" $],
+    [Compare worst-case values under equal test conditions, never the headline values of the first page. Rate each line for the real circuit. Every "check" needs a measurement or a calculation, every "risk" a design change or a rejection.],
+    [Values are an example. White circle: no concern, half: verify in the circuit, black: do not release as it is.]),
+  fig-card("30R8-02", "From need to approved part",
+    [$ "worst case in circuit" < "guaranteed limit" $],
+    [Design with guaranteed limits, not with "typical" values. Prefer parts on the approved vendor list (AVL) with a second maker, a young lifecycle and full material data. Release the exact part number.],
+    [Six steps. Price is negotiated only after step 4.]),
+  fig-card("30R8-03", "Supplier process audit",
+    [$ E = ("points reached")/("points possible") times 100% $],
+    [VDA Volume 6 Part 3, Process Audit (VDA 6.3). Each question gets 0, 4, 6, 8 or 10 points. A: at least 90%, B: 80 to 90%, C: below 80% and not released. Weak single elements or key questions lower the rating.],
+    [Example: 88% on average, but one element below 80% needs an action plan.]),
+  fig-card("30R8-04", "Total cost & delivered quality",
+    [$ C = "price" + "logistics" + "failures" + "risk", quad "ppm" = 10^6 n_"bad"/n_"delivered" $],
+    [A cheap part becomes expensive through sorting, line stops and field returns. A failure costs about ten times more at each later stage: part, board, control unit, vehicle. Compare suppliers on total cost, not on piece price.],
+    [Supplier 1 wins on price and loses on total cost.]),
+  fig-card("30R8-05", "Failure analysis flow",
+    [$ "keep evidence" -> "non-destructive" -> "destructive" $],
+    [Never apply power or heat before the first electrical check: it can erase the evidence. Always compare with a good part of the same lot. Send the lot code, the mission history and the failure rate together with the sample.],
+    [Eight steps from symptom to proven cause.]),
+  fig-card("30R8-06", "Problem solving with 8D",
+    [$ "protect customer" -> "find cause" -> "prevent" $],
+    [Eight disciplines (8D) are the usual answer to a complaint. Containment comes within a day, the full report within weeks. "Operator error" is not a root cause: ask why the process allowed it. The fix is done when data prove it.],
+    [Containment before analysis, prevention before closing.]),
+  fig-card("30R8-07", "Traceability & counterfeit parts",
+    [$ "part" <-> "lot" <-> "board" <-> "vehicle" $],
+    [SAE AS5553, Counterfeit Electrical, Electronic, and Electromechanical (EEE) Parts; Avoidance, Detection, Mitigation, and Disposition. Complete lot records turn a recall of 50 000 vehicles into one of 500.],
+    [Solid: safe chain. Dashed: open market, only with tests.]),
+)
+#page-footer([Audits, PPAP and FMEA: see 30R4. Failure mechanisms: see 30R5. Change and discontinuation notices: see 30R6. Negotiation: see 55A.])

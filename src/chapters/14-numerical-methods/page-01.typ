@@ -1,45 +1,37 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#page-header("MATHEMATICS", "Numerical methods & optimization", "14.01", "Errors, roots, interpolation and quadrature")
-#grid(columns: (1fr, 1fr), gutter: 1mm, row-gutter: 0mm,
-  card("01", "Absolute & relative error", [$ e=hat(x)-x, quad e_(r e l)=abs(e)/abs(x) $], [
-  Relative error only defined for nonzero reference. \
-  Floating-point rounding: $op("fl")(x)=x(1+delta)$, $abs(delta)<=u$. \
-  Normal range and round-to-nearest; $u=2^(-53)$ in binary64.
-  ], image("../../../assets/chapters/14/14.01.01.svg", width: 100%, height: 33.6mm, fit: "contain"), [Illustrative rounding to nearest quarter]),
-  card("02", "Conditioning", [$ kappa_f (x)=abs((x f'(x))/(f(x))) $], [
-  Scalar relative local conditioning ($x,f(x)!=0$). \
-  For nonsingular matrix: $kappa(A)=norm(A) norm(A^(-1))$. \
-  Large κ amplifies input perturbations; distinct from algorithmic stability.
-  ], image("../../../assets/chapters/14/14.01.02.svg", width: 100%, height: 33.6mm, fit: "contain"), [Large absolute sensitivity near a reciprocal pole]),
-  card("03", "Bisection", [$ c=(a+b)/2, quad f(a) f(b)<0 $], [
-  Continuous $f$: root bracket. Keep subinterval with sign change. \
-  After $n$ halvings width $=(b-a)/2^n$. \
-  Midpoint error ≤ half bracket width.
-  ], image("../../../assets/chapters/14/14.01.03.svg", width: 100%, height: 33.6mm, fit: "contain"), [Sign change bracket for x²−2]),
-  card("04", "Newton & secant", [$ x_(n+1)=x_n-(f(x_n))/(f'(x_n)) $], [
-  Near simple root with smooth $f$, Newton quadratic. \
-  Secant replaces derivative by two-point slope. \
-  Requires nonzero slope; convergence not global.
-  ], image("../../../assets/chapters/14/14.01.04.svg", width: 100%, height: 33.6mm, fit: "contain"), [Newton step from x₀=2]),
-  card("05", "Linear interpolation", [$ p(x)=y_0+(y_1-y_0)(x-x_0)/(x_1-x_0) $], [
-  Distinct nodes, extrapolation less reliable. \
-  Error $f(x)-p(x)=f''(xi)(x-x_0)(x-x_1)/2$. \
-  Splines use piecewise polynomials for smoothness.
-  ], image("../../../assets/chapters/14/14.01.05.svg", width: 100%, height: 33.6mm, fit: "contain"), [Secant interpolation of quadratic]),
-  card("06", "Finite differences", [$ f'(x) approx (f(x+h)-f(x-h))/(2h) $], [
-  Central difference truncation $O(h^2)$ for smooth $f$. \
-  Forward difference $O(h)$; second derivative \
-  $(f(x+h)-2f(x)+f(x-h))/h^2$: $O(h^2)$.
-  ], image("../../../assets/chapters/14/14.01.06.svg", width: 100%, height: 33.6mm, fit: "contain"), [Centered slope from two samples]),
-  card("07", "Trapezoid & midpoint", [$ T_n=h[(f(a)+f(b))/2+sum_(k=1)^(n-1) f(a+k h)] $], [
-  $h=(b-a)/n$; smooth $f$: global error $O(h^2)$. \
-  Midpoint: $M_n=h sum f(a+(k+.5)h)$, $k=0,...,n-1$. \
-  Errors depend on second derivative bounds.
-  ], image("../../../assets/chapters/14/14.01.07.svg", width: 100%, height: 33.6mm, fit: "contain"), [Piecewise trapezoids approximate area]),
-  card("08", "Simpson’s rule", [$ S=(h/3)[f_0+4 f_1+2 f_2+...+4 f_(n-1)+f_n] $], [
-  Even $n$, h=(b−a)/n; equally spaced nodes. \
-  Composite error $O(h^4)$ for continuous fourth derivative. \
-  Exact for polynomials of degree at most 3.
-  ], image("../../../assets/chapters/14/14.01.08.svg", width: 100%, height: 33.6mm, fit: "contain"), [Quadratic integrated exactly through three nodes]),
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card
+#page-header("MATHEMATICS", "Errors, Roots & Integration", "14A", "What a computer does to a formula")
+#sheet(
+  fig-card("14A-01", "Floating-point numbers & rounding",
+    [$ op("fl") (x) = x (1 + delta), quad abs(delta) <= u, quad e_"rel" = abs(hat(x) - x)/abs(x) $],
+    [Unit roundoff: double precision $u = 2^(-53)$ or $1.1 dot 10^(-16)$, about 16 digits; single precision $u = 2^(-24)$, about 7 digits. Subtracting nearly equal numbers cancels the leading digits and leaves rounding noise: rewrite such formulas.],
+    [Memory layout of a double, and a small format with 3 significant bits.]),
+  fig-card("14A-02", "Condition number",
+    [$ kappa_f (x) = abs((x f'(x))/(f(x))), quad kappa(A) = norm(A) norm(A^(-1)) $],
+    [Relative output error is at most about $kappa$ times the relative input error; roughly $log_10 kappa$ digits are lost. $kappa$ belongs to the problem and no algorithm can remove it. A stable algorithm adds only little error of its own.],
+    [Crossing point of two lines that are known only within a band.]),
+  fig-card("14A-03", "Bisection",
+    [$ c = (a + b)/2, quad f(a) f(b) < 0, quad abs(c_n - x^*) <= (b - a)/2^(n+1) $],
+    [A continuous $f$ with opposite signs at $a$ and $b$ has a root $x^*$ in between. Always keep the half with the sign change. Slow but safe: 20 halvings give six more digits. Brent's method adds speed and keeps the safety.],
+    [Brackets for $x^2 = 2$, starting from 1 and 2.]),
+  fig-card("14A-04", "Newton & secant method",
+    [$ x_(n+1) = x_n - f(x_n)/(f'(x_n)), quad "systems:" J Delta x = -f $],
+    [Follow the tangent to zero. Near a simple root the number of correct digits doubles in every step; far away, or where $f'$ is near 0, it can fail. The secant method takes the slope through the last two points and needs no derivative.],
+    [$f = x^2 - 2$ from $x_0 = 3$: 1.833, 1.462, 1.415, 1.41421.]),
+  fig-card("14A-05", "Interpolation & splines",
+    [$ p(x) = y_0 + (y_1 - y_0) (x - x_0)/(x_1 - x_0), quad abs(f - p) <= h^2/8 max abs(f'') $],
+    [Straight line between two table values: half the spacing $h$ gives a quarter of the error. One polynomial through many equally spaced points swings wildly at the ends (Runge); a cubic spline stays calm. Do not trust extrapolation.],
+    [Eleven equally spaced points of $1\/(1 + 25 x^2)$.]),
+  fig-card("14A-06", "Finite differences",
+    [$ f'(x) approx (f(x + h) - f(x - h))/(2 h), quad f''(x) approx (f(x + h) - 2 f(x) + f(x - h))/h^2 $],
+    [Both central formulas have an error proportional to $h^2$; the forward difference $(f(x+h) - f(x))\/h$ only to $h$. A smaller $h$ is not always better, because rounding noise grows as $u\/h$. For $f'$ take $h approx u^(1\/3)$ times the scale of $x$.],
+    [True error for $f = sin x$ at $x = 1$ in double precision.]),
+  fig-card("14A-07", "Trapezoid & midpoint rule",
+    [$ integral_a^b f dif x approx h [(f(a) + f(b))/2 + sum_(k=1)^(n-1) f(a + k h)], quad h = (b - a)/n $],
+    [Error at most $(b - a) h^2\/12 dot max abs(f'')$: twice as many strips, a quarter of the error. The midpoint rule $h sum f(x_"mid")$ has half this error with opposite sign. Superb for smooth periodic functions over a full period.],
+    [Gray: area counted; black slivers: what is missing.]),
+  fig-card("14A-08", "Simpson & Gauss quadrature",
+    [$ S = h/3 (f_0 + 4 f_1 + 2 f_2 + dots + 4 f_(n-1) + f_n), quad integral_(-1)^1 f dif x approx sum_(i=1)^m w_i f(x_i) $],
+    [Simpson uses parabolas over pairs of strips ($n$ even): error $prop h^4$, exact up to degree 3. Gauss also chooses the best places: $m$ points are exact up to degree $2 m - 1$; for $m = 2$ take $x = plus.minus 1\/sqrt(3)$ with weight 1. Used in finite elements.],
+    [Error of $integral_0^1 e^x dif x$ against the number of function values.]),
 )
-#page-footer([Symbols and conditions follow local definitions. Vectors are Cartesian unless stated otherwise.])
+#page-footer([Double precision is the format binary64 of IEEE 754, IEEE Standard for Floating-Point Arithmetic. Measurement errors: see 41. Finite elements: see 42.])

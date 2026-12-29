@@ -1,14 +1,33 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#let fcard(n,title,formula,facts,fig,caption) = card(n,title,formula,facts,image("../../../assets/chapters/42/" + fig + ".svg",height:33.6mm,width:100%,fit:"contain"),caption)
-#page-header("ENGINEERING METHODS","Finite Elements & CFD","42","Weak form · discretization · verification")
-#grid(columns:(1fr,1fr),gutter:2mm,row-gutter:0mm,
- fcard("01", "Discretizing a domain", [$ u_h (x)=sum_i N_i (x) u_i $], [Partition a domain into elements; approximate field with basis/shape functions. The mesh must capture geometry and gradients; refinement alone is not validation.], "mesh", [Example triangular mesh of a rectangular domain]),
- fcard("02", "Linear element basis", [$ N_1=1-x/L, quad N_2=x/L $], [1D two-node linear element, $0<=x<=L$. Partition of unity $N_1+N_2=1$; nodal coefficients interpolate a field.], "shape", [Linear interpolation basis on a two-node element]),
- fcard("03", "Axial bar stiffness", [$ bold(K)_e=(E A/L) mat(1,-1;-1,1) $], [Linear elastic uniform 1D bar, Young's modulus E, area A, length L. $bold(f)_e=bold(K)_e bold(u)_e$. Use force and displacement units consistently.], "bar", [Uniform two-node axial element]),
- fcard("04", "Assembly & boundary conditions", [$ bold(K) bold(u)=bold(f) $], [Assemble element contributions at common global degrees of freedom. Impose essential displacement conditions; natural conditions contribute boundary loads.], "assemble", [Two adjacent elements share a node]),
- fcard("05", "Mesh convergence", [$ abs(e_h) approx C h^p $], [Asymptotic error law for sufficiently smooth problem and consistent discretization. Estimate order from at least three meshes; distinguish numerical error from model error.], "convergence", [Ideal first- and second-order convergence slopes]),
- fcard("06", "Finite-volume conservation", [$ (dif)/(dif t) integral_V rho dif V + integral_(partial V) rho bold(u) dot bold(n) dif A=0 $], [Integral mass conservation for a fixed control volume without mass sources. Finite-volume methods balance shared-face fluxes with opposite signs.], "volume", [Fluxes entering and leaving a control volume]),
- fcard("07", "Courant number", [$ "Co"=(abs(u) Delta t)/(Delta x) $], [For elementary explicit 1D advection schemes stability often requires Co≤1. Exact limit depends on discretization and dimension; diffusion has other restrictions.], "cfl", [Courant number for a given step ratio]),
- fcard("08", "Residual & solver convergence", [$ r=bold(b)-bold(A) bold(x), quad epsilon=norm(r)/norm(b) $], [For linear systems with nonzero b. Reduced residual indicates algebraic convergence, not necessarily small discretization error; check balances and quantity of interest.], "residual", [Illustrative iterative residual reduction]),
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("COMPUTING & ENGINEERING METHODS", "Finite Element Analysis", "42A", "Stiffness · elements · mesh · convergence · singularities")
+#sheet(
+  wide-card("42A-01", "Element stiffness & assembly",
+    [$ bold(K)_e = (E A)/L mat(1, -1; -1, 1), quad bold(K) bold(u) = bold(f) $],
+    [Each element (here a bar) gives a small matrix; it is added where its nodes meet in the global matrix, so shared nodes add up (hatched). A support removes its row and column. Without enough supports the part can float and $bold(K)$ has no inverse.],
+    [Complete calculation by hand: $E$ Young's modulus, $A$ cross-section, $L$ element length, $R$ reaction at the wall.]),
+  fig-card("42A-02", "Weak form & Galerkin method",
+    [$ integral_Omega k nabla u dot nabla v dif V = integral_Omega f v dif V + integral_(Gamma_N) g v dif A $],
+    [From $-nabla dot (k nabla u) = f$: multiply by a test function $v$ and integrate by parts. Galerkin uses the shape functions as $v$. The boundary flux $g = k thin partial u\/partial n$ enters as a load; fixed values of $u$ must be set.],
+    [Heat conduction or a loaded string with a constant source $f$.]),
+  fig-card("42A-03", "Shape functions",
+    [$ u(xi) = sum_i N_i (xi) u_i, quad sum_i N_i = 1 $],
+    [$N_i$ is 1 at its own node and 0 at all others, so the node values $u_i$ describe the whole field. Linear elements have constant strain and are too stiff in bending. Prefer quadratic elements for stresses.],
+    [Interpolation functions on the reference element.]),
+  fig-card("42A-04", "Integration points & element quality",
+    [$ integral g dif V approx sum_q w_q g(xi_q) abs(det bold(J)_q), quad xi_q = plus.minus 1/sqrt(3) $],
+    [The Jacobian $bold(J)$ maps the reference element to the real one; $det bold(J) <= 0$ means a folded element. $n$ Gauss points per direction are exact up to degree $2n-1$. Stresses are most accurate here; node values are extrapolated.],
+    [Two points per direction, all weights $w_q = 1$.]),
+  fig-card("42A-05", "Mesh, supports & symmetry",
+    [$ u_n = 0 "on symmetry planes", quad sigma_"max" approx 3 sigma "at a small hole" $],
+    [Use symmetry only if shape, load, supports and result are all symmetric. A fixed support is perfectly rigid, a real one is not. First check of every result: reaction forces equal the applied loads, and the deformed shape looks right.],
+    [Wide plate in tension; the mesh is fine only where it needs to be.]),
+  fig-card("42A-06", "Mesh convergence",
+    [$ p = ln((Q_3 - Q_2)/(Q_2 - Q_1)) \/ ln r, quad Q_0 approx Q_1 + (Q_1 - Q_2)/(r^p - 1) $],
+    [Repeat with three meshes, each $r$ times finer; $Q_1$ is the finest. The error falls as $h^p$. Richardson extrapolation estimates the value $Q_0$ for $h -> 0$; the distance $Q_0 - Q_1$ is an estimate of the remaining mesh error.],
+    [Refinement ratio $r = 2$. Convergence does not prove that the model is right.]),
+  fig-card("42A-07", "Stress singularity",
+    [$ sigma prop r^(-0.455) "at a sharp 90° inner corner" $],
+    [At sharp inner corners, point loads and point supports the elastic stress is infinite: every finer mesh shows a higher peak, which has no meaning. Model the real fillet radius, or use a method for cracks or welds.],
+    [Displacements and stresses farther away still converge.]),
 )
-#page-footer([See chapter conditions and reference index; plotted examples are explanatory, not engineering design data.])
+#page-footer([Stress, yield and fatigue: see 18 and 19. Linear systems and numerical errors: see 14. Differential equations: see 11.])

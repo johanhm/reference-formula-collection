@@ -1,36 +1,37 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#page-header("MATHEMATICS","Geometry & Trigonometry","05A","Triangles · periodic functions · inverse functions")
-#let c(n,t,f,d,s) = card(n,t,f,d,block(width:100%,height:32mm,inset:1mm)[#set text(size:9pt); #s],[])
-#let g(n,t,f,d,plot,caption) = card(n,t,f,d,image("../../../assets/chapters/05/"+plot+".svg",width:100%,height:33mm,fit:"contain"),caption)
-#grid(columns:(1fr,1fr),gutter:2mm,row-gutter:0mm,
-g("05.01","Right triangle",[$ sin theta=b/c, quad cos theta=a/c, quad tan theta=b/a $],
-[Angle $theta$ at base; opposite $b$, adjacent $a$, hypotenuse $c$. Pythagoras: $a^2+b^2=c^2$.],"right_triangle",[Lengths 3, 4, 5; $theta=arctan(3/4)$.]),
-g("05.02","Unit circle and radians",[$ (x,y)=(cos theta,sin theta), quad s=r theta $],
-[$theta$ in radians; positive counterclockwise. Degree conversion $theta_"rad"=theta_"deg" pi/180$.],"unit_circle",[Unit circle and $theta=pi/3$.]),
-g("05.03","Sine and cosine",[$ y=A sin(omega t+phi)+c $],
-[$A$ amplitude magnitude, angular frequency $omega=2pi f$, period $2pi/abs(omega)$ if $omega!=0$.],"sincos",[Solid sine; dashed cosine; radians.]),
-g("05.04","Tangent and inverse functions",[$ tan theta=(sin theta)/(cos theta) $],
-[$tan$ undefined where $cos theta=0$; period $pi$. Principal $arctan$ range $(-pi/2,pi/2)$.],"tan",[Solid tangent on principal interval; vertical asymptotes.]),
-c("05.05","Principal inverse ranges",[$ sin^(-1) (sin theta)=theta $],
-[Only on the selected principal interval. Arc functions denote inverse functions, not reciprocal trigonometric ratios.],
-[$arcsin x in [-pi/2,pi/2]$, $abs(x)<=1$.\
-$arccos x in [0,pi]$, $abs(x)<=1$.\
-$arctan x in (-pi/2,pi/2)$, $x in RR$.\
-$"atan2"(y,x)$ uses both signs to select a quadrant, conventionally $(-pi,pi]$, undefined at $(0,0)$.]),
-c("05.06","Trigonometric identities",[$ sin^2 theta+cos^2 theta=1 $],
-[Identities hold wherever all expressions are defined. $sec theta=1/(cos theta)$, $csc theta=1/(sin theta)$.],
-[$1+tan^2 theta=sec^2 theta$.\
-$sin(a plus.minus b)=sin a cos b plus.minus cos a sin b$\
-$cos(a plus.minus b)=cos a cos b minus.plus sin a sin b$\
-$sin 2a=2 sin a cos a$; $cos 2a=1-2sin^2 a$.]),
-c("05.07","Half-angle and products",[$ sin^2 (a/2)=(1-cos a)/2 $],
-[Use half-angle signs consistent with the angle's quadrant. Product-to-sum identities simplify vibration and signal calculations.],
-[$cos^2(a/2)=(1+cos a)/2$.\
-$2 sin a cos b=sin(a+b)+sin(a-b)$\
-$2 cos a cos b=cos(a+b)+cos(a-b)$\
-$2 sin a sin b=cos(a-b)-cos(a+b)$\
-For small $theta$ in radians only: $sin theta approx theta$, $cos theta approx 1-theta^2/2$.]),
-g("05.08","Oblique triangle",[$ c^2=a^2+b^2-2a b cos gamma $],
-[Sine rule: $a/(sin alpha)=b/(sin beta)=c/(sin gamma)$. Area $K=(a b sin gamma)/2$.],"triangle",[Opposite sides/angles paired; $alpha+beta+gamma=pi$.])
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card
+#page-header("MATHEMATICS", "Trigonometry", "05A", "Triangles · unit circle · waves · identities")
+#sheet(
+  fig-card("05A-01", "Right triangle",
+    [$ sin theta = b/c, quad cos theta = a/c, quad tan theta = b/a, quad a^2 + b^2 = c^2 $],
+    [The hypotenuse $c$ is the longest side, opposite the right angle. A force $F$ at the angle $theta$ to the $x$-axis has the components $F cos theta$ and $F sin theta$. The other acute angle is $90° - theta$, and $sin(90° - theta) = cos theta$.],
+    [Left: 3–4–5 triangle, $theta approx 36.9°$. Right: large square minus four triangles leaves $c^2$.]),
+  fig-card("05A-02", "Unit circle & radians",
+    [$ (x, y) = (cos theta, sin theta), quad theta_"rad" = theta_"deg" pi/180 $],
+    [One radian is the angle whose arc is as long as the radius: 1 rad ≈ 57.3°. A full turn is $2 pi$. On the circle of radius 1, sine and cosine are defined for every angle, not only in triangles. $cos^2 theta + sin^2 theta = 1$ always holds.],
+    [Dots at 0°, 30°, 45°, 60° and 90° with their exact values.]),
+  fig-card("05A-03", "Sine & cosine",
+    [$ sin(theta + 2 pi) = sin theta, quad cos theta = sin(theta + pi\/2) $],
+    [Both repeat after $2 pi$ and stay between −1 and 1. Cosine leads sine by 90°. $sin(-theta) = -sin theta$ (odd) and $cos(-theta) = cos theta$ (even). The steepest slope, at the zero crossings, is 1 if $theta$ is in radians.],
+    [The height of a rotating pointer draws the sine wave.]),
+  fig-card("05A-04", "Tangent",
+    [$ tan theta = (sin theta)/(cos theta), quad tan(theta + pi) = tan theta $],
+    [Undefined at $theta = pi\/2 + n pi$, where $cos theta = 0$. It is the slope of a line: a 10% road grade means $tan theta = 0.10$ and $theta = 5.7°$. $cot theta = 1\/tan theta$ and $1 + tan^2 theta = 1\/cos^2 theta$.],
+    [Solid: $tan theta$. Dotted: $y = theta$, a good match for small angles.]),
+  fig-card("05A-05", "Inverse functions",
+    [$ y = arcsin x <=> x = sin y, quad arcsin x + arccos x = pi/2 $],
+    [A calculator returns one angle only: arcsin and arctan between $-pi\/2$ and $pi\/2$, arccos between 0 and $pi$. The key $sin^(-1)$ means arcsin, not $1\/sin$. For the direction of a vector use atan2$(y, x)$, because $y\/x$ alone loses the quadrant.],
+    [Solid: arcsin, dashed: arccos. atan2 covers $-pi < theta <= pi$.]),
+  fig-card("05A-06", "Sum of angles",
+    [$ sin(alpha + beta) = sin alpha cos beta + cos alpha sin beta \ cos(alpha + beta) = cos alpha cos beta - sin alpha sin beta $],
+    [For a difference, change the sign of both terms with $sin beta$. With $beta = alpha$: $sin 2 alpha = 2 sin alpha cos alpha$ and $cos 2 alpha = 1 - 2 sin^2 alpha$. $tan(alpha + beta) = (tan alpha + tan beta)\/(1 - tan alpha tan beta)$.],
+    [Two right triangles on top of each other prove both formulas.]),
+  fig-card("05A-07", "Products, squares & beats",
+    [$ cos a + cos b = 2 cos (a - b)/2 cos (a + b)/2, quad sin^2 a = (1 - cos 2 a)/2 $],
+    [Two tones of nearly equal frequency sound like one tone whose loudness pulses with the difference of the frequencies. The mean of $sin^2$ is ½, hence $V_"rms" = V_"peak"\/sqrt(2)$. Small angles: $sin a approx a$; the error reaches 1% at 14°.],
+    [Beats of two equal cosine waves; envelope dashed.]),
+  fig-card("05A-08", "Any triangle",
+    [$ a/(sin alpha) = b/(sin beta) = c/(sin gamma) = 2 R, quad c^2 = a^2 + b^2 - 2 a b cos gamma $],
+    [Law of sines and law of cosines. $alpha + beta + gamma = 180°$. Use the cosine rule for three sides, or for two sides and the angle between them. Two sides and another angle can give two triangles, because $sin gamma = sin(180° - gamma)$.],
+    [$R$: radius of the circle through all three corners.]),
 )
-#page-footer([Angles in radians unless explicitly stated. See chapter 44 for supplementary identities.])
+#page-footer([Angles in formulas with derivatives or small-angle approximations are always in radians. Complex form of sine and cosine: see 06A.])

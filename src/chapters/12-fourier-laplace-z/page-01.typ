@@ -1,45 +1,33 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#page-header("MATHEMATICS", "Fourier, Laplace & Z transforms", "12.01", "Fourier series, spectra and sampling")
-#grid(columns: (1fr, 1fr), gutter: 1mm, row-gutter: 0mm,
-  card("01", "Real Fourier series", [$ f(t)=a_0/2+sum_(n=1)^infinity (a_n cos(n omega_0 t)+b_n sin(n omega_0 t)) $], [
-  Period $T$, $omega_0=2pi/T$. \
-  $a_n=2/T integral_T f(t) cos(n omega_0 t) dif t$. \
-  $b_n=2/T integral_T f(t) sin(n omega_0 t) dif t$.
-  ], image("../../../assets/chapters/12/12.01.01.svg", width: 100%, height: 33.6mm, fit: "contain"), [Odd harmonics approximate square wave]),
-  card("02", "Complex Fourier series", [$ f(t)=sum_(n in ZZ) c_n e^(i n omega_0 t), quad c_n=1/T integral_T f(t)e^(-i n omega_0 t)dif t $], [
-  $c_0$ is mean; real signal gives $c_(-n)=overline(c_n)$. \
-  Piecewise smooth: converges to midpoint at jumps. \
-  $c_n=(a_n-i b_n)/2$ for $n>0$.
-  ], image("../../../assets/chapters/12/12.01.02.svg", width: 100%, height: 33.6mm, fit: "contain"), [Symmetric magnitude spectrum for real signal]),
-  card("03", "Fourier transform", [$ F(omega)=integral_(-infinity)^infinity f(t)e^(-i omega t)dif t $], [
-  Inverse: $f(t)=1/(2pi)integral F(omega)e^(i omega t)dif omega$. \
-  Absolutely integrable functions; extended in $L^2$. \
-  Angular frequency $omega=2pi nu$ (rad/s).
-  ], image("../../../assets/chapters/12/12.01.03.svg", width: 100%, height: 33.6mm, fit: "contain"), [A Gaussian transforms into a Gaussian]),
-  card("04", "Transform properties", [$ cal(F){f'}=i omega F, quad cal(F){f(t-t_0)}=e^(-i omega t_0)F $], [
-  Derivative rule assumes boundary terms vanish. \
-  $cal(F){e^(i omega_0 t) f(t)}=F(omega-omega_0)$. \
-  $cal(F){f(a t)}=1/abs(a) F(omega/a)$, $a!=0$.
-  ], image("../../../assets/chapters/12/12.01.04.svg", width: 100%, height: 33.6mm, fit: "contain"), [Modulation shifts frequency spectrum]),
-  card("05", "Convolution & Parseval", [$ (f*g)(t)=integral f(tau)g(t-tau)dif tau, quad cal(F){f*g}=F G $], [
-  Energy: $integral abs(f)^2 dif t=1/(2pi) integral abs(F)^2 dif omega$. \
-  Valid with integrability or suitable $L^2$ extension. \
-  In LTI systems, output is input convolved with impulse response.
-  ], image("../../../assets/chapters/12/12.01.05.svg", width: 100%, height: 33.6mm, fit: "contain"), [Two unit rectangular pulses convolve to triangle]),
-  card("06", "Discrete Fourier transform", [$ X_k=sum_(n=0)^(N-1) x_n e^(-i 2pi k n/N) $], [
-  Inverse: $x_n=1/N sum_(k=0)^(N-1) X_k e^(i 2pi k n/N)$. \
-  Bin spacing $Delta nu=f_s/N$. \
-  FFT is an efficient DFT algorithm, typically $O(N log N)$.
-  ], image("../../../assets/chapters/12/12.01.06.svg", width: 100%, height: 33.6mm, fit: "contain"), [Two spectral peaks for a real sinusoid]),
-  card("07", "Sampling & aliasing", [$ f_s>2 f_(m a x), quad nu_(a l i a s)=abs(nu-m f_s) $], [
-  Band-limited signal; ideal reconstruction requires Nyquist. \
-  Choose integer $m$ placing alias in $[0,f_s/2]$. \
-  Anti-alias filter before sampling.
-  ], image("../../../assets/chapters/12/12.01.07.svg", width: 100%, height: 33.6mm, fit: "contain"), [3 Hz and 5 Hz coincide at 8 Hz sample rate]),
-  card("08", "Windowing & leakage", [$ x_w [n]=x[n]w[n], quad w_H [n]=(1-cos(2pi n/(N-1)))/2 $], [
-  Hann window tapers endpoints (N>1). \
-  Multiplication in time spreads convolution in frequency. \
-  Trade narrower main lobe for lower sidelobes.
-  ], image("../../../assets/chapters/12/12.01.08.svg", width: 100%, height: 33.6mm, fit: "contain"), [Rectangular versus Hann window]),
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("MATHEMATICS", "Fourier Analysis", "12A", "Time and frequency side by side")
+#sheet(
+  wide-card("12A-01", "Fourier series: a square wave from harmonics",
+    [$ f(t) = a_0/2 + sum_(n=1)^oo (a_n cos n omega_0 t + b_n sin n omega_0 t) $],
+    [Period $T$ [s], $omega_0 = 2 pi\/T$ [rad/s]. $a_n = 2/T integral_T f cos(n omega_0 t) dif t$; $b_n$ is the same with $sin$. Even signals need only cosines, odd signals only sines. At a jump the sum passes through the midpoint and overshoots by about 9% of the jump, however many terms are used (Gibbs).],
+    [Any periodic signal is a sum of sines; sharp edges need high harmonics.]),
+  fig-card("12A-02", "Complex series & line spectrum",
+    [$ f(t) = sum_(n=-oo)^oo c_n e^(i n omega_0 t), quad c_n = 1/T integral_T f(t) e^(-i n omega_0 t) dif t $],
+    [$abs(c_n)$ is the strength and $arg c_n$ the phase of harmonic $n$; $c_0$ is the mean value. A real signal has $c_(-n) = overline(c_n)$ and $c_n = (a_n - i b_n)\/2$ for $n > 0$. For pulses with duty cycle $D$: $abs(c_n) = abs(sin(pi n D))\/(pi n)$.],
+    [Pulses with $D = 1\/4$: every fourth harmonic is missing.]),
+  fig-card("12A-03", "Fourier transform",
+    [$ F(omega) = integral_(-oo)^oo f(t) e^(-i omega t) dif t, quad f(t) = 1/(2 pi) integral_(-oo)^oo F(omega) e^(i omega t) dif omega $],
+    [For signals that do not repeat, the lines merge into a continuous spectrum. It exists when $integral abs(f) dif t$ is finite; steps and endless sines need impulses. A pulse of length $tau$ fills a band of about $1\/tau$, so fast edges mean wide spectra.],
+    [Short in time is wide in frequency, and the other way round.]),
+  fig-card("12A-04", "Delay, modulation & derivative",
+    [$ f(t - t_0) <-> e^(-i omega t_0) F, quad e^(i omega_0 t) f <-> F(omega - omega_0), quad f' <-> i omega F $],
+    [A delay only turns the phase. Multiplying by a carrier moves the whole spectrum to the carrier frequency; this is how radio channels share the air. A derivative multiplies by $omega$ and therefore amplifies high-frequency noise.],
+    [Amplitude modulation: the shape stays, the place changes.]),
+  fig-card("12A-05", "Convolution",
+    [$ (f * g)(t) = integral_(-oo)^oo f(tau) g(t - tau) dif tau <-> F(omega) G(omega) $],
+    [Flip $g$, slide it along by $t$ and integrate the overlap. The output of a linear time-invariant system is its input convolved with its impulse response; in frequency this is a plain product. Parseval: $integral abs(f)^2 dif t = 1/(2 pi) integral abs(F)^2 dif omega$.],
+    [A box pulse through an RC low-pass: charge, then discharge.]),
+  fig-card("12A-06", "Sampling & aliasing",
+    [$ f_s > 2 f_"max", quad f_"alias" = abs(f - m f_s) $],
+    [Sampling repeats the spectrum at every multiple of the sampling rate $f_s$ [Hz]. Parts above $f_s\/2$ fold back to a wrong low frequency ($m$: integer nearest to $f\/f_s$) for good, so an analog low-pass must come before the converter.],
+    [Example with $f_s = 8$ Hz.]),
+  fig-card("12A-07", "DFT, leakage & windows",
+    [$ X_k = sum_(n=0)^(N-1) x_n e^(-i 2 pi k n\/N), quad Delta f = f_s/N = 1/T_"record" $],
+    [$N$ samples give $N$ bins; the FFT needs about $N log_2 N$ steps instead of $N^2$. A tone between two bins leaks into all others. A window such as Hann, $w_n = sin^2 (pi n\/N)$, lowers the leakage but makes each peak twice as wide.],
+    [64 samples: time record above, spectrum below.]),
 )
-#page-footer([Symbols and conditions follow local definitions. Vectors are Cartesian unless stated otherwise.])
+#page-footer([$i = sqrt(-1)$, written $j$ in electrical engineering. $"sinc"(x) = sin(pi x)\/(pi x)$. Table of transform pairs: see 12C. Filters and spectrograms: see 32.])

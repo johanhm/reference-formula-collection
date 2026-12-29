@@ -1,13 +1,33 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#page-header("CHEMISTRY", "Chemical Equilibria & Kinetics", "34", "Acid–base systems · kinetics · redox · solubility")
-#grid(columns: (1fr,1fr), gutter: 2mm, row-gutter: 0mm,
-  card("34.09", "Acid dissociation", [$ K_a=(a_(H^+) a_(A^-))/a_("HA"); quad "pK"_a=-log_10 K_a $], [Weak monoprotic acid HA. $K_w=a_(H^+)a_("OH"^-)$; $"pH"+"pOH"="pK"_w approx 14$ at 25 °C in water. pKa smaller means stronger acid in the same solvent.], image("../../../assets/chapters/34/supplement-09.svg", width: 100%, height: 33.6mm, fit: "contain"), [Acetic acid pKa = 4.76; ideal dilute solution]),
-  card("34.10", "Buffer equilibrium", [$ "pH"="pK"_a+log_10 (a_(A^-)/a_("HA")) $], [Henderson–Hasselbalch relation for conjugate weak acid/base pair. Activities approximated by relative concentrations in dilute solution; useful buffering near pKa. Capacity depends on total concentration.], image("../../../assets/chapters/34/supplement-10.svg", width: 100%, height: 33.6mm, fit: "contain"), [Acetate buffer, pKa = 4.76]),
-  card("34.11", "Strong acid titration", [$ c_a V_a=c_b V_b $], [At equivalence for monoprotic acid and monovalent base. Away from equivalence calculate excess strong acid/base over total volume. Water autoionization determines pH very close to equivalence.], image("../../../assets/chapters/34/supplement-11.svg", width: 100%, height: 33.6mm, fit: "contain"), [25 mL 0.1 M acid titrated with 0.1 M base, 25 °C]),
-  card("34.12", "Rate law and reaction order", [$ r=k c_A^m c_B^n; quad r=-(1/a)(dif c_A)/(dif t) $], [For reaction aA + bB → products at constant volume. Orders m,n measured, not generally stoichiometric coefficients. For single reactant, zero order $c=c_0-k t$, second order $1/c=1/c_0+k t$.], image("../../../assets/chapters/34/supplement-12.svg", width: 100%, height: 33.6mm, fit: "contain"), [Rate order examples with initial concentration normalized]),
-  card("34.13", "Arrhenius kinetics", [$ k=A e^(-E_a/(R T)); quad ln k=ln A-E_a/(R T) $], [Empirical temperature dependence within fixed mechanism. $E_a$ J/mol; $A$ same units as rate constant k; T K. Slope of ln k versus 1/T gives $-E_a/R$.], image("../../../assets/chapters/34/supplement-13.svg", width: 100%, height: 33.6mm, fit: "contain"), [Illustrative activation energy Eₐ/R = 6000 K]),
-  card("34.14", "Standard equilibrium constant", [$ Delta_r G^circle=-R T ln K; quad (dif ln K)/(dif T)=(Delta_r H^circle)/(R T^2) $], [van 't Hoff relation at equilibrium; approximation integrated with constant standard reaction enthalpy: $ln(K_2/K_1)=-((Delta_r H^circle)/R) dot (1/T_2-1/T_1)$.], image("../../../assets/chapters/34/supplement-14.svg", width: 100%, height: 33.6mm, fit: "contain"), [K₀ at 300 K; enthalpies ±35 kJ/mol]),
-  card("34.15", "Redox & cell energy", [$ E_("cell")=E_("cathode")-E_("anode"); quad Delta_r G=-z F E_("cell") $], [Use reduction potentials for both electrodes; oxidation occurs at anode, reduction at cathode. Spontaneous galvanic cell reaction has E>0. Balance atoms and transferred electrons.], image("../../../assets/chapters/34/supplement-15.svg", width: 100%, height: 33.6mm, fit: "contain"), [Reversible voltage and Gibbs energy]),
-  card("34.16", "Solubility product", [$ "Ksp"=a_(M^+) a_(X^-); quad s approx sqrt("Ksp") $], [Example 1:1 ionic solid MX in dilute water. Concentrations scaled by standard 1 mol/L; with common ion c and c≫s, $s approx "Ksp"/c$. Activities required at high ionic strength.], image("../../../assets/chapters/34/supplement-16.svg", width: 100%, height: 33.6mm, fit: "contain"), [1:1 salt with Ksp = 10⁻¹⁰ (ideal dilute)]),
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("MATERIALS & CHEMISTRY", "Acids & Electrochemistry", "34B", "pH · buffers · titration · galvanic cells · plating · corrosion map")
+#sheet(
+  fig-card("34B-01", "pH scale",
+    [$ "pH" = -log_10 a_("H"^+), quad "pH" + "pOH" = "p"K_w approx 14 $],
+    [In dilute water the activity $a$ is close to the concentration in mol/L. One pH step is a factor of ten. Neutral water has pH 7.0 at 25 °C but only 6.1 at 100 °C, because hot water splits into more ions.],
+    [Typical values at 25 °C.]),
+  fig-card("34B-02", "Weak acids & buffers",
+    [$ K_a = (a_("H"^+) a_("A"^-))/a_"HA", quad "pH" = "p"K_a + log_10 a_("A"^-)/a_"HA" $],
+    [Acid HA splits only partly; a smaller $"p"K_a = -log_10 K_a$ means a stronger acid. A buffer contains both HA and A⁻ and holds the pH within about one step of $"p"K_a$ (Henderson–Hasselbalch equation).],
+    [Acetic acid, p$K_a = 4.76$ at 25 °C.]),
+  fig-card("34B-03", "Titration",
+    [$ c_a V_a = c_b V_b quad "(equivalence, one H"^+ "per molecule)" $],
+    [Base is added until it has used up all acid. Then the pH jumps. A strong acid ends at pH 7, a weak one above 7, because its ion A⁻ is a weak base. Choose an indicator that changes color inside the jump.],
+    [25 mL acid with 0.1 mol/L, titrated with 0.1 mol/L strong base.]),
+  fig-card("34B-04", "Nernst equation",
+    [$ E = E^degree - (R T)/(z F) ln Q approx E^degree - (0.0592 "V")/z log_10 Q $],
+    [Voltage of a cell without current; $z$ electrons per reaction, $F = 96 thin 485$ C/mol, $Q$ reaction quotient. The second form is for 25 °C. The same law explains the pH electrode and the voltage across a nerve cell.],
+    [25 °C, one or two electrons transferred.]),
+  wide-card("34B-05", "Galvanic cell",
+    [$ E_"cell" = E_"cathode" - E_"anode", quad Delta_r G = -z F E_"cell" $],
+    [Insert the reduction potentials of both electrodes. Electrons leave at the anode (oxidation) and arrive at the cathode (reduction). $E_"cell" > 0$: the cell delivers energy by itself. The salt bridge lets ions move, so that no charge builds up. Charging or electrolysis forces the same reactions backward.],
+    [Daniell cell with 1 mol/L solutions: $0.34 "V" - (-0.76 "V") = 1.10 "V"$. The further apart two materials are, the higher the voltage.]),
+  fig-card("34B-06", "Faraday’s law & plating",
+    [$ m = (M I t)/(z F), quad n_e = (I t)/F $],
+    [Mass $m$ deposited or dissolved by the current $I$ [A] in the time $t$ [s]; $n_e$ is the amount of electrons [mol]. Valid if the whole current drives this one reaction (100% current efficiency).],
+    [Copper: $M = 63.55$ g/mol, $z = 2$.]),
+  fig-card("34B-07", "Corrosion map (Pourbaix diagram)",
+    [$ (dif E)/(dif "pH") = -(0.0592 "V") m/z quad "(border line, 25 °C)" $],
+    [Stable form of iron in water; $m$ protons and $z$ electrons set the slope of each border. Raising the pH makes the oxide film stable, which is why steel in concrete does not rust. The map says what is possible, not how fast.],
+    [Iron at 25 °C, dissolved ions 10⁻⁶ mol/L. Water is stable between the dashed lines.]),
 )
-#page-footer([SI units unless stated. Schematics and model examples illustrate relationships, not material-specific design allowables.])
+#page-footer([Potentials against the standard hydrogen electrode. Batteries, corrosion rate and protection: see 34D. Electronics: see 30R5.])

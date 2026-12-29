@@ -1,14 +1,33 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#let fcard(n,title,formula,facts,fig,caption) = card(n,title,formula,facts,image("../../../assets/chapters/37/" + fig + ".svg",height:33.6mm,width:100%,fit:"contain"),caption)
-#page-header("MODERN PHYSICS","Quantum & Atomic Physics","37","States · operators · quantization · probability")
-#grid(columns:(1fr,1fr),gutter:2mm,row-gutter:0mm,
- fcard("01", "Photon energy", [$ E=h f= h c/lambda $], [Vacuum electromagnetic photon; $h$ Planck constant, frequency $f$ [Hz], wavelength $lambda$ [m]. Optical energies often given in eV.], "photon", [Energy proportional to photon frequency]),
- fcard("02", "Matter-wave wavelength", [$ lambda=h/p $], [de Broglie relation for momentum magnitude $p$. Nonrelativistically $p=m v$ for a massive particle; use relativistic momentum where needed.], "debroglie", [Wavelength decreases as momentum increases]),
- fcard("03", "Wavefunction & Born rule", [$ P(a<=x<=b)=integral_a^b abs(psi(x))^2 dif x $], [Normalized state: $integral abs(psi(x))^2 dif x=1$ over its domain. $abs(psi)^2$ is probability density, not probability at a single point.], "density", [Infinite-well probability densities, n=1 and 2]),
- fcard("04", "Uncertainty principle", [$ Delta x Delta p>=ℏ/2 $], [Standard deviations of position and momentum in the same quantum state. General relation: $Delta A Delta B>=abs(⟨[hat(A),hat(B)]⟩)/2$.], "uncertainty", [Minimum momentum spread versus position spread]),
- fcard("05", "Schrödinger & infinite well", [$ E_n=n^2 pi^2 ℏ^2/(2m L^2) $], [Stationary 1D nonrelativistic equation $-ℏ^2 psi''/(2m)+V psi=E psi$. Infinite well $0<x<L$, $psi(0)=psi(L)=0$, n≥1.], "box", [Infinite well states; levels scaled as n²]),
- fcard("06", "Quantum harmonic oscillator", [$ E_n=ℏ omega(n+1/2) $], [Potential $V(x)=m omega^2 x^2/2$ with $omega>0$. $n=0,1,2,...$; nonzero ground-state energy.], "oscillator", [Evenly spaced oscillator energy levels]),
- fcard("07", "Tunnelling factor", [$ kappa=sqrt(2m(V_0-E))/ℏ, quad T prop e^(-2 kappa a) $], [Approximate thick rectangular barrier for $E<V_0$ ($kappa a$ large). Exact transmission has an additional prefactor; exponent shows the trend.], "tunnel", [Exponential factor versus barrier thickness]),
- fcard("08", "Hydrogen energy levels", [$ E_n approx -13.6 "eV"/n^2 $], [Nonrelativistic hydrogenic electron states; neglects fine structure and reduced-mass corrections. Spectral transition $h f=abs(E_i-E_f)$.], "hydrogen", [Hydrogen bound levels converge toward ionization]),
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("MODERN PHYSICS", "Waves, Wells & Tunneling", "37A", "Matter waves · double slit · uncertainty · box · oscillator · tunneling")
+#sheet(
+  fig-card("37A-01", "Photons & matter waves",
+    [$ E = h f, quad lambda = h/p, quad p = E/c "(photon)" $],
+    [Waves come in quanta and particles have a wavelength (de Broglie, 1924). Photon: $lambda$ [nm] = 1240/$E$ [eV]. Slow particle: $lambda = h\/sqrt(2 m K)$ with kinetic energy $K$; for an electron 1.23 nm/$sqrt(K\/"eV")$. A short wave shows fine detail.],
+    [Dots: neutron at room temperature, 0.18 nm; 300 kV electron microscope, 0.002 nm.]),
+  fig-card("37A-02", "Wavefunction & Born rule",
+    [$ P(a <= x <= b) = integral_a^b abs(psi(x))^2 dif x, quad integral_(-oo)^oo abs(psi)^2 dif x = 1 $],
+    [The complex wavefunction $psi$ describes the state completely. $abs(psi)^2$ is a probability per length [1/m]: it tells where a particle will probably be found, not where it is before the measurement.],
+    [Particle in a box, second state: 25% in the first quarter.]),
+  wide-card("37A-03", "Double slit: one particle at a time",
+    [$ P = abs(psi_1 + psi_2)^2 = P_1 + P_2 + 2 sqrt(P_1 P_2) cos Delta phi, quad Delta y = (lambda L)/d $],
+    [Each particle makes one dot at a random place, yet all dots together form an interference pattern: the wave of every single particle goes through both slits. If anything records which slit was used, the stripes vanish and only $P_1 + P_2$ is left. Seen with light, electrons, atoms and large molecules.],
+    [Left: geometry. Right: simulation; the pattern appears only after many hits. $L >> d$.]),
+  fig-card("37A-04", "Uncertainty principle",
+    [$ Delta x Delta p >= ℏ/2, quad ℏ = h/(2 pi) $],
+    [$Delta x$ and $Delta p$ are standard deviations in the same state. A short wave packet needs many different wavelengths, so its momentum is not sharp. This is a property of waves, not a fault of the instrument.],
+    [Bell-shaped packets reach the minimum $ℏ\/2$. Above long, below short.]),
+  fig-card("37A-05", "Particle in a box",
+    [$ E_n = (n^2 h^2)/(8 m L^2), quad psi_n = sqrt(2/L) sin (n pi x)/L $],
+    [Solution of $-ℏ^2 psi''\/(2 m) + V psi = E psi$ with $V = 0$ inside and hard walls, $n = 1, 2, 3 ...$ A smaller box has higher levels. This is how the size of a quantum dot sets its color.],
+    [Electron in a box of 1 nm; each wave is drawn on its energy level.]),
+  fig-card("37A-06", "Harmonic oscillator",
+    [$ E_n = (n + 1/2) ℏ omega, quad V = 1/2 m omega^2 x^2 $],
+    [Any small vibration: atoms in molecules and crystals, light in a cavity. Energy changes in steps of $ℏ omega$. Even the lowest state moves: a particle at rest in the middle would break the uncertainty principle.],
+    [The waves reach a little beyond the classical limits (ends of the dashed lines).]),
+  fig-card("37A-07", "Tunneling",
+    [$ T approx e^(-2 kappa a), quad kappa = sqrt(2 m (V_0 - E))/ℏ $],
+    [Probability of passing a barrier that is too high classically; trend for a thick barrier, $kappa a >> 1$. Electron 1 eV below the top: each 0.1 nm more cuts $T$ to about 1/3. Used in tunneling microscopes and flash memory.],
+    [Exact wave for $V_0 = 1.7 E$. Inside, it decays; behind, it goes on.]),
 )
-#page-footer([See chapter conditions and reference index; plotted examples are explanatory, not engineering design data.])
+#page-footer([$h = 6.626 times 10^(-34)$ J s, $ℏ = 1.055 times 10^(-34)$ J s. $K$ kinetic energy, $m$ mass. Photoelectric effect and Bohr model: see 37C.])

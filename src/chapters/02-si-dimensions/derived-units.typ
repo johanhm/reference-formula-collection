@@ -1,43 +1,75 @@
-#import "../../style/page.typ": page-header, page-footer
-#page-header("FOUNDATIONS", "Derived SI Units", "02D", "Complete named coherent units · dimensional construction")
-#set text(size: 11pt, font: ("Libertinus Serif", "New Computer Modern Math"))
+#import "/src/style/page.typ": page-header, page-footer
+#page-header("FOUNDATIONS", "Derived SI Units", "02D", "The 22 units with special names · other units accepted with the SI")
+#set text(size: 10.6pt)
 #set par(leading: 0.4em)
-#v(2mm)
-#text(size: 11pt, "The base units combine multiplicatively. A derived unit can be built through other derived names, then recursively expanded until only the seven base units remain. Named units distinguish physical meanings even when dimensions coincide.")
-#v(2mm)
-#table(columns: (17mm, 63mm, 51mm, 1fr), inset: (x: 1.5mm, y: 1.8mm), stroke: .35pt,
-  table.header(text(weight: "bold", "Symbol"), text(weight: "bold", "Name and use"), text(weight: "bold", "From simpler units"), text(weight: "bold", "SI base-unit expansion")),
-  text(size: 13pt, "rad"), text("radian · plane angle"), text("arc length / radius"), text("m/m = 1"),
-  text(size: 13pt, "sr"), text("steradian · solid angle"), text("area / radius²"), text("m²/m² = 1"),
-  text(size: 13pt, "Hz"), text("hertz · frequency"), text("cycles per second"), text("s⁻¹"),
-  text(size: 13pt, "N"), text("newton · force"), text("mass × acceleration"), text("kg·m·s⁻²"),
-  text(size: 13pt, "Pa"), text("pascal · pressure / stress"), text("N/m²"), text("kg·m⁻¹·s⁻²"),
-  text(size: 13pt, "J"), text("joule · energy / work"), text("N·m"), text("kg·m²·s⁻²"),
-  text(size: 13pt, "W"), text("watt · power"), text("J/s"), text("kg·m²·s⁻³"),
-  text(size: 13pt, "C"), text("coulomb · electric charge"), text("A·s"), text("A·s"),
-  text(size: 13pt, "V"), text("volt · potential difference"), text("W/A = J/C"), text("kg·m²·s⁻³·A⁻¹"),
-  text(size: 13pt, "F"), text("farad · capacitance"), text("C/V"), text("kg⁻¹·m⁻²·s⁴·A²"),
-  text(size: 13pt, "Ω"), text("ohm · resistance"), text("V/A"), text("kg·m²·s⁻³·A⁻²"),
-  text(size: 13pt, "S"), text("siemens · conductance"), text("A/V = 1/Ω"), text("kg⁻¹·m⁻²·s³·A²"),
-  text(size: 13pt, "Wb"), text("weber · magnetic flux"), text("V·s"), text("kg·m²·s⁻²·A⁻¹"),
-  text(size: 13pt, "T"), text("tesla · flux density"), text("Wb/m²"), text("kg·s⁻²·A⁻¹"),
-  text(size: 13pt, "H"), text("henry · inductance"), text("Wb/A"), text("kg·m²·s⁻²·A⁻²"),
-  text(size: 13pt, "°C"), text("degree Celsius · temperature"), text("interval = K; zero offset 273.15 K"), text("K (interval; affine scale)"),
-  text(size: 13pt, "lm"), text("lumen · luminous flux"), text("cd·sr"), text("cd"),
-  text(size: 13pt, "lx"), text("lux · illuminance"), text("lm/m²"), text("cd·m⁻²"),
-  text(size: 13pt, "Bq"), text("becquerel · activity"), text("nuclear decays per second"), text("s⁻¹"),
-  text(size: 13pt, "Gy"), text("gray · absorbed dose"), text("J/kg"), text("m²·s⁻²"),
-  text(size: 13pt, "Sv"), text("sievert · weighted dose"), text("J/kg (weighted)"), text("m²·s⁻²"),
-  text(size: 13pt, "kat"), text("katal · catalytic activity"), text("mol/s"), text("mol·s⁻¹")
+#set table(inset: (x: 1.5mm, y: 1.85mm), stroke: .35pt, align: horizon, fill: (_, y) => if y == 0 { luma(232) })
+#show table.cell.where(y: 0): set text(weight: "bold")
+#v(1.5mm)
+Derived units are products of powers of the seven base units. Twenty-two of them have their own name. The last column is the quickest way to check a formula: both sides must give the same base units.
+#v(1.5mm)
+#table(columns: (17mm, 32mm, 47mm, 45mm, 1fr),
+  table.header([Symbol], [Name], [Quantity], [From other units], [In base units]),
+  [rad], [radian], [plane angle], [arc length / radius], [m/m = 1],
+  [sr], [steradian], [solid angle], [area / radius²], [m²/m² = 1],
+  [Hz], [hertz], [frequency], [cycles per second], [s⁻¹],
+  [N], [newton], [force], [mass × acceleration], [kg m s⁻²],
+  [Pa], [pascal], [pressure, stress], [N/m²], [kg m⁻¹ s⁻²],
+  [J], [joule], [energy, work, heat], [N m = W s], [kg m² s⁻²],
+  [W], [watt], [power], [J/s = V A], [kg m² s⁻³],
+  [C], [coulomb], [electric charge], [A s], [A s],
+  [V], [volt], [voltage, potential], [W/A = J/C], [kg m² s⁻³ A⁻¹],
+  [F], [farad], [capacitance], [C/V], [kg⁻¹ m⁻² s⁴ A²],
+  [Ω], [ohm], [resistance, impedance], [V/A], [kg m² s⁻³ A⁻²],
+  [S], [siemens], [conductance], [A/V = 1/Ω], [kg⁻¹ m⁻² s³ A²],
+  [Wb], [weber], [magnetic flux], [V s = T m²], [kg m² s⁻² A⁻¹],
+  [T], [tesla], [magnetic flux density], [Wb/m² = N/(A m)], [kg s⁻² A⁻¹],
+  [H], [henry], [inductance], [Wb/A = V s/A], [kg m² s⁻² A⁻²],
+  [°C], [degree Celsius], [Celsius temperature], [$t$/°C = $T$/K − 273.15], [K (for differences)],
+  [lm], [lumen], [luminous flux], [cd sr], [cd],
+  [lx], [lux], [illuminance], [lm/m²], [cd m⁻²],
+  [Bq], [becquerel], [radioactive activity], [decays per second], [s⁻¹],
+  [Gy], [gray], [absorbed dose], [J/kg], [m² s⁻²],
+  [Sv], [sievert], [equivalent, effective dose], [J/kg, weighted by risk], [m² s⁻²],
+  [kat], [katal], [catalytic activity], [mol/s], [mol s⁻¹],
 )
-
-#v(2mm)
-#text(weight: "bold")[Worked example: pascal from force and area]
-$ p=F/A quad 1 "Pa"=1 "N"/"m"^2 $
-$ 1 "Pa"=(1 "kg" dot "m"/"s"^2)/"m"^2=1 "kg" dot "m"^(-1) dot "s"^(-2) $
-For a 100 N force uniformly normal to a 0.02 m² surface, pressure is 5000 Pa = 5 kPa. The dimensions follow from multiplying powers of kg, m and s.
-#v(1mm)
-#text(weight: "bold")[Same dimensions, different meanings:] Hz expresses periodic frequency, Bq stochastic nuclear activity; J and N·m may represent energy and torque respectively; Gy and Sv distinguish absorbed from weighted dose. Use the named unit appropriate to the quantity.
-
+#v(3mm)
+#grid(columns: (1.12fr, 1fr), gutter: 6mm,
+[
+  #text(size: 11pt, weight: "bold")[Other units accepted for use with the SI]
+  #v(1.2mm)
+  #table(columns: (18mm, 30mm, 1fr), inset: (x: 1.5mm, y: 1.35mm),
+    table.header([Symbol], [Name], [Value in SI units]),
+    [min, h, d], [time], [60 s, 3600 s, 86 400 s],
+    [°, ′, ″], [plane angle], [1° = 60′ = 3600″ = π/180 rad],
+    [L], [liter], [10⁻³ m³ = 1 dm³],
+    [t], [tonne], [1000 kg (metric ton)],
+    [ha], [hectare], [10⁴ m²],
+    [au], [astronomical unit], [149 597 870 700 m],
+    [eV], [electronvolt], [1.602 176 634 × 10#super[−19] J],
+  )
+],
+[
+  #text(size: 11pt, weight: "bold")[From definition to base units: the pascal]
+  #v(1.5mm)
+  $ p = F/A: quad "Pa" = "N"/"m"^2 = ("kg" dot "m/s"^2)/"m"^2 = "kg"/("m" dot "s"^2) $
+  #v(1.5mm)
+  Example: 100 N spread evenly over 0.02 m² gives 5000 Pa = 5 kPa.
+  #v(3mm)
+  #text(size: 11pt, weight: "bold")[Same base units, different meaning]
+  #v(1.2mm)
+  Torque in N m is not energy in J. Hz counts regular cycles, Bq random decays. Gy measures the energy absorbed, Sv the biological risk. Always use the name that fits the quantity.
+])
+#v(3.5mm)
+#text(size: 11pt, weight: "bold")[Common derived units without a special name]
+#v(1.2mm)
+#table(columns: (1.25fr, 0.8fr, 1fr, 1.25fr, 0.8fr, 1fr), inset: (x: 1.5mm, y: 1.35mm),
+  table.header([Quantity], [Unit], [Base units], [Quantity], [Unit], [Base units]),
+  [torque], [N m], [kg m² s⁻²], [electric field strength], [V/m = N/C], [kg m s⁻³ A⁻¹],
+  [stiffness], [N/m], [kg s⁻²], [magnetic field strength], [A/m], [A m⁻¹],
+  [dynamic viscosity], [Pa s], [kg m⁻¹ s⁻¹], [resistivity], [Ω m], [kg m³ s⁻³ A⁻²],
+  [specific heat capacity], [J/(kg K)], [m² s⁻² K⁻¹], [permittivity], [F/m], [kg⁻¹ m⁻³ s⁴ A²],
+  [thermal conductivity], [W/(m K)], [kg m s⁻³ K⁻¹], [permeability], [H/m], [kg m s⁻² A⁻²],
+  [heat flux, irradiance], [W/m²], [kg s⁻³], [molar mass], [kg/mol], [kg mol⁻¹],
+)
 #v(1fr)
-#page-footer([See related chapters for the precise domains, assumptions and conventions.])
+#page-footer([Source: BIPM, SI Brochure (9th edition). More conversion factors: see 59B. Electrical and mechanical relations between units: see 02A.])

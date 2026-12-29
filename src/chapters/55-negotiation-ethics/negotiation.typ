@@ -1,0 +1,33 @@
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("BUSINESS, PEOPLE & SAFETY", "Negotiation", "55A", "Preparation · interests · trade-offs · concessions · cost")
+#sheet(
+  wide-card("55A-01", "Deal zone & preparation",
+    [$ "deal zone" = [L_"seller", L_"buyer"], quad L = "value of the best alternative" $],
+    [Your power comes from your best alternative without a deal (BATNA), not from hard words: improve it first. A first number pulls the result (anchoring), so make it when you know the market, ambitious but with a reason.],
+    [No overlap, no deal: then leaving is the right result.]),
+  fig-card("55A-02", "Interests behind positions",
+    [$ "position" = "one solution of" "interest" $],
+    [Two positions often exclude each other, two interests often do not. Ask, repeat what you heard, and look for a second solution. Be hard on the matter and kind to the person (Harvard method, Fisher and Ury).],
+    [The larger part is under water.]),
+  fig-card("55A-03", "Make the cake bigger",
+    [$ max (u_A - d_A)(u_B - d_B) $],
+    [Nash solution: the best point on the frontier relative to $d$, the result without a deal. Bargaining about one number only divides. Bring several topics to the table and make packages: two or three equal offers to choose from.],
+    [Curve: no one can gain more without a loss for the other.]),
+  fig-card("55A-04", "Concessions send signals",
+    [$ P_infinity = P_1 - c/(1 - q), quad c_k = c q^(k-1) $],
+    [$P_1$ first offer, $c$ first step, $q < 1$ ratio of the steps. Shrinking steps show that the limit is near. Never give without getting: every step is exchanged for something, otherwise the next demand follows at once.],
+    [Example: $100 - 10\/(1 - 0.5) = 80$.]),
+  fig-card("55A-05", "Price of a component",
+    [$ "TCO" = P + C_"quality" + C_"logistics" + C_"change" $],
+    [Ask for a cost breakdown and compare it with your own estimate. A cheap part with long delivery time, one source and a new qualification may be the expensive one. Fix price steps for volume and for the learning curve (51B).],
+    [Illustrative values; TCO: total cost of ownership.]),
+  fig-card("55A-06", "You will meet again",
+    [$ delta >= (T - R)/(T - P) $],
+    [Repeated prisoner's dilemma (48B): fairness pays if the future counts enough. $delta$ weight of the next meeting, $T$ tricking, $R$ both fair, $P$ both tricking. Here $delta >= 0.5$. Start fair, answer tricks once, then forgive.],
+    [Payoffs (me, other) and the sum over twelve meetings.]),
+  fig-card("55A-07", "Hard tactics, calm answers",
+    [$ "stimulus" -> "pause" -> "answer" $],
+    [Name the tactic politely; then it loses its effect. Never decide in the same minute. At the end repeat the agreement aloud and send the written summary the same day: who does what, until when, at what price.],
+    [Recognize, stay polite, return to the facts.]),
+)
+#page-footer([Works for salary talks and between departments as well. Biases: see 54A. Conflict styles: see 52B. Contracts and delivery terms: see 55C.])

@@ -1,14 +1,33 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#let mc(n,title,formula,facts,diagram,caption) = card(n,title,formula,facts,image("../../../assets/chapters/17/" + diagram + ".svg",height:33.6mm,width:100%,fit:"contain"),caption)
-#page-header("MECHANICS", "Momentum & impact", "17", "Center of mass · rotational energy · impact")
-#grid(columns:(1fr,1fr),gutter:2mm,row-gutter:0mm,
- mc("01","Center of mass",[$ bold(r)_G=(sum m_i bold(r)_i)/(sum m_i) $],[Continuous distribution: $bold(r)_G=(integral bold(r) dif m)/m$. External force accelerates G; internal forces cancel in isolated system.],"impact-01",[Mass center lies closer to heavier mass.]),
- mc("02","Elastic head-on collision",[$ v_1=((m_1-m_2)u_1+2m_2 u_2)/(m_1+m_2) $],[$v_2=((m_2-m_1)u_2+2m_1 u_1)/(m_1+m_2)$. Central 1D impact; both momentum and kinetic energy conserved.],"impact-02",[Example: two equal masses, one initially stationary.]),
- mc("03","Angular momentum",[$ bold(H)_O=bold(r) times bold(p), quad sum bold(M)_O=(dif bold(H)_O)/(dif t) $],[Particle about fixed inertial O; body about fixed principal axis $H=I omega$. Angular momentum [kg·m²/s].],"impact-03",[Angular momentum points normal to r–p plane.]),
- mc("04","Rotational kinetic energy",[$ T=1/2 m v_G^2+1/2 I_G omega^2 $],[Rigid body planar motion. Disk $I_G=m R^2/2$, solid sphere $2m R^2/5$, thin hoop $m R^2$.],"impact-04",[Rotation about stationary mass center.]),
- mc("05","Angular impulse",[$ integral_(t_1)^(t_2) M_O dif t=H_(O,2)-H_(O,1) $],[Fixed inertial point O or mass center; torque in N·m. Zero external angular impulse conserves angular momentum.],"impact-05",[Integral of torque over time yields angular impulse.]),
- mc("06","Energy in impact",[$ Delta T=-1/2 m_r (1-e^2)(u_1-u_2)^2 $],[Reduced mass $m_r=m_1 m_2/(m_1+m_2)$. Central, passive 1D impact with no external impulse; negative change denotes loss.],"impact-06",[Kinetic energy loss vanishes at restitution one.]),
- mc("07","Mass–spring energy",[$ E=1/2 m dot(x)^2+1/2 k x^2=1/2 k A^2 $],[Undamped linear oscillator, amplitude A; $omega=sqrt(k/m)$. Energy constant; at turning point speed zero.],"impact-07",[Energy partition versus normalized displacement.]),
- mc("08","Inelastic stick velocity",[$ v=(m_1 u_1+m_2 u_2)/(m_1+m_2) $],[Common final velocity after perfectly inelastic central impact. Momentum conserved, kinetic energy dissipated.],"impact-08",[A larger stationary target lowers final speed.]),
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("MECHANICS", "Momentum & Impact", "17B", "Impulse · center of mass · collisions · angular momentum")
+#sheet(
+  fig-card("17B-01", "Impulse & momentum",
+    [$ bold(J)=integral_(t_1)^(t_2) bold(F) dif t=Delta bold(p), quad bold(p)=m bold(v) $],
+    [Impulse [N·s] of the net force equals the change of momentum [kg·m/s]. The same change in a longer time needs less force. This is the principle of the airbag, the crumple zone and foam packaging.],
+    [Person of 75 kg stopped from 50 km/h; both areas are 1042 N·s.]),
+  fig-card("17B-02", "Center of mass",
+    [$ bold(r)_G=(sum m_i bold(r)_i)/(sum m_i), quad sum bold(F)_"ext"=m bold(a)_G $],
+    [G is the mass-weighted mean position; for continuous bodies replace the sum by $integral bold(r) dif m$. Only external forces move G. Internal forces, even an explosion, cancel in pairs.],
+    [A shell breaks into parts of 1/3 and 2/3 of its mass at the top.]),
+  wide-card("17B-03", "Central impact",
+    [$ m_1 u_1+m_2 u_2=m_1 v_1+m_2 v_2, quad v_1=(m_1 u_1+m_2 u_2-m_2 e (u_1-u_2))/(m_1+m_2) $],
+    [Momentum is conserved whenever the external impulse is negligible. Speeds before $u$, after $v$; for $v_2$ replace $-m_2 e$ by $+m_1 e$. The coefficient of restitution $e$ tells how much of the closing speed returns: 1 elastic, 0 perfectly inelastic (the bodies move on together).],
+    [The momentum stays 6 kg·m/s in every case; the kinetic energy $T$ does not.]),
+  fig-card("17B-04", "Coefficient of restitution",
+    [$ e=(v_2-v_1)/(u_1-u_2), quad h_n=e^(2 n) h_0 $],
+    [Ratio of separation speed to approach speed, $0 <= e <= 1$ for passive bodies. Measure it with a drop test: $e=sqrt(h_1\/h_0)$. It depends on both materials, shape and speed. About 0.75 for a tennis ball on hard ground.],
+    [Drop from 1 m with $e$ = 0.8.]),
+  fig-card("17B-05", "Energy loss in an impact",
+    [$ Delta T=-1/2 m_r (1-e^2) (u_1-u_2)^2, quad m_r=(m_1 m_2)/(m_1+m_2) $],
+    [$m_r$ is the reduced mass [kg]. Forging wants the loss, because it shapes the part: use a heavy anvil. Driving a nail wants motion, not deformation: use a hammer much heavier than the nail.],
+    [Struck body at rest; share of $T_1$ that is lost.]),
+  fig-card("17B-06", "Angular momentum",
+    [$ bold(H)_O=bold(r) times bold(p), quad H=I omega, quad integral sum M dif t=Delta H $],
+    [$H$ [kg·m²/s] about a fixed point O or the center of mass. Without external torque it is conserved: a smaller moment of inertia $I$ means faster rotation. The energy still grows, because pulling the masses inward takes work.],
+    [Turning stool with 2 kg in each hand.]),
+  fig-card("17B-07", "Rocket equation",
+    [$ Delta v=v_e ln m_0/m_1, quad F=dot(m) v_e $],
+    [Thrust comes from throwing mass backward at the exhaust speed $v_e$ [m/s]; $m_0$ is the mass with propellant, $m_1$ without. The logarithm makes high speed expensive, so rockets drop empty stages. No gravity or drag included.],
+    [Exhaust speeds: kerosene about 3.0, hydrogen about 4.4 km/s.]),
 )
-#page-footer([Impact formulas assume one-dimensional central contact unless specified; do not assume energy conservation.])
+#page-footer([Impact formulas assume central contact along one line and free bodies. Never assume that kinetic energy is conserved without checking $e$.])

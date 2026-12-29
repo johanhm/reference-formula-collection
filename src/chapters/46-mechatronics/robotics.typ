@@ -1,0 +1,33 @@
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("MACHINES & INTELLIGENT SYSTEMS", "Robotics & Servo Drives", "46A", "Field-oriented control · kinematics · motion · motor sizing")
+#sheet(
+  wide-card("46A-01", "Field-oriented control of a synchronous motor",
+    [$ T = 3/2 p [psi_f i_q + (L_d - L_q) i_d i_q] $],
+    [Seen from the turning rotor, three alternating currents become two constant ones: $i_q$ makes torque, $i_d$ changes the field. The motor is then controlled like a DC motor. $p$ pole pairs, $psi_f$ magnet flux linkage [Wb], peak-value scaling.],
+    [Cascade of speed and current loops; $i_d < 0$ weakens the field above rated speed. $L_d < L_q$ motors use $i_d < 0$ for extra torque.]),
+  fig-card("46A-02", "Coordinate transformation",
+    [$ mat(delim: "[", bold(x)_A; 1) = mat(delim: "[", R, bold(p); 0, 1) mat(delim: "[", bold(x)_B; 1), quad R = mat(delim: "[", cos theta, -sin theta; sin theta, cos theta) $],
+    [Homogeneous matrix: rotation $R$ and shift $bold(p)$ in one product. Inverse: $R^T$ and $-R^T bold(p)$. In 3D, $R$ is 3 × 3 with $R^T R = I$, $det R = 1$. The order of rotations matters.],
+    [Frame B seen from frame A.]),
+  fig-card("46A-03", "Two-link arm",
+    [$ x = l_1 cos theta_1 + l_2 cos(theta_1 + theta_2), quad cos theta_2 = (x^2 + y^2 - l_1^2 - l_2^2)/(2 l_1 l_2) $],
+    [Forward kinematics gives the hand position ($y$ with sine). Inverse: choose the sign of $theta_2$, then $theta_1 = "atan2"(y, x) - "atan2"(l_2 sin theta_2, l_1 + l_2 cos theta_2)$. No solution if $abs(cos theta_2) > 1$.],
+    [Same hand position, elbow up or down.]),
+  fig-card("46A-04", "Jacobian: speeds & forces",
+    [$ dot(bold(x)) = J(bold(q)) dot(bold(q)), quad bold(tau) = J^T bold(F) $],
+    [$J$ is the matrix of partial derivatives of hand position by joint angles. The same matrix converts a hand force $bold(F)$ into joint torques $bold(tau)$ (static). At $det J = 0$ the arm is singular: avoid these poses.],
+    [Three poses of the same arm.]),
+  fig-card("46A-05", "Motion profile",
+    [$ t = d/v + v/a quad (d >= v^2/a), quad t = 2 sqrt(d/a) quad (d < v^2/a) $],
+    [Shortest move over distance $d$ with limits $v$ and $a$. Limiting the change of acceleration (jerk) avoids exciting vibration: choose the ramp time at least one period of the lowest resonance.],
+    [Unit speed and acceleration, $d = 3$.]),
+  fig-card("46A-06", "Motor & gearbox sizing",
+    [$ T_"rms" = sqrt(sum T_k^2 t_k \/ sum t_k), quad J_"eq" = J_m + J_L/i^2, quad i_"opt" = sqrt(J_L\/J_m) $],
+    [Continuous torque ≥ $T_"rms"$, peak torque ≥ largest $T_k$. $i = n_"motor"\/n_"load"$. The optimal ratio gives most acceleration for a pure inertia load; often a load inertia up to 5–10 times $J_m$ is accepted.],
+    [Accelerate, run, brake, pause.]),
+  fig-card("46A-07", "Incremental encoder",
+    [$ Delta theta = (360 degree)/(4 N), quad Delta omega = (2 pi)/(4 N T) $],
+    [$N$ lines per turn with quadrature decoding. Speed from counts per sample time $T$ has the step $Delta omega$, so slow motion looks rough: measure the time between edges or use an observer. An index pulse marks zero.],
+    [Two tracks shifted by a quarter period.]),
+)
+#page-footer([Motor equations: see 31A. Cascade control: see 33C. Observers and Kalman filter: see 33D, 33E. $dot(q)$ time derivative.])

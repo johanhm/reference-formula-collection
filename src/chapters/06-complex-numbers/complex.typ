@@ -1,33 +1,37 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#page-header("MATHEMATICS","Complex Numbers","06A","Argand plane · polar form · phasors")
-#let c(n,t,f,d,s) = card(n,t,f,d,block(width:100%,height:32mm,inset:1mm)[#set text(size:9pt); #s],[])
-#let g(n,t,f,d,p,caption) = card(n,t,f,d,image("../../../assets/chapters/06/"+p+".svg",width:100%,height:33mm,fit:"contain"),caption)
-#grid(columns:(1fr,1fr),gutter:2mm,row-gutter:0mm,
-g("06.01","Cartesian and polar form",[$ z=x+i y=r (cos theta+i sin theta) $],
-[$i^2=-1$; $r=abs(z)=sqrt(x^2+y^2)$; $theta=arg z="atan2"(y,x)$ modulo $2pi$. Undefined argument at zero.],"argand",[Example $z=2+i$.]),
-c("06.02","Arithmetic",[$ (a+i b)(c+i d)=(a c-b d)+i(a d+b c) $],
-[Add and subtract components, distribute multiplication using $i^2=-1$.],
-[$(a+i b)+(c+i d)=(a+c)+i(b+d)$.\
-$(a+i b)/(c+i d)=((a c+b d)+i(b c-a d))/(c^2+d^2)$ for $(c,d)!=(0,0)$.\
-$z_1 z_2$ multiplies magnitudes and adds arguments. Division divides magnitudes and subtracts arguments.]),
-g("06.03","Conjugation and modulus",[$ overline(z)=x-i y, quad z overline(z)=abs(z)^2 $],
-[Conjugation reverses imaginary part; $overline(z w)=overline(z) overline(w)$; $abs(z w)=abs(z)abs(w)$.],"conjugate",[Reflection across real axis.]),
-g("06.04","Euler's formula",[$ e^(i theta)=cos theta+i sin theta $],
-[$e^(i pi)+1=0$. Multiplication by $e^(i theta)$ rotates by $theta$ in fixed Cartesian coordinates.],"rotation",[Multiplying by $i$ rotates by $pi/2$.]),
-g("06.05","Powers and roots",[$ z^n=r^n e^(i n theta) $],
-[De Moivre for integer $n$ (nonzero $z$ if $n<0$). For $z!=0$ and positive integer $n$, $n$ distinct roots.],"roots",[Four roots of unity: $e^(i k pi/2)$, $k=0,1,2,3$.]),
-c("06.06","Complex logarithm and branch",[$ log z=ln r+i (theta+2pi k), quad k in ZZ $],
-[For $z!=0$. Principal argument convention $(-pi,pi]$; branch cut on negative real axis for analytic principal logarithm.],
-[Principal $"Log" z=ln r+i "Arg" z$ off its branch cut.\
-Complex power defined via $z^w=e^(w log z)$ may be multivalued unless branch fixed.\
-$n$th roots: $r^(1/n) e^(i(theta+2pi k)/n)$, $k=0,...,n-1$.]),
-g("06.07","Sinusoidal phasor",[$ x(t)=Re(X e^(i omega t)) $],
-[$X=A e^(i phi)$ is peak-amplitude phasor; $omega=2pi f$. Same-frequency steady-state sinusoids add as complex amplitudes.],"phasor",[Correspondence between rotating vector and real sinusoid.]),
-c("06.08","Complex exponential and hyperbolic functions",[$ cos z=(e^(i z)+e^(-i z))/2 $],
-[Entire functions defined by exponentials; $z in CC$.],
-[$sin z=(e^(i z)-e^(-i z))/(2i)$.\
-$cosh z=(e^z+e^(-z))/2$; $sinh z=(e^z-e^(-z))/2$.\
-$cosh^2 z-sinh^2 z=1$.\
-For real $x$, $cos(i x)=cosh x$ and $sin(i x)=i sinh x$.])
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card
+#page-header("MATHEMATICS", "Complex Numbers", "06A", "Complex plane · polar form · Euler · roots · phasors")
+#sheet(
+  fig-card("06A-01", "Cartesian & polar form",
+    [$ z = x + i y = r (cos theta + i sin theta) = r e^(i theta), quad i^2 = -1 $],
+    [Real part $x$, imaginary part $y$. Modulus $r = abs(z) = sqrt(x^2 + y^2)$, argument $theta = "atan2"(y, x)$, usually with $-pi < theta <= pi$; for $z = 0$ it is undefined. Electrical engineers write $j$ instead of $i$, because $i$ is the current.],
+    [Left: the four quantities. Right: examples in the complex plane.]),
+  fig-card("06A-02", "Arithmetic",
+    [$ z_1 z_2 = r_1 r_2 e^(i(theta_1 + theta_2)), quad z_1/z_2 = r_1/r_2 e^(i(theta_1 - theta_2)) $],
+    [Add and subtract in Cartesian form, part by part. Multiply and divide in polar form: moduli multiply, angles add. Cartesian: $(a + i b)(c + i d) = (a c - b d) + i(a d + b c)$. To divide, expand with the conjugate of the denominator.],
+    [Left: sum as with force vectors. Right: product.]),
+  fig-card("06A-03", "Conjugate & modulus",
+    [$ overline(z) = x - i y = r e^(-i theta), quad z overline(z) = abs(z)^2, quad 1/z = overline(z)/abs(z)^2 $],
+    [Conjugation changes the sign of the imaginary part. The conjugate of a sum or product is the sum or product of the conjugates. $abs(z w) = abs(z) abs(w)$. Complex roots of a polynomial with real coefficients always come in pairs $z$, $overline(z)$.],
+    [A number and its conjugate have the same modulus.]),
+  fig-card("06A-04", "Euler's formula",
+    [$ e^(i theta) = cos theta + i sin theta, quad e^(i pi) + 1 = 0 $],
+    [With $theta$ in radians, $e^(i theta)$ is the point on the unit circle at the angle $theta$. Multiplying by it turns a number by $theta$ and keeps its length. $i = e^(i pi\/2)$ is a quarter turn; two of them give $i^2 = -1$.],
+    [Left: unit circle. Right: repeated multiplication by $i$.]),
+  fig-card("06A-05", "Powers & roots",
+    [$ z^n = r^n e^(i n theta), quad root(n, z) = root(n, r) thin e^(i(theta + 2 pi k)\/n), quad k = 0 dots n - 1 $],
+    [De Moivre's formula, for integers $n$. Every $z != 0$ has exactly $n$ different $n$-th roots. They lie on a circle, equally spaced by $2 pi\/n$. Powers spiral outwards for $r > 1$ and inwards for $r < 1$: this decides if a digital filter is stable.],
+    [Corners of a square and a pentagon; powers for $r = 1.045$.]),
+  fig-card("06A-06", "Logarithm & branch cut",
+    [$ log z = ln abs(z) + i(theta + 2 pi k), quad k in ZZ $],
+    [For $z != 0$. All full turns end at the same $z$, so there are infinitely many logarithms. The principal value takes $k = 0$ and $-pi < theta <= pi$. It jumps on the negative real axis (branch cut). Powers are defined by $z^w = e^(w log z)$.],
+    [Crossing the cut changes the principal value by $2 pi i$. $log(-1) = i pi$.]),
+  fig-card("06A-07", "Phasor",
+    [$ x(t) = A cos(omega t + phi) = "Re"(X e^(i omega t)), quad X = A e^(i phi) $],
+    [A sinusoid of known frequency is fully described by one complex number $X$. $dif\/dif t$ becomes $times i omega$, so differential equations turn into algebra. Only for one frequency in the steady state. State if $A$ is the peak or the rms value.],
+    [Solid: $phi = 50°$ leads the dashed $cos omega t$.]),
+  fig-card("06A-08", "Exponential & hyperbolic functions",
+    [$ cos theta = (e^(i theta) + e^(-i theta))/2, quad sin theta = (e^(i theta) - e^(-i theta))/(2 i) $],
+    [Without the $i$: $cosh x = (e^x + e^(-x))\/2$ and $sinh x = (e^x - e^(-x))\/2$, with $cosh^2 x - sinh^2 x = 1$. $cos i x = cosh x$ and $sin i x = i sinh x$. A hanging chain has the shape of cosh.],
+    [Left: two opposite pointers add up to a real number.]),
 )
-#page-footer([Electrical engineering often writes j rather than i. Phasor amplitude convention must be consistent.])
+#page-footer([Phasors in AC circuits and impedance: see 29B. Fourier and Laplace transforms: see 12. Trigonometric identities: see 05A.])

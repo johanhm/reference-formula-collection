@@ -1,14 +1,37 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#let mc(n,title,formula,facts,diagram,caption) = card(n,title,formula,facts,image("../../../assets/chapters/15/" + diagram + ".svg",height:33.6mm,width:100%,fit:"contain"),caption)
-#page-header("MECHANICS", "Kinematics", "15", "Particle motion · inertial and rotating coordinates")
-#grid(columns:(1fr,1fr),gutter:2mm,row-gutter:0mm,
- mc("01","Position, velocity, acceleration",[$ bold(v)=(dif bold(r))/(dif t), quad bold(a)=(dif bold(v))/(dif t) $],[$bold(r)$ in m, $bold(v)$ in m/s, $bold(a)$ in m/s². Derivatives use an inertial Cartesian frame; speed $abs(bold(v))$.],"kinematics-01",[Slope is velocity; curvature is acceleration.]),
- mc("02","Constant acceleration",[$ x=x_0+v_0 t+1/2 a t^2, quad v=v_0+a t $],[One coordinate, constant $a$. Also $v^2=v_0^2+2a(x-x_0)$. Signed variables; $t$ in s, $a$ in m/s².],"kinematics-02",[Velocity slope = 2 m/s²; area gives displacement.]),
- mc("03","Projectile motion",[$ x=v_0 cos theta t, quad y=v_0 sin theta t-g t^2/2 $],[Launch at origin; constant $g=9.81$ m/s² vertically downward; no drag. Level range $R=v_0^2 sin(2theta)/g$.],"kinematics-03",[Parabolic trajectory, level launch and landing.]),
- mc("04","Tangential & normal acceleration",[$ a_t=(dif v)/(dif t), quad a_n=v^2/rho $],[$rho$ local radius of curvature [m]; $a_n$ inward, $a_t$ along tangent. Valid for smooth path and nonzero speed.],"kinematics-04",[Velocity tangent; normal acceleration toward center.]),
- mc("05","Polar kinematics",[$ bold(v)=dot(r) bold(e)_r+r dot(theta) bold(e)_theta $],[$a_r=dot(dot(r))-r dot(theta)^2$; $a_theta=r dot(dot(theta))+2dot(r)dot(theta)$. Planar polar coordinates, radians.],"kinematics-05",[Moving local radial and transverse basis.]),
- mc("06","Relative motion",[$ bold(v)_B=bold(v)_A+bold(v)_r $],[Translating reference frame; coordinate axes parallel and nonrotating. For rotating frame add $bold(omega) times bold(r)$.],"kinematics-06",[Velocity addition is a vector triangle.]),
- mc("07","Angular kinematics",[$ omega=(dif theta)/(dif t), quad alpha=(dif omega)/(dif t) $],[Fixed axis; $s=r theta$, $v=r omega$, $a_t=r alpha$. Use radians, rad/s, rad/s²; $a_n=r omega^2$.],"kinematics-07",[Linear motion on a rigid rotating disk.]),
- mc("08","Moving frame acceleration",[$ bold(a)=bold(a)_O+bold(a)_r+bold(a)_R $],[$bold(a)_R=dot(bold(omega)) times bold(r)+bold(omega) times (bold(omega) times bold(r))+2bold(omega) times bold(v)_r$. Rotating axes.],"kinematics-08",[Euler, centripetal and Coriolis transport terms.]),
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card
+#page-header("MECHANICS", "Kinematics", "15A", "Motion without asking for its cause: paths, rotation, moving frames")
+#sheet(
+  fig-card("15A-01", "Position, velocity, acceleration",
+    [$ bold(v)=(dif bold(r))/(dif t), quad bold(a)=(dif bold(v))/(dif t)=(dif^2 bold(r))/(dif t^2), quad bold(j)=(dif bold(a))/(dif t) $],
+    [$bold(r)$ position [m], $bold(v)$ velocity [m/s], $bold(a)$ acceleration [m/s²], $bold(j)$ jerk [m/s³]. Going down the list means taking slopes, going up means adding areas. Jumps in $bold(a)$ (infinite jerk) shake a machine.],
+    [Drive that starts, runs at 2 m/s and brakes.]),
+  fig-card("15A-02", "Constant acceleration",
+    [$ v=v_0+a t, quad x=x_0+v_0 t+1/2 a t^2, quad v^2=v_0^2+2a (x-x_0) $],
+    [Straight motion with constant $a$; all quantities carry a sign. The third form needs no time and gives stopping distances. If $a$ changes, integrate $a(t)$ instead. Free fall: $a=g approx 9.81$ m/s² downward.],
+    [Example $v_0$ = 5 m/s and $a$ = 2 m/s²: 36 m in 4 s.]),
+  fig-card("15A-03", "Projectile motion",
+    [$ x=v_0 t cos theta, quad y=v_0 t sin theta-1/2 g t^2, quad R=(v_0^2 sin 2 theta)/g $],
+    [Horizontal speed stays constant while gravity acts vertically. $R$ is the range on level ground without air drag, largest at 45°; angles $theta$ and 90° − $theta$ give the same range. Peak height $(v_0 sin theta)^2\/(2 g)$.],
+    [Launch speed 20 m/s; drag example with a terminal speed of 30 m/s.]),
+  fig-card("15A-04", "Tangential & normal acceleration",
+    [$ a_t=(dif v)/(dif t), quad a_n=v^2/rho, quad a=sqrt(a_t^2+a_n^2) $],
+    [$a_t$ changes the speed, $a_n$ changes the direction and points to the center of curvature C. $rho$ is the local radius of the path [m]. A curve needs $a_n$ even at constant speed: twice the speed takes four times the grip.],
+    [Dashed: circle that fits the path best at this point.]),
+  fig-card("15A-05", "Polar coordinates",
+    [$ bold(v)=dot(r) bold(e)_r+r dot(theta) bold(e)_theta, quad a_r=dot.double(r)-r dot(theta)^2, quad a_theta=r dot.double(theta)+2 dot(r) dot(theta) $],
+    [For motion around a center: radar tracking, robot arms, orbits. The unit vectors $bold(e)_r$ and $bold(e)_theta$ turn with the point, which creates the extra terms. Angles in radians, $r$ in m.],
+    [Radial and transverse parts add up to the velocity; $omega = dot(theta)$.]),
+  fig-card("15A-06", "Relative motion",
+    [$ bold(v)_B=bold(v)_A+bold(v)_(B\/A), quad bold(a)_B=bold(a)_A+bold(a)_(B\/A) $],
+    [$bold(v)_(B\/A)$ is the velocity of B seen by an observer on A that moves without turning. Add arrows head to tail. For a frame that rotates, the extra terms of card 15A-08 appear. Valid for speeds far below light speed.],
+    [Boat steers straight across but drifts downstream by 36.9°.]),
+  fig-card("15A-07", "Rotation about a fixed axis",
+    [$ omega=(dif theta)/(dif t), quad alpha=(dif omega)/(dif t), quad v=r omega, quad a_t=r alpha, quad a_n=r omega^2 $],
+    [$omega$ angular velocity [rad/s], $alpha$ angular acceleration [rad/s²], $r$ distance from the axis. From speed $n$ in rev/min: $omega=2 pi n\/60$. All points share $omega$, but the rim is fastest and feels the highest load.],
+    [Every point moves at right angles to its radius.]),
+  fig-card("15A-08", "Rotating frame & Coriolis",
+    [$ bold(a)=bold(a)_O+bold(a)_"rel"+dot(bold(omega)) times bold(r)+bold(omega) times (bold(omega) times bold(r))+2 bold(omega) times bold(v)_"rel" $],
+    [Acceleration of a point measured in a frame with origin O that turns with $bold(omega)$. Extra terms: Euler, centripetal and Coriolis. The last one acts only on points that move in the frame, such as wind or a mass flow sensor tube.],
+    [Same ball, two observers; the disk turns 90° during the roll.]),
 )
-#page-footer([Vectors are physical; differentiation is with respect to time. Gravity and drag models are conditional.])
+#page-footer([Vectors are bold; a dot means the time derivative. Causes of motion follow in 15B, motion profiles of drives in 46A.])

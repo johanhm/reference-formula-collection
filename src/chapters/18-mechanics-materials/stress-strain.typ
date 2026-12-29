@@ -1,14 +1,33 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#let mc(n,title,formula,facts,diagram,caption) = card(n,title,formula,facts,image("../../../assets/chapters/18/" + diagram + ".svg",height:33.6mm,width:100%,fit:"contain"),caption)
-#page-header("MECHANICS", "Mechanics of materials", "18", "Stress · strain · torsion · bending")
-#grid(columns:(1fr,1fr),gutter:2mm,row-gutter:0mm,
- mc("01","Axial stress & strain",[$ sigma=N/A, quad epsilon=Delta L/L_0 $],[Average engineering normal stress [Pa]; strain dimensionless. Tension positive; centered uniform axial load; local stress can differ.],"stress-strain-01",[Axial tension of uniform prismatic bar.]),
- mc("02","Hooke's law & axial elongation",[$ sigma=E epsilon, quad Delta L=N L/(E A) $],[Linear elastic, uniaxial, small strain, constant section. $E$ Young's modulus [Pa]; variable section use $integral N/(E A) dif x$.],"stress-strain-02",[Linear steel example before yielding.]),
- mc("03","Shear stress & strain",[$ tau=V/A, quad tau=G gamma $],[First formula is average direct shear, not generally local beam shear. $G$ shear modulus [Pa]; $gamma$ engineering shear strain [rad].],"stress-strain-03",[Opposed shear forces distort a rectangular element.]),
- mc("04","Thermal expansion & restraint",[$ epsilon_T=alpha_T Delta T, quad sigma=-E alpha_T Delta T $],[Free expansion $Delta L=alpha_T L Delta T$. Stress formula valid if fully restrained, uniaxial, linear elastic, uniform temperature.],"stress-strain-04",[Fully restrained heating generates compression.]),
- mc("05","Torsion of round shafts",[$ tau=T r/J, quad phi=T L/(G J) $],[Linear elastic circular shaft; $J=pi R^4/2$ solid, $pi(R_o^4-R_i^4)/2$ hollow. T torque N·m; $phi$ radians.],"stress-strain-05",[Shear increases linearly with radius.]),
- mc("06","Pure bending stress",[$ sigma_x=-M y/I, quad kappa=M/(E I) $],[Euler–Bernoulli beam, homogeneous linear elastic, plane sections remain plane. $y$ upward from neutral axis, sagging M positive.],"stress-strain-06",[Linear stress through depth; neutral axis at zero.]),
- mc("07","Transverse shear in beams",[$ tau=V Q/(I b) $],[$Q$ first area moment above level [m³]; $b$ width at that level [m]. Rectangular max $tau_max=3V/(2A)$. Slender elastic beams.],"stress-strain-07",[Parabolic distribution, zero on free surfaces.]),
- mc("08","Thin-walled pressure vessel",[$ sigma_h=p r/t, quad sigma_a=p r/(2t) $],[Closed cylindrical shell, gauge pressure $p$ [Pa]; mean radius r, wall t; membrane approximation $t/r << 1$. Away from end effects.],"stress-strain-08",[Hoop stress is twice axial stress.]),
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("MECHANICS", "Stress & Strain", "18A", "Tension · shear · temperature · torsion · pressure · safety")
+#sheet(
+  fig-card("18A-01", "Normal stress & strain",
+    [$ sigma=N/A, quad epsilon=(Delta L)/L_0, quad Delta L=(N L)/(E A) $],
+    [$sigma$ [Pa = N/m², in practice MPa = N/mm²], $epsilon$ without unit. Tension is positive. Uniform stress is a good picture away from the ends and from holes or notches (see 19A-07). Third form: elastic bar with constant section.],
+    [Steel rod 10 mm, 10 kN: 127 MPa; one meter grows by 0.61 mm.]),
+  fig-card("18A-02", "Shear stress & strain",
+    [$ tau=V/A, quad tau=G gamma, quad G=E/(2 (1+nu)) $],
+    [$tau$ here is the average over the sheared area, the usual model for pins, bolts and glue. $gamma$ is the change of a right angle [rad], $G$ the shear modulus (steel 81 GPa). A pin in double shear shares the load between two cuts.],
+    [Pin in double shear; element that turns into a parallelogram.]),
+  wide-card("18A-03", "Stress–strain curve & Hooke's law",
+    [$ sigma=E epsilon quad "for" quad sigma < R_e, quad R_m=F_"max"/A_0 $],
+    [Young's modulus $E$ is the slope of the elastic line, $R_e$ the yield strength, $R_m$ the tensile strength. Without a visible yield point the 0.2% proof stress $R_"p0.2"$ is used. Tough materials warn by stretching; brittle ones break without warning. Strength changes with alloy and heat treatment, $E$ hardly does.],
+    [Typical engineering curves (force divided by the original area); left strain axis not to scale at the start.]),
+  fig-card("18A-04", "Thermal expansion & restraint",
+    [$ Delta L=alpha L Delta T, quad sigma=-E alpha Delta T $],
+    [$alpha$ is the expansion coefficient: steel 12, aluminum 23, copper 17 × 10⁻⁶ per K. The stress formula is for a bar that cannot expand at all; it does not depend on the length. Leave gaps or use one sliding support.],
+    [Steel heated by 50 K: 0.6 mm per meter, or 126 MPa when blocked.]),
+  fig-card("18A-05", "Torsion of round shafts",
+    [$ tau=(T r)/J, quad phi=(T L)/(G J), quad J=pi/32 (D^4-d^4) $],
+    [$T$ torque [N·m], $phi$ twist angle [rad], $J$ polar second moment of area. Stress grows from zero at the center to its maximum at the surface. Only valid for round sections; thin open sections are far weaker in torsion.],
+    [A bore of half the diameter saves 25% mass, costs 6% strength.]),
+  fig-card("18A-06", "Thin-walled pressure vessel",
+    [$ sigma_h=(p r)/t, quad sigma_a=(p r)/(2 t), quad "sphere:" sigma=(p r)/(2 t) $],
+    [Internal gauge pressure $p$ [Pa], mean radius $r$, wall thickness $t < r\/10$, away from the ends. Hoop stress $sigma_h$ is twice the axial stress $sigma_a$, therefore a burst pipe or sausage splits lengthwise.],
+    [10 bar, $r$ = 250 mm, $t$ = 5 mm: 50 MPa hoop, 25 MPa axial.]),
+  fig-card("18A-07", "Factor of safety",
+    [$ n=S_"limit"/sigma_"equivalent", quad sigma_"allow"=S_"limit"/n $],
+    [Compare the stress with the strength for the failure that matters: yield, fracture, fatigue or buckling. $n$ covers scatter of load, material and model. The same $n$ can hide very different risk: scatter decides the overlap.],
+    [Both cases have $n$ = 1.5 between mean values.]),
 )
-#page-footer([Small-strain linear elasticity assumed where stated. Check local concentrations, load combinations and boundary conditions.])
+#page-footer([Small strains, linear elasticity unless stated. Tensile test: ISO 6892-1, Metallic materials — Tensile testing — Part 1: Method of test at room temperature.])

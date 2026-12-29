@@ -1,14 +1,33 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#let fcard(n,title,formula,facts,fig,caption) = card(n,title,formula,facts,image("../../../assets/chapters/30/" + fig + ".svg",height:33.6mm,width:100%,fit:"contain"),caption)
-#page-header("COMPONENT ENGINEERING","Automotive qualification","30R4","Frameworks · evidence · test boundaries")
-#grid(columns:(1fr,1fr),gutter:2mm,row-gutter:0mm,
- fcard("30R4-01", "AEC qualification families", [$ "Q100: ICs" quad "Q101: discretes" quad "Q200: passives" $], [Stress qualification by component family. Select applicable revision, device/package/technology, grade and exceptions. Qualification is evidence, not system approval or field FIT guarantee.], "component-engineering-04-01", "Example family mapping; other AEC families exist."),
- fcard("30R4-02", "Qualification versus application", [$ "part evidence" != "application validation" $], [Inspect exact orderable part, process/package/plant coverage, sample/lot rationale, stress results, failures, qualifications by similarity. Validate actual circuit/profile and OEM agreement.], "component-engineering-04-02", "Distinct evidence across levels."),
- fcard("30R4-03", "PPAP and APQP", [$ "design record" -> "process evidence" -> "submission" $], [PPAP shows production process can meet agreed design/specification requirements; APQP manages launch planning. Customer-specific level, samples, approvals and changes control applicability.], "component-engineering-04-03", "Illustrative evidence flow, not required submission list."),
- fcard("30R4-04", "Design / process FMEA", [$ "cause" -> "mode" -> "effect" -> "action" $], [DFMEA addresses design functions; PFMEA production operations. Rank severity, occurrence, detection under agreed method; action priority is not simply RPN threshold. Verify controls.], "component-engineering-04-04", "Trace cause to effect, then prevention/detection action."),
- fcard("30R4-05", "ISO 16750-2 electrical loads", [$ "electrical load robustness" != "EMC emissions" $], [Road vehicle E/E equipment electrical load tests. Select nominal network, operating states and OEM mission/profile. Scope and conditions depend on current edition and specification.], "component-engineering-04-05", "Illustrative supply variation only; not a standard waveform."),
- fcard("30R4-06", "ISO 7637-2 conducted transients", [$ V_"DUT"(t)=V_"supply"(t)+v_"disturbance"(t) $], [Supply-line transient compatibility for applicable 12/24 V vehicles. Test setup, pulse families and performance class per agreed edition/customer. Not generic HV transient compliance.], "component-engineering-04-06", "Conceptual transients; no mandated pulse shape or level."),
- fcard("30R4-07", "CISPR 25 radio emissions", [$ E_("dBµV/m")=20 log_10(E/(1 "µV/m")) $], [Vehicle/component radio disturbance emissions protecting on-board receivers. Conducted and radiated methods; limits/classes, operating setup and edition must be agreed. Not RF immunity.], "component-engineering-04-07", "Schematic emissions trace and arbitrary limit; not a test limit."),
- fcard("30R4-08", "Traceability and validation matrix", [$ "requirement" -> "method" -> "result" -> "disposition" $], [Map every applicable requirement to exact configuration, revision, sample/lot, test setup, pass/fail criterion and signed evidence; manage deviations and residual risk. No generic checklist grants compliance.], "component-engineering-04-08", "Evidence is linked to requirements and configuration."),
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("COMPONENT ENGINEERING", "Automotive Qualification", "30R4", "Which standard · which test · which evidence")
+#sheet(
+  wide-card("30R4-01", "Qualification standards at a glance",
+    [$ "part type" -> "standard" -> "grade" -> "test report" $],
+    [The Automotive Electronics Council (AEC) defines stress tests, but it certifies nobody: each supplier tests, declares and delivers the data. Ask for the report of the exact part number, not only for the words "AEC qualified".],
+    [Choose by the kind of part. Always check which revision and which exceptions the supplier declares.]),
+  fig-card("30R4-02", "Temperature grades",
+    [$ T_j = T_a + P R_(theta J A) <= T_(j, "max") $],
+    [The AEC-Q100 grade is the ambient range $T_a$ in which the circuit was qualified; its own loss $P$ [W] makes the junction hotter. A better grade cannot repair a hot layout: check $T_j$. AEC-Q200 has its own grades for passive parts.],
+    [All grades start at −40 °C; mounting places are typical examples.]),
+  fig-card("30R4-03", "Key stress tests",
+    [$ 0 "failed of" 231: quad p < 1 - 0.1^(1\/231) = 1% $],
+    [Three production lots of 77 parts without a failure show that fewer than 1% of the parts would fail, at 90% confidence. So the test finds weak designs and materials; it does not prove ppm quality. That comes from process control.],
+    [Typical AEC-Q100 program; the exact table depends on revision and part.]),
+  fig-card("30R4-04", "From qualified part to valid product",
+    [$ "qualified part" eq.not "validated application" $],
+    [Part tests do not know your circuit, cooling, solder joints or mission profile (see 30R1), so each level needs its own proof. Qualification by similarity reuses data of the same chip process and package family.],
+    [Gray levels are proven by the part supplier, white ones by you and your customer.]),
+  fig-card("30R4-05", "Launch planning: APQP & PPAP",
+    [$ "plan" -> "design" -> "validate" -> "PPAP" -> "series" $],
+    [Advanced Product Quality Planning (APQP) overlaps five phases. The Production Part Approval Process (PPAP) proves with FMEA, control plan and capability data that series tools make good parts at full rate.],
+    [Phases with their gates. PPAP level 3 is usual: warrant, samples and all data.]),
+  fig-card("30R4-06", "Failure mode & effects analysis",
+    [$ "RPN" = S times O times D, quad 1 <= S, O, D <= 10 $],
+    [Rate severity $S$, occurrence $O$ and detection $D$ for each chain. The product (RPN) can hide danger behind nuisance, so the AIAG & VDA FMEA Handbook uses an action priority that looks at severity first.],
+    [Same product, very different risk. Design FMEA: functions; process FMEA: work steps.]),
+  fig-card("30R4-07", "Validation plan & report",
+    [$ "requirement" -> "test" -> "result" -> "decision" $],
+    [One line for every requirement: test method, sample count and lot, limit, result. Fix the limits before the test starts. A deviation needs a written analysis and the agreement of the customer, never only a second try.],
+    [Design verification plan and report (DVP&R) with one open and one failed line.]),
 )
-#page-footer([Illustrations and example parameters are non-normative; use current official standards, datasheets and agreed requirements.])
+#page-footer([Typical values; the agreed revision and customer rules decide. More titles: see 62. IEC 60812: Failure modes and effects analysis (FMEA and FMECA).])

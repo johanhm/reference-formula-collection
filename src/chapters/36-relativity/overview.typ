@@ -1,14 +1,25 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#let fcard(n,title,formula,facts,fig,caption) = card(n,title,formula,facts,image("../../../assets/chapters/36/" + fig + ".svg",height:33.6mm,width:100%,fit:"contain"),caption)
-#page-header("MODERN PHYSICS","Special & General Relativity","36","Inertial frames · spacetime · gravity")
-#grid(columns:(1fr,1fr),gutter:2mm,row-gutter:0mm,
- fcard("01", "Lorentz factor", [$ beta=v/c, quad gamma=1/sqrt(1-beta^2) $], [Special relativity assumes invariant vacuum light speed $c$ and equivalent inertial laws. Massive particles require $abs(v)<c$; low speed gives $gamma approx 1$.], "lorentz", [Lorentz factor versus speed fraction]),
- fcard("02", "Time dilation", [$ Delta t=gamma Delta tau $], [Proper time $Delta tau$ is measured by one clock at both events. $Delta t$ is the interval in a frame where that clock moves inertially.], "time", [Moving-clock coordinate interval over proper interval]),
- fcard("03", "Length contraction", [$ L=L_0/gamma $], [Length measured simultaneously in the observer frame; contraction only along the relative motion. $L_0$ is rest length.], "length", [Contracted/rest length versus relative speed]),
- fcard("04", "Velocity addition", [$ u=(u'+v)/(1+u' v/c^2) $], [Collinear velocities, signs along common axis. At low speeds approaches ordinary sum. The composition of subluminal velocities remains subluminal.], "velocity", [Example: frame moving at 0.6c]),
- fcard("05", "Lorentz transformation", [$ x'=gamma(x-v t), quad t'=gamma(t-v x/c^2) $], [For aligned frames, origins coincide at t=0. Invariant interval: $s^2=c^2 Delta t^2-Delta x^2-Delta y^2-Delta z^2$.], "spacetime", [Spacetime diagram: light cone and timelike worldline]),
- fcard("06", "Relativistic energy", [$ E^2=(p c)^2+(m c^2)^2 $], [Rest mass $m$, momentum $p=gamma m v$, total $E=gamma m c^2$, kinetic $K=E-m c^2$. For photons $E=p c$.], "energy", [Energy versus momentum for nonzero rest mass]),
- fcard("07", "Relativistic Doppler shift", [$ f_"obs"/f_"emit"=sqrt((1-beta)/(1+beta)) $], [Longitudinal recession in vacuum, $beta=v/c>0$; approach reverses sign. Distinguish from the classical sound Doppler effect.], "doppler", [Observed frequency decreases for recession]),
- fcard("08", "Gravitational time dilation", [$ (d tau)/(d t)=sqrt(1-r_s/r), quad r_s=2 G M/c^2 $], [Stationary clock in exterior Schwarzschild spacetime; $r>r_s$, spherical nonrotating source. $t$ is far-field coordinate time.], "gravity", [Stationary clock rate outside spherical mass]),
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("MODERN PHYSICS", "Special Relativity: Space & Time", "36A", "Light cone · simultaneity · time dilation · length contraction · twins")
+#sheet(
+  wide-card("36A-01", "Space-time diagram & Lorentz transformation", rows: 2, head: 15mm,
+    [$ x' = gamma (x - v t), quad t' = gamma (t - (v x)/c^2), quad s^2 = (c Delta t)^2 - (Delta x)^2 $],
+    [Two postulates: the laws of physics and the speed of light $c$ are the same in every inertial frame. Frame $S'$ moves with $v$ along $x$; $y$ and $z$ do not change. The interval $s^2$ is the same for all. $s^2 > 0$: one event can cause the other. $s^2 < 0$: too far apart, even their order in time depends on the observer.],
+    [Time runs upward and is multiplied by $c$, so light always travels at 45°. Events that are simultaneous for one observer are not for another.]),
+  fig-card("36A-02", "Lorentz factor",
+    [$ beta = v/c, quad gamma = 1/sqrt(1 - beta^2) $],
+    [Size of all relativistic effects. For small speed $gamma approx 1 + beta^2\/2$: at 1000 km/h it differs from 1 by only 4 × 10⁻¹³. Protons in the Large Hadron Collider (6.8 TeV) reach $gamma approx 7250$.],
+    [Grows slowly at first, then without limit.]),
+  fig-card("36A-03", "Time dilation: the light clock",
+    [$ Delta t = gamma Delta tau quad arrow.l quad (c Delta t)^2 = (c Delta tau)^2 + (v Delta t)^2 $],
+    [Proper time $Delta tau$ is read on one clock that is present at both events; $Delta t$ is the time in a frame where that clock moves. Fast muons from cosmic rays reach the ground only because their inner clock runs slow.],
+    [One tick is one round trip of light between two mirrors.]),
+  fig-card("36A-04", "Length contraction",
+    [$ L = L_0/gamma $],
+    [$L_0$ is the length in the rest frame of the object. A moving object is shorter along its direction of motion when both ends are measured at the same time. Width and height do not change. The crew notices nothing.],
+    [The same rocket at four speeds, drawn to scale.]),
+  fig-card("36A-05", "Proper time & twin paradox",
+    [$ tau = integral_(t_1)^(t_2) sqrt(1 - v(t)^2/c^2) dif t $],
+    [Time shown by a clock on any path. The straight path between two events takes the longest time. The twins are not equal: only the traveler turns around. Confirmed with atomic clocks in airplanes (1971) and in storage rings.],
+    [Trip at 0.8$c$ to a star 4 light-years away and back.]),
 )
-#page-footer([See chapter conditions and reference index; plotted examples are explanatory, not engineering design data.])
+#page-footer([Valid for frames that do not accelerate and without gravity; for gravity see 36C. $c = 299 thin 792 thin 458$ m/s exactly.])

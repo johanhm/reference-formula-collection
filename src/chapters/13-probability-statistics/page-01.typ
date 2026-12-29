@@ -1,45 +1,37 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#page-header("MATHEMATICS", "Probability & statistics", "13.01", "Probability laws and distributions")
-#grid(columns: (1fr, 1fr), gutter: 1mm, row-gutter: 0mm,
-  card("01", "Probability axioms", [$ P(Omega)=1, quad P(A)>=0, quad P(A union B)=P(A)+P(B) $], [
-  Last relation for disjoint events; general countable additivity. \
-  Complement: $P(A^c)=1-P(A)$. \
-  Union: $P(A union B)=P(A)+P(B)-P(A inter B)$.
-  ], image("../../../assets/chapters/13/13.01.01.svg", width: 100%, height: 33.6mm, fit: "contain"), [Events as subsets of sample space]),
-  card("02", "Conditional probability & Bayes", [$ P(A|B)=(P(B|A)P(A))/(P(B)), quad P(B)>0 $], [
-  $P(B)=sum_i P(B|A_i)P(A_i)$ for partition $A_i$. \
-  Independence iff $P(A inter B)=P(A)P(B)$. \
-  Posterior = likelihood × prior / evidence.
-  ], image("../../../assets/chapters/13/13.01.02.svg", width: 100%, height: 33.6mm, fit: "contain"), [Probability tree: multiply along branches]),
-  card("03", "Random variable: PMF, PDF, CDF", [$ F_X (x)=P(X<=x), quad f_X (x)=F_X^prime (x) $], [
-  Discrete mass $p(x)=P(X=x)$; $sum p=1$. \
-  Continuous density: $f>=0$, $integral f=1$. \
-  $P(a<X<=b)=F_X (b)-F_X (a)$.
-  ], image("../../../assets/chapters/13/13.01.03.svg", width: 100%, height: 33.6mm, fit: "contain"), [Standard normal density and cumulative probability]),
-  card("04", "Expectations & variance", [$ mu=E[X], quad sigma^2=E[(X-mu)^2]=E[X^2]-mu^2 $], [
-  $E[g(X)]=sum g(x)p(x)$ or $integral g(x)f(x)dif x$. \
-  $E[a X+b]=a mu+b$. \
-  $op("Var")(a X+b)=a^2 sigma^2$; moments must exist.
-  ], image("../../../assets/chapters/13/13.01.04.svg", width: 100%, height: 33.6mm, fit: "contain"), [Equal means, different variances]),
-  card("05", "Bernoulli & binomial", [$ P(X=k)=binom(n,k)p^k dot (1-p)^(n-k) $], [
-  $k=0,...,n$, independent identical Bernoulli trials. \
-  $E[X]=n p$, $op("Var")(X)=n p (1-p)$. \
-  Bernoulli case $n=1$.
-  ], image("../../../assets/chapters/13/13.01.05.svg", width: 100%, height: 33.6mm, fit: "contain"), [Binomial n=4, p=.5]),
-  card("06", "Poisson distribution", [$ P(X=k)=e^(-lambda) lambda^k/k!, quad k=0,1,... $], [
-  $lambda>0$; count in a fixed interval of a homogeneous Poisson process. \
-  Mean and variance both $lambda$. \
-  Rare-event limit of binomial for $n p -> lambda$.
-  ], image("../../../assets/chapters/13/13.01.06.svg", width: 100%, height: 33.6mm, fit: "contain"), [Poisson PMF, λ=3]),
-  card("07", "Normal distribution", [$ f(x)=1/(sigma sqrt(2pi)) exp(-(x-mu)^2/(2 sigma^2)) $], [
-  $sigma>0$; standardize $Z=(X-mu)/sigma$. \
-  Approx. 68.3%, 95.4%, 99.7% within 1,2,3σ. \
-  Multivariate normal uses covariance matrix.
-  ], image("../../../assets/chapters/13/13.01.07.svg", width: 100%, height: 33.6mm, fit: "contain"), [Standard normal bell curve]),
-  card("08", "Exponential & uniform", [$ f_(exp) (t)=lambda e^(-lambda t), quad f_U (x)=1/(b-a) $], [
-  Exponential: $t>=0$, $lambda>0$, mean $1/lambda$, var $1/lambda^2$. \
-  Uniform on $[a,b]$: mean $(a+b)/2$, var $(b-a)^2/12$. \
-  Exponential waiting time is memoryless.
-  ], image("../../../assets/chapters/13/13.01.08.svg", width: 100%, height: 33.6mm, fit: "contain"), [Exponential and uniform density]),
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card
+#page-header("MATHEMATICS", "Probability & Distributions", "13A", "Events · random variables · the most used models")
+#sheet(
+  fig-card("13A-01", "Events & probability",
+    [$ P(A^c) = 1 - P(A), quad P(A union B) = P(A) + P(B) - P(A inter B) $],
+    [Axioms: $P(A) >= 0$, the certain event has $P(Omega) = 1$, and events that exclude each other add up. Independent events multiply: $P(A inter B) = P(A) P(B)$. "At least once in $n$ tries" is therefore $1 - (1 - p)^n$.],
+    [A 1% risk, tried 100 times, happens with 63% probability.]),
+  fig-card("13A-02", "Conditional probability & Bayes",
+    [$ P(A | B) = P(A inter B)/P(B) = (P(B | A) P(A))/P(B) $],
+    [Probability of $A$ once $B$ is known, with $P(B) = sum_i P(B | A_i) P(A_i)$ over all cases $A_i$. When a fault is rare, most alarms are false even with a good test, so always ask how common the fault is.],
+    [2% bad parts; the test finds 95% of them and rejects 5% of the good ones.]),
+  fig-card("13A-03", "Random variable: density & distribution",
+    [$ F(x) = P(X <= x) = integral_(-oo)^x f(t) dif t, quad P(a < X <= b) = F(b) - F(a) $],
+    [Continuous: density $f$ (PDF) has the unit 1/[$x$]; only areas are probabilities. Discrete: masses $p(x) = P(X = x)$ (PMF) with sum 1. The quantile $x_q$ solves $F(x_q) = q$; the median is $x_(0.5)$.],
+    [The gray area on the left is the step in height on the right.]),
+  fig-card("13A-04", "Mean, variance & standard deviation",
+    [$ mu = E[X] = sum_x x thin p(x), quad sigma^2 = E[(X - mu)^2] = E[X^2] - mu^2 $],
+    [For a density, replace the sum by $integral x f dif x$. $E[a X + b] = a mu + b$ and $op("Var")(a X + b) = a^2 sigma^2$. Variances of independent variables add, standard deviations $sigma$ do not. Any distribution keeps at least $1 - 1\/k^2$ within $mu plus.minus k sigma$.],
+    [The mean is the balance point of the probability masses.]),
+  fig-card("13A-05", "Binomial distribution",
+    [$ P(X = k) = binom(n, k) p^k (1 - p)^(n - k), quad k = 0, dots, n $],
+    [Number of successes in $n$ independent trials with the same probability $p$; a single trial is a Bernoulli variable. Mean $n p$, variance $n p (1 - p)$. Close to a normal distribution when $n p (1 - p) > 9$.],
+    [Twenty trials; the dashed curve is the normal approximation.]),
+  fig-card("13A-06", "Poisson distribution",
+    [$ P(X = k) = (lambda^k e^(-lambda))/(k!), quad k = 0, 1, 2, dots $],
+    [Counts of independent rare events when $lambda$ are expected on average: calls per hour, defects per board, photons per pixel. Mean and variance are both $lambda$, so a count $N$ scatters by about $sqrt(N)$. Limit of the binomial with $lambda = n p$.],
+    [From lopsided to almost normal.]),
+  fig-card("13A-07", "Normal distribution",
+    [$ f(x) = 1/(sigma sqrt(2 pi)) exp(-(x - mu)^2/(2 sigma^2)), quad z = (x - mu)/sigma $],
+    [Arises when many small independent effects add up. $z$ counts standard deviations from the mean. Within ±1, ±2 and ±3 $sigma$ lie 68.3%, 95.4% and 99.7%; ±1.96 $sigma$ holds 95%. Real data often have more extreme values than this model.],
+    [Share of all values in each band.]),
+  fig-card("13A-08", "Exponential & uniform",
+    [$ f_"exp" (t) = lambda e^(-lambda t) quad (t >= 0), quad f_"uni" (x) = 1/(b - a) quad (a <= x <= b) $],
+    [Exponential: waiting time at constant rate $lambda$ [1/s]; mean and $sigma$ are $1\/lambda$. It has no memory: an old part is as good as new. Uniform of width $w = b - a$: mean in the middle, $sigma = w\/sqrt(12)$; the usual model for rounding errors.],
+    [Mean waiting time marked by the dotted line.]),
 )
-#page-footer([Symbols and conditions follow local definitions. Vectors are Cartesian unless stated otherwise.])
+#page-footer([$E$ expected value, $op("Var")$ variance, $|$ "given that". More distributions: see 13C. Poisson process: see 13E-03. Life distributions: see 30R1.])

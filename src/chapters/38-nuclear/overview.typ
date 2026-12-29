@@ -1,14 +1,25 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#let fcard(n,title,formula,facts,fig,caption) = card(n,title,formula,facts,image("../../../assets/chapters/38/" + fig + ".svg",height:33.6mm,width:100%,fit:"contain"),caption)
-#page-header("MODERN PHYSICS","Nuclear Physics & Radiation","38","Nuclides · decay statistics · radiation quantities")
-#grid(columns:(1fr,1fr),gutter:2mm,row-gutter:0mm,
- fcard("01", "Nuclear composition", [$ A=Z+N $], [Nuclide notation $(A,Z,X)$: proton count $Z$, neutron count $N$, mass number $A$. Isotopes share $Z$ but differ in $N$.], "nuclide", [Protons and neutrons in an illustrative nucleus]),
- fcard("02", "Mass defect and binding", [$ E_b=Delta m c^2 $], [For nuclear masses, $Delta m=Z m_p+N m_n-m_"nuc"$. Mass number is not measured mass. $1"u" c^2 approx 931.494 "MeV"$.], "binding", [Mass–energy equivalence (energy scale normalized)]),
- fcard("03", "Radioactive decay law", [$ N(t)=N_0 e^(-lambda t) $], [Fixed decay constant $lambda$ [s⁻¹] for a single radionuclide, no production. Formula is expectation for a population.], "decay", [Expected surviving unstable nuclei]),
- fcard("04", "Half-life", [$ T_(1/2)=ln(2)/lambda $], [Each half-life leaves one half of the expected original population; $N/N_0=2^(-t/T_(1/2))$.], "half-life", [One half remains at one half-life]),
- fcard("05", "Activity", [$ A_"act"=lambda N $], [Activity is expected number of decays per unit time; SI unit becquerel (Bq = s⁻¹). Distinguish activity from absorbed dose.], "activity", [Activity falls with surviving population]),
- fcard("06", "Radiation attenuation", [$ I=I_0 e^(-mu x) $], [Narrow-beam uncollided photon intensity in homogeneous material, linear attenuation coefficient $mu$ [m⁻¹]. Energy and material dependent.], "attenuation", [Uncollided intensity versus optical depth]),
- fcard("07", "Absorbed and equivalent dose", [$ D=epsilon/m, quad H_T=sum_R w_R D_(T,R) $], [Absorbed energy $epsilon$ [J] per mass [kg] gives gray (Gy). Equivalent dose uses radiation weighting and is expressed in sieverts (Sv).], "dose", [Absorbed dose for a specified 1 kg mass]),
- fcard("08", "Reaction energy balance", [$ Q=(sum m_i-sum m_f)c^2 $], [Mass-energy difference for specified initial and final states. $Q>0$ exoergic; $Q<0$ endoergic. Energy and momentum remain conserved.], "q-value", [Schematic positive reaction energy difference]),
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("MODERN PHYSICS", "Nuclei & Radioactive Decay", "38A", "Nuclides · mass defect · decay chain · half-life · activity")
+#sheet(
+  fig-card("38A-01", "Nucleus & nuclide notation",
+    [$ attach(X, tl: A, bl: Z), quad A = Z + N, quad R approx 1.2 "fm" dot A^(1\/3) $],
+    [$Z$ protons decide the element, $N$ neutrons the isotope. The radius $R$ in femtometers (10⁻¹⁵ m) grows with the cube root of $A$, so every nucleus has the same density, #box[2 × 10¹⁷ kg/m³]. The atom around it is over 10 000 times larger.],
+    [Three isotopes of carbon.]),
+  fig-card("38A-02", "Mass defect, binding energy & Q value",
+    [$ E_B = (Z m_p + N m_n - m_"nucleus") c^2, quad Q = (sum m_"before" - sum m_"after") c^2 $],
+    [A bound nucleus is lighter than its parts; the difference left as energy. The same bookkeeping gives the energy $Q$ of any reaction: $Q > 0$ releases energy, $Q < 0$ needs it. 1 u corresponds to 931.494 MeV. Curve for all nuclei: see 38C.],
+    [Two protons and two neutrons weigh more than one helium-4 nucleus.]),
+  wide-card("38A-03", "Map of the nuclides", rows: 2,
+    [$ alpha: (Z - 2, N - 2), quad beta^-: (Z + 1, N - 1), quad beta^+ "or EC": (Z - 1, N + 1) $],
+    [Every nuclide has a place given by its numbers of neutrons and protons. Unstable nuclei move step by step toward the black valley; the kind of decay depends on which side they start. EC, electron capture, does the same as $beta^+$: a proton takes an electron of its own atom and becomes a neutron.],
+    [Left: each black square is one stable nuclide. Right: elements in the order of $Z$ from left to right, mass number falling downward; times are half-lives.]),
+  fig-card("38A-04", "Decay law & half-life",
+    [$ N(t) = N_0 e^(-lambda t) = N_0 2^(-t\/T_(1\/2)), quad T_(1\/2) = (ln 2)/lambda $],
+    [The decay constant $lambda$ [1/s] is the chance per second that a nucleus decays. It does not depend on age, temperature or chemistry. After 10 half-lives 0.1% is left. Carbon-14 (5700 years) dates wood and bones.],
+    [Nobody can predict when one single nucleus will decay.]),
+  fig-card("38A-05", "Activity & decay chains",
+    [$ A = lambda N = (ln 2)/T_(1\/2) m/M N_A, quad A_2 = A_1 (1 - e^(-lambda_2 t)) $],
+    [Activity: decays per second, in becquerel [Bq]. 1 g of radium-226 has 3.7 × 10¹⁰ Bq (1 curie). A short-lived product 2 of a long-lived parent 1 builds up until both activities are equal (secular equilibrium).],
+    [Radium-226 (1600 years) and its gas radon-222 (3.8 days).]),
 )
-#page-footer([See chapter conditions and reference index; plotted examples are explanatory, not engineering design data.])
+#page-footer([$m_p = 1.007276$ u, $m_n = 1.008665$ u, $m$ mass, $M$ molar mass, $N_A = 6.022 times 10^(23)$ 1/mol. Quarks inside protons: see 43A.])

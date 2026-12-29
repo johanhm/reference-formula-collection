@@ -1,44 +1,33 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#page-header("MATHEMATICS", "Differential equations", "11.01", "Ordinary differential equations")
-#grid(columns: (1fr, 1fr), gutter: 1mm, row-gutter: 0mm,
-  card("01", "Initial-value problem", [$ y'=f(t,y), quad y(t_0)=y_0 $], [
-  Continuous $f$ and locally Lipschitz in $y$: local unique solution. \
-  Order = highest derivative; linear iff unknowns appear linearly. \
-  Autonomous if no explicit $t$.
-  ], image("../../../assets/chapters/11/11.01.01.svg", width: 100%, height: 33.6mm, fit: "contain"), [Exponential trajectories for different initial states]),
-  card("02", "Separable ODE", [$ y'=g(t)h(y) => integral (dif y)/(h(y))=integral g(t) dif t $], [
-  Valid where $h(y)!=0$; also check equilibrium roots. \
-  Example logistic: $y'=r y(1-y/K)$. \
-  $y=K/(1+A e^(-r t))$, $A=K/y_0-1$.
-  ], image("../../../assets/chapters/11/11.01.02.svg", width: 100%, height: 33.6mm, fit: "contain"), [Logistic growth: r=1, K=1, y₀=.1]),
-  card("03", "First-order linear ODE", [$ y'+p(t)y=q(t), quad mu=e^(integral p dif t) $], [
-  Integrating factor: $(mu y)'=mu q$. \
-  $y=mu^(-1) (integral mu q dif t+C)$. \
-  Continuous $p,q$ on the interval.
-  ], image("../../../assets/chapters/11/11.01.03.svg", width: 100%, height: 33.6mm, fit: "contain"), [y′ + y = 1 approaches equilibrium]),
-  card("04", "Exact equation", [$ M(x,y) dif x+N(x,y) dif y=0, quad M_y=N_x $], [
-  On a simply connected region with continuous partials. \
-  Find $U$ such that $U_x=M$, $U_y=N$. \
-  Implicit solution is $U(x,y)=C$.
-  ], image("../../../assets/chapters/11/11.01.04.svg", width: 100%, height: 33.6mm, fit: "contain"), [U=x²+y²: solution curves]),
-  card("05", "Homogeneous constant-coefficient", [$ a y''+b y'+c y=0, quad a r^2+b r+c=0 $], [
-  Distinct real roots: $C_1 e^(r_1 t)+C_2 e^(r_2 t)$. \
-  Repeated: $(C_1+C_2 t)e^(r t)$. \
-  Complex $alpha plus.minus i beta$: $e^(alpha t) (A cos beta t+B sin beta t)$.
-  ], image("../../../assets/chapters/11/11.01.05.svg", width: 100%, height: 33.6mm, fit: "contain"), [Examples of stable characteristic roots]),
-  card("06", "Forced response & superposition", [$ L[y]=q, quad y=y_h+y_p $], [
-  $L$ linear differential operator; $L[y_h]=0$. \
-  For forcing $q=A e^(s t)$, try $y_p=B e^(s t)$. \
-  If resonance, multiply ansatz by $t^m$ (root multiplicity).
-  ], image("../../../assets/chapters/11/11.01.06.svg", width: 100%, height: 33.6mm, fit: "contain"), [Transient plus sinusoidal steady response]),
-  card("07", "State-space linear dynamics", [$ x'=A x+B u, quad y=C x+D u $], [
-  Constant $A$: $x(t)=e^(A t)x_0+integral_0^t e^(A(t-tau))B u(tau)dif tau$. \
-  Continuous-time asymptotic stability iff all eigenvalues of $A$ have negative real part.
-  ], image("../../../assets/chapters/11/11.01.07.svg", width: 100%, height: 33.6mm, fit: "contain"), [Input, state and output dynamics]),
-  card("08", "Phase plane & local stability", [$ x'=f(x), quad f(x_*)=0, quad delta x'=J_f (x_*) delta x $], [
-  Linearize near equilibrium. \
-  All eigenvalue real parts negative: locally asymptotically stable. \
-  Any positive real part: unstable; zeros inconclusive.
-  ], image("../../../assets/chapters/11/11.01.08.svg", width: 100%, height: 33.6mm, fit: "contain"), [Stable node: x′=−x, y′=−2y]),
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("MATHEMATICS", "Ordinary Differential Equations", "11A", "First order · second order · systems · phase portraits")
+#sheet(
+  fig-card("11A-01", "Initial-value problem",
+    [$ y' = f(t, y), quad y(t_0) = y_0 $],
+    [The equation gives a slope at every point; the start value picks one curve. If $f$ is smooth in $y$ (Lipschitz: $abs(Delta f) <= L abs(Delta y)$), one solution exists near $t_0$. Order: highest derivative. Autonomous: no $t$ in $f$.],
+    [Slope field with three solutions. All approach $y = t - 1$.]),
+  fig-card("11A-02", "Separable & exact equations",
+    [$ integral (dif y)/h(y) = integral g(t) dif t + C, quad M dif x + N dif y = 0 $],
+    [Left: for $y' = g(t) h(y)$ move all $y$ to one side and integrate. Check zeros of $h$ separately; they are constant solutions. Right: exact if $M_y = N_x$; then $U_x = M$, $U_y = N$ and the solutions are the curves $U = C$.],
+    [Left: $y' = r y (1 - y\/K)$ gives $y = K\/(1 + A e^(-r t))$ with $A = K\/y_0 - 1$.]),
+  fig-card("11A-03", "First-order linear equation",
+    [$ y' + p(t) y = q(t), quad y = 1/mu (integral mu q dif t + C), quad mu = e^(integral p dif t) $],
+    [For constant $p = 1\/tau$ the solution moves from start to final value: $y = y_oo + (y_0 - y_oo) e^(-t\/tau)$. The time constant $tau$ [s] is $R C$ for a capacitor and $m c\/(h A)$ for a cooling body.],
+    [Charging a capacitor: $R C dif u\/upright(d)t + u = U$.]),
+  fig-card("11A-04", "Second order, constant coefficients",
+    [$ y'' + 2 zeta omega_0 y' + omega_0^2 y = 0, quad lambda = -zeta omega_0 plus.minus omega_0 sqrt(zeta^2 - 1) $],
+    [Try $y = e^(lambda t)$. Real roots: $C_1 e^(lambda_1 t) + C_2 e^(lambda_2 t)$; double root: $(C_1 + C_2 t) e^(lambda t)$; pair $sigma plus.minus j omega$: $e^(sigma t)(A cos omega t + B sin omega t)$. $omega_0$ [rad/s], damping ratio $zeta$ [–].],
+    [Released from $y_0$. Right: roots for $zeta = 0.1$, 0.4, 1 and 2.5 (one is off the plot).]),
+  fig-card("11A-05", "Forced response & resonance",
+    [$ y = y_h + y_p, quad abs(y_p) = y_("st") \/ sqrt((1 - r^2)^2 + (2 zeta r)^2), quad r = omega/omega_0 $],
+    [Homogeneous part (fades) plus one particular part (stays). Guess $y_p$ in the form of the input; if that already solves the homogeneous equation, multiply by $t$ ($t^2$ for a double root). $y_("st")$: static value. Peak $approx y_("st")\/(2 zeta)$ for small $zeta$.],
+    [Without damping the amplitude would grow in proportion to $t$.]),
+  fig-card("11A-06", "Linear system & matrix exponential",
+    [$ bold(x)' = A bold(x) + B bold(u), quad bold(x)(t) = e^(A t) bold(x)_0 + integral_0^t e^(A(t - tau)) B bold(u)(tau) dif tau $],
+    [Any linear equation of order $n$ becomes $n$ first-order equations with the states $y, y', ...$. For constant $A$: $e^(A t) = I + A t + (A t)^2\/2! + ...$, or $V e^(Lambda t) V^(-1)$ with the eigenvectors in $V$. State space: see 33B.],
+    [$e^(A t)$ maps the states at time 0 to the states at time $t$.]),
+  wide-card("11A-07", "Phase portraits & stability",
+    [$ bold(x)' = bold(f)(bold(x)), quad bold(f)(bold(x)^*) = 0, quad delta bold(x)' = J(bold(x)^*) delta bold(x) $],
+    [Near an equilibrium $bold(x)^*$ the eigenvalues of the Jacobian $J$ decide: stable if all real parts are negative, unstable if one is positive. A real part of zero, as in the center, gives no answer for the nonlinear system. Imaginary parts make the motion turn. In 2D: stable if $"tr" J < 0$ and $det J > 0$.],
+    [Each curve is one motion of the two states; time runs along the arrows. Black dot: not unstable. Open dot: unstable.]),
 )
-#page-footer([Symbols and conditions follow local definitions. Vectors are Cartesian unless stated otherwise.])
+#page-footer([$y' = dif y\/upright(d)t$. Numerical solution: see 14B. Vibration: see 20. Laplace transform method: see 12.])

@@ -1,46 +1,33 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#let mechanics-card(n, title, formula, facts, diagram, caption) = card(n,title,formula,facts,image("../../../assets/diagrams/statics/" + diagram + ".svg",height:33.6mm,width:100%,fit:"contain"),caption)
-#page-header("MECHANICS", "Statics & Equilibrium", "16", "Planar rigid bodies · SI units · idealized supports")
-#grid(columns:(1fr,1fr),gutter:2mm,row-gutter:0mm,
- mechanics-card("01","Free-body & equilibrium",[$ sum bold(F)=bold(0), quad sum bold(M)_O=bold(0) $],[
-   Isolate the body; show external forces and couples. \
-   Planar equilibrium: $sum F_x=0$, $sum F_y=0$, $sum M_O=0$. \
-   Force: N. Moment: N·m.
- ],"free-body",[External forces acting on an isolated body]),
- mechanics-card("02","Force components",[$ F_x=F cos theta, quad F_y=F sin theta $],[
-   $F=sqrt(F_x^2+F_y^2)$. \
-   $theta$ measured counter-clockwise from the positive $x$ axis. \
-   Use signed components and quadrant-aware angle.
- ],"resolve",[Resolution of a planar force]),
- mechanics-card("03","Moment of a force",[$ bold(M)_O=bold(r) times bold(F), quad abs(M_O)=F d_perp $],[
-   $bold(r)$ points from reference point $O$ to the force application point. \
-   $d_perp$ is the perpendicular distance to the line of action. \
-   Convention: counter-clockwise positive.
- ],"moment",[Perpendicular lever arm]),
- mechanics-card("04","Couple",[$ abs(M)=F d $],[
-   Two equal and opposite parallel forces, separated by $d$. \
-   Resultant force is zero; moment is independent of reference point. \
-   The direction follows the right-hand rule.
- ],"couple",[Pure couple: clockwise in this example]),
- mechanics-card("05","Ideal support reactions",[$ "pin:" (R_x,R_y), quad "roller:" R, quad "fixed:" (R_x,R_y,M) $],[
-   Pin restrains translations; roller restrains normal displacement; \
-   fixed support restrains translations and rotation. \
-   Idealized planar reaction components.
- ],"supports",[Common planar support idealizations]),
- mechanics-card("06","Simply supported beam",[$ R_A=P(L-a)/L, quad R_B=P a/L $],[
-   Point load $P$ downward at distance $a$ from A. Span $L$. \
-   $0<=a<=L$; neglect beam self-weight unless included. \
-   Derived from force and moment equilibrium.
- ],"beam",[Single point load with upward reactions]),
- mechanics-card("07","Distributed load",[$ W=integral_0^L w(x) dif x, quad overline(x)= (integral_0^L x w(x) dif x)/W $],[
-   $w$: load intensity in N/m; $W$: resultant in N. \
-   Uniform load $w$: $W=w L$ and centroid $overline(x)=L/2$. \
-   Centroid formula requires $W!=0$.
- ],"distributed",[Uniform distributed load across length L]),
- mechanics-card("08","Dry friction",[$ abs(F_f)<=mu_s N, quad abs(F_k)=mu_k N $],[
-   Static friction opposes impending slip, up to $mu_s N$. \
-   During sliding, kinetic friction opposes relative motion. \
-   Ideal Coulomb model; $mu_s$, $mu_k$ dimensionless.
- ],"friction",[Horizontal force and opposing friction]),
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("MECHANICS", "Statics & Equilibrium", "16A", "Forces, moments and supports of rigid bodies at rest")
+#sheet(
+  wide-card("16A-01", "Free-body diagram & equilibrium",
+    [$ sum F_x=0, quad sum F_y=0, quad sum M_O=0 $],
+    [Cut the body free from everything that touches it and draw every external force and couple; the three sums then hold for any point O. In 3-D there are six equations. More unknowns than equations: the structure is statically indeterminate and needs its deformation as well.],
+    [Choosing A as moment point removes two unknowns at once. A negative result only means the force acts the other way.]),
+  fig-card("16A-02", "Components & resultant of forces",
+    [$ F_x=F cos theta, quad F_y=F sin theta, quad F=sqrt(F_x^2+F_y^2) $],
+    [$theta$ counts counterclockwise from the positive $x$ axis; find it with atan2$(F_y, F_x)$ so that the quadrant is right. Add forces head to tail or add their components. A rigid body allows a force to slide along its line of action.],
+    [Example 50 N at 53.1°; three forces with resultant $R$.]),
+  fig-card("16A-03", "Moment & couple",
+    [$ bold(M)_O=bold(r) times bold(F), quad abs(M_O)=F d_perp, quad M_"couple"=F d $],
+    [Moment [N·m] = force times the shortest distance to its line of action, here positive counterclockwise. A couple is a pair of equal, opposite, parallel forces: no net force and the same moment about every point.],
+    [Pulling at a slant shortens the lever arm.]),
+  fig-card("16A-04", "Supports & their reactions",
+    [$ "unknowns: roller" 1, quad "pin" 2, quad "fixed" 3 $],
+    [A support gives a reaction in each direction in which it blocks motion: force for blocked translation, couple for blocked rotation. A roller can only push, a cable can only pull. A beam on one pin and one roller is free to expand.],
+    [Symbols and reactions in the plane.]),
+  fig-card("16A-05", "Distributed load",
+    [$ W=integral_0^L w(x) dif x, quad overline(x)=(integral_0^L x w(x) dif x)/W $],
+    [$w$ load per length [N/m]. For equilibrium replace it by its resultant $W$ [N] at the centroid of the load area. Do this only for external equilibrium: shear force and bending moment inside the load must use the real $w(x)$.],
+    [Uniform and triangular load with their resultants.]),
+  fig-card("16A-06", "Dry friction",
+    [$ abs(F_f) <= mu_s N, quad F_k=mu_k N $],
+    [Static friction adjusts itself to what is needed up to the limit $mu_s N$. During sliding it drops to $mu_k N$ against the motion. Independent of contact area in this model. Rubber on dry road about 0.8, oiled steel about 0.1.],
+    [Example $N$ = 100 N, $mu_s$ = 0.5, $mu_k$ = 0.4.]),
+  fig-card("16A-07", "Friction angle & tipping",
+    [$ tan phi_s=mu_s, quad P_"slide"=mu_s W, quad P_"tip"=(W b)/(2 h) $],
+    [The contact force must stay inside the friction cone with half angle $phi_s$ and inside the base. The smaller of the two limits comes first: the body tips instead of sliding when it is pushed higher than $h=b\/(2 mu_s)$.],
+    [Cabinet of width $b$ pushed at height $h$.]),
 )
-#page-footer([Assumptions: quasistatic planar mechanics; rigid body; ideal contact and supports unless stated.])
+#page-footer([Rigid bodies at rest or in slow, steady motion. Internal forces and trusses: see 16B. Moving bodies: see 15B.])

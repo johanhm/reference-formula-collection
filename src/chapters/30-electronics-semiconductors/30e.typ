@@ -1,13 +1,33 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#page-header("ELECTRICAL & SYSTEMS ENGINEERING", "CMOS Logic & Timing", "30E", "Power · clock edges · timing budgets · metastability")
-#grid(columns: (1fr, 1fr), gutter: 2mm, row-gutter: 0mm,
-  card("30E-01", "CMOS static and dynamic power", [$ P_("dyn")=alpha C_L V_("DD")^2 f; quad P_("static")=V_("DD") I_("leak") $], [Activity α is mean 0→1 transitions per clock period, CL effective switched capacitance; f [Hz]. Short-circuit and internal switching power add. Supply current and leakage depend on device and temperature.], image("../../../assets/chapters/30/30E-01.svg", width: 100%, height: 33.6mm, fit: "contain"), [α=.15, CL=20 pF, f=100 MHz]),
-  card("30E-02", "CMOS inverter behavior", [$ v_i=0 => v_o approx V_("DD"); quad v_i=V_("DD") => v_o approx 0 $], [Complementary PMOS pulls high, NMOS pulls low. During switching both may conduct. Input threshold, noise margin, fanout and output current must be checked for actual family.], image("../../../assets/chapters/30/30E-02.svg", width: 100%, height: 33.6mm, fit: "contain"), [Complementary pull-up/down schematic]),
-  card("30E-03", "Capacitive drive & delay", [$ t_("rise") approx 2.2 R_("on") C_L; quad t_("pd") approx 0.69 R_("on") C_L $], [First-order 10–90% rise and 50% step delay of effective R-C output. Real digital gates nonlinear; use datasheet timing at actual load, voltage and temperature.], image("../../../assets/chapters/30/30E-03.svg", width: 100%, height: 33.6mm, fit: "contain"), [R equivalent 100 Ω; simple RC load]),
-  card("30E-04", "D flip-flop timing", [$ t_e-t_("setup")<=t<=t_e+t_("hold") $], [Rising-edge-triggered DFF samples D at active clock edge te. Output Q follows after clock-to-Q delay tCQ. Setup/hold are datasheet conditions, not ideal mathematical zero.], image("../../../assets/chapters/30/30E-04.svg", width: 100%, height: 33.6mm, fit: "contain"), [Conceptual clock/data/output timing; not measured values]),
-  card("30E-05", "Setup timing budget", [$ T_("clk")>=t_("CQ","max")+t_("comb","max")+t_("setup")+t_("unc") $], [Conservative same-domain register path; tunc covers adverse skew/jitter/margin. Longest logic and routing path sets max clock rate; use PVT worst case and actual clock definitions.], image("../../../assets/chapters/30/30E-05.svg", width: 100%, height: 33.6mm, fit: "contain"), [Other setup budget terms total 3 ns]),
-  card("30E-06", "Hold timing budget", [$ t_("CQ","min")+t_("comb","min")>=t_("hold")+t_("skew") $], [Skew defined here as capture clock later than launch (positive worsens hold). Minimum path at fast PVT; hold failure not generally fixed by lowering clock frequency. Include uncertainty.], image("../../../assets/chapters/30/30E-06.svg", width: 100%, height: 33.6mm, fit: "contain"), [Illustrative tCQ,min=.4 ns, hold+skew=1 ns]),
-  card("30E-07", "Clock crossing & metastability", [$ "MTBF" prop e^(t_("res")/tau)/(f_("clk") f_("data")) $], [Empirical synchronizer model; device-specific prefactor and resolution constant τ. A second synchronizer stage reduces failure probability, never eliminates it. Multibit CDC needs handshake/FIFO; independent bit synchronizers may corrupt words.], image("../../../assets/chapters/30/30E-07.svg", width: 100%, height: 33.6mm, fit: "contain"), [Same clock/data rates; illustrative metastability scaling]),
-  card("30E-08", "Schmitt trigger hysteresis", [$ Delta V_H=V_(T+)-V_(T-) $], [Separate rising and falling input thresholds suppress chatter on slowly changing noisy signals. Check threshold tolerances, input slew limits and allowed supply rails.], image("../../../assets/chapters/30/30E-08.svg", width: 100%, height: 33.6mm, fit: "contain"), [Illustration: thresholds 1.2 V and 2.0 V]),
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("ELECTRICAL & SYSTEMS ENGINEERING", "CMOS Logic & Timing", "30E", "Power · logic levels · delay · setup & hold · metastability")
+#sheet(
+  fig-card("30E-01", "CMOS power",
+    [$ P_"dyn" = alpha C_L V_"DD"^2 f, quad P_"static" = V_"DD" I_"leak" $],
+    [Each charge–discharge cycle turns $C_L V_"DD"^2$ into heat; $alpha$ is the average number of 0→1 changes per clock. A lower voltage saves most, because it counts squared. Leakage rises strongly with temperature; it sets the sleep current.],
+    [$alpha$ = 0.15, $C_L$ = 20 pF at three supply voltages.]),
+  fig-card("30E-02", "CMOS inverter & noise margin",
+    [$ N M_H = V_"OH" - V_"IH", quad N M_L = V_"IL" - V_"OL" $],
+    [PMOS pulls up, NMOS pulls down. The guaranteed output levels must be better than the required input levels; the difference is the allowed noise. 3.3 V LVTTL: 2.4, 2.0, 0.8 and 0.4 V, so both margins are 0.4 V.],
+    [Transfer curve of a symmetric inverter; levels of LVTTL.]),
+  fig-card("30E-03", "Capacitive load & delay",
+    [$ t_"pd" approx 0.69 R_"on" C_L, quad t_"rise" approx 2.2 R_"on" C_L $],
+    [First-order model of an output stage: delay to 50%, rise time from 10 to 90%. Every input and every centimeter of trace adds a few pF. Real gates are not linear, so use the datasheet delay for your load, voltage and temperature.],
+    [100 Ω with 20 pF (solid) and 40 pF (dashed).]),
+  fig-card("30E-04", "Setup & hold time",
+    [$ "D stable from" t_"edge" - t_"setup" "to" t_"edge" + t_"hold" $],
+    [A D flip-flop copies D to Q at the clock edge. D must not change in the window around the edge, otherwise Q may be wrong or metastable. Q changes after the clock-to-Q delay $t_"CQ"$. The limits are given in the datasheet.],
+    [Rising-edge flip-flop; gray: forbidden time for changes of D.]),
+  wide-card("30E-05", "Timing budget between two registers",
+    [$ T_"clk" &>= t_"CQ,max" + t_"comb,max" + t_"setup" + t_"unc" \ t_"CQ,min" + t_"comb,min" &>= t_"hold" + t_"skew" $],
+    [Setup: the slowest path must arrive before the next edge; $t_"unc"$ covers jitter and skew. A lower clock rate cures it. Hold: the fastest path must not arrive too early; $t_"skew"$ is how much later the capture clock comes. The clock rate does not matter here: add delay to the path. Check both over process, voltage and temperature (PVT).],
+    [Times in ns. Here the path allows 125 MHz, and the hold condition is met with 0.2 ns margin.]),
+  fig-card("30E-06", "Metastability & synchronizer",
+    [$ "MTBF" = e^(t_"res"\/tau)/(T_w f_"clk" f_"data") $],
+    [An input that changes near the clock edge can leave Q undecided for a while. A second flip-flop gives time $t_"res"$ to settle, but the risk is never zero. $tau$, $T_w$ are device data. Synchronize one bit only; for buses use a handshake or FIFO.],
+    [Example: $tau$ = 50 ps, $T_w$ = 100 ps, 100 MHz clock, 1 MHz data.]),
+  fig-card("30E-07", "Schmitt trigger & hysteresis",
+    [$ Delta V_H = V_(T+) - V_(T-) = (V_"OH" - V_"OL") R_1/(R_1 + R_2) $],
+    [Two thresholds stop repeated switching on slow or noisy edges; make $Delta V_H$ larger than the noise. Second form: comparator with feedback divider, $R_2$ from output to plus input, $R_1$ to the reference, signal at the minus input.],
+    [Same noisy input, thresholds 1.2 V and 2.0 V.]),
 )
-#page-footer([Illustrative component models, not guaranteed device or compliance data; consult the applicable datasheet and test setup.])
+#page-footer([Line reflections on fast edges: see 30C. Supply decoupling: see 30I. Boolean algebra: see 40B.])

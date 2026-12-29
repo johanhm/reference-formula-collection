@@ -1,0 +1,33 @@
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("BUSINESS, PEOPLE & SAFETY", "Explosion & Fire Protection", "58B", "ATEX · zones · gas groups · types of protection · fire")
+#sheet(
+  wide-card("58B-01", "Explosive atmospheres: zones & marking (ATEX)",
+    [$ "explosion" = "fuel" and "oxygen" and "ignition source" $],
+    [ATEX (French: atmosphères explosibles): Directive 2014/34/EU covers products, Directive 1999/92/EC workplaces. The employer divides the plant into zones; the zone decides which equipment may be used. Technical rules: IEC 60079 series.],
+    [Zones around a petrol tank and how to read an explosion protection mark. Full titles: see 62.]),
+  fig-card("58B-02", "Explosion limits",
+    [$ 1/"LEL"_"mix" = sum_i y_i/"LEL"_i $],
+    [Lower (LEL) and upper explosion limit: below the mixture is too lean, above too rich. $y_i$ share of fuel $i$ (Le Chatelier). Alarms: 10 to 25% of the LEL. Below its flash point a liquid gives too little vapor.],
+    [Room temperature, atmospheric pressure.]),
+  fig-card("58B-03", "Gas groups & temperature classes",
+    [$ T_"surface,max" < T_"ignition" $],
+    [Group: how small a gap or spark is enough. Class T1 to T6: the hottest surface allowed. A hot surface can ignite without any spark. Dust has its own groups: IIIA fibers, IIIB insulating, IIIC conductive dust.],
+    [Typical substances, ISO/IEC 80079-20-1 (title in 62).]),
+  fig-card("58B-04", "Types of protection",
+    [$ "separate, contain or limit the ignition source" $],
+    [Second letter a, b or c: suitable for zone 0, 1 or 2. Example: "ia" may go into zone 0, "db" into zone 1. Drilling a hole, using a wrong cable gland or a missing screw makes the certificate worthless.],
+    [Parts of IEC 60079: 1 d, 7 e, 11 i, 2 p, 18 m, 6 o, 5 q, 31 t.]),
+  fig-card("58B-05", "Intrinsic safety: a safety barrier",
+    [$ P_o = (U_o I_o)/4, quad 1/2 C U_o^2 < "MIE" $],
+    [Fuse, Zener diode and resistor limit voltage, current and energy, so not even a short circuit can ignite. $U_o$, $I_o$, $P_o$ maximum output values; each must be below the limits of the connected device, cable included.],
+    [Worked example: 28 V, 300 Ω.]),
+  fig-card("58B-06", "How little energy ignites?",
+    [$ E = 1/2 C U^2, quad C_"person" approx 150 thin "pF" $],
+    [Minimum ignition energy (MIE), typical values. People feel a discharge only above about 2 to 3 kV, more than enough for petrol vapor. Therefore: connect to earth first, conductive shoes and floor, no pouring into plastic cans.],
+    [Circles: spark from a charged person.]),
+  fig-card("58B-07", "Putting out a fire",
+    [$ "heat" + "fuel" + "oxygen" -> "take one away" $],
+    [First warn people and call for help, then fight a small fire with an exit behind you. Never water on burning oil or metal. Fire classes of ISO 3941 (title in 62); class L is new. The letters differ in the USA.],
+    [Fire classes used in Europe.]),
+)
+#page-footer([Orientation only: explosion protection needs trained people and the full standards. Static electricity: see 28A. Flammable goods in transport: see 58C.])

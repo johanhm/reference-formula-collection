@@ -1,14 +1,37 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#let fcard(n,title,formula,facts,fig,caption) = card(n,title,formula,facts,image("../../../assets/chapters/39/" + fig + ".svg",height:33.6mm,width:100%,fit:"contain"),caption)
-#page-header("COMPUTING","Algorithmic Data Structures","39B","Invariants · bounds · priority queues")
-#grid(columns:(1fr,1fr),gutter:2mm,row-gutter:0mm,
- fcard("39B-01", "Quicksort partition", [$ T(n)=T(k)+T(n-1-k)+Theta(n) $], [In-place partition around pivot; randomized pivot: expected $Theta(n log n)$, worst $Theta(n^2)$. Recursion depth depends on pivot balance; usually unstable.], "supplement-01", "One valid partition around pivot 3."),
- fcard("39B-02", "Counting and radix sort", [$ T_"count"=Theta(n+K), quad T_"radix"=Theta(d(n+K)) $], [Integer keys in range 0…K−1; stable counting sort uses cumulative counts. Radix sort requires stable passes over d digits of base K.], "supplement-02", "Input keys; histogram counts for values 0–3."),
- fcard("39B-03", "Binary search invariant", [$ m=l+floor((r-l)/2), quad w_"new" <= ceil(w/2) $], [Sorted array; lower-bound search on half-open interval $l<=i<r$, width $w=r-l$. If midpoint value is below key, set l=m+1, else r=m. O(log n) comparisons, O(1) extra space.], "supplement-03", "Midpoint 3; next search range [4,7)."),
- fcard("39B-04", "Hashing and load factor", [$ alpha=n/m, quad E[T_"chain"]=Theta(1+alpha) $], [Separate chaining; n keys in m buckets, simple uniform hashing, expected constant access if α bounded. Adversarial collisions can cause O(n).], "supplement-04", "Keys 8 and 12 collide in bucket 0; 6 in bucket 2."),
- fcard("39B-05", "Binary search tree", [$ T_"lookup", T_"insert", T_"delete" in O(h) $], [BST invariant: left smaller, right larger (define duplicate policy). Balanced height h=O(log n); unbalanced tree may degenerate to n.], "supplement-05", "Complete ordered tree; in-order traversal sorted."),
- fcard("39B-06", "Binary min-heap", [$ p(i)=floor((i-1)/2), quad l(i)=2i+1, quad r(i)=2i+2 $], [Zero-based complete tree, every parent ≤ children. Find-min O(1), insert/extract-min O(log n), bottom-up build O(n); heapsort O(n log n).], "supplement-06", "Heap ordering is local, not sorted traversal."),
- fcard("39B-07", "Dijkstra and relaxation", [$ d(v) <- min(d(v),d(u)+w(u,v)) $], [Nonnegative edge weights only; extract unsettled vertex of smallest tentative d. Binary heap O((V+E)log V). Negative edges: Bellman–Ford O(VE).], "supplement-07", "Shortest s→A→B→t costs 2+1+2=5."),
- fcard("39B-08", "Amortized dynamic growth", [$ 1+2+4+dots+2^k=2^(k+1)-1 $], [Doubling array capacity; copying cost over n appends is O(n), hence amortized O(1) append, although one resize is O(n). Space is O(n).], "supplement-08", "Geometric growth bounds total reallocation work."),
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card
+#page-header("COMPUTING & ENGINEERING METHODS", "Data Structures & Paths", "39B", "Sorting · hashing · trees · heaps · tables · shortest paths")
+#sheet(
+  fig-card("39B-01", "Quicksort",
+    [$ T(n) = T(k) + T(n - 1 - k) + Theta(n), quad E["comparisons"] approx 1.39 n log_2 n $],
+    [Move smaller keys to the left and larger ones to the right of a pivot; the pivot is then in its final place, and both sides are sorted the same way. Works in place, not stable. Random pivots make the worst case $n^2\/2$ very unlikely.],
+    [One partition step with the last element as pivot.]),
+  fig-card("39B-02", "Counting & radix sort",
+    [$ T_"count" in Theta(n + K), quad T_"radix" in Theta(d (n + K)) $],
+    [Sorts without comparing: count how often each of the $K$ possible key values occurs and compute the positions. Radix sort repeats this for each of $d$ digits, last digit first. Every pass must be stable.],
+    [Numbers with $d = 3$ decimal digits, $K = 10$.]),
+  fig-card("39B-03", "Hash table",
+    [$ i = h("key") mod m, quad alpha = n/m, quad "chains:" 1 + alpha, quad "probing:" 1/(1 - alpha) $],
+    [Expected steps when a key is absent; $n$ keys, $m$ places, hash function $h$ that mixes well. Collisions go into a chain, or other places are probed (random order here). Enlarge the table before the load factor $alpha$ exceeds about 0.7.],
+    [Left: chains with $h = "key" mod 7$. Right: cost against load.]),
+  fig-card("39B-04", "Binary search tree",
+    [$ "left" < "node" < "right", quad T in O(h), quad h >= ceil(log_2 (n + 1)) - 1 $],
+    [Lookup, insertion and deletion follow one path of height $h$ (edges). Visiting left, node, right gives sorted order. Sorted input makes a plain tree degenerate into a list; AVL and red–black trees rebalance themselves.],
+    [The same seven keys: 3 levels or 7 levels.]),
+  fig-card("39B-05", "Binary heap & priority queue",
+    [$ "parent" = floor((i - 1)/2), quad "children" = 2 i + 1, 2 i + 2 $],
+    [A complete tree stored in an array with first index 0; no parent is larger than its children. The minimum is read in $O(1)$; insert and remove take $O(log n)$, and building takes $O(n)$. Used in schedulers, event simulation and heapsort.],
+    [Small numbers are array positions.]),
+  fig-card("39B-06", "Amortized cost: growing array",
+    [$ 1 + 2 + 4 + dots + 2^k = 2^(k+1) - 1 < 2 n quad (2^k < n) $],
+    [When the array is full, double it and copy. One append can cost $n$ steps, but $n$ appends cost fewer than $3 n$ in total: constant on average, with no luck involved. Growing by a fixed amount would cost about $n^2$.],
+    [Cost of each append and the running average.]),
+  fig-card("39B-07", "Dynamic programming",
+    [$ D_(i j) = min(D_(i-1, j) + 1, D_(i, j-1) + 1, D_(i-1, j-1) + [a_i != b_j]) $],
+    [Solve small overlapping subproblems once, store them in a table and build the answer from them. Example: edit distance, the fewest insertions, deletions and replacements between two words of length $n$ and $m$, in $O(n m)$ steps.],
+    [From LASER to PHASE: three edits; the path shows them.]),
+  fig-card("39B-08", "Shortest paths: Dijkstra",
+    [$ d(v) <- min(d(v), d(u) + w(u, v)) $],
+    [Always finish the open vertex $u$ with the smallest distance $d$ and improve its neighbors. Needs edge weights $w >= 0$; with a heap $O((abs(V) + abs(E)) log abs(V))$. Negative weights: Bellman–Ford, $O(abs(V) abs(E))$. A\* adds an estimate of the rest.],
+    [Bold: tree of shortest paths from $s$; numbers in circles are distances.]),
 )
-#page-footer([Conditions and sign conventions as stated per card; figures are explanatory.])
+#page-footer([$n$ number of entries, $T$ number of steps, $E[dot]$ expected value. Growth classes and Big O: see 39A.])

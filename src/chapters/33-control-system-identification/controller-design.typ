@@ -1,0 +1,33 @@
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("ELECTRICAL & SYSTEMS ENGINEERING", "Controller Design", "33C", "Cascade · PID tuning · root locus · loop shaping · delay")
+#sheet(
+  wide-card("33C-01", "Cascade control with feedforward",
+    [$ omega_"inner" >= 5 omega_"outer", quad F(s) approx G^(-1) (s) $],
+    [Each loop handles one time scale and is tuned from the inside out; limits such as maximum current are set between the loops. Feedforward acts before an error appears, and feedback corrects what the model gets wrong.],
+    [Standard structure of an electric drive: current inside, speed outside. A position loop can be added around it.]),
+  fig-card("33C-02", "PID tuning",
+    [$ K_p = T_1/(K (tau_c + theta)), quad T_i = min(T_1, 4(tau_c + theta)) $],
+    [SIMC rule for $G = K e^(-theta s)\/(T_1 s + 1)$; choose $tau_c = theta$ for a fast yet robust loop. Ziegler–Nichols from the limit gain $K_u$ and period $P_u$: $0.6 K_u$, $T_i = P_u\/2$, $T_d = P_u\/8$, often too lively.],
+    [Same plant with P, PI and PID control.]),
+  fig-card("33C-03", "Anti-windup",
+    [$ (dif I)/(dif t) = K_i e + 1/T_t (u_"sat" - u) $],
+    [When the actuator is at its limit, the loop is open and the integral runs away. Back-calculation with tracking time $T_t$, or stopping the integration, prevents large overshoot. Needed in every real PI controller.],
+    [Actuator limited to 1.25.]),
+  fig-card("33C-04", "Lead & lag compensation",
+    [$ C(s) = K (1 + s\/omega_z)/(1 + s\/omega_p), quad sin phi_"max" = (omega_p - omega_z)/(omega_p + omega_z) $],
+    [Lead ($omega_z < omega_p$): raises the phase around $sqrt(omega_z omega_p)$, giving more damping but more noise. Lag ($omega_z > omega_p$): raises low-frequency gain, giving a smaller steady error.],
+    [Ratio of nine between zero and pole.]),
+  fig-card("33C-05", "Root locus",
+    [$ 1 + K L(s) = 0, quad arg L(s) = plus.minus 180 degree $],
+    [Paths of the closed-loop poles for $K$ from 0 to ∞: from open-loop poles to zeros or to infinity. Left means faster decay; the angle to the axis sets the damping $zeta = cos theta$.],
+    [$L(s) = 1\/[s(s+2)(s+4)]$; unstable above $K = 48$.]),
+  fig-card("33C-06", "Loop shaping in the Bode plot",
+    [$ abs(L) >> 1 => T approx 1, quad abs(L) << 1 => S approx 1 $],
+    [High loop gain at low frequency for accuracy, low gain at high frequency against noise and unknown dynamics. The sensitivity integral $integral_0^oo ln abs(S) dif omega = 0$ (stable $L$, relative degree ≥ 2): less error here means more there.],
+    [Example loop between two forbidden zones.]),
+  fig-card("33C-07", "Delay & Smith predictor",
+    [$ C_"eq" = C/(1 + C hat(G) (1 - e^(-s tau))), quad Delta phi = -omega tau $],
+    [Delay only takes phase: 1 ms at 100 Hz costs 36°. With a good stable model $hat(G)$ the controller can be designed as if there were no delay. Sensitive to a wrong $tau$; keep $omega_c tau < 1$ without it.],
+    [An internal model answers before the real plant does.]),
+)
+#page-footer([Unity negative feedback unless stated. Margins, poles and ideal PID: see 33A. Drive application: see 46A.])

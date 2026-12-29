@@ -1,0 +1,33 @@
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("BUSINESS, PEOPLE & SAFETY", "Safety of Machines & Electricity", "58A", "Risk · performance level · stopping · distance · shock")
+#sheet(
+  wide-card("58A-01", "Reducing risk in the right order",
+    [$ "risk" = "severity of harm" times "probability of harm" $],
+    [ISO 12100, "Safety of machinery — General principles for design — Risk assessment and risk reduction". Start at the top: a removed hazard needs no discipline. Warning signs and gloves come last because they depend on people.],
+    [Left: hierarchy of measures. Right: the loop of risk assessment.]),
+  fig-card("58A-02", "How good must a safety function be?",
+    [$ "PL"_"reached" >= "PL"_r (S, F, P) $],
+    [Risk graph of ISO 13849-1, "Safety of machinery — Safety-related parts of control systems". Follow the branches to the required performance level. Automotive uses ASIL instead (46B).],
+    [Example: severe, often, hardly avoidable: level e.]),
+  fig-card("58A-03", "Performance level & SIL",
+    [$ "PFH"_D = lambda_"DU,system", quad ["PFH"_D] = 1\/"h" $],
+    [PFH#sub[D]: average rate of dangerous failures of the whole function: sensor, logic and actuator added. SIL: safety integrity level of IEC 61508 and IEC 62061 (titles in 62). Structure and common-cause limits must be met as well.],
+    [Ranges for functions in continuous or frequent use.]),
+  fig-card("58A-04", "Stopping a machine",
+    [$ t_"stop" = t_"react" + t_"brake" $],
+    [Stop categories of IEC 60204-1, "Safety of machinery — Electrical equipment of machines". An emergency stop is category 0 or 1, works in every mode, locks when pressed, and releasing it must not start the machine.],
+    [Solid: speed. Gray bar: drive power present.]),
+  fig-card("58A-05", "Distance to a light curtain",
+    [$ S = K T + D_"DS" + Z $],
+    [ISO 13855. $K$ approach speed (hand 2 m/s, walking 1.6 m/s), $T$ stopping time of the whole system, $D_"DS"$ reach through the field before detection, $Z$ allowance. Measure $T$: brakes wear out.],
+    [Here $D_"DS" = 0$ for a resolution of 14 mm.]),
+  fig-card("58A-06", "Electric current through the body",
+    [$ I = U/Z, quad Z approx 1 "to" 2 thin "k"Omega "at 230 V" $],
+    [Current and time decide, not voltage alone. Above about 10 mA the hand cannot let go. Limits for touch in dry rooms: 50 V AC or 120 V DC. High-voltage systems in vehicles start at 30 V AC or 60 V DC.],
+    [Simplified from IEC 60479-1 (title in 62), hand to feet.]),
+  fig-card("58A-07", "Working on electrical systems",
+    [$ t = R C ln (U_0/U), quad E = 1/2 C U^2 $],
+    [Five safety rules of EN 50110-1, "Operation of electrical installations", in this order. A capacitor stays charged after switching off: here 320 J at 800 V. Wait, then measure. Reverse the order when you finish.],
+    [Discharge from 800 V to below 60 V.]),
+)
+#page-footer([Orientation only: use the current standard and a trained person for real work. ASIL: see 46B. Failure rates: see 30R1. Approval and CE mark: see 57A. Human error: see 54C.])

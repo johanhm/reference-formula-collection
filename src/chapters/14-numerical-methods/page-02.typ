@@ -1,45 +1,33 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#page-header("MATHEMATICS", "Numerical methods & optimization", "14.02", "Time stepping, systems and optimization")
-#grid(columns: (1fr, 1fr), gutter: 1mm, row-gutter: 0mm,
-  card("01", "Euler time integration", [$ y_(n+1)=y_n+h f(t_n,y_n) $], [
-  Explicit first-order global accuracy for smooth Lipschitz RHS. \
-  Test $y'=lambda y$: stable iff $abs(1+h lambda)<1$. \
-  Local error $O(h^2)$; global $O(h)$.
-  ], image("../../../assets/chapters/14/14.02.01.svg", width: 100%, height: 33.6mm, fit: "contain"), [Forward Euler for y′=−y]),
-  card("02", "Runge–Kutta 4", [$ y_(n+1)=y_n+h(k_1+2k_2+2k_3+k_4)/6 $], [
-  $k_1=f(t,y)$; $k_2=f(t+h/2,y+h k_1/2)$. \
-  $k_3=f(t+h/2,y+h k_2/2)$; $k_4=f(t+h,y+h k_3)$. \
-  Classical RK4: global error $O(h^4)$ for smooth problems.
-  ], image("../../../assets/chapters/14/14.02.02.svg", width: 100%, height: 33.6mm, fit: "contain"), [Four slope evaluations across a step]),
-  card("03", "Stiff ODE & implicit step", [$ y_(n+1)=y_n+h f(t_(n+1),y_(n+1)) $], [
-  Backward Euler requires nonlinear solve each step. \
-  A-stable for test equation $Re(lambda)<=0$. \
-  First-order global error; appropriate for many stiff systems.
-  ], image("../../../assets/chapters/14/14.02.03.svg", width: 100%, height: 33.6mm, fit: "contain"), [Stable implicit response to fast decay]),
-  card("04", "Linear system: residual", [$ A x=b, quad r=b-A hat(x) $], [
-  Use pivoted LU or QR instead of explicit inverse. \
-  Error $x-hat(x)=A^(-1)r$ when nonsingular. \
-  Small residual does not ensure small forward error if ill-conditioned.
-  ], image("../../../assets/chapters/14/14.02.04.svg", width: 100%, height: 33.6mm, fit: "contain"), [Solve, then check residual and conditioning]),
-  card("05", "Finite difference PDE", [$ u_i^(n+1)=u_i^n+r(u_(i-1)^n-2u_i^n+u_(i+1)^n) $], [
-  1D heat equation; $r=(alpha Delta t)/(Delta x)^2$. \
-  Explicit centered diffusion stable for $0<=r<=1/2$. \
-  Apply boundary and initial values separately.
-  ], image("../../../assets/chapters/14/14.02.05.svg", width: 100%, height: 33.6mm, fit: "contain"), [Explicit three-point diffusion stencil]),
-  card("06", "Gradient descent", [$ x_(k+1)=x_k-eta nabla f(x_k) $], [
-  Step size $eta>0$. For L-smooth convex $f$, $0<eta<2/L$ gives descent. \
-  Stop on gradient, objective and step tolerances. \
-  Nonconvex problems may reach local minima.
-  ], image("../../../assets/chapters/14/14.02.06.svg", width: 100%, height: 33.6mm, fit: "contain"), [Gradient descent on f=x², η=.2]),
-  card("07", "Newton optimization", [$ x_(k+1)=x_k-H(x_k)^(-1) nabla f(x_k) $], [
-  Solve Hessian system; avoid explicit inverse. \
-  Near smooth strict minimizer with positive definite Hessian, fast local convergence. \
-  Use damping or trust region away from optimum.
-  ], image("../../../assets/chapters/14/14.02.07.svg", width: 100%, height: 33.6mm, fit: "contain"), [Quadratic local model near x=1]),
-  card("08", "Constraint & optimality checks", [$ nabla f+sum_i lambda_i nabla g_i+sum_j mu_j nabla h_j=0 $], [
-  Minimize subject to $g_i=0$, $h_j<=0$. \
-  KKT: primal feasibility, $mu_j>=0$, $mu_j h_j=0$. \
-  Necessary with constraint qualification; suffices for convex problem.
-  ], image("../../../assets/chapters/14/14.02.08.svg", width: 100%, height: 33.6mm, fit: "contain"), [Constrained minimum at active boundary]),
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("MATHEMATICS", "Time Stepping, Systems & Optimization", "14B", "Differential equations · linear systems · minima")
+#sheet(
+  wide-card("14B-01", "One step in time: Euler and Runge–Kutta",
+    [$ "Euler:" quad y_(n+1) &= y_n + h f(t_n, y_n) \ "RK4:" quad y_(n+1) &= y_n + h\/6 dot (k_1 + 2 k_2 + 2 k_3 + k_4) $],
+    [For $y' = f(t, y)$ with step $h$. RK4 averages four slopes: $k_1 = f(t_n, y_n)$, $k_2 = f(t_n + h/2, y_n + h/2 k_1)$, $k_3 = f(t_n + h/2, y_n + h/2 k_2)$, $k_4 = f(t_n + h, y_n + h k_3)$. The global error is proportional to $h$ for Euler and to $h^4$ for RK4. Library solvers adapt $h$ to a given tolerance.],
+    [Test equation $y' = -y$ with $y(0) = 1$; the errors on the right are computed at $t = 2$.]),
+  fig-card("14B-02", "Stiff equations & implicit steps",
+    [$ y_(n+1) = y_n + h f(t_(n+1), y_(n+1)), quad "explicit limit:" abs(1 + h lambda) < 1 $],
+    [Stiff: a very fast decay hides in a slow solution, and explicit Euler blows up unless $h < 2\/abs(lambda)$. The implicit step solves an equation for $y_(n+1)$ but is stable for any $h$ when the system decays. Circuits and chemistry are typical.],
+    [$y' = -50 (y - cos t)$ with $h = 0.0405$, just above the limit 0.04.]),
+  fig-card("14B-03", "Linear systems",
+    [$ A x = b, quad r = b - A hat(x), quad norm(x - hat(x))/norm(x) <= kappa(A) norm(r)/norm(b) $],
+    [Factor $P A = L U$ (about $2 n^3\/3$ operations), then two quick substitutions; do not compute $A^(-1)$. Symmetric positive definite: Cholesky. Large and sparse: conjugate gradients. A small residual $r$ proves little if $kappa$ is large.],
+    [Right: 400 unknowns of a plate heated evenly.]),
+  fig-card("14B-04", "Finite differences for PDEs",
+    [$ u_i^(n+1) = u_i^n + r (u_(i-1)^n - 2 u_i^n + u_(i+1)^n), quad r = (alpha Delta t)/(Delta x)^2 <= 1/2 $],
+    [Explicit scheme for the heat equation with diffusivity $alpha$ [m²/s]. Half the grid spacing needs a quarter of the time step; above $r = 1\/2$ errors grow and alternate in sign. Implicit schemes (Crank–Nicolson) avoid this limit.],
+    [Same start, 20 steps: smooth below the limit, useless above it.]),
+  fig-card("14B-05", "Gradient descent",
+    [$ x_(k+1) = x_k - eta nabla f(x_k), quad 0 < eta < 2/L $],
+    [Step downhill, at right angles to the contour lines. $L$ is the largest curvature. In a narrow valley the path zigzags; momentum smooths it. With several valleys only a local minimum is found. Scale the variables first.],
+    [Curvatures 1 and 10; circle: minimum; dashed: with momentum.]),
+  fig-card("14B-06", "Newton & least-squares optimization",
+    [$ H(x_k) Delta x = -nabla f(x_k), quad x_(k+1) = x_k + Delta x $],
+    [Jumps to the minimum of the local parabola; $H$ is the matrix of second derivatives. Fast near a minimum; farther away it needs damping. BFGS builds $H$ from gradients; Levenberg–Marquardt fits curves.],
+    [$f = e^x - 2 x$; the minimum is at $ln 2$.]),
+  fig-card("14B-07", "Constraints: Lagrange & KKT",
+    [$ nabla f + sum_i lambda_i nabla g_i + sum_j mu_j nabla h_j = 0, quad mu_j >= 0, quad mu_j h_j = 0 $],
+    [Minimize $f$ with $g_i = 0$ and $h_j <= 0$. At the optimum the constraint pushes back exactly against the slope of $f$. The multiplier is the price of the limit: how much $f$ would improve per unit of slack. An inactive limit has $mu_j = 0$.],
+    [Minimum on the edge of the allowed region.]),
 )
-#page-footer([Symbols and conditions follow local definitions. Vectors are Cartesian unless stated otherwise.])
+#page-footer([Conditions for existence and types of differential equations: see 11. Matrix factorizations: see 07. Training of neural networks: see 47.])

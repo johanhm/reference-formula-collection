@@ -1,44 +1,37 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#page-header("MATHEMATICS","Tensors & Conditioning","07C","Index notation · transformations · engineering use")
-#let c(n,t,f,d,s) = card(n,t,f,d,block(width:100%,height:32mm,inset:1mm)[#set text(size:9pt); #s],[])
-#let g(n,t,f,d,p,caption) = card(n,t,f,d,image("../../../assets/chapters/07/"+p+".svg",width:100%,height:33mm,fit:"contain"),caption)
-#grid(columns:(1fr,1fr),gutter:2mm,row-gutter:0mm,
-c("07.17","Index notation",[$ a_i b_i=sum_(i=1)^3 a_i b_i $],
-[Einstein summation convention: a repeated index is summed; free indices label the result. In these cards, Cartesian orthonormal coordinates.],
-[$delta_(i j)=1$ if $i=j$, else 0 (Kronecker delta).\
-$delta_(i j)a_j=a_i$.\
-Levi-Civita $epsilon_(i j k)$: +1 for even permutations of (1,2,3), –1 for odd, 0 if repeated.\
-$(a times b)_i=epsilon_(i j k)a_j b_k$.]),
-c("07.18","Tensor products and contractions",[$ (a ⊗ b)_(i j)=a_i b_j $],
-[A tensor is a multilinear object with prescribed component transformation laws; order is the number of indices.],
-[Dyadic product: $a ⊗ b$ is order two.\
-Single contraction: $C_(i j)=A_(i k) B_(k j)$.\
-Double contraction: $A : B=A_(i j) B_(i j)$ in real Euclidean coordinates.\
-Trace $A_(i i)$, Frobenius norm $sqrt(A : A)$.]),
-g("07.19","Second-order tensor transformation",[$ T'=Q T Q^T $],
-[Passive coordinate transformation between orthonormal frames: $v'=Q v$ with $Q Q^T=I$. General nonorthogonal frames require covariant/contravariant distinctions.],"tensor",[Same vector and tensor components in rotated axes.]),
-c("07.20","Symmetric and skew parts",[$ A=S+W, quad S=(A+A^T)/2 $],
-[$W=(A-A^T)/2$. Every real square matrix has this unique decomposition.],
-[$S^T=S$, $W^T=-W$.\
-$W_(i i)=0$; $S:W=0$.\
-In continuum mechanics, the symmetric part of velocity gradient is rate-of-deformation; its skew part is spin tensor.\
-A symmetric 3×3 tensor has six independent entries.]),
-c("07.21","Isotropic and deviatoric parts",[$ T=(tr(T)/3) I + T' $],
-[Cartesian three-dimensional second-order tensor. $T'$ is traceless. Do not confuse apostrophe here with a derivative.],
-[In stress analysis, $sigma_m=tr(sigma)/3$; deviatoric $s=sigma-sigma_m I$.\
-$tr(s)=0$. Principal stresses are eigenvalues of symmetric Cauchy stress.\
-Pressure convention often $p=-sigma_m$ (tension positive).]),
-c("07.22","Tensor invariants",[$ I_1=tr(T), quad I_3=det(T) $],
-[For a real second-order 3D tensor; invariant under similarity transforms, including rotated orthonormal coordinates.],
-[$I_2=(tr(T)^2-tr(T^2))/2$.\
-Characteristic polynomial: $det(lambda I-T)=lambda^3-I_1 lambda^2+I_2 lambda-I_3$.\
-For symmetric tensor, the principal invariants are elementary symmetric polynomials in its three eigenvalues.]),
-g("07.23","Condition number",[$ kappa_2 (A)=sigma_"max"/sigma_"min" $],
-[For nonsingular square $A$; singular matrix has infinite condition number. Measures worst-case amplification of relative input error.],"condition",[Unit circle deformed by a poorly conditioned map.]),
-c("07.24","Pseudoinverse and rank deficiency",[$ A^+=V Sigma^+ U^dagger $],
-[For SVD, reciprocate nonzero singular values and transpose the diagonal shape. In finite precision select a tolerance.],
-[$x=A^+ b$ minimizes residual norm and has minimum Euclidean norm among least-squares solutions.\
-$A A^+$ projects onto column space; $A^+ A$ onto row space.\
-Use tolerance relative to largest singular value and problem scale; small singular values amplify noise.])
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card
+#page-header("MATHEMATICS", "SVD, Least Squares & Tensors", "07C", "Singular values · conditioning · index notation · tensor parts")
+#sheet(
+  fig-card("07C-01", "Singular value decomposition",
+    [$ A = U Sigma V^T, quad A bold(v)_j = sigma_j bold(u)_j $],
+    [Every real matrix is a turn, a stretch by the singular values $sigma_1 >= sigma_2 >= dots >= 0$ and another turn (or mirror). Complex: $V^dagger$ in place of $V^T$. The rank is the number of $sigma_j > 0$. Keeping only the largest $sigma_j$ compresses data.],
+    [The unit circle always becomes an ellipse with half-axes $sigma_j$ (here 1.6 and 0.6).]),
+  fig-card("07C-02", "Least squares",
+    [$ min_(bold(x)) norm(A bold(x) - bold(b))_2, quad A^T A hat(bold(x)) = A^T bold(b) $],
+    [More equations than unknowns: the best fit leaves a residual that is perpendicular to every column of $A$. Unique if the columns are independent. Solve by QR or SVD, because $A^T A$ squares the condition number.],
+    [One idea, two pictures. Large errors count most: check for outliers.]),
+  fig-card("07C-03", "Condition number",
+    [$ kappa_2 (A) = sigma_"max"/sigma_"min", quad norm(delta bold(x))/norm(bold(x)) <= kappa norm(delta bold(b))/norm(bold(b)) $],
+    [Worst-case factor from the relative error of the data to that of the solution. About $log_10 kappa$ decimal digits are lost; double precision has 16. $kappa = 1$ for rotations, infinite for singular matrices. Better scaling of the units often helps.],
+    [Two equations in two unknowns; each line is known only within its gray band.]),
+  fig-card("07C-04", "Pseudoinverse",
+    [$ A^+ = V Sigma^+ U^dagger, quad hat(bold(x)) = A^+ bold(b) $],
+    [Gives the least-squares solution for any matrix, and the shortest one if there are many. $Sigma^+$ holds $1\/sigma_j$ for the nonzero $sigma_j$. Treat $sigma_j$ below a tolerance as zero: their reciprocals would only amplify noise.],
+    [$A A^+$ projects onto the column space, $A^+ A$ onto the row space.]),
+  fig-card("07C-05", "Index notation & tensor product",
+    [$ a_i b_i = sum_(i=1)^3 a_i b_i, quad (bold(a) times.o bold(b))_(i j) = a_i b_j, quad (bold(a) times bold(b))_i = epsilon_(i j k) a_j b_k $],
+    [A repeated index is summed (Einstein convention). $delta_(i j)$ is 1 for $i = j$, else 0. $epsilon_(i j k)$ is +1 or −1 for even or odd order of 1, 2, 3, and 0 if an index repeats. Double contraction: $A : B = A_(i j) B_(i j)$. Cartesian axes assumed.],
+    [Row times column, column times row, and the cycle of the $epsilon$ symbol.]),
+  fig-card("07C-06", "Tensor in rotated axes",
+    [$ T' = Q T Q^T, quad bold(v)' = Q bold(v), quad Q Q^T = I $],
+    [The physical quantity is unchanged; only its components change when the orthonormal axes turn. The rows of $Q$ are the new axes. In the principal axes (eigenvectors of a symmetric $T$) all shear components vanish.],
+    [The same stress state seen by two elements: axes turned by 22.5°.]),
+  fig-card("07C-07", "Symmetric & skew parts",
+    [$ A = S + W, quad S = 1/2 (A + A^T), quad W = 1/2 (A - A^T) $],
+    [Every square matrix splits in exactly one way. For small displacement gradients $S$ is the strain and $W$ the rotation; for velocity gradients they are strain rate and spin. In 3D: 6 and 3 independent values.],
+    [Dashed: before. A shear is a stretch along the diagonals plus a turn.]),
+  fig-card("07C-08", "Mean part, deviator & invariants",
+    [$ T = 1/3 tr(T) I + T', quad I_1 = tr T, quad I_2 = 1/2 [(tr T)^2 - tr T^2], quad I_3 = det T $],
+    [The mean part changes the volume; the traceless deviator $T'$ changes the shape and makes metals yield. The invariants are equal in all axes, and $lambda^3 - I_1 lambda^2 + I_2 lambda - I_3 = 0$ gives the three principal values.],
+    [Third axis not drawn. Here $I_1 = 120$ MPa, $I_2 = 2700$ MPa², $I_3 = 0$.]),
 )
-#page-footer([See mechanics chapter 19 for stress/strain applications, chapter 14 for numerical linear algebra.])
+#page-footer([Tensor cards use Cartesian axes in 3D. Stress and strain: see 18 and 19. Numerical linear algebra: see 14.])

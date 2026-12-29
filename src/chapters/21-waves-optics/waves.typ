@@ -1,14 +1,33 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#let mc(n,title,formula,facts,diagram,caption) = card(n,title,formula,facts,image("../../../assets/chapters/21/" + diagram + ".svg",height:33.6mm,width:100%,fit:"contain"),caption)
-#page-header("MECHANICS", "Wave propagation", "21", "Mechanical, acoustic and electromagnetic waves")
-#grid(columns:(1fr,1fr),gutter:2mm,row-gutter:0mm,
- mc("01","Travelling sinusoid",[$ y=A cos(k x-omega t+phi), quad v=omega/k=f lambda $],[$k=2 pi/lambda$ rad/m; wavelength m, frequency Hz. Positive x propagation; phase fronts move at v.],"waves-01",[The wave translates by λ/4.]),
- mc("02","One-dimensional wave equation",[$ (partial^2 y)/(partial t^2)=v^2 (partial^2 y)/(partial x^2) $],[Linear lossless nondispersive medium with constant speed; solution $y=F(x-v t)+G(x+v t)$.],"waves-02",[Arbitrary waveform translates without distortion.]),
- mc("03","Taut string speed",[$ v=sqrt(F_T/mu), quad mu=m/L $],[Tension N, linear density kg/m. Small transverse displacements of a flexible uniform string with constant tension.],"waves-03",[Speed grows with square root of tension.]),
- mc("04","Dispersion",[$ v_p=omega/k, quad v_g=(dif omega)/(dif k) $],[Phase speed and group speed m/s. Group speed measures narrow-band envelope motion; not generally front or information speed.],"waves-04",[Slope is group speed; chord slope is phase speed.]),
- mc("05","Standing waves",[$ y=2 A sin(k x) cos(omega t), quad lambda_n=2 L/n $],[Equal counterpropagating waves; ideal fixed ends x=0,L; node spacing λ/2, fundamental $f_1=v/(2 L)$.],"waves-05",[First three fixed-end modes.]),
- mc("06","Interference & beats",[$ I=I_1+I_2+2 sqrt(I_1 I_2) cos(Delta phi), quad f_b=abs(f_1-f_2) $],[Intensity relation for coherent waves of same frequency, polarization and local impedance; beat frequency for two nearby frequencies.],"waves-06",[Envelope alternates through constructive/destructive interference.]),
- mc("07","Acoustic interface reflection",[$ R_p=(Z_2-Z_1)/(Z_2+Z_1), quad T_p=2 Z_2/(Z_1+Z_2) $],[Normal incidence plane pressure wave, fluids with real characteristic impedance $Z=rho c$. Power reflectance $R_p^2$; pressure amplitudes may exceed unity.],"waves-07",[Sign indicates reflected pressure inversion.]),
- mc("08","Electromagnetic wave energy",[$ I=c epsilon_0 E_(r m s)^2, quad E=c B $],[Uniform vacuum plane electromagnetic wave; electric field V/m, magnetic flux density T, intensity W/m². $c approx 2.998 times 10^8$ m/s.],"waves-08",[Fields transverse to propagation and each other.]),
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("MECHANICS", "Waves", "21A", "Traveling and standing waves · dispersion · reflection · electromagnetic spectrum")
+#sheet(
+  fig-card("21A-01", "Traveling wave & wave equation",
+    [$ y=A cos(k x-omega t), quad v=omega/k=f lambda, quad (partial^2 y)/(partial t^2)=v^2 (partial^2 y)/(partial x^2) $],
+    [$k=2 pi\/lambda$ wave number [rad/m], $lambda$ wavelength [m], $v$ phase speed. The pattern moves, the medium only swings around its place. Any shape $y=F(x-v t)+G(x+v t)$ solves the wave equation if $v$ is constant.],
+    [Two snapshots, one eighth of a period apart.]),
+  fig-card("21A-02", "Dispersion & group velocity",
+    [$ v_p=omega/k, quad v_g=(dif omega)/(dif k) $],
+    [When the wave speed depends on frequency, a pulse spreads out. Crests move with the phase velocity $v_p$, the envelope and its energy with the group velocity $v_g$. Seen in water waves, optical fiber and waveguides.],
+    [Deep-water waves: $omega=sqrt(g k)$, so $v_g=v_p\/2$.]),
+  fig-card("21A-03", "Standing waves on a string",
+    [$ f_n=n/(2 L) sqrt(F/mu), quad lambda_n=(2 L)/n $],
+    [Two equal waves running in opposite directions form fixed nodes every $lambda\/2$. $F$ tension [N], $mu$ mass per length [kg/m], $v=sqrt(F\/mu)$. Half the length gives the octave; four times the tension doubles the pitch.],
+    [First four modes between fixed ends.]),
+  fig-card("21A-04", "Beats",
+    [$ cos omega_1 t+cos omega_2 t=2 cos((omega_1-omega_2)/2 t) cos((omega_1+omega_2)/2 t) $],
+    [Two tones of nearly the same frequency sound like one tone that swells with the beat frequency $f_b=abs(f_1-f_2)$. Used to tune instruments and, by mixing signals, to measure small frequency differences in radar and radio.],
+    [20 Hz and 22 Hz: two beats per second.]),
+  fig-card("21A-05", "Reflection at an interface",
+    [$ R=(Z_2-Z_1)/(Z_2+Z_1), quad T=(2 Z_2)/(Z_2+Z_1) $],
+    [Pressure ratio for sound hitting the surface head-on; $Z=rho c$ in Pa·s/m: air 413, water 1.5 × 10⁶, steel 47 × 10⁶. Power reflected: $R^2$. Air to water reflects 99.9%, hence the gel for ultrasound. Voltage on cables: see 30C.],
+    [Pressure pulse before and after meeting the boundary.]),
+  fig-card("21A-06", "Electromagnetic wave",
+    [$ c=1/sqrt(epsilon_0 mu_0), quad E=c B, quad I=epsilon_0 c E_"rms"^2 $],
+    [Electric field $E$ [V/m] and magnetic field $B$ [T] are at right angles to each other and to the direction of travel, and swing in step. $c$ = 299~792~458~m/s in vacuum. Sunlight above the atmosphere, 1361 W/m²: 716 V/m and 2.4 µT.],
+    [Linearly polarized plane wave at one instant.]),
+  wide-card("21A-07", "Electromagnetic spectrum",
+    [$ lambda=c/f, quad E_"photon"=h f=(1240 "eV·nm")/lambda $],
+    [One kind of wave, very different effects. Large structures (antennas) handle long waves, molecules answer to infrared, electrons in atoms to visible and ultraviolet light. Above about 10 eV photons can ionize matter and damage tissue: short ultraviolet, X-rays and gamma rays.],
+    [Band limits are conventions and overlap; lower part: visible light in nanometers.]),
 )
-#page-footer([Use the wave speed and impedance of the correct medium; linear superposition requires linear response.])
+#page-footer([Linear waves can be added. Photons and atoms: see 37; antennas and radio links: see 28C; resonance: see 20A.])

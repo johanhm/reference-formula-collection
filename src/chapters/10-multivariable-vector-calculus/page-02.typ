@@ -1,45 +1,37 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#page-header("MATHEMATICS", "Multivariable & vector calculus", "10.02", "Vector fields and integral theorems")
-#grid(columns: (1fr, 1fr), gutter: 1mm, row-gutter: 0mm,
-  card("01", "Divergence", [$ nabla dot F=(partial F_x)/(partial x)+(partial F_y)/(partial y)+(partial F_z)/(partial z) $], [
-  Local net outward flux per volume. \
-  Positive divergence is a source; negative a sink. \
-  Incompressible flow: $nabla dot v=0$.
-  ], image("../../../assets/chapters/10/10.02.01.svg", width: 100%, height: 33.6mm, fit: "contain"), [Radial source, positive divergence]),
-  card("02", "Curl", [$ nabla times F=(F_(z,y)-F_(y,z),F_(x,z)-F_(z,x),F_(y,x)-F_(x,y)) $], [
-  In Cartesian coordinates; comma denotes derivative. \
-  Measures local circulation per unit oriented area. \
-  $nabla times nabla f=0$ for smooth $f$.
-  ], image("../../../assets/chapters/10/10.02.02.svg", width: 100%, height: 33.6mm, fit: "contain"), [Rotation field F = (−y,x)]),
-  card("03", "Laplacian & identities", [$ nabla^2 f=nabla dot nabla f=f_(x x)+f_(y y)+f_(z z) $], [
-  Cartesian scalar Laplacian. \
-  $nabla dot (nabla times F)=0$ for smooth $F$. \
-  $nabla times(nabla times F)=nabla(nabla dot F)-nabla^2 F$.
-  ], image("../../../assets/chapters/10/10.02.03.svg", width: 100%, height: 33.6mm, fit: "contain"), [Second derivative in one-dimensional case]),
-  card("04", "Line integral", [$ integral_C F dot dif r=integral_a^b F(r(t)) dot r'(t) dif t $], [
-  Oriented piecewise smooth curve. \
-  Scalar line integral: $integral_C f dif s$. \
-  Work integral uses tangential field component.
-  ], image("../../../assets/chapters/10/10.02.04.svg", width: 100%, height: 33.6mm, fit: "contain"), [Integrate along oriented curve C]),
-  card("05", "Conservative field", [$ F=nabla phi => integral_C F dot dif r=phi(B)-phi(A) $], [
-  Path independent on connected domain. \
-  Curl-free suffices on simply connected domain. \
-  Closed loop then has zero circulation.
-  ], image("../../../assets/chapters/10/10.02.05.svg", width: 100%, height: 33.6mm, fit: "contain"), [Two paths sharing endpoints]),
-  card("06", "Surface integral & flux", [$ Phi=integral integral_S F dot n dif S $], [
-  $n$ oriented unit normal. For parametric surface: \
-  $n dif S=(r_u times r_v)dif u dif v$ (orientation). \
-  Normal component contributes to flux.
-  ], image("../../../assets/chapters/10/10.02.06.svg", width: 100%, height: 33.6mm, fit: "contain"), [Oriented surface normal]),
-  card("07", "Green’s & Stokes’ theorems", [$ integral.cont_C F dot dif r=integral integral_S (nabla times F) dot n dif S $], [
-  Stokes: oriented smooth surface, positive boundary. \
-  Planar Green: $integral.cont_C P dif x+Q dif y$ \
-  $=integral integral_D (Q_x-P_y)dif A$.
-  ], image("../../../assets/chapters/10/10.02.07.svg", width: 100%, height: 33.6mm, fit: "contain"), [Right-hand boundary orientation]),
-  card("08", "Divergence theorem", [$ ∯_(partial V) F dot n dif S=integral integral integral_V nabla dot F dif V $], [
-  Bounded region, piecewise smooth closed boundary. \
-  $F$ continuously differentiable on region. \
-  Normals point outward; total flux equals total sources.
-  ], image("../../../assets/chapters/10/10.02.08.svg", width: 100%, height: 33.6mm, fit: "contain"), [Outward normals of closed volume]),
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card
+#page-header("MATHEMATICS", "Vector Fields", "10B", "Divergence · curl · line and surface integrals · Gauss and Stokes")
+#sheet(
+  fig-card("10B-01", "Divergence",
+    [$ nabla dot bold(F) = (partial F_x)/(partial x) + (partial F_y)/(partial y) + (partial F_z)/(partial z) $],
+    [Net outflow per unit volume at a point: positive at sources, negative at sinks. $nabla dot bold(v) = 0$ for incompressible flow and $nabla dot bold(B) = 0$ for every magnetic field; electric charge density $rho$ gives #box($nabla dot bold(D) = rho$).],
+    [Does more flow out of the small box than in?]),
+  fig-card("10B-02", "Curl",
+    [$ nabla times bold(F) = ((partial F_z)/(partial y) - (partial F_y)/(partial z), quad (partial F_x)/(partial z) - (partial F_z)/(partial x), quad (partial F_y)/(partial x) - (partial F_x)/(partial y)) $],
+    [Circulation per unit area at a point; its direction is the axis of a small paddle wheel (right-hand rule). Rigid rotation with $omega$ has the curl $2 omega$. Straight flow can have curl, and circular flow can be free of it.],
+    [A small paddle wheel in three flows. In the vortex only the center has curl.]),
+  fig-card("10B-03", "Laplacian",
+    [$ nabla^2 f = nabla dot nabla f = f_(x x) + f_(y y) + f_(z z) $],
+    [Compares a point with the average of its neighbors. It drives heat conduction and diffusion, waves and potentials. On a 2D grid with step $h$: $nabla^2 f approx (f_1 + f_2 + f_3 + f_4 - 4 f_0)\/h^2$ with the four neighbors 1 to 4.],
+    [Arrow: from the value to the average of the two neighbors.]),
+  fig-card("10B-04", "Line integral",
+    [$ integral_C bold(F) dot dif bold(r) = integral_a^b bold(F)(bold(r)(t)) dot bold(r)' (t) dif t $],
+    [Adds the part of $bold(F)$ along an oriented path: work [J] for a force, voltage [V] for an electric field. The reverse path changes the sign. For a scalar, such as mass per length, use $integral_C f dif s$ with the arc length $s$.],
+    [Work along a path from $A$ to $B$.]),
+  fig-card("10B-05", "Conservative field & potential",
+    [$ bold(F) = nabla phi quad => quad integral_A^B bold(F) dot dif bold(r) = phi(B) - phi(A) $],
+    [The integral depends only on the end points. Test: $nabla times bold(F) = 0$ in a region without holes. Physics often uses the minus sign, $bold(F) = -nabla E_p$. Gravity and static electric fields are conservative, friction is not.],
+    [Like hiking: the height gained does not depend on the trail.]),
+  fig-card("10B-06", "Surface integral & flux",
+    [$ Phi = integral.double_S bold(F) dot bold(n) dif A $],
+    [Adds the part of $bold(F)$ through a surface: volume flow [m³/s] for a velocity, magnetic flux [Wb] for $bold(B)$. $bold(n)$ is the unit normal; choose its side first. With parameters $u, v$: $bold(n) dif A = (bold(r)_u times bold(r)_v) dif u dif v$.],
+    [Uniform field and a flat frame of area $A$, seen from the side.]),
+  fig-card("10B-07", "Theorems of Stokes & Green",
+    [$ integral.cont_C bold(F) dot dif bold(r) = integral.double_S (nabla times bold(F)) dot bold(n) dif A $],
+    [Circulation along the edge equals all the curl inside. Right hand: thumb along $bold(n)$, fingers along $C$. In the plane (Green): $integral.cont P dif x + Q dif y = integral.double (Q_x - P_y) dif A$. Basis of Ampère's and Faraday's laws.],
+    [Any smooth surface with the same edge gives the same result.]),
+  fig-card("10B-08", "Divergence theorem (Gauss)",
+    [$ integral.surf_(partial V) bold(F) dot bold(n) dif A = integral.triple_V nabla dot bold(F) dif V $],
+    [What flows out through a closed surface is what the sources inside produce. $bold(n)$ points outward and $bold(F)$ must be smooth inside; treat point sources separately. Turns balances of mass, charge and heat into differential equations.],
+    [Inside, neighboring cells cancel; only the outer surface remains.]),
 )
-#page-footer([Symbols and conditions follow local definitions. Vectors are Cartesian unless stated otherwise.])
+#page-footer([Cartesian components unless stated otherwise. Other coordinates and identities: see 10C. Maxwell's equations: see 28B.])

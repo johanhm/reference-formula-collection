@@ -4,7 +4,7 @@
      #text(size: 21pt, weight: "bold", title)],
     [#align(right)[#text(size: 8.3pt, weight: "bold")[#part / #identifier] #linebreak()
     #text(size: 7.8pt, subtitle)]])
-  #v(1mm)
+  #v(1.7mm)
   #line(length: 100%, stroke: 1.05pt + black)
   #v(0.4mm)
 ]
@@ -40,8 +40,61 @@
   #v(0.65mm)
   #line(length: 100%, stroke: 0.5pt + black)
   #v(0.8mm)
-  #block(width: 100%, height: 12.5mm, inset: 0pt)[#fitted-formula(formula)]
+  #block(width: 100%, height: 12.5mm, inset: 0pt, align(horizon, fitted-formula(formula)))
   #block(width: 100%, height: 11.0mm, inset: 0pt)[#set text(size: 8.15pt); #facts]
   #align(center)[#figure]
   #align(center)[#text(size: 7.2pt, style: "italic", caption)]
 ]
+
+// Chapter figures live at /assets/chapters/NN/<card id>.svg, where NN is the
+// two-digit chapter number that starts the card identifier.
+#let card-figure(id, height) = image("/assets/chapters/" + id.slice(0, 2) + "/" + id + ".svg", width: 100%, height: height, fit: "contain")
+
+// Standard half-width card whose figure is found from its identifier.
+#let fig-card(id, title, formula, facts, caption) = card(id, title, formula, facts, card-figure(id, 33.6mm), caption)
+
+// Full-width card for a visual that carries the idea. It spans both columns and
+// one or two card rows, so it can replace two or four standard cards on a sheet.
+#let wide-card(id, title, formula, facts, caption, rows: 1, head: 14mm) = grid.cell(colspan: 2, block(width: 100%, height: 65.8mm * rows, breakable: false, inset: (x: 1.8mm, top: 1.6mm, bottom: 0mm))[
+  #grid(columns: (1fr, auto), align: (left, right),
+    text(size: 10.1pt, weight: "bold", title),
+    text(size: 7.1pt, fill: luma(90), id))
+  #v(0.65mm)
+  #line(length: 100%, stroke: 0.5pt + black)
+  #v(0.8mm)
+  #block(width: 100%, height: head, inset: 0pt, grid(columns: (1fr, 1.1fr), column-gutter: 5mm, rows: 100%,
+    align(horizon, fitted-formula(formula)),
+    align(horizon + left)[#set text(size: 8.15pt); #facts]))
+  #align(center, card-figure(id, 65.8mm * rows - head - 12.6mm))
+  #v(0.5mm)
+  #align(center, text(size: 7.2pt, style: "italic", caption))
+])
+
+// Full-width panel for a table or symbol chart: title, one note, then the figure.
+#let panel(id, title, note) = grid.cell(colspan: 2, block(width: 100%, breakable: false, inset: (x: 1.8mm, top: 1.6mm, bottom: 1.6mm))[
+  #grid(columns: (1fr, auto), align: (left, right),
+    text(size: 10.1pt, weight: "bold", title),
+    text(size: 7.1pt, fill: luma(90), id))
+  #v(0.65mm)
+  #line(length: 100%, stroke: 0.5pt + black)
+  #v(0.6mm)
+  #text(size: 7.6pt, note)
+  #v(1mm)
+  #image("/assets/chapters/" + id.slice(0, 2) + "/" + id + ".svg", width: 100%)
+])
+
+// Two-column sheet of standard and wide cards.
+#let sheet(..cards) = grid(columns: (1fr, 1fr), gutter: 2mm, row-gutter: 0mm, ..cards)
+
+// Table of standards: number, full official title and what it is used for.
+#let standards-table(id, title, rows) = block(width: 100%, above: 2.6mm, below: 0mm, {
+  set block(spacing: 0mm)
+  grid(columns: (1fr, auto), align: (left + bottom, right + bottom), text(size: 9.8pt, weight: "bold", title), text(size: 7.1pt, fill: luma(90), id))
+  v(1mm)
+  line(length: 100%, stroke: .5pt)
+  v(.6mm)
+  set text(size: 7.4pt)
+  set par(leading: .36em, justify: false)
+  table(columns: (34mm, 1fr, 47mm), inset: (x: .8mm, y: .86mm), stroke: none, fill: (_, y) => if calc.odd(y) { luma(240) },
+    ..rows.map(r => (strong(r.at(0)), r.at(1), emph(r.at(2)))).flatten())
+})

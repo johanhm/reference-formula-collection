@@ -1,0 +1,33 @@
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("BUSINESS, PEOPLE & SAFETY", "Entrepreneurship", "56B", "Business model · testing · retention · cash · shares · first steps")
+#sheet(
+  wide-card("56B-01", "Business model on one page",
+    [$ "profit" = N (P - C_"unit") - C_"fixed" $],
+    [Business model canvas (Osterwalder): who pays whom for what? Fill it with assumptions in one hour, mark the ones that would destroy the plan if wrong, and test those first. Long business plans come later, for banks.],
+    [Example: a small company that monitors bearings in electric motors.]),
+  fig-card("56B-02", "Build, measure, learn",
+    [$ "progress" = "tested assumptions"/"time" $],
+    [Lean startup (Ries). A minimum viable product (MVP) is the smallest thing that gives a true answer, often a drawing or manual work behind a simple screen. Fix the number that means "stop" before the test, not after it.],
+    [Shorter loops beat better plans.]),
+  fig-card("56B-03", "Do customers stay?",
+    [$ K = i c, quad N_(k+1) = N_k (r + K) $],
+    [$r$ share of users who stay, $i$ invitations per user, $c$ share that accepts. Growth needs $r + K > 1$, otherwise advertising fills a leaking bucket. A curve that levels off shows that product and market fit.],
+    [Retention curves of two products.]),
+  fig-card("56B-04", "Cash & the valley of death",
+    [$ T_"runway" = "cash"/"net loss per month" $],
+    [Companies die when cash ends, even with full order books. Plan for half the income and double the time. With less than six months of runway, raising money or cutting costs is the main task. Collect invoices quickly.],
+    [Total cash flow of a new company, schematic.]),
+  fig-card("56B-05", "Shares & dilution",
+    [$ s_n = s_0 product_(i=1)^n (1 - d_i) $],
+    [Each round gives away the share $d_i$. Founders should earn their shares over about four years (vesting), so that a founder who leaves early does not keep half the company. Write this down while you are still friends.],
+    [Gray: founders. Example with two rounds of 20%.]),
+  fig-card("56B-06", "Where does the money come from?",
+    [$ "cost of money" prop "risk for the giver" $],
+    [Most companies never need venture capital: a small profitable business is a success too. Investors look for a few very big winners among many failures; take their money only if you want to grow at that speed.],
+    [Six sources with their price.]),
+  fig-card("56B-07", "From idea to company",
+    [$ "loss you can afford" > "expected profit" $],
+    [Experienced founders ask what they can afford to lose, start with what they know and whom they know, and win partners early (effectuation, Sarasvathy). Choose the legal form with a tax adviser: limited liability protects your home.],
+    [First steps in a useful order.]),
+)
+#page-footer([Income per customer: see 51A. Break-even and cash cycle: see 49A. Company value: see 49B. Selling and negotiating: see 53A and 55A.])

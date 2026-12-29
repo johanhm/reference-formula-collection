@@ -1,14 +1,33 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#let fcard(n,title,formula,facts,fig,caption) = card(n,title,formula,facts,image("../../../assets/chapters/30/" + fig + ".svg",height:33.6mm,width:100%,fit:"contain"),caption)
-#page-header("COMPONENT ENGINEERING","Power device datasheets","30R2","Electrical limits · switching · thermal")
-#grid(columns:(1fr,1fr),gutter:2mm,row-gutter:0mm,
- fcard("30R2-01", "Recommended and absolute ratings", [$ V_"work"+V_"overshoot"<V_"rating" $], [Absolute maximum is a non-operating damage boundary, not a simultaneous safe point. Check recommended conditions, tolerance, transients, temperature and aging.], "component-engineering-02-01", "Peak including overshoot remains below example boundary."),
- fcard("30R2-02", "Safe operating area", [$ (V_(D S),I_D,t_p,T_C) in "SOA" $], [Check device-specific DC/pulse SOA at actual initial temperature, duty and cooling. Current, RDS(on), voltage, power and thermal instability can limit different regions.], "component-engineering-02-02", "Schematic log-log envelope, not device rating data."),
- fcard("30R2-03", "Avalanche energy", [$ E_L=1/2 L I_0^2, quad E_"AV"=integral v_(D S) i_D dif t $], [Energy [J]. Stored inductive energy alone is not always device avalanche energy (supply can contribute). Verify EAS/EAR conditions; pulse rating ≠ repetitive ability.], "component-engineering-02-03", "Idealized current decay while in avalanche."),
- fcard("30R2-04", "Gate charge and driver loss", [$ Q_g=integral i_g dif t, quad P_g approx Q_g V_g f_s $], [Qg [C] at stated VDS, ID, VGS. Miller interval t≈Qgd/Ig if current constant; P_g estimate driver supply power for unipolar full swing.], "component-engineering-02-04", "Illustrative gate charge curve with Miller plateau."),
- fcard("30R2-05", "Reverse recovery", [$ Q_(r r)=integral abs(i_"rev") dif t, quad E_(r r) approx V_R Q_(r r) $], [Diode recovery charge [C]; define integration interval per datasheet. Loss estimate for nearly constant reverse voltage; depends on di/dt, T, prior current, circuit.], "component-engineering-02-05", "Current crosses zero then recovers from reverse peak."),
- fcard("30R2-06", "Transient thermal impedance", [$ Delta T_j(t_p)=P Z_(theta J C)(t_p) $], [Single rectangular power pulse, specified case temperature, initially thermally equilibrated. ZθJC [K/W] rises toward steady RθJC; use superposition only for linear model.], "component-engineering-02-06", "One thermal time constant; real devices have several."),
- fcard("30R2-07", "Steady thermal derating", [$ P_"max"=(T_(j,max)-T_C)/R_(theta J C) $], [Fixed case temperature; subtract margin, include junction-to-case, interface and sink-to-ambient paths. Electrical limits or local heating can dominate.], "component-engineering-02-07", "Illustrative Tj,max=150°C, RθJC=2 K/W."),
- fcard("30R2-08", "Conduction and dynamic loss", [$ P_"cond"=I_{"rms"}^2 R_"DS(on)", quad P_"sw"=f_s(E_"on"+E_"off") $], [Use actual junction temperature and gate voltage. Switching energies [J] depend on current, V, gate resistance and circuit. Include Qrr/Eoss only if not already counted.], "component-engineering-02-08", "Conduction scales I²; fixed-energy switching scales f."),
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("COMPONENT ENGINEERING", "Ratings, Derating & Power Losses", "30R2", "Reading a power device datasheet")
+#sheet(
+  fig-card("30R2-01", "Absolute maximum ratings",
+    [$ V_"peak" = V_"supply" + L_sigma (dif i)/(dif t) <= 0.8 V_"rated" $],
+    [These are damage limits, not operating points. Add the overshoot of the stray inductance $L_sigma$ [H]. A silicon MOSFET blocks about 0.1% less voltage per kelvin colder, so check the cold start as well.],
+    [Turn-off of a 650 V switch on a 400 V supply.]),
+  fig-card("30R2-02", "Typical derating rules",
+    [$ S = "highest stress in use"/"rated value" <= S_"max" $],
+    [Use parts below their rating to gain life and margin, checked at worst-case voltage and temperature. Keep junctions about 25 K below their limit. Company rules and datasheets take priority.],
+    [Common starting values for the highest share of the rating.]),
+  fig-card("30R2-03", "Safe operating area",
+    [$ V_"DS" I_D Z_(theta J C) (t_p) <= T_(j, "max") - T_C $],
+    [Stay inside for the given pulse length. In linear operation (soft start, precharge) hot spots push the limit below constant power: use the measured curve and scale it down for a case hotter than 25 °C.],
+    [Example MOSFET: 100 V, 10 mΩ (hot), 0.5 K/W, single pulses at 25 °C case.]),
+  fig-card("30R2-04", "Avalanche energy",
+    [$ E_"AS" = 1/2 L I^2 V_"BR"/(V_"BR" - V_"DD") $],
+    [Without a free-wheeling diode, an inductive load $L$ [H] drives the MOSFET into breakdown until its current is zero. $E_"AS"$ [J] is a single-pulse limit at a stated start temperature; repeated pulses need their own rating.],
+    [40 V part (breakdown 45 V) on 14 V: 0.32 ms until the current is zero.]),
+  wide-card("30R2-05", "Switching waveforms, gate charge & losses",
+    [$ P = I_"rms"^2 R_"DS(on)" + f_s (E_"on" + E_"off"), quad P_"gate" = Q_g V_"drive" f_s $],
+    [In the Miller plateau the gate current $I_g$ feeds only the gate–drain charge while the voltage changes: $t approx Q_"GD"\/I_g$. At turn-on the opposite diode returns its recovery charge $Q_"rr"$ [C] as a current peak. Use the hot value of $R_"DS(on)"$.],
+    [Hard switching of an inductive load. Gray area = energy per event; a smaller gate resistor cuts it but raises overshoot and interference.]),
+  fig-card("30R2-06", "Transient thermal impedance",
+    [$ Delta T_j = P Z_(theta J C) (t_p), quad Z(D) approx D R_theta + (1 - D) Z(t_p) $],
+    [Heat needs time to spread, so short pulses may be far stronger than steady power. $Z_theta$ [K/W] rises with pulse length to the steady value $R_theta$. For repeated pulses with duty cycle $D$ use peak power $P$ and $Z(D)$.],
+    [100 W for 1 ms heats this junction by only 16 K.]),
+  fig-card("30R2-07", "Power derating with temperature",
+    [$ P_"max" = (T_(j, "max") - T_a)/(R_(theta J C) + R_(theta C S) + R_(theta S A)) $],
+    [Thermal resistances [K/W] add like resistors in series. The large power on the first datasheet page assumes a case held at 25 °C, which no real design reaches. Without heat sink the circuit board decides.],
+    [$T_(j,"max") = 150$ °C, together 2.5 K/W.]),
 )
-#page-footer([Illustrations and example parameters are non-normative; use current official standards, datasheets and agreed requirements.])
+#page-footer([Example values, not device data. Gate charge and semiconductor types: see 30F. Thermal resistance is measured by JEDEC JESD51 (full title in 62).])

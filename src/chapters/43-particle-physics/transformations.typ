@@ -1,0 +1,33 @@
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("FUNDAMENTAL FIELDS & UNIVERSE", "Particle Transformations", "43B", "Beta decay · annihilation · neutrinos · Higgs · Dirac")
+#sheet(
+  wide-card("43B-01", "How positrons and neutrinos are made, and how antimatter ends",
+    [$ d -> u + W^- -> u + e^- + overline(nu)_e, quad u -> d + W^+ -> d + e^+ + nu_e $],
+    [A weak interaction changes one quark flavor; the W field passes the energy to a new lepton pair. $beta^+$ needs energy from the nucleus, because a free proton is lighter than a neutron.],
+    [Time runs left to right. Arrows on antiparticle lines point backwards by convention. Diagrams show terms of a calculation, not real paths.]),
+  fig-card("43B-02", "Annihilation & PET imaging",
+    [$ e^- + e^+ -> 2 gamma, quad E_gamma = m_e c^2 = 511 "keV" $],
+    [Pair at rest, opposite spins. Two photons, not one, because momentum must also be conserved. All of the rest energy becomes light. Positron emission tomography (PET) detects the photon pair.],
+    [Coincident photons define a line through the source.]),
+  fig-card("43B-03", "Pair production",
+    [$ gamma -> e^- + e^+, quad E_gamma >= 2 m_e c^2 (1 + m_e/M) $],
+    [Threshold 1.022 MeV beside a heavy nucleus of mass $M$, which must absorb momentum. Impossible for a single photon in empty space. Dominant gamma absorption at high energy.],
+    [Light becomes a matter–antimatter pair.]),
+  fig-card("43B-04", "Neutrino oscillation",
+    [$ P_(a -> b) = sin^2 (2 theta) sin^2 (1.267 (Delta m^2 L)/E) $],
+    [Two flavors in vacuum; $Delta m^2$ [eV²], $L$ [km], $E$ [GeV]. Flavor states are mixtures of mass states, so oscillation proves that at least two neutrino masses are non-zero.],
+    [Example: $Delta m^2 = 2.5 times 10^(-3)$ eV², $sin^2 2 theta = 0.99$.]),
+  fig-card("43B-05", "What every reaction conserves",
+    [$ sum E, quad sum arrow(p), quad sum arrow(J), quad sum Q, quad sum B, quad sum L quad "constant" $],
+    [Energy, momentum, angular momentum, charge, baryon number and lepton number. The antineutrino in beta decay balances lepton number and spin, and carries the missing energy.],
+    [Bookkeeping for free neutron decay.]),
+  fig-card("43B-06", "Higgs field & mass",
+    [$ V = -mu^2 abs(phi)^2 + lambda abs(phi)^4, quad m_f = (y_f v)/sqrt(2) $],
+    [The lowest energy lies at a non-zero field value $v = 246$ GeV. Particles coupled to this background ($y_f$ is the Yukawa coupling) gain mass. Most ordinary mass is QCD energy instead.],
+    [One-dimensional cut through the potential.]),
+  fig-card("43B-07", "Dirac equation",
+    [$ (i ℏ gamma^mu partial_mu - m c) psi = 0, quad E = plus.minus sqrt((p c)^2 + (m c^2)^2) $],
+    [Relativistic quantum equation for free spin-½ particles. It explains spin and predicted the positron (found in 1932). In field theory the lower branch is read as antiparticles of positive energy.],
+    [Energy branches separated by twice the rest energy.]),
+)
+#page-footer([Lepton lines carry arrows along lepton number. Natural constants: see 59A. Oscillation formula uses mixed units exactly as stated.])

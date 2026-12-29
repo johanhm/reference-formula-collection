@@ -1,0 +1,33 @@
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("COMPUTING & ENGINEERING METHODS", "Interfaces & Software Architecture", "39E", "APIs · coupling · hexagonal · slices · patterns")
+#sheet(
+  wide-card("39E-01", "What is an interface? For mechanical engineers",
+    [$ "interface" = "what both sides may rely on" $],
+    [A flange lets two companies build pump and pipe separately. An API (application programming interface) does the same for programs: it fixes what you can ask, what you must supply and what you get. Everything behind it may change freely.],
+    [Same idea in steel and in code.]),
+  fig-card("39E-02", "Web API: request & answer",
+    [$ "method" + "address" + "data" -> "code" + "data" $],
+    [REST style: addresses are nouns, methods are verbs. GET must never change anything; PUT and DELETE may be repeated safely. Describe the API in an OpenAPI file first: then both sides can work at the same time.],
+    [Data mostly travel as JSON text: name and value.]),
+  fig-card("39E-03", "Coupling & cohesion",
+    [$ I = C_"out"/(C_"in" + C_"out") $],
+    [Instability $I$: 0 many depend on it, change rarely; 1 depends on others, easy to change. Let dependencies point toward the stable parts, never in a circle. Things that change together belong together.],
+    [Left: 15 links. Right: two modules, one interface.]),
+  fig-card("39E-04", "Hexagonal architecture",
+    [$ "dependencies" -> "always point to the core" $],
+    [Also called ports and adapters. The core holds the rules and knows no database, screen or bus. Ports are interfaces that the core defines; adapters connect the outside world. So the core is tested without hardware.],
+    [Left: driving side. Right: driven side.]),
+  fig-card("39E-05", "Layers or capability slices?",
+    [$ "cut where changes are" $],
+    [A slice contains everything for one capability, from screen to data. Teams can work in parallel, and people and AI tools need to read only one folder. Combine: slices outside, a small hexagon inside each important slice.],
+    [Dashed: the parts touched by one change.]),
+  fig-card("39E-06", "Which architecture when?",
+    [$ "complexity" <= "what the problem needs" $],
+    [Start simple and with clear module borders; splitting later is easy if the borders are good. Choose by expected changes, number of teams, lifetime and load, not by fashion. Write each decision and its reason on half a page.],
+    [Seven common styles.]),
+  fig-card("39E-07", "Design patterns",
+    [$ "pattern" = "name for a proven solution" $],
+    [Standard parts of software design: they give a team a common language. Use one when you have the problem, not in advance. Most of them hide the thing that changes behind a stable interface.],
+    [After Gamma, Helm, Johnson, Vlissides (1994) and Fowler.]),
+)
+#page-footer([Languages: see 39C. Diagrams (UML, state machine, sequence): see 61B. Organization of teams and folders: see 52D and 54B.])

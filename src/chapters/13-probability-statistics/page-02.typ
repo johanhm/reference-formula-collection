@@ -1,45 +1,37 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#page-header("MATHEMATICS", "Probability & statistics", "13.02", "Estimation, tests and regression")
-#grid(columns: (1fr, 1fr), gutter: 1mm, row-gutter: 0mm,
-  card("01", "Sample statistics", [$ overline(x)=1/n sum_i x_i, quad s^2=1/(n-1) sum_i (x_i-overline(x))^2 $], [
-  $n>1$; unbiased sample variance for iid observations. \
-  Population variance uses divisor $n$ if full population. \
-  Standard deviation $s$ has original units.
-  ], image("../../../assets/chapters/13/13.02.01.svg", width: 100%, height: 33.6mm, fit: "contain"), [Illustrative samples about mean 3]),
-  card("02", "Covariance & correlation", [#text(size: 10.5pt)[$ op("Cov")(X,Y)=E[(X-mu_X)(Y-mu_Y)], quad rho=(op("Cov")(X,Y))/(sigma_X sigma_Y) $]], [
-  $-1<=rho<=1$ if variances positive and finite. \
-  Zero correlation need not imply independence. \
-  Variance of sum adds twice covariance.
-  ], image("../../../assets/chapters/13/13.02.02.svg", width: 100%, height: 33.6mm, fit: "contain"), [Positive correlation, not causation]),
-  card("03", "Law of large numbers & CLT", [$ overline(X)_n -> mu, quad (overline(X)_n-mu)/(sigma/sqrt(n)) -> N(0,1) $], [
-  IID observations with finite variance (standard CLT). \
-  Mean standard error $sigma/sqrt(n)$. \
-  LLN convergence in probability; CLT convergence in distribution.
-  ], image("../../../assets/chapters/13/13.02.03.svg", width: 100%, height: 33.6mm, fit: "contain"), [Sampling mean narrows as n increases]),
-  card("04", "Confidence interval for mean", [$ overline(x) plus.minus t_(1-alpha/2,n-1) s/sqrt(n) $], [
-  Normal iid data (exact Student interval); large n approximate. \
-  Unknown variance uses Student t; known variance use z. \
-  Repeated intervals contain true mean with target coverage.
-  ], image("../../../assets/chapters/13/13.02.04.svg", width: 100%, height: 33.6mm, fit: "contain"), [Central 95% standard normal region]),
-  card("05", "Hypothesis test", [$ t=(overline(x)-mu_0)/(s/sqrt(n)), quad op("df")=n-1 $], [
-  Under $H_0$ and iid normal observations, Student t. \
-  Reject if p-value ≤ significance level $alpha$. \
-  Type I error: false rejection; power $=1-beta$.
-  ], image("../../../assets/chapters/13/13.02.05.svg", width: 100%, height: 33.6mm, fit: "contain"), [Two-sided rejection tails (illustrative z limits)]),
-  card("06", "Least-squares line", [$ hat(y)=a+b x, quad b=(sum_i (x_i-overline(x))(y_i-overline(y)))/(sum_i (x_i-overline(x))^2) $], [
-  $a=overline(y)-b overline(x)$; denominator positive. \
-  Minimizes sum of squared residuals. \
-  For inference: linear mean, independent homoscedastic errors.
-  ], image("../../../assets/chapters/13/13.02.06.svg", width: 100%, height: 33.6mm, fit: "contain"), [Vertical residuals to fitted straight line]),
-  card("07", "Error metrics & fit", [$ op("RMSE")=sqrt(1/n sum_i e_i^2), quad op("MAE")=1/n sum_i abs(e_i) $], [
-  $e_i=y_i-hat(y)_i$; both metrics have target units. \
-  $R^2=1-op("SSE")/op("SST")$, $op("SST")=sum(y_i-overline(y))^2$. \
-  Out-of-sample $R^2$ may be negative.
-  ], image("../../../assets/chapters/13/13.02.07.svg", width: 100%, height: 33.6mm, fit: "contain"), [Squared loss penalizes large residuals more]),
-  card("08", "Propagation of uncertainty", [$ sigma_y^2 approx J Sigma_x J^T, quad J=nabla g^T $], [
-  For $y=g(x)$, small uncertainties, first-order Taylor. \
-  $Sigma_x$ covariance matrix; independent inputs give \
-  $sigma_y^2 approx sum_i ((partial g)/(partial x_i))^2 sigma_i^2$.
-  ], image("../../../assets/chapters/13/13.02.08.svg", width: 100%, height: 33.6mm, fit: "contain"), [Input uncertainty mapped through local sensitivity]),
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card
+#page-header("MATHEMATICS", "Statistics from Samples", "13B", "Estimation · intervals · tests · regression · uncertainty")
+#sheet(
+  fig-card("13B-01", "Sample mean & standard deviation",
+    [$ overline(x) = 1/n sum_(i=1)^n x_i, quad s^2 = 1/(n - 1) sum_(i=1)^n (x_i - overline(x))^2 $],
+    [Dividing by $n - 1$ corrects for using the sample's own mean, which always lies too close to the data. $s$ has the unit of the data. Median and quartiles are robust: one wild value hardly moves them, but it shifts $overline(x)$ and inflates $s$.],
+    [Twelve measurements with one outlier; box = middle half of the data.]),
+  fig-card("13B-02", "Covariance & correlation",
+    [$ op("Cov")(X, Y) = E[(X - mu_X)(Y - mu_Y)], quad rho = (op("Cov")(X, Y))/(sigma_X sigma_Y) $],
+    [$-1 <= rho <= 1$ measures how well a straight line describes the pair. $rho = 0$ does not mean independent, and correlation is not a cause. $op("Var")(X + Y) = sigma_X^2 + sigma_Y^2 + 2 op("Cov")(X, Y)$.],
+    [Right: a perfect relation that correlation does not see.]),
+  fig-card("13B-03", "Central limit theorem",
+    [$ overline(X)_n -> mu, quad (overline(X)_n - mu)/(sigma\/sqrt(n)) -> N(0, 1) $],
+    [The mean of $n$ independent values settles at $mu$ (law of large numbers), and its scatter becomes normal whatever the original shape, if the variance is finite. Its standard error is $sigma\/sqrt(n)$: four times more data halve the error.],
+    [Mean of 1, 2, 4 and 16 dice, computed exactly.]),
+  fig-card("13B-04", "Confidence interval of a mean",
+    [$ overline(x) plus.minus t_(1 - alpha\/2, thin n - 1) s/sqrt(n) $],
+    [For independent, roughly normal data. 95% describes the method: of many such intervals, 95% contain the true mean. Factor $t$ for 95%: 4.30 at $n = 3$, 2.78 at 5, 2.26 at 10, 2.05 at 30, and 1.96 for large $n$.],
+    [Twenty repeated experiments with $n = 5$; the dashed one misses $mu$.]),
+  fig-card("13B-05", "Hypothesis test",
+    [$ t = (overline(x) - mu_0)/(s\/sqrt(n)), quad "reject" H_0 "if" p <= alpha $],
+    [Assume "no effect" ($H_0$) and ask how surprising the data are: $p$ is the probability of a result at least this extreme if $H_0$ is true, not the probability that $H_0$ is true. $alpha$: false alarm, $beta$: missed effect, $1 - beta$: power.],
+    [Two-sided test at $alpha = 5%$; the true effect is 3 standard errors.]),
+  fig-card("13B-06", "Least-squares line",
+    [$ hat(y) = a + b x, quad b = (sum_i (x_i - overline(x))(y_i - overline(y)))/(sum_i (x_i - overline(x))^2), quad a = overline(y) - b overline(x) $],
+    [Makes the sum of the squared vertical distances as small as possible. Confidence statements also need a straight-line mean and independent errors of equal spread. An outlier far from $overline(x)$ can turn the whole line.],
+    [The gray areas are the squares whose sum is minimized.]),
+  fig-card("13B-07", "Error measures & residuals",
+    [$ "RMSE" = sqrt(1/n sum_i e_i^2), quad "MAE" = 1/n sum_i abs(e_i), quad R^2 = 1 - (sum_i e_i^2)/(sum_i (y_i - overline(y))^2) $],
+    [Residual $e_i = y_i - hat(y)_i$. RMSE and MAE have the unit of $y$; RMSE punishes large errors more. $R^2 = 1$ is perfect, 0 no better than the mean, and it can be negative on new data. A good number does not replace a look at the residuals.],
+    [Only the left pattern supports the fitted model.]),
+  fig-card("13B-08", "Propagation of uncertainty",
+    [$ sigma_y^2 approx sum_i ((partial g)/(partial x_i))^2 sigma_i^2, quad "correlated:" sigma_y^2 approx J Sigma_x J^T $],
+    [For $y = g(x_1, dots, x_n)$ with small uncertainties; the slopes $J$ are taken at the measured values, $Sigma_x$ is the covariance matrix. For products and ratios the relative uncertainties add as squares. One dominant input decides the result.],
+    [The same $sigma_x$ counts more where the curve is steep.]),
 )
-#page-footer([Symbols and conditions follow local definitions. Vectors are Cartesian unless stated otherwise.])
+#page-footer([Independent observations unless stated. Likelihood, Bayes, bootstrap and sample size: see 13D. Reporting measurement uncertainty: see 41.])

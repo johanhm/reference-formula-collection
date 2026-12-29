@@ -1,45 +1,37 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#page-header("MATHEMATICS", "Multivariable & vector calculus", "10.01", "Partial derivatives, geometry and integrals")
-#grid(columns: (1fr, 1fr), gutter: 1mm, row-gutter: 0mm,
-  card("01", "Partial derivatives", [$ f_x=lim_(h->0) ((f(x+h,y)-f(x,y))/h) $], [
-  Hold other coordinates fixed. \
-  If second partials continuous near point: $f_(x y)=f_(y x)$. \
-  E.g. $f=x^2+y^2$: $f_x=2x$.
-  ], image("../../../assets/chapters/10/10.01.01.svg", width: 100%, height: 33.6mm, fit: "contain"), [Sections of z = x² + y²]),
-  card("02", "Gradient & directional derivative", [$ nabla f=(f_x,f_y,f_z), quad D_u f=nabla f dot u $], [
-  $u$ unit direction; differentiability required. \
-  Maximum slope is $norm(nabla f)$ along gradient. \
-  Gradient normal to regular level surface.
-  ], image("../../../assets/chapters/10/10.01.02.svg", width: 100%, height: 33.6mm, fit: "contain"), [Gradient field of (x²+y²)/2]),
-  card("03", "Total differential & chain rule", [$ dif f=sum_i f_(x_i) dif x_i, quad (dif f)/(dif t)=nabla f dot r'(t) $], [
-  Smooth composition $f(r(t))$. \
-  Vector-valued map: $J_(i j)=(partial y_i)/(partial x_j)$. \
-  Chain rule $J_(g compose f)=J_g J_f$.
-  ], image("../../../assets/chapters/10/10.01.03.svg", width: 100%, height: 33.6mm, fit: "contain"), [Chain of coordinate dependencies]),
-  card("04", "Hessian & stationary points", [$ H_(i j)=(partial^2 f)/(partial x_i partial x_j), quad nabla f=0 $], [
-  At stationary point, positive definite $H$: min. \
-  Negative definite: max; indefinite: saddle. \
-  For 2D use $D=f_(x x) f_(y y)-f_(x y)^2$.
-  ], image("../../../assets/chapters/10/10.01.04.svg", width: 100%, height: 33.6mm, fit: "contain"), [Contour lines of positive definite quadratic]),
-  card("05", "Lagrange multipliers", [$ nabla f=lambda nabla g, quad g(x)=c $], [
-  Constrained stationary extrema on smooth regular constraint. \
-  Require $nabla g != 0$. For multiple constraints: \
-  $nabla f=sum_i lambda_i nabla g_i$.
-  ], image("../../../assets/chapters/10/10.01.05.svg", width: 100%, height: 33.6mm, fit: "contain"), [Level curve tangent to constraint]),
-  card("06", "Double & triple integrals", [$ integral integral_D f dif A, quad integral integral integral_V f dif V $], [
-  For continuous $f$ on bounded regions, use iterated integrals. \
-  Reverse limits only after redefining region. \
-  $f=1$ gives area or volume.
-  ], image("../../../assets/chapters/10/10.01.06.svg", width: 100%, height: 33.6mm, fit: "contain"), [Integrate vertical slices of region D]),
-  card("07", "Polar & cylindrical coordinates", [$ x=r cos theta, quad y=r sin theta, quad dif A=r dif r dif theta $], [
-  Cylindrical: $z$ unchanged; $dif V=r dif r dif theta dif z$. \
-  $r>=0$; angle range avoids double counting. \
-  Jacobian magnitude gives scale factor.
-  ], image("../../../assets/chapters/10/10.01.07.svg", width: 100%, height: 33.6mm, fit: "contain"), [Polar coordinates and projections]),
-  card("08", "Spherical coordinates", [$ (x,y,z)=rho(sin phi cos theta,sin phi sin theta,cos phi) $], [
-  $rho>=0$, $0<=phi<=pi$, $0<=theta<2pi$. \
-  $dif V=rho^2 sin phi dif rho dif phi dif theta$. \
-  $phi$ polar angle from positive z-axis.
-  ], image("../../../assets/chapters/10/10.01.08.svg", width: 100%, height: 33.6mm, fit: "contain"), [Spherical coordinate convention]),
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card
+#page-header("MATHEMATICS", "Functions of Several Variables", "10A", "Partial derivatives · gradient · extrema · multiple integrals")
+#sheet(
+  fig-card("10A-01", "Partial derivatives",
+    [$ (partial f)/(partial x) = lim_(h -> 0) (f(x + h, y) - f(x, y))/h, quad f_(x y) = f_(y x) $],
+    [Slope in one direction while all other variables stay fixed; $f_x$ is the short form. The order of mixed derivatives does not matter if they are continuous. Thermodynamics writes the fixed variable as an index: $(partial u\/partial T)_v$.],
+    [Two cuts through the same point of a surface.]),
+  fig-card("10A-02", "Gradient & directional derivative",
+    [$ nabla f = (f_x, f_y, f_z), quad D_(bold(u)) f = nabla f dot bold(u) = norm(nabla f) cos theta $],
+    [The gradient points along the steepest way up, its length is the slope there, and it is perpendicular to the lines of equal $f$. $bold(u)$ is a unit vector. Fields follow from potentials, for example $bold(E) = -nabla phi$.],
+    [Arrows are longer where the level lines lie closer together.]),
+  fig-card("10A-03", "Total differential & chain rule",
+    [$ dif f = sum_i (partial f)/(partial x_i) dif x_i, quad (dif f)/(dif t) = nabla f dot bold(r)' (t) $],
+    [Small changes add up, each weighted by its partial derivative. Example #box($P = U^2\/R$): $dif P\/P = 2 dif U\/U - dif R\/R$, so 1% more voltage gives 2% more power. Error propagation uses the same idea (see 41A).],
+    [The slope on the right is the dot product of the two arrows on the left.]),
+  fig-card("10A-04", "Jacobian & change of variables",
+    [$ J_(i j) = (partial x_i)/(partial u_j), quad integral.double f dif x dif y = integral.double f abs(det J) dif u dif v $],
+    [$J$ is the best linear map near a point, and $abs(det J)$ the local factor for areas or volumes. The map must be smooth and one-to-one. In polar coordinates #box($det J = r$). Two maps in a row: $J_(g compose f) = J_g J_f$.],
+    [A small square becomes nearly a parallelogram; here $det J = 1.10$ at its corner.]),
+  fig-card("10A-05", "Hessian & stationary points",
+    [$ nabla f = 0, quad H_(i j) = (partial^2 f)/(partial x_i partial x_j) $],
+    [Where the gradient is zero, the eigenvalues $lambda$ of $H$ decide. In 2D use $D = f_(x x) f_(y y) - f_(x y)^2$: $D < 0$ saddle; $D > 0$ minimum if $f_(x x) > 0$, maximum if $f_(x x) < 0$; $D = 0$ gives no answer.],
+    [Shape near a stationary point (black dot).]),
+  fig-card("10A-06", "Lagrange multipliers",
+    [$ nabla f = lambda nabla g, quad g(bold(x)) = c $],
+    [At the best point on a constraint no step along it improves $f$, so a level line of $f$ just touches it ($nabla g != 0$). Several constraints: $nabla f = sum_i lambda_i nabla g_i$. $lambda$ is the gain in the optimum per unit of $c$.],
+    [Dashed: lines of equal $f$. Thick: constraint.]),
+  fig-card("10A-07", "Double integral",
+    [$ integral.double_D f dif A = integral_a^b integral_(g_1 (x))^(g_2 (x)) f(x, y) dif y dif x $],
+    [Integrate over one variable first, with limits that may depend on the other. The order can be swapped for continuous $f$, but read the new limits from a sketch. $f = 1$ gives the area, a density the mass. Triple integrals work alike.],
+    [One region, two orders. Both give the area $1\/6$.]),
+  fig-card("10A-08", "Polar coordinates",
+    [$ x = r cos theta, quad y = r sin theta, quad dif A = r dif r dif theta $],
+    [The small piece has the sides $dif r$ and $r dif theta$; forgetting the factor $r$ is the classic mistake. Disc: $A = integral_0^R 2 pi r dif r = pi R^2$, and its polar moment of area is $integral r^2 dif A = pi R^4\/2$.],
+    [Cut into rings and unrolled, the disc becomes a triangle of equal area.]),
 )
-#page-footer([Symbols and conditions follow local definitions. Vectors are Cartesian unless stated otherwise.])
+#page-footer([$f_x$ means $partial f\/partial x$. Vector fields: see 10B. Cylindrical and spherical coordinates: see 10C. Optimization methods: see 14B.])

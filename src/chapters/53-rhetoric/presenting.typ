@@ -1,0 +1,33 @@
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("BUSINESS, PEOPLE & SAFETY", "Presenting", "53B", "Structure · time · slides · voice · questions")
+#sheet(
+  wide-card("53B-01", "Shape of a talk",
+    [$ T = T_"opening" + 3 T_"point" + T_"close" $],
+    [Attention is high at the start and at the end, so put the message there. In between, change something every few minutes: a question, an object, a demonstration. Learn the first and the last sentence by heart, nothing else.],
+    [Schematic course, not measured data.]),
+  fig-card("53B-02", "How much fits?",
+    [$ N_"words" = v T, quad v approx 130 "words/min" $],
+    [Plan for 80% of the given time and one to two minutes per slide. Mark in your notes what you skip if you are late: never the ending. In a foreign language, or for listeners in one, speak at 100 to 110 words per minute.],
+    [Solid line: normal speaking rate.]),
+  fig-card("53B-03", "One slide, one message",
+    [$ "title" = "full sentence with the result" $],
+    [People cannot read and listen at the same time. Write the conclusion as the title and prove it with one picture. The remaining details belong in the notes or in a handout. Test: is the talk clear from the titles alone?],
+    [Same content, two ways.]),
+  fig-card("53B-04", "Readable from the last row",
+    [$ h = D tan theta, quad C = (L_1 + 0.05)/(L_2 + 0.05) >= 4.5 $],
+    [$h$ height of capital letters, $theta$ visual angle: at least 15 to 20 arcminutes. $C$ contrast ratio of the relative luminances $L_1 > L_2$. Do not code with color alone: about 8% of men see red and green poorly.],
+    [Contrast limit: Web Content Accessibility Guidelines (WCAG) 2.2.]),
+  fig-card("53B-05", "Which chart?",
+    [$ "lie factor" = "effect shown"/"effect in data" approx 1 $],
+    [Choose the chart for the question, then delete everything that carries no information: 3-D, shadows, frames. Bars start at zero, axes have units, and curves are labeled directly. Pie charts only for two or three parts.],
+    [Five questions, five chart types.]),
+  fig-card("53B-06", "Voice & pauses",
+    [$ "emphasis" = "contrast", "not loudness" $],
+    [A pause before and after the key sentence makes it stand out and gives you time to breathe. End sentences with a falling voice. Stand still while you say something important, and look at one person for one thought.],
+    [Voice contour, schematic.]),
+  fig-card("53B-07", "Handling questions",
+    [$ "answer" = "one sentence" + "one reason" $],
+    [Repeating the question makes sure that everybody heard it and gives you time to think. Prepare the five hardest questions beforehand, with a backup slide for each. An honest "I do not know" builds more trust than a guess.],
+    [Works in meetings, audits and job interviews as well.]),
+)
+#page-footer([Nervousness is normal and falls after the first minutes: see 54A. Conclusion first and the right picture: see 52B.])

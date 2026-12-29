@@ -1,14 +1,37 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#let ec(n, title, formula, facts, plot, caption) = card(n, title, formula, facts, image("../../../assets/chapters/31/" + plot + ".svg", width: 100%, height: 33.6mm, fit: "contain"), caption)
-#page-header("ELECTRICAL & SYSTEMS ENGINEERING", "Electrical machines", "31A", "Magnetic conversion · speed and torque")
-#grid(columns: (1fr, 1fr), gutter: 2mm, row-gutter: 0mm,
-  ec("31A-01", "Mechanical power", [$ P_m=T omega_m, quad omega_m=2 pi n/60 $], [$T$ [N·m], $n$ [rpm], $omega_m$ [rad/s], $P$ [W]. Efficiency $eta=P_("out")/P_("in")$; include electrical/mechanical loss.], "31A-01", "Constant torque: mechanical power ∝ speed."),
-  ec("31A-02", "Transformer ideal ratios", [$ V_1/V_2=N_1/N_2=I_2/I_1, quad Z_1=(N_1/N_2)^2 Z_2 $], [Sinusoidal ideal transformer, RMS magnitudes, polarity per dot convention. Neglect leakage, magnetizing current and losses.], "31A-02", "Common magnetic flux links primary and secondary."),
-  ec("31A-03", "Transformer EMF & core", [$ V_("rms")=4.44 f N Phi_("max") $], [Sinusoidal core flux; $Phi_("max")$ [Wb]. Excess V/f causes saturation; hysteresis and eddy currents dissipate power.], "31A-03", "Illustrative single-valued saturation curve (not hysteresis)."),
-  ec("31A-04", "DC machine", [$ E=k_e omega_m, quad T=k_t I_a, quad V=E+R_a I_a $], [Constant flux PM or separately excited motor; DC steady state, neglect brush loss. Coherent SI $k_e=k_t$ numerically.], "31A-04", "Fixed voltage, ideal linear torque-speed characteristic."),
-  ec("31A-05", "Rotating magnetic field", [$ n_s=120 f/P, quad omega_s=2 pi f/p $], [$P$ poles, $p=P/2$ pole pairs; synchronous mechanical speed n [rpm], f [Hz]. Balanced sinusoidal stator currents.], "31A-05", "Idealized two-pole cross-section."),
-  ec("31A-06", "Induction machine slip", [$ s=(n_s-n)/n_s, quad f_r=abs(s) f $], [Rotor frequency [Hz], motoring $0<s<1$, synchronous $s=0$, generating $s<0$. Air-gap power rotor loss $s P_g$ in motoring.], "31A-06", "Approximate torque-slip, peak at s=0.2."),
-  ec("31A-07", "PMSM torque (dq frame)", [$ T_e=3/2 p[psi_f i_q+(L_d-L_q)i_d i_q] $], [Peak-valued dq currents, sinusoidal flux, rotor-oriented reference, p pole pairs; ψ [Wb], L [H]. Surface PM: $L_d approx L_q$.], "31A-07", "Current vector resolved into rotor d and q axes."),
-  ec("31A-08", "Electrical drive limits", [$ J (dif omega_m)/(dif t)=T_e-T_L-B omega_m $], [Inertia [kg·m²], damping B [N·m·s/rad]. Current-limited constant torque; voltage-limited flux weakening often constant power.], "31A-08", "Ideal torque and power envelope."),
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card
+#page-header("ELECTRICAL & SYSTEMS ENGINEERING", "Electrical Machines", "31A", "Motor types · torque and speed · dq frame · transformer")
+#sheet(
+  fig-card("31A-01", "Machine types & size",
+    [$ T = 2 sigma V_r, quad V_r = pi r^2 l $],
+    [Torque $T$ [N·m] grows with rotor volume $V_r$ [m³] and with the shear stress $sigma$ in the air gap: about 10–20 kPa with air cooling, up to 100 kPa with liquid cooling. Power does not set the size: faster motors are smaller.],
+    [Black or white bars in the rotor: magnets of opposite polarity; small circles: windings.]),
+  fig-card("31A-02", "Torque, power & flux weakening",
+    [$ P = T omega, quad omega = (2 pi n)/60, quad eta = P_"out"/P_"in", quad J (dif omega)/(dif t) = T - T_L $],
+    [Speed $n$ in rev/min, $omega$ in rad/s, inertia $J$ [kg·m²], load torque $T_L$. Up to base speed the current limits the torque. Above it the voltage is used up, so the drive weakens the magnetic flux and power stays about constant.],
+    [Example: 200 N·m up to 4000 rev/min.]),
+  fig-card("31A-03", "DC machine",
+    [$ V = k omega + R I, quad T = k I, quad E = k omega $],
+    [The motor constant $k$ [V·s = N·m/A] links speed with back EMF $E$ and current with torque. Voltage sets the speed, load sets the current. The starting current $V\/R$ is far above rated: limit it. Brush loss is neglected.],
+    [Small motor: $k$ = 0.04 V·s, $R$ = 0.5 Ω, three supply voltages.]),
+  fig-card("31A-04", "Rotating magnetic field",
+    [$ n_s = (60 f)/p, quad omega_s = (2 pi f)/p $],
+    [Three windings shifted by 120°, fed with three currents shifted by 120°, make a field of constant size that turns. $p$ is the number of pole pairs: 50 Hz gives 3000, 1500, 1000 rev/min. Swapping two phases reverses the direction.],
+    [Dot: current towards you; cross: away. The arrow is the field at three moments.]),
+  fig-card("31A-05", "Induction machine",
+    [$ s = (n_s - n)/n_s, quad f_"rotor" = s f, quad T/T_b approx 2/(s\/s_b + s_b\/s) $],
+    [The rotor must turn slower than the field, otherwise no current is induced. Slip $s$ is 2–5% at rated load; $s_b$ belongs to the breakdown torque $T_b$. The share $s$ of the air-gap power heats the rotor, so slow starting is hot.],
+    [Four poles, 50 Hz, $s_b$ = 0.2. Driven faster than the field it generates.]),
+  fig-card("31A-06", "Synchronous motor in the dq frame",
+    [$ T = 3/2 p [psi i_q + (L_d - L_q) i_d i_q], quad i_d^2 + i_q^2 <= I_"max"^2 $],
+    [Axes turn with the rotor: d along the magnet flux $psi$ [Wb], q ahead by 90° electrical. The voltage limit is an ellipse that shrinks with speed; then negative $i_d$ is needed. Peak values. Control structure: see 46A.],
+    [Left: rotor with two poles. Right: arrow = most torque per ampere, $L_q > L_d$.]),
+  fig-card("31A-07", "Transformer: ratio & flux",
+    [$ V_1/V_2 = N_1/N_2 = I_2/I_1, quad V_1 = 4.44 f N_1 hat(Phi) $],
+    [Ideal transformer with rms voltages; impedances change with $(N_1\/N_2)^2$. The peak flux $hat(Phi)$ [Wb] is set by voltage divided by frequency. Too much V/f or any DC current saturates the core and the magnetizing current explodes.],
+    [Magnetization curve of typical electrical steel, idealized.]),
+  fig-card("31A-08", "Transformer equivalent circuit",
+    [$ Z_k = (R_1 + R'_2) + j (X_1 + X'_2), quad R'_2 = (N_1/N_2)^2 R_2 $],
+    [Secondary values are converted to the primary side (prime). The open-circuit test gives iron loss and $X_m$, the short-circuit test gives $Z_k$. Its per-unit value $u_k$, often 4–12%, limits the fault current to $I_"rated"\/u_k$.],
+    [Best efficiency occurs where copper loss equals iron loss.]),
 )
-#page-footer([SI units unless stated; diagrams idealized. Formula conditions are specified per card.])
+#page-footer([Magnetic circuit and induction: see 28B. Servo drive sizing: see 46A. Motor rating: IEC 60034-1, Rotating electrical machines — Part 1: Rating and performance.])

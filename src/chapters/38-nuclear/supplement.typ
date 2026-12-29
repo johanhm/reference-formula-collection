@@ -1,14 +1,33 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#let fcard(n,title,formula,facts,fig,caption) = card(n,title,formula,facts,image("../../../assets/chapters/38/" + fig + ".svg",height:33.6mm,width:100%,fit:"contain"),caption)
-#page-header("MODERN PHYSICS","Nuclear Transformations & Radiation","38","Decay modes · spectra · interactions · detection")
-#grid(columns:(1fr,1fr),gutter:2mm,row-gutter:0mm,
- fcard("09", "Nuclide notation and alpha decay", [$ attach(X,tl:A,bl:Z) -> attach(Y,tl:A-4,bl:Z-2)+attach("He",tl:4,bl:2) $], [Helium nucleus: two protons, two neutrons. Nuclear mass number and electric charge conserved; kinetic energies share the energy release.], "supplement-09", [A daughter and an emitted alpha particle.]),
- fcard("10", "Beta-minus and beta-plus", [$ n -> p+e^-+ overline(nu)_e, quad p -> n+e^++nu_e $], [Weak decay in an energetically allowed nucleus: mass number unchanged, Z changes by +1 or −1. Charge and lepton number conserved.], "supplement-10", [Elementary beta transitions in nuclei (schematic).]),
- fcard("11", "Gamma de-excitation", [$ X^* -> X+gamma, quad E_gamma approx E_i-E_f $], [Photon emission between nuclear energy levels; $A,Z$ unchanged. Neglecting small recoil, photon energy equals the level spacing.], "supplement-11", [Discrete nuclear levels and emitted photon.]),
- fcard("12", "Radiation energy spectra", [$ E_gamma=h f, quad 0<=E_beta<=E_(m a x) $], [Alpha and gamma emissions often show discrete energies; beta has a continuous energy distribution because energy is shared with a neutrino and recoil.], "supplement-12", [Qualitative spectra only; energies and yields not comparable.]),
- fcard("13", "Decay chain and equilibrium", [$ X -> Y -> Z, quad A_X approx A_Y $], [If daughter half-life is much shorter than parent's, after the initial transient their expected activities can approach equality (secular equilibrium, no losses).], "supplement-13", [Illustrative buildup and approximate activity equilibrium.]),
- fcard("14", "Interaction with matter", [$ gamma+"matter" -> "ionization / excitation" $], [Charged particles transfer energy through collisions; photons can interact through photoelectric absorption, Compton scattering or pair production. Modes depend on energy and material.], "supplement-14", [Illustrative scattering and charged-particle tracks.]),
- fcard("15", "Radiation detection principles", [$ N_(c o u n t) in NN, quad R_(c o u n t)=N_(c o u n t)/(Delta t) $], [Radiation interactions yield ionization or scintillation signals. Counting rate is instrument-dependent, not automatically source activity or dose.], "supplement-15", [Conceptual signal path; no detector configuration data.]),
- fcard("16", "Natural radiation and dose", [$ A_"act" ["Bq"], quad D ["Gy"], quad H ["Sv"] $], [Cosmic radiation, terrestrial radionuclides, radon and internal natural radionuclides contribute to background. Activity, absorbed energy per mass and equivalent dose are distinct.], "supplement-16", [Natural background categories; magnitudes vary by place.]),
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("MODERN PHYSICS", "Radiation & Matter", "38B", "Decay modes · spectra · shielding · dose · detection")
+#sheet(
+  wide-card("38B-01", "Alpha, beta & gamma decay",
+    [$ alpha: attach(X, tl: A, bl: Z) -> attach(Y, tl: A-4, bl: Z-2) + attach("He", tl: 4, bl: 2), quad beta^-: n -> p + e^- + overline(nu)_e, quad beta^+: p -> n + e^+ + nu_e $],
+    [Mass number, charge and lepton number are conserved in every case. Alpha: a heavy nucleus sheds a helium nucleus, which tunnels out. Beta: the weak force changes a neutron into a proton or the other way round. Gamma: a nucleus with extra energy, often after another decay, sends out a photon.],
+    [One real example of each. Gray circles are protons, white circles are neutrons (number simplified). m: long-lived excited state.]),
+  fig-card("38B-02", "Decay energy & spectra",
+    [$ K_alpha approx Q (A - 4)/A, quad 0 <= K_beta <= Q, quad E_gamma approx E_i - E_f $],
+    [Two bodies share the energy in one fixed way: alpha and gamma give sharp lines, which identify the nuclide. In beta decay three bodies share it, so any value up to $Q$ is possible. This missing energy led Pauli to the neutrino (1930).],
+    [Alpha lines: height shows how often each occurs.]),
+  fig-card("38B-03", "Attenuation of gamma rays & X-rays",
+    [$ I = I_0 e^(-mu x), quad x_(1\/2) = (ln 2)/mu $],
+    [Share of photons that pass thickness $x$ without a hit; $mu$ [1/m] depends on material and energy. Each half-value layer $x_(1\/2)$ halves it again. Thick shields let more through, because scattered photons also arrive (buildup).],
+    [Photons of 1 MeV, narrow beam.]),
+  fig-card("38B-04", "Range & shielding",
+    [$ -(dif E)/(dif x) prop z^2/v^2 quad "(charged particles)" $],
+    [Slow, highly charged particles (charge $z$, speed $v$) lose energy fastest: 5 MeV alphas travel 4 cm in air, 1 MeV betas 4 m. Gammas only get weaker. Neutrons need light atoms such as hydrogen to slow them down.],
+    [Alpha emitters are dangerous mainly inside the body.]),
+  fig-card("38B-05", "Dose units",
+    [$ D = epsilon/m, quad H_T = sum_R w_R D_(T,R), quad E = sum_T w_T H_T $],
+    [Absorbed dose $D$ [Gy]: energy $epsilon$ per mass. Equivalent dose $H_T$ [Sv] of an organ counts dense ionization more. Effective dose $E$ [Sv] adds up organs with their sensitivity $w_T$ and describes the cancer risk of small doses.],
+    [Weights from ICRP Publication 103 (2007 Recommendations).]),
+  fig-card("38B-06", "Counting radiation",
+    [$ sigma_N = sqrt(N), quad n = n_m/(1 - n_m tau), quad n_"net" = n - n_"background" $],
+    [$N$ counts scatter by $plus.minus sqrt(N)$: 100 counts give 10% accuracy, 10 000 give 1%. $n_m$ measured rate, $n$ corrected for dead time $tau$. A counter sees only part of all decays, so its rate is not the activity.],
+    [Geiger counter: about 100 µs dead time.]),
+  fig-card("38B-07", "Dose in daily life",
+    [$ dot(H) = (Gamma A)/r^2 quad "(small source)" $],
+    [Dose rate at distance $r$; $Gamma$ is the gamma constant of the nuclide. Three rules: keep it short, keep your distance, use shielding. Natural radiation comes from radon in air, ground, space and food; the world average is 2.4 mSv per year.],
+    [Typical values. Last bar: about 4000 mSv to the whole body in a short time.]),
 )
-#page-footer([Conceptual diagrams are not measurement calibration, safety or design guidance; actual nuclear data vary by nuclide.])
+#page-footer([Rounded values for understanding, not for safety decisions. Cross-section, reactors and fusion: see 38C. Antimatter and PET: see 43B.])

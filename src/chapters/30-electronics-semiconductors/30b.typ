@@ -1,14 +1,33 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#let ec(n, title, formula, facts, plot, caption) = card(n, title, formula, facts, image("../../../assets/chapters/30/" + plot + ".svg", width: 100%, height: 33.6mm, fit: "contain"), caption)
-#page-header("ELECTRICAL & SYSTEMS ENGINEERING", "Analog & power electronics", "30B", "Idealized amplifiers · conversion · logic")
-#grid(columns: (1fr, 1fr), gutter: 2mm, row-gutter: 0mm,
-  ec("30B-01", "Ideal operational amplifier", [$ v_o=A_("OL") dot (v_+-v_-), quad v_+ approx v_- $], [Negative feedback, unsaturated, high open-loop gain; input current ≈0. Finite bandwidth, slew and output voltage limits.], "30B-01", "Differential input and single output."),
-  ec("30B-02", "Inverting / noninverting gain", [$ A_("inv")=-R_f/R_i, quad A_("non")=1+R_f/R_g $], [Ideal negative feedback, output not clipped. Input impedance for inverting stage $approx R_i$; noninverting ideally infinite.], "30B-02", "Example gains −2 and +2."),
-  ec("30B-03", "Rectifiers and smoothing", [$ V_("DC") approx V_p-2 V_D, quad Delta V approx I_L/(2 f C) $], [Full-wave bridge with reservoir capacitor, light ripple and near-constant load current; $f$ line frequency, ripple peak-to-peak.], "30B-03", "Idealized rectification with capacitor droop."),
-  ec("30B-04", "PWM buck converter", [$ V_o=D V_i, quad Delta I_L=(V_i-V_o)D/(L f_s) $], [Ideal steady continuous-conduction mode (CCM). $D=t_("on")/T_s$; ripple peak-to-peak; $0<D<1$.], "30B-04", "Duty D=0.4; ideal average = 0.4 Vi."),
-  ec("30B-05", "Boost converter", [$ V_o=V_i/(1-D), quad Delta I_L=V_i D/(L f_s) $], [Ideal CCM, periodic steady state, $0<=D<1$. Real voltage gain and efficiency limited by resistance, losses, duty.], "30B-05", "Ideal gain diverges as duty approaches one."),
-  ec("30B-06", "Switch losses", [$ P_("cond")=I_("rms")^2 R_("on"), quad P_("sw") approx 1/2 V I (t_r+t_f) f_s $], [MOSFET resistive conduction; switching formula triangular overlap estimate; additional gate, capacitance, diode recovery losses.], "30B-06", "Ideal switch controlled by gate signal."),
-  ec("30B-07", "Digital logic & noise margins", [$ N M_H=V_(O H)-V_(I H), quad N M_L=V_(I L)-V_(O L) $], [Logical input/output thresholds in volts. Stable design positive margins; propagation delay measured between 50% transitions.], "30B-07", "Ideal inverter transfer characteristic."),
-  ec("30B-08", "ADC resolution & sampling", [$ Delta=V_("FS")/2^N, quad S N R_("ideal") approx 6.02 N+1.76 $], [Uniform N-bit ADC; Δ [V]. Ideal quantization noise $Delta/sqrt(12)$ RMS; SNR [dB] for full-scale sine, no distortion.], "30B-08", "Analog input and illustrative zero-order hold."),
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("ELECTRICAL & SYSTEMS ENGINEERING", "Analog & Power Electronics", "30B", "Op amps · rectifier · linear, buck and boost regulators · losses")
+#sheet(
+  fig-card("30B-01", "Operational amplifier",
+    [$ v_o = A_"OL" (v_+ - v_-), quad v_+ approx v_-, quad i_+ approx i_- approx 0 $],
+    [With negative feedback the output moves until both inputs are equal (virtual short). Without feedback it is only a comparator: with a gain $A_"OL"$ of 100 000, 0.1 mV drives it to its limit. Check input range, output swing and load current.],
+    [Open-loop curve with outputs limited to ±11 V.]),
+  fig-card("30B-02", "Inverting & noninverting amplifier",
+    [$ A_"inv" = -R_f/R_i, quad A_"non" = 1 + R_f/R_g $],
+    [Ideal op amp, output not at its limit. The inverting stage has input resistance $R_i$ and a virtual ground at the minus input. The noninverting stage hardly loads the source; with $R_f = 0$ it is a buffer. Use about 1 kΩ to 100 kΩ.],
+    [Left: signal into the minus input. Right: signal into the plus input.]),
+  fig-card("30B-03", "Bridge rectifier & smoothing",
+    [$ V_"DC" approx V_p - 2 V_D, quad Delta V approx I_L/(2 f C) $],
+    [Mains frequency $f$, ripple $Delta V$ peak to peak, small ripple assumed. The diodes conduct only in short pulses near the peak, so the RMS current of transformer and capacitor is high. 1 A with 4700 µF at 50 Hz gives 2.1 V of ripple.],
+    [12 V peak, 2200 µF, 0.8 A; rectified voltage dashed.]),
+  fig-card("30B-04", "Linear regulator (LDO)",
+    [$ V_"out" = V_"ref" (1 + R_1/R_2), quad P = (V_"in" - V_"out") I $],
+    [The pass transistor turns the extra voltage into heat; efficiency is at most $V_"out"\/V_"in"$. It needs a minimum difference, the dropout voltage (0.1 to 0.5 V). Low noise. Check the allowed range of output capacitance and ESR.],
+    [Loss at 5 V and 200 mA output.]),
+  wide-card("30B-05", "Buck converter (step-down)",
+    [$ V_o = D V_i, quad Delta I_L = ((V_i - V_o) D)/(L f_s), quad Delta V_o approx (Delta I_L)/(8 f_s C_o) $],
+    [Duty cycle $D = t_"on"\/T_s$; ideal parts, continuous current. The average inductor voltage is zero, which gives $V_o$. Choose $L$ for a ripple of 20 to 40% of the load current. Keep the hot loop ($C_"in"$, S1, S2) small: it carries pulsed current. 12 V to 5 V, 400 kHz, 10 µH, 22 µF: $D$ = 0.42, $Delta I_L$ = 0.73 A, $Delta V_o$ = 10 mV plus ESR.],
+    [Synchronous buck converter at 2 A load. S1 and S2 never conduct together; a short dead time separates them.]),
+  fig-card("30B-06", "Boost converter (step-up)",
+    [$ V_o = V_i/(1 - D), quad Delta I_L = (V_i D)/(L f_s), quad I_L = I_o/(1 - D) $],
+    [The coil stores energy while S conducts and adds its voltage when S opens. Ideal, continuous current; losses limit the ratio to about 5. The pulsed diode current stresses $C$. The input stays connected to the output.],
+    [Example $D$ = 0.6: output 2.5 times the input.]),
+  fig-card("30B-07", "Switching & conduction loss",
+    [$ P_"cond" = I_"rms"^2 R_"on", quad P_"sw" approx 1/2 V I (t_r + t_f) f_s $],
+    [In each edge the switch has current and voltage at the same time. Estimate for hard switching; add gate drive $Q_g V_"drv" f_s$, output charge, diode recovery and dead time. Conduction dominates at low $f_s$, switching at high $f_s$.],
+    [Overlap of voltage and current in a hard-switched stage.]),
 )
-#page-footer([SI units unless stated; diagrams idealized. Formula conditions are specified per card.])
+#page-footer([Ideal formulas for steady state. Gate drive: see 30F and 30K. Input filter: see 30I. Logic levels: see 30E. AD conversion: see 30J.])

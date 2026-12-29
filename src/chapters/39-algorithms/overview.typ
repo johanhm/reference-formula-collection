@@ -1,14 +1,33 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#let fcard(n,title,formula,facts,fig,caption) = card(n,title,formula,facts,image("../../../assets/chapters/39/" + fig + ".svg",height:33.6mm,width:100%,fit:"contain"),caption)
-#page-header("COMPUTING","Algorithms & Complexity","39","Growth · data structures · algorithm analysis")
-#grid(columns:(1fr,1fr),gutter:2mm,row-gutter:0mm,
- fcard("01", "Common growth classes", [$ 1, quad log n, quad n, quad n log n, quad n^2, quad 2^n $], [Asymptotic complexity describes scaling, not elapsed time. Ignore positive constant factors and lower-order terms for large input.], "growth", [Selected growth classes on logarithmic scale]),
- fcard("02", "Big O, Omega and Theta", [$ f in O(g) "if" exists C,n_0: 0<=f(n)<=C g(n) $], [Big O upper bound; $Omega$ lower bound with positive constant; $Theta$ both bounds. Conditions hold for all $n>=n_0$, nonnegative functions.], "bounds", [Quadratic bracketed by upper/lower bounds eventually]),
- fcard("03", "Searching arrays", [$ T_"linear" in O(n), quad T_"binary" in O(log n) $], [Binary search requires sorted random-access data or an equivalent search structure. Worst-case comparisons logarithmic. Linear search checks each item.], "search", [Searching 2ⁿ elements on logarithmic scale]),
- fcard("04", "Comparison sorting", [$ T_"merge" in Theta(n log n), quad T_"insertion,worst" in Theta(n^2) $], [Comparison sorting lower bound is $Omega(n log n)$ worst case. Merge sort stable with auxiliary storage; insertion sort effective for small/nearly sorted data.], "sort", [Quadratic versus n log n growth]),
- fcard("05", "Data structures", [$ T_"array index" in O(1), quad T_"list index" in O(n) $], [Arrays offer contiguous indexing; linked lists traverse nodes. Hash table expected lookup O(1) under suitable assumptions, worst-case O(n). Balanced tree O(log n).], "storage", [Contiguous indexed array and linked nodes]),
- fcard("06", "Graph traversal", [$ T_"BFS", T_"DFS" in O(V+E) $], [Adjacency lists; V vertices, E edges. BFS gives shortest paths by edge count in unweighted graphs. DFS supports reachability and topological analysis.], "graph", [Illustrative undirected graph]),
- fcard("07", "Divide and conquer", [$ T(n)=2T(n/2)+O(n) => T(n) in O(n log n) $], [Example recurrence for merging halves with linear combine cost. Master theorem applies under specified conditions; count recursion depth and per-level work.], "recurrence", [Merge-work scale compared with linear work]),
- fcard("08", "Dynamic programming", [$ D_i=min_(j<i) (D_j+c_(j,i)) $], [Example shortest path in a DAG ordered topologically. Overlapping subproblems and optimal substructure enable reuse. Complexity depends on states and transitions.], "dp", [State values can be reused rather than recomputed]),
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("COMPUTING & ENGINEERING METHODS", "Algorithms & Complexity", "39A", "Growth · searching · sorting · graphs · recursion")
+#sheet(
+  wide-card("39A-01", "Growth classes: how the work grows",
+    [$ 1 << log n << n << n log n << n^2 << n^3 << 2^n $],
+    [Time complexity counts elementary steps as a function of the input size $n$; constant factors and smaller terms are left out. For large inputs a better class beats any faster computer. For small $n$ the constants, memory access and caches decide.],
+    [Table: running time at $10^9$ steps per second.]),
+  fig-card("39A-02", "Big O, Omega & Theta",
+    [$ f in O(g) <=> exists C, n_0 > 0: 0 <= f(n) <= C g(n) "for all" n >= n_0 $],
+    [$O$ is an upper bound ("at most this fast"), $Omega$ a lower bound, $Theta$ both together. The notation describes growth, not the case: state separately whether you mean the worst, average or best case.],
+    [$f = n^2\/2 + 3n + 8$ stays below $n^2$ from $n_0 = 8$ on.]),
+  fig-card("39A-03", "Binary search",
+    [$ m = l + floor((r - l)/2), quad T in O(log n) $],
+    [Needs sorted data with direct access. In the range $l <= i < r$: if $a_m < "key"$ set $l = m + 1$, else $r = m$; it ends at the first element that is not below the key. One million entries take 20 comparisons, a linear search about 500 000.],
+    [Search for 23 in 16 sorted numbers.]),
+  fig-card("39A-04", "Merge sort & sorting limits",
+    [$ T_"merge" in Theta(n log n), quad "any comparison sort:" >= log_2 (n!) approx n log_2 n - 1.44 n $],
+    [Merge sort is stable (equal keys keep their order) but needs memory for a copy. Insertion sort takes up to $n^2\/2$ steps, yet is best for short or almost sorted lists. Libraries combine both.],
+    [Sorted runs double in length at every level.]),
+  fig-card("39A-05", "Data structures",
+    [$ T_"index, array" in O(1), quad T_"search, tree" in O(log n), quad T_"search, hash" in O(1) "on average" $],
+    [An array is one block of memory and works well with caches. A list only changes links. A hash table finds keys fastest but keeps no order; in the worst case it needs $n$ steps. Choose by the operation you use most.],
+    [Order of the number of steps.]),
+  fig-card("39A-06", "Graph search: BFS & DFS",
+    [$ T_"BFS", T_"DFS" in Theta(abs(V) + abs(E)) $],
+    [$V$ vertices, $E$ edges, stored as adjacency lists. Breadth-first search uses a queue and finds the path with the fewest edges. Depth-first search uses a stack or recursion and finds cycles, components and an order of dependent tasks.],
+    [Numbers show the order of visits, starting at 1.]),
+  fig-card("39A-07", "Divide & conquer",
+    [$ T(n) = a T(n\/b) + f(n), quad 2 T(n\/2) + n => n log_2 n $],
+    [$a$ parts of size $n\/b$ plus the work $f$ to split and combine. Master theorem: compare $f(n)$ with $n^(log_b a)$; the larger one wins, and equal growth adds a factor $log n$. Three half-size products instead of four give $n^(1.585)$ (Karatsuba).],
+    [Every level costs $n$, and there are $log_2 n$ levels with real work.]),
 )
-#page-footer([See chapter conditions and reference index; plotted examples are explanatory, not engineering design data.])
+#page-footer([$log$ without a base: the base only changes a constant factor. Details of quicksort, trees, heaps, hashing and shortest paths: see 39B.])

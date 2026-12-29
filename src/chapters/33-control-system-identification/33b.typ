@@ -1,14 +1,37 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#let ec(n, title, formula, facts, plot, caption) = card(n, title, formula, facts, image("../../../assets/chapters/33/" + plot + ".svg", width: 100%, height: 33.6mm, fit: "contain"), caption)
-#page-header("ELECTRICAL & SYSTEMS ENGINEERING", "System identification", "33B", "Data, estimation · model validation")
-#grid(columns: (1fr, 1fr), gutter: 2mm, row-gutter: 0mm,
-  ec("33B-01", "Parametric model", [$ y_k=phi_k^T theta+epsilon_k, quad bold(y)=Phi theta+bold(epsilon) $], [Regressor φ from inputs, measured states or past outputs. θ physical/empirical parameters. Check identifiability and excitation.], "33B-01", "Compare measured and predicted outputs."),
-  ec("33B-02", "Least-squares estimator", [$ hat(theta)=arg min_theta norm(bold(y)-Phi theta)^2 $], [Full column rank: $(Phi^T Phi)^(-1)Phi^T bold(y)$; numerical QR/SVD preferable to explicit inverse. Units follow model.], "33B-02", "Linear fit through illustrative noisy observations."),
-  ec("33B-03", "Weighted / regularized LS", [$ hat(theta)=(Phi^T W Phi+lambda I)^(-1)Phi^T W bold(y) $], [$W$ positive definite, ridge $lambda>=0$ after appropriate scaling. Inverse exists for lambda>0. λ trades variance against bias.], "33B-03", "One-dimensional ridge shrinkage, normalized singular value 1."),
-  ec("33B-04", "ARX model", [$ y_k=-sum_(i=1)^p a_i y_(k-i)+sum_(j=0)^q b_j u_(k-d-j)+e_k $], [Discrete autoregression with exogenous input; delay d samples; least squares suitable under appropriate noise assumptions. Validate residuals.], "33B-04", "ARX input/output difference equation with delay."),
-  ec("33B-05", "First-order plant fit", [$ y_(k+1)=a y_k+b u_k, quad tau=-T_s/(ln a), quad K=b/(1-a) $], [Zero-order hold, stable real pole $0<a<1$, piecewise-constant input, zero offset. Fit a,b with matched time stamps.], "33B-05", "Fit transient response, not only steady state."),
-  ec("33B-06", "Recursive least squares", [$ K_k=(P_(k-1) phi_k)/(lambda+phi_k^T P_(k-1) phi_k) $], [$hat(theta)_k=hat(theta)_(k-1)+K_k dot (y_k-phi_k^T hat(theta)_(k-1))$; $P_k=(P_(k-1)-K_k phi_k^T P_(k-1))/lambda$, $0<lambda<=1$.], "33B-06", "Online adaptation by innovations."),
-  ec("33B-07", "Validation metrics", [$ R M S E=sqrt(1/N sum_k e_k^2), quad e_k=y_k-hat(y)_k $], [Evaluate on separate data; units of output. $R^2=1- sum e^2/sum(y-overline(y))^2$; may be negative; undefined constant y.], "33B-07", "Prediction residual from model mismatch."),
-  ec("33B-08", "Excitation & residual tests", [$ Phi^T Phi>0, quad rho_e [l]=(r_(e e) [l])/(r_(e e) [0]) $], [Require positive-definite Gram matrix on data; persistent excitation supports identifiability; test residual whiteness and input correlation on held-out data. Check model structure.], "33B-08", "Illustrative near-white normalized residual ACF."),
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card
+#page-header("ELECTRICAL & SYSTEMS ENGINEERING", "State Models & Identification", "33B", "State space · least squares · ARX · excitation · validation")
+#sheet(
+  fig-card("33B-01", "State-space model",
+    [$ dot(x) = A x + B u, quad y = C x + D u, quad G(s) = C (s I - A)^(-1) B + D $],
+    [The eigenvalues of $A$ are the poles. With $n$ states the input can steer every state if $[B, A B, dots, A^(n-1) B]$ has rank $n$ (controllable). The output reveals every state if $[C; C A; dots; C A^(n-1)]$ has rank $n$ (observable).],
+    [$x$ states, $u$ inputs, $y$ outputs; all may be vectors.]),
+  fig-card("33B-02", "Least-squares estimate",
+    [$ bold(y) = Phi theta + bold(epsilon), quad hat(theta) = (Phi^T Phi)^(-1) Phi^T bold(y) $],
+    [Each row of $Phi$ holds the known inputs of one measurement (regressors), $theta$ the unknown parameters. The sum of the squared errors becomes smallest. The model must be linear in $theta$, not in the inputs. Compute with QR or SVD.],
+    [Left: line with vertical errors (dashed). Right: the same as projection.]),
+  fig-card("33B-03", "Weighted & ridge regression",
+    [$ hat(theta) = (Phi^T W Phi + lambda I)^(-1) Phi^T W bold(y) $],
+    [$W$ gives accurate measurements more weight, ideally $1\/sigma_i^2$. The ridge term $lambda > 0$ holds parameters small when inputs are nearly equal: a little bias for much less scatter. Scale the inputs first.],
+    [Two almost equal inputs; dotted: true values 1 and 0.5.]),
+  fig-card("33B-04", "ARX model",
+    [$ y_k = -sum_(i=1)^p a_i y_(k-i) + sum_(j=0)^q b_j u_(k-d-j) + e_k $],
+    [The next output follows from old outputs and old inputs with a delay of $d$ samples. All parameters come from one least-squares step. Measurement noise on $y$ biases $a_i$; then use an output-error model or an instrumental variable.],
+    [ARX: autoregressive with exogenous (external) input.]),
+  fig-card("33B-05", "First-order plant from samples",
+    [$ y_(k+1) = a y_k + b u_k, quad tau = -T_s/(ln a), quad K = b/(1-a) $],
+    [Fit $a$ and $b$, then convert to time constant $tau$ and gain $K$. Valid for $0 < a < 1$ and an input that is held constant during the sample time $T_s$. Remove offsets first. Choose $T_s$ about $tau\/10$ to $tau\/4$.],
+    [Simulated with $tau$ = 2 s, $K$ = 1.5 and noise; dots are measured.]),
+  fig-card("33B-06", "Recursive least squares",
+    [$ g_k = (P_(k-1) phi_k)/(lambda + phi_k^T P_(k-1) phi_k), quad hat(theta)_k = hat(theta)_(k-1) + g_k (y_k - phi_k^T hat(theta)_(k-1)) $],
+    [Updates the estimate with every sample, without storing old data; $P_k = (P_(k-1) - g_k phi_k^T P_(k-1))\/lambda$. Forgetting factor $lambda$ remembers about $1\/(1 - lambda)$ samples. Without excitation $P$ grows: pause then.],
+    [Slowly changing plants: battery resistance, vehicle mass.]),
+  fig-card("33B-07", "Excitation & measured response",
+    [$ hat(G)(f) = S_(u y)/S_(u u), quad gamma^2 = abs(S_(u y))^2/(S_(u u) S_(y y)) $],
+    [Only frequencies present in the input can be identified (persistent excitation): use a sweep, a random binary signal or noise. $S$ are averaged spectra. Trust the result where the coherence $gamma^2$ is close to 1.],
+    [First-order plant with 5 Hz corner frequency, 60 averages.]),
+  fig-card("33B-08", "Validation",
+    [$ "RMSE" = sqrt(1/N sum_k e_k^2), quad R^2 = 1 - (sum e_k^2)/(sum (y_k - overline(y))^2) $],
+    [Test with data that was not used for the fit. Error $e_k = y_k - hat(y)_k$. $R^2$ can be negative. The residuals should look like noise: no correlation with themselves within $plus.minus 1.96\/sqrt(N)$ and none with the input.],
+    [Left: too many parameters fit the noise. Right: 200 residuals.]),
 )
-#page-footer([SI units unless stated; diagrams idealized. Formula conditions are specified per card.])
+#page-footer([Regression and uncertainty: see 13. Spectra: see 32B. Estimating states instead of parameters: see 33E. Matrix rank and SVD: see 07.])

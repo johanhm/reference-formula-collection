@@ -1,14 +1,37 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#let ec(n, title, formula, facts, plot, caption) = card(n, title, formula, facts, image("../../../assets/chapters/29/" + plot + ".svg", width: 100%, height: 33.6mm, fit: "contain"), caption)
-#page-header("ELECTRICAL & SYSTEMS ENGINEERING", "DC circuits & transients", "29A", "Lumped elements · passive sign convention")
-#grid(columns: (1fr, 1fr), gutter: 2mm, row-gutter: 0mm,
-  ec("29A-01", "Ohm & resistance", [$ V=R I, quad R=rho l/A $], [$R$ [Ω], $rho$ [Ω·m], $l$ [m], $A$ [m²]. Ohmic conductor, uniform temperature; power absorption $P=V I$ [W].], "29A-01", "Example: R = 2 Ω."),
-  ec("29A-02", "KCL and KVL", [$ sum I_k=0, quad sum V_k=0 $], [Node currents signed entering; loop rises/drops signed consistently. Lumped quasi-static circuit; time-varying linked flux requires EMF included.], "29A-02", "KCL at top node; KVL around each loop."),
-  ec("29A-03", "Series & parallel", [$ R_s=sum_i R_i, quad 1/R_p=sum_i 1/R_i $], [Series current common; parallel voltage common. Divider $V_2=V R_2/(R_1+R_2)$ only unloaded.], "29A-03", "Series divider; one current."),
-  ec("29A-04", "Thévenin & Norton", [$ V_("th")=V_("oc"), quad I_("N")=I_("sc"), quad R_("th")=V_("oc")/I_("sc") $], [Linear two-terminal network; determine resistance with independent sources disabled and test source if dependent sources remain.], "29A-04", "Equivalent source with internal resistance."),
-  ec("29A-05", "DC power transfer", [$ P_L=V_("th")^2 R_L/(R_("th")+R_L)^2 $], [Maximum at $R_L=R_("th")>0$; efficiency $R_L/(R_("th")+R_L)$. Matching maximizes power, not efficiency.], "29A-05", "Peak at load equal to source resistance."),
-  ec("29A-06", "RC charging", [$ v_C (t)=V_f+(V_0-V_f)e^(-t/(R C)) $], [$i_C=C (dif v_C)/(dif t)$; time constant $tau=R C$ [s]. DC step, constant R,C; capacitor voltage continuous unless impulse current.], "29A-06", "Charging from zero; current decays."),
-  ec("29A-07", "RL transient", [$ i_L (t)=I_f+(I_0-I_f)e^(-t R/L) $], [$v_L=L (dif i_L)/(dif t)$; $tau=L/R$ [s]. DC step, constant R,L; inductor current continuous absent impulse voltage.], "29A-07", "Current rises; inductor voltage decays."),
-  ec("29A-08", "RLC natural response", [$ s^2+R/L s+1/(L C)=0, quad omega_0=1/sqrt(L C) $], [Series RLC; $alpha=R/(2L)$ [s⁻¹], $zeta=alpha/omega_0$. Under/critical/overdamped when $zeta<,=,>1$.], "29A-08", "Illustrative initial-state decay."),
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card
+#page-header("ELECTRICAL & SYSTEMS ENGINEERING", "DC Circuits & Transients", "29A", "Laws · dividers · equivalent sources · superposition · step response")
+#sheet(
+  fig-card("29A-01", "Ohm's law & resistance",
+    [$ V = R I, quad R = (rho l)/A, quad P = V I = I^2 R $],
+    [$rho$ resistivity in Ω·m, $l$ length, $A$ cross-section. Copper at 20 °C has $1.72 dot 10^(-8)$ Ω·m: a 1 mm² wire has 17 mΩ per meter, and the return wire counts too. If the current enters at the plus side, $P > 0$ is absorbed power.],
+    [Wire as resistor; an ohmic resistor gives a straight line.]),
+  fig-card("29A-02", "Kirchhoff's laws",
+    [$ sum_"node" I_k = 0, quad sum_"loop" V_k = 0 $],
+    [Current law (KCL): what flows into a node flows out again. Voltage law (KVL): rises and drops around a loop cancel. Valid for circuits much smaller than the wavelength; changing flux through a loop adds an induced voltage.],
+    [12 V drive 3 A through 2 Ω in series with 6 Ω ∥ 3 Ω.]),
+  fig-card("29A-03", "Series, parallel & voltage divider",
+    [$ R_s = sum_i R_i, quad 1/R_p = sum_i 1/R_i, quad V_2 = (V R_2)/(R_1 + R_2) $],
+    [Two in parallel: $R_1 R_2\/(R_1 + R_2)$, always less than the smaller one. The divider formula holds without load. A load in parallel with $R_2$ lowers the output, so make the load at least 100 times larger than $R_2$ for 1% error.],
+    [Divider for 12 V, with and without a 100 kΩ load.]),
+  fig-card("29A-04", "Thévenin & Norton equivalents",
+    [$ V_"th" = V_"open", quad I_"N" = I_"short", quad R_"th" = V_"th"/I_"N" $],
+    [Seen from two terminals, every linear network acts like one source and one resistance. For $R_"th"$ look in with the sources off: voltage source short, current source open. With controlled sources use a test source.],
+    [Three circuits with the same behavior at the terminals.]),
+  fig-card("29A-05", "Superposition",
+    [$ I_(R 2) = V_s/(R_1 + R_2) + (I_s R_1)/(R_1 + R_2) $],
+    [In a linear circuit the effects of the single sources add up. Switch the others off: voltage source to a short, current source to an open circuit. Powers do not add. It also separates DC bias from a small AC signal.],
+    [12 V, 3 A, $R_1$ = 4 Ω, $R_2$ = 2 Ω: 2 A + 2 A = 4 A.]),
+  fig-card("29A-06", "Maximum power transfer",
+    [$ P_L = (V_"th"^2 R_L)/(R_"th" + R_L)^2, quad P_"max" = V_"th"^2/(4 R_"th") $],
+    [Power in the load is highest at $R_L = R_"th"$, but the efficiency $R_L\/(R_"th" + R_L)$ is then only 50%. Match for weak signals and antennas; for power supplies keep the source resistance much smaller than the load.],
+    [Power relative to its maximum; efficiency dashed.]),
+  fig-card("29A-07", "RC & RL step response",
+    [$ x(t) = x_oo + (x_0 - x_oo) e^(-t\/tau), quad tau = R C, quad tau = L/R $],
+    [One formula for each first-order circuit: start value $x_0$, final value $x_oo$, time constant. Capacitor voltage and inductor current cannot jump. After 1, 3 and 5 $tau$, 63%, 95% and 99.3% of the change is done. 10 kΩ with 100 nF: 1 ms.],
+    [Switch closes at $t = 0$. Also $i_C = C dif v\/dif t$ and $v_L = L dif i\/dif t$.]),
+  fig-card("29A-08", "RLC step response",
+    [$ s^2 + R/L s + 1/(L C) = 0, quad omega_0 = 1/sqrt(L C), quad zeta = R/2 sqrt(C/L) $],
+    [Series circuit. $zeta < 1$ rings with $omega_0 sqrt(1 - zeta^2)$ and decays with $e^(-R t\/(2 L))$; $zeta = 1$ is the fastest without overshoot; $zeta > 1$ creeps. Overshoot: 16% at $zeta = 0.5$, 5% at 0.7. Stray $L$ and $C$ ring the same way.],
+    [Capacitor voltage after a voltage step.]),
 )
-#page-footer([SI units unless stated; diagrams idealized. Formula conditions are specified per card.])
+#page-footer([Lumped, linear elements. Capital letters: DC or RMS values; small letters: instantaneous values. Same mathematics for all second-order systems: see 33A.])

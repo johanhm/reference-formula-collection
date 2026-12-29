@@ -1,14 +1,37 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#let ec(n, title, formula, facts, plot, caption) = card(n, title, formula, facts, image("../../../assets/chapters/31/" + plot + ".svg", width: 100%, height: 33.6mm, fit: "contain"), caption)
-#page-header("ELECTRICAL & SYSTEMS ENGINEERING", "Power systems", "31B", "AC networks · energy · transmission")
-#grid(columns: (1fr, 1fr), gutter: 2mm, row-gutter: 0mm,
-  ec("31B-01", "Power and energy", [$ E=integral P dif t, quad 1 "kWh"=3.6 "MJ" $], [Power [W]; energy [J]. Mean power = energy divided by duration. Meter energy use in kWh; peak demand distinct.], "31B-01", "Area under load profile gives kWh."),
-  ec("31B-02", "Balanced system bases", [$ I_b=S_b/(sqrt(3) V_b), quad Z_b=V_b^2/S_b $], [Three-phase aggregate apparent power base and line-line voltage base. Per unit $x_("pu")=x/x_b$; bases must be consistent across transformer.], "31B-02", "Balanced 120° voltage phasors."),
-  ec("31B-03", "Line transfer & losses", [$ Delta V approx I(R cos theta+X sin theta), quad P_("loss")=3 I^2 R $], [Per-phase impedance, balanced load, small voltage drop; line-line drop ≈√3 per-phase drop. I RMS [A], R,X [Ω].], "31B-03", "Short-line equivalent per phase."),
-  ec("31B-04", "Lossless power-angle", [$ P_("3ph")=3 V_s V_r/X sin delta $], [Per-phase RMS magnitudes, pure series reactance, balanced steady state; $delta=angle V_s-angle V_r$. Peak at 90° in ideal model.], "31B-04", "Lossless line steady transfer characteristic."),
-  ec("31B-05", "Power flow nodal equation", [$ I_i=sum_j Y_(i j) V_j, quad S_i=V_i I_i^* $], [Complex bus injections; network Y matrix in siemens, per-phase or consistent per-unit conventions. PQ/PV/slack buses.], "31B-05", "Two interconnected buses and injections."),
-  ec("31B-06", "Symmetrical components", [$ V_0=(V_a+V_b+V_c)/3, quad V_1=(V_a+a V_b+a^2 V_c)/3 $], [$a=e^(j 2pi/3)$; $V_2=(V_a+a^2 V_b+a V_c)/3$. Decompose any unbalanced phasor set into zero/positive/negative sequence.], "31B-06", "Positive-sequence balanced set."),
-  ec("31B-07", "Fault current estimate", [$ I_("sc")=V_("th")/Z_("th"), quad S_("sc")=sqrt(3)V_L abs(I_("sc")) $], [Balanced bolted 3-phase fault, per-phase pre-fault Thévenin voltage and impedance. RMS symmetrical current; DC offset not included.], "31B-07", "Simplified symmetrical fault equivalent."),
-  ec("31B-08", "Power electronics in grid", [$ eta=P_("out")/P_("in"), quad P_("loss")=P_("in")-P_("out") $], [Measure real power at terminals, use steady-state averaged values. Energy balance includes stored energy during transients.], "31B-08", "Back-to-back AC/DC/AC power conversion."),
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card
+#page-header("ELECTRICAL & SYSTEMS ENGINEERING", "Power Systems", "31B", "Three-phase power · per unit · lines · faults · protection")
+#sheet(
+  fig-card("31B-01", "Three-phase power & energy",
+    [$ P = sqrt(3) V_L I_L cos phi, quad E = integral P dif t, quad 1 "kWh" = 3.6 "MJ" $],
+    [Balanced load with line voltage $V_L$ and line current $I_L$ (rms). The power of each phase pulses with twice the grid frequency, but the sum is constant, so three-phase motors run smoothly. In star connection $V_L = sqrt(3) V_"phase"$.],
+    [Three phases (solid, dashed, dotted) at power factor 0.8.]),
+  fig-card("31B-02", "Per-unit system",
+    [$ Z_b = V_b^2/S_b, quad I_b = S_b/(sqrt(3) V_b), quad z = Z/Z_b $],
+    [Divide by base values and transformers disappear: a per-unit impedance is the same on both sides. Choose one three-phase power $S_b$ for the whole network and the base voltage $V_b$ (line to line) per voltage level.],
+    [Base 10 MVA, 20 kV: $Z_b$ = 40 Ω. A fault at the load draws 1/0.25 = 4 pu = 1155 A.]),
+  fig-card("31B-03", "Voltage drop & line loss",
+    [$ Delta V approx I (R cos theta + X sin theta), quad P_"loss" = 3 I^2 R $],
+    [Values per phase, short line, lagging angle $theta$; the line-to-line drop is $sqrt(3)$ times larger. Loss falls with the square of the voltage for the same power: this is why energy travels at high voltage.],
+    [Phasor diagram with exaggerated drop: $R I$ along the current, $X I$ at 90° to it.]),
+  fig-card("31B-04", "Power angle & stability",
+    [$ P = (V_s V_r)/X sin delta $],
+    [Total power over a line or generator reactance $X$ [Ω] without losses; $V_s$, $V_r$ are line voltages. Active power needs an angle $delta$, reactive power a difference in voltage. Beyond 90° the machine falls out of step.],
+    [Same power at 30° (stable) and at 150° (unstable).]),
+  fig-card("31B-05", "Power flow",
+    [$ I_i = sum_j Y_(i j) V_j, quad S_i = P_i + j Q_i = V_i I_i^* $],
+    [Every node (bus) has two known and two unknown values out of $P$, $Q$, voltage and angle. The equations are nonlinear and are solved with Newton's method. $Y$ [S] is the admittance matrix, $V$ and $I$ are complex rms values.],
+    [Three buses. Off-diagonal: minus the line admittance; diagonal: sum of the row.]),
+  fig-card("31B-06", "Symmetrical components",
+    [$ V_0 = (V_a + V_b + V_c)/3, quad V_(1,2) = (V_a + a^(plus.minus 1) V_b + a^(plus.minus 2) V_c)/3 $],
+    [With $a = e^(j 2 pi\/3)$; upper sign for $V_1$. Any unbalanced set is the sum of a positive, a negative and a zero system, which can be calculated separately. Negative sequence heats motors; zero sequence needs a neutral or earth path.],
+    [The example voltages are split exactly into three balanced sets.]),
+  fig-card("31B-07", "Short-circuit current",
+    [$ I_k = V_L/(sqrt(3) abs(Z)), quad hat(i) = kappa sqrt(2) I_k, quad kappa = 1.02 + 0.98 e^(-3 R\/X) $],
+    [Fault of all three phases; $Z$ impedance up to the fault. The first peak sets the force, $I^2 t$ the heating. IEC 60909-0, Short-circuit currents in three-phase a.c. systems — Part 0: Calculation of currents.],
+    [Fault at voltage zero: the worst case with a full direct component. $S_k = sqrt(3) V_L I_k$.]),
+  fig-card("31B-08", "Overcurrent protection",
+    [$ t = (0.14 "TMS")/((I\/I_s)^0.02 - 1) $],
+    [Only the device next to the fault may trip, so curves must not touch: keep about 0.3 s between relays. $I_s$ pickup current, TMS time multiplier. A fuse melts by $I^2 t$ and is faster at high current.],
+    [Standard inverse curves: $I_s$ = 200 A, TMS 0.1 and $I_s$ = 500 A, TMS 0.15.]),
 )
-#page-footer([SI units unless stated; diagrams idealized. Formula conditions are specified per card.])
+#page-footer([AC basics and power factor: see 29B. Curve from IEC 60255-151, Measuring relays and protection equipment — Part 151: Functional requirements for over/under current protection.])

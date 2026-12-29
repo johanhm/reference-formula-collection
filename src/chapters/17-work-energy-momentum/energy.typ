@@ -1,14 +1,37 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#let mc(n,title,formula,facts,diagram,caption) = card(n,title,formula,facts,image("../../../assets/chapters/17/" + diagram + ".svg",height:33.6mm,width:100%,fit:"contain"),caption)
-#page-header("MECHANICS", "Work, energy & momentum", "17", "Translation · conservation · impulse")
-#grid(columns:(1fr,1fr),gutter:2mm,row-gutter:0mm,
- mc("01","Mechanical work",[$ W=integral_1^2 bold(F) dot dif bold(r) $],[Work [J] is energy transfer by force along a displacement; constant force $W=F s cos theta$. Area under signed force–position curve.],"energy-01",[Work from 0 to 4 m = 16 J.]),
- mc("02","Kinetic energy & work theorem",[$ T=1/2 m v^2, quad W_n=Delta T $],[Constant mass particle, inertial frame. Total net work includes all forces; energy in joules. Rotation adds $I omega^2/2$.],"energy-02",[Kinetic energy increases quadratically with speed.]),
- mc("03","Conservative force",[$ bold(F)=-nabla U, quad W_(1 -> 2)=-Delta U $],[Potential energy exists for path-independent force. Uniform gravity $U=m g h$; elastic spring $U=k x^2/2$.],"energy-03",[Spring potential has minimum at equilibrium.]),
- mc("04","Energy balance",[$ T_1+U_1+W_(n c)=T_2+U_2 $],[$W_(n c)$ work of nonconservative forces. Closed mechanical system conserved only if this work vanishes; otherwise account for losses.],"energy-04",[Ideal spring: kinetic and potential exchange.]),
- mc("05","Power & efficiency",[$ P=bold(F) dot bold(v)=M omega, quad eta=P_o/P_i $],[$P$ in W = J/s; $M$ in N·m; $omega$ in rad/s. Second expression for axial torque. $eta$ dimensionless, 0 to 1.],"energy-05",[Power rises linearly at constant torque.]),
- mc("06","Impulse and linear momentum",[$ bold(J)=integral_(t_1)^(t_2) bold(F) dif t=Delta bold(p) $],[$bold(p)=m bold(v)$ [kg·m/s]; impulse [N·s]. Net force impulse over collision equals momentum change.],"energy-06",[Area under pulse = 10 N·s.]),
- mc("07","Momentum conservation",[$ sum_i m_i bold(v)_(i,1)=sum_i m_i bold(v)_(i,2) $],[System with negligible external impulse. Internal forces exchange momentum, not total momentum. Kinetic energy may not be conserved.],"energy-07",[Before and after a perfectly inelastic impact.]),
- mc("08","Coefficient of restitution",[$ e=(v_2-v_1)/(u_1-u_2) $],[One-dimensional central impact, preimpact velocities $u$, postimpact $v$. Passive collision $0<=e<=1$; $e=0$ stick, $e=1$ elastic.],"energy-08",[Loss fraction of initial relative kinetic energy.]),
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card
+#page-header("MECHANICS", "Work & Energy", "17A", "Work · kinetic and potential energy · power · rotation")
+#sheet(
+  fig-card("17A-01", "Mechanical work",
+    [$ W=integral_1^2 bold(F) dot dif bold(r), quad W=F s cos theta $],
+    [Work [J = N·m] is the energy a force passes on along a path; only the part of $bold(F)$ along the motion counts. A force at right angles to the path does no work; friction usually does negative work. Second form: constant $F$, straight path.],
+    [Pull of 100 N at 30° over 10 m: 866 J.]),
+  fig-card("17A-02", "Kinetic energy & work theorem",
+    [$ T=1/2 m v^2, quad W_"net"=Delta T, quad d_"brake"=v^2/(2 mu g) $],
+    [The work of all forces together equals the change of kinetic energy [J]. Because of $v^2$, twice the speed needs four times the braking distance. Add about one second of travel for the driver to react.],
+    [Friction coefficients 0.8 (dry road) and 0.4 (wet road).]),
+  fig-card("17A-03", "Potential energy & conservative force",
+    [$ F_x=-(dif U)/(dif x), quad U_g=m g h, quad U_s=1/2 k x^2 $],
+    [A force is conservative when its work does not depend on the path; then it has a potential energy $U$ [J]. The force pushes toward lower $U$. A minimum of $U$ is a stable equilibrium, a maximum an unstable one.],
+    [Arrows show the force on a small ball.]),
+  fig-card("17A-04", "Energy balance",
+    [$ T_1+U_1+W_"nc"=T_2+U_2 $],
+    [$W_"nc"$ is the work of non-conservative forces: negative for friction and drag, positive for a motor. If it is zero, mechanical energy $T+U$ is conserved. Lost mechanical energy turns into heat, sound or damage.],
+    [Shares of the energy at the start; the white part is lost on the way.]),
+  fig-card("17A-05", "Power & efficiency",
+    [$ P=(dif W)/(dif t)=bold(F) dot bold(v)=M omega, quad eta=P_"out"/P_"in", quad eta_"tot"=eta_1 eta_2 eta_3 $],
+    [$P$ in W = J/s, torque $M$ in N·m, $omega$ in rad/s. In practice: $P$~[kW] = $M$~[N·m]~·~$n$~[rev/min]~/~9550. Efficiencies in series multiply, so improve the weakest stage first.],
+    [Pump drive with 90%, 95% and 70% efficiency.]),
+  fig-card("17A-06", "Energy of an oscillator",
+    [$ E=1/2 m dot(x)^2+1/2 k x^2=1/2 k A^2, quad v_"max"=A sqrt(k/m) $],
+    [$k$ spring stiffness [N/m], $A$ amplitude [m]. Without damping the total $E$ stays constant and swings between spring and mass twice per period. The averages of both parts are equal.],
+    [All spring energy at the ends, all motion in the middle.]),
+  fig-card("17A-07", "Rotational kinetic energy",
+    [$ T=1/2 m v_G^2+1/2 I_G omega^2, quad v=sqrt((2 g h)/(1+I_G\/(m R^2))) $],
+    [Translation of the center of mass G plus rotation about G. The second formula gives the speed after rolling down a height $h$ without slip: mass and radius cancel, only the mass distribution matters (moments of inertia: 15B-05).],
+    [Distance traveled at the same time on the same slope.]),
+  fig-card("17A-08", "Energy scale",
+    [$ 1 "kWh" = 3.6 "MJ", quad 1 "kcal" = 4184 "J", quad 1 "eV" = 1.602 times 10^(-19) "J" $],
+    [One joule lifts 100 g by about one meter. Chemical stores hold far more energy than moving machines: the fuel value of one liter of diesel is about 60 times the kinetic energy of a car at 100 km/h.],
+    [Typical values on a logarithmic axis.]),
 )
-#page-footer([Use a clear system boundary and inertial frame; energy and momentum conservation have different conditions.])
+#page-footer([Draw a clear system boundary first. Energy and momentum are conserved under different conditions: see 17B. Heat and entropy: see 22.])

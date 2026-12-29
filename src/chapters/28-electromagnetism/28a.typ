@@ -1,14 +1,37 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#let ec(n, title, formula, facts, plot, caption) = card(n, title, formula, facts, image("../../../assets/chapters/28/" + plot + ".svg", width: 100%, height: 33.6mm, fit: "contain"), caption)
-#page-header("ELECTRICAL & SYSTEMS ENGINEERING", "Electrostatics", "28A", "Static fields · charge, potential and energy")
-#grid(columns: (1fr, 1fr), gutter: 2mm, row-gutter: 0mm,
-  ec("28A-01", "Coulomb's law", [$ bold(F)_(12)=1/(4 pi epsilon) (q_1 q_2)/(r^2) hat(bold(r)) $], [Point charges in infinite homogeneous medium; $hat(bold(r))$ from charge 1 to 2, force on 2. $epsilon$ [F/m], $q$ [C], $r$ [m]; repulsion for like signs. Superpose vectors.], "28A-01", "Positive source; radial direction."),
-  ec("28A-02", "Electric field", [$ bold(E)=bold(F)/q, quad bold(E)=-nabla V $], [$E$ [V/m or N/C], $V$ [V]. Probe charge tends to zero; electrostatic $nabla times bold(E)=0$.], "28A-02", "Field directed from positive to negative charge."),
-  ec("28A-03", "Gauss's law", [$ integral.cont_S bold(D) dot dif bold(A)=Q_("free") $], [$bold(D)=epsilon bold(E)$ in isotropic linear dielectric; $nabla dot bold(D)=rho_f$ [C/m³]. Closed outward surface.], "28A-03", "Outward flux of a positive point charge."),
-  ec("28A-04", "Potential difference", [$ V_B-V_A=-integral_A^B bold(E) dot dif bold(l) $], [Path independent for static fields. $V(r)=q/(4 pi epsilon r)$ with zero at infinity. Work by field $W=q(V_A-V_B)$ [J].], "28A-04", "Point charge: V ∝ 1/r."),
-  ec("28A-05", "Capacitance & energy", [$ C=Q/V=epsilon A/d, quad W=1/2 C V^2 $], [Parallel plates, negligible fringing; $C$ [F], $A$ [m²], $d$ [m]. Series $1/C=sum 1/C_i$; parallel $C=sum C_i$.], "28A-05", "Uniform parallel-plate field."),
-  ec("28A-06", "Dielectric interface", [$ D_(2n)-D_(1n)=sigma_f, quad E_(2t)=E_(1t) $], [Static boundary; normal from 1 to 2. $sigma_f$ [C/m²]. $epsilon=epsilon_0 epsilon_r$ for linear isotropic material.], "28A-06", "Interface: normal D jump equals free surface charge."),
-  ec("28A-07", "Field energy density", [$ u_E=1/2 bold(E) dot bold(D), quad W=integral u_E dif V $], [$u_E$ [J/m³]; linear nondispersive medium. Uniform vacuum pressure $p=epsilon_0 E^2/2$ [Pa] on a conductor.], "28A-07", "Linear dielectric; energy grows quadratically."),
-  ec("28A-08", "Poisson & Laplace", [$ nabla^2 V=-rho_f/epsilon, quad nabla^2 V=0 $], [Constant $epsilon$; second form in charge-free region. Solve with prescribed potential or normal flux boundary conditions.], "28A-08", "Charge-free plate gap: linear potential."),
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card
+#page-header("ELECTRICAL & SYSTEMS ENGINEERING", "Electrostatics", "28A", "Charge · field · potential · capacitance · energy")
+#sheet(
+  fig-card("28A-01", "Coulomb's law",
+    [$ bold(F)_(12) = 1/(4 pi epsilon) (q_1 q_2)/r^2 hat(bold(r)) $],
+    [Force on charge 2 from charge 1; $q$ in C, $r$ in m, $epsilon = epsilon_0 epsilon_r$. Valid for point charges at rest. Like signs repel, unlike signs attract; for several charges add the force vectors. In vacuum $1\/(4 pi epsilon_0) = 8.99 dot 10^9$ N·m²/C².],
+    [Two charges of 1 µC each: 9 mN at 1 m, 0.9 N at 10 cm.]),
+  fig-card("28A-02", "Electric field",
+    [$ bold(E) = bold(F)/q, quad bold(E) = -nabla V $],
+    [Force per unit of positive charge, in N/C = V/m. Field lines start on positive and end on negative charge and cross the equipotential lines (dashed) at right angles. A static field has no closed loops: $nabla times bold(E) = 0$.],
+    [Unlike charges (left) and like charges (right), computed.]),
+  fig-card("28A-03", "Gauss's law",
+    [$ integral.cont_S bold(D) dot dif bold(A) = Q_"free", quad bold(D) = epsilon bold(E) $],
+    [The flux out of a closed surface counts only the charge inside; $dif bold(A)$ points outward. With symmetry it gives the field at once: sphere $Q\/(4 pi epsilon r^2)$, long wire $lambda\/(2 pi epsilon r)$ with $lambda$ in C/m, flat sheet $sigma\/(2 epsilon)$.],
+    [Same law, three surfaces.]),
+  fig-card("28A-04", "Electric potential",
+    [$ V_B - V_A = -integral_A^B bold(E) dot dif bold(l), quad V(r) = q/(4 pi epsilon r) $],
+    [Energy per charge in volts; the path does not matter in a static field. Zero is chosen at infinity or at ground. The field does the work $q(V_A - V_B)$. A conductor is an equipotential, so the field inside it is zero.],
+    [Charged metal sphere of radius $R$, values relative to the surface.]),
+  fig-card("28A-05", "Capacitance & stored energy",
+    [$ C = Q/V = (epsilon A)/d, quad W = 1/2 C V^2 $],
+    [Plates of area $A$ [m²] at distance $d$ [m], fringing neglected. Parallel capacitors add; series capacitors add as $1\/C$. Coaxial cable: $2 pi epsilon\/ln(b\/a)$ per meter. Two 1 cm² copper areas on 0.2 mm FR-4 make about 19 pF.],
+    [The energy is the area under the charge–voltage line.]),
+  fig-card("28A-06", "Dielectric boundary",
+    [$ D_(2n) - D_(1n) = sigma_f, quad E_(2t) = E_(1t) $],
+    [The normal part of $D$ jumps by the free surface charge $sigma_f$ [C/m²]; the tangential part of $E$ is continuous. Without free charge: $tan theta_1\/tan theta_2 = epsilon_1\/epsilon_2$. An air gap in insulation carries the highest field and fails first.],
+    [Example $epsilon_(r 2) = 3$: 30° becomes 60°.]),
+  fig-card("28A-07", "Field energy density",
+    [$ u_E = 1/2 bold(E) dot bold(D) = 1/2 epsilon E^2, quad W = integral u_E dif V $],
+    [In J/m³, for linear material. In air the same number is the pull per area on a charged conductor in Pa. Air at breakdown stores 10 000 times less than a magnetic field of 1 T. This is why most motors are magnetic.],
+    [Air (solid), polymer film with $epsilon_r = 2.2$ up to 500 MV/m (dotted).]),
+  fig-card("28A-08", "Poisson & Laplace equations",
+    [$ nabla^2 V = -rho_f/epsilon, quad nabla^2 V = 0 $],
+    [Poisson with space charge $rho_f$ [C/m³], Laplace without; $epsilon$ is constant. Given values on the whole boundary there is exactly one solution. Without charge $V$ is the average of its surroundings; numerical solvers repeat this averaging.],
+    [Cross-section of a square channel: series solution of Laplace's equation.]),
 )
-#page-footer([SI units unless stated; diagrams idealized. Formula conditions are specified per card.])
+#page-footer([$epsilon_0 = 8.854 dot 10^(-12)$ F/m. Bold symbols are vectors. Vector operators: see 10. Real capacitors: see 30G.])

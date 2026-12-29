@@ -1,13 +1,33 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#page-header("MODERN PHYSICS", "Quantum States & Atomic Structure", "37", "Observables · dynamics · superposition · spectra")
-#grid(columns: (1fr,1fr), gutter: 2mm, row-gutter: 0mm,
-  card("37.09", "Operators & eigenstates", [$ hat(p)=-i ℏ (dif)/(dif x); quad hat(A) psi_n=a_n psi_n $], [Position operator multiplies by x; momentum is derivative in position basis. Self-adjoint observable has real spectrum; eigenstate measurement gives its eigenvalue with certainty.], image("../../../assets/chapters/37/supplement-09.svg", width: 100%, height: 33.6mm, fit: "contain"), [Periodic plane-wave momentum eigenstate]),
-  card("37.10", "State expectation & variance", [$ ⟨ hat(A) ⟩=integral psi^* hat(A) psi dif x; quad (Delta A)^2=⟨ hat(A)^2 ⟩-⟨ hat(A) ⟩^2 $], [Normalized pure state. Expectation is statistical ensemble mean, not necessarily a single measurable eigenvalue. Variance equals mean squared deviation.], image("../../../assets/chapters/37/supplement-10.svg", width: 100%, height: 33.6mm, fit: "contain"), [Normalized Gaussian, unit position standard deviation]),
-  card("37.11", "Commutator", [$ [hat(x),hat(p)]=hat(x)hat(p)-hat(p)hat(x)=i ℏ $], [Canonical position and momentum in one dimension. Noncommuting observables need not share eigenstates. If commutator is zero, compatible observables may have common eigenbasis (appropriate domains).], image("../../../assets/chapters/37/supplement-11.svg", width: 100%, height: 33.6mm, fit: "contain"), [Canonical uncertainty lower bound]),
-  card("37.12", "Time-dependent dynamics", [$ i ℏ (partial psi)/(partial t)=hat(H) psi; quad psi_n (t)=psi_n (0)e^(-i E_n t/ℏ) $], [Schrödinger evolution of isolated nonrelativistic system with Hamiltonian H. Second expression for a time-independent energy eigenstate. Global phase has no probability effect.], image("../../../assets/chapters/37/supplement-12.svg", width: 100%, height: 33.6mm, fit: "contain"), [Stationary eigenstate rotates in complex phase]),
-  card("37.13", "Coherent superposition", [$ psi=c_1 psi_1+c_2 psi_2; quad abs(c_1)^2+abs(c_2)^2=1 $], [Orthonormal basis; amplitudes add before probabilities. Relative phase controls cross term $2 "Re"(c_1^* c_2 psi_1^* psi_2)$; incoherent mixtures have no such interference.], image("../../../assets/chapters/37/supplement-13.svg", width: 100%, height: 33.6mm, fit: "contain"), [Equal amplitudes of infinite-well n=1 and n=2]),
-  card("37.14", "Orbital angular momentum", [$ L^2=ℏ^2 l(l+1); quad L_z=m_l ℏ $], [Hydrogen-like central potential eigenvalues; principal n≥1; orbital l=0,...,n−1; magnetic mₗ=−l,...,+l. Spin magnetic quantum number electron ±1/2.], image("../../../assets/chapters/37/supplement-14.svg", width: 100%, height: 33.6mm, fit: "contain"), [Discrete angular momentum magnitudes]),
-  card("37.15", "Radial probability & orbitals", [$ P_r(r)=r^2 abs(R_(n l) (r))^2 $], [Hydrogenic radial wavefunction R, normalized angular part; $P_r dif r$ probability in spherical shell. Bohr radius a₀≈0.0529 nm for hydrogen; orbital is a wavefunction, not an orbit.], image("../../../assets/chapters/37/supplement-15.svg", width: 100%, height: 33.6mm, fit: "contain"), [Hydrogen radial distributions; 2s radial node at 2a₀]),
-  card("37.16", "Hydrogen emission lines", [$ 1/lambda=R_H (1/n_f^2-1/n_i^2) $], [Hydrogen transitions with nᵢ>n_f, approximately $R_H=1.097 dot 10^7$ m⁻¹. Wavelength in vacuum; selection rules and transition strengths not specified by energy equation alone.], image("../../../assets/chapters/37/supplement-16.svg", width: 100%, height: 33.6mm, fit: "contain"), [Balmer lines to n=2; marker height is not intensity]),
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("MODERN PHYSICS", "Quantum States & Atoms", "37B", "Measurement · time evolution · orbitals · angular momentum · spin")
+#sheet(
+  fig-card("37B-01", "Observables & measurement",
+    [$ hat(A) psi_n = a_n psi_n, quad hat(p) = -i ℏ dif/(dif x), quad [hat(x), hat(p)] = i ℏ $],
+    [Each measurable quantity has an operator $hat(A)$; a measurement gives one of its eigenvalues $a_n$. If the order matters, $hat(A) hat(B) - hat(B) hat(A) = [hat(A), hat(B)] != 0$, both cannot be sharp: $Delta A Delta B >= abs(chevron.l [hat(A), hat(B)] chevron.r)\/2$.],
+    [Example with three possible results.]),
+  fig-card("37B-02", "Expectation value & spread",
+    [$ chevron.l hat(A) chevron.r = integral psi^* hat(A) psi dif x, quad (Delta A)^2 = chevron.l hat(A)^2 chevron.r - chevron.l hat(A) chevron.r^2 $],
+    [Mean and standard deviation of many measurements, each on a fresh copy of the same state. The mean need not be a possible single result: half of the electrons can go left and half right.],
+    [70 simulated measurements on a bell-shaped state.]),
+  fig-card("37B-03", "Schrödinger equation & superposition",
+    [$ i ℏ (partial psi)/(partial t) = hat(H) psi, quad psi(x,t) = sum_n c_n psi_n (x) e^(-i E_n t\/ℏ) $],
+    [$hat(H)$ is the energy operator (Hamiltonian). A state with one sharp energy never changes its $abs(psi)^2$. A mix of two states moves with frequency $(E_2 - E_1)\/h$: exactly the light an atom sends out.],
+    [Box states 1 and 2 with equal shares: the particle sloshes from side to side.]),
+  fig-card("37B-04", "Angular momentum",
+    [$ L = ℏ sqrt(l (l + 1)), quad L_z = m ℏ, quad m = -l, ..., l $],
+    [Only $L$ and one component have sharp values, by convention $L_z$. The direction can take $2 l + 1$ values, which a magnetic field splits into separate energies (Zeeman effect). Electron spin follows the same rule with $s = 1\/2$.],
+    [Allowed directions; the arrow lies anywhere on its cone (dotted).]),
+  wide-card("37B-05", "Hydrogen orbitals",
+    [$ psi_(n l m) = R_(n l) (r) Y_(l m) (theta, phi), quad P(r) = r^2 abs(R_(n l) (r))^2 $],
+    [An orbital is a standing wave, not a path. $n = 1, 2, 3 ...$ sets energy and size, $l = 0 ... n-1$ the shape (s, p, d, f), $m = -l ... l$ the orientation. $P(r) dif r$ is the probability to find the electron in a thin shell; for 1s it peaks at the Bohr radius $a_0 = 0.0529$ nm. Empty rings and planes are nodes.],
+    [Right: cut through the nucleus; the dot density shows the size of $psi$. Every orbital has its own scale.]),
+  fig-card("37B-06", "Spin: the Stern–Gerlach experiment",
+    [$ F_z = mu_z (partial B_z)/(partial z), quad mu_z approx plus.minus mu_B = plus.minus (e ℏ)/(2 m_e) $],
+    [Silver atoms split into exactly two beams (1922), because the outer electron has spin 1/2. Measuring the spin along $x$ afterwards makes the $z$ result random again. $mu_B = 9.274 times 10^(-24)$ J/T is the Bohr magneton.],
+    [A classical magnet would give one broad smear.]),
+  fig-card("37B-07", "Hydrogen spectrum",
+    [$ 1/lambda = R_H (1/n_f^2 - 1/n_i^2), quad R_H = 1.0968 times 10^7 "1/m" $],
+    [Electron falls from level $n_i$ to $n_f$ and sends out one photon; wavelength in vacuum. $R_H$ is the Rydberg constant for hydrogen. Removing the electron from $n = 1$ takes the ionization energy, 13.6 eV (91.2 nm).],
+    [Gray: visible light. Lines crowd toward a limit (dotted); height is not intensity.]),
 )
-#page-footer([SI units unless stated. Schematics and model examples illustrate relationships, not material-specific design allowables.])
+#page-footer([Spin and the Pauli rule: see 37C. Qubits, bands, lasers: see 37D. Dirac equation: see 43B. $m_e = 9.109 times 10^(-31)$ kg.])

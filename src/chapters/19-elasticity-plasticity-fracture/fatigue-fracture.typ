@@ -1,14 +1,37 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#let mc(n,title,formula,facts,diagram,caption) = card(n,title,formula,facts,image("../../../assets/chapters/19/" + diagram + ".svg",height:33.6mm,width:100%,fit:"contain"),caption)
-#page-header("MECHANICS", "Fracture, fatigue & creep", "19", "Yield loci · crack growth · lifetime models")
-#grid(columns:(1fr,1fr),gutter:2mm,row-gutter:0mm,
- mc("01","Tresca yield criterion",[$ sigma_e=max(abs(sigma_1-sigma_2),abs(sigma_2-sigma_3),abs(sigma_3-sigma_1)) $],[Ductile isotropic yield when $sigma_e=sigma_y$. Equivalent to maximum shear reaching $sigma_y/2$. Principal stresses in Pa.],"fatigue-fracture-01",[Tresca hexagon in plane principal-stress space.]),
- mc("02","Elastic energy release",[$ G_c=K_(I c)^2/E', quad E'=E/(1-nu^2) $],[Mode-I isotropic LEFM, plane strain; plane stress $E'=E$. G [J/m²]. Fracture if energy release rate reaches resistance.],"fatigue-fracture-02",[Energy release grows quadratically with intensity.]),
- mc("03","Stress concentration",[$ K_t=sigma_p/sigma_n $],[Elastic geometric amplification, dimensionless. Infinite plate with circular hole under uniaxial tension: $K_t=3$. Not fracture K.],"fatigue-fracture-03",[Highest tensile stress occurs at hole's transverse edges.]),
- mc("04","Fatigue S–N relation",[$ sigma_a=sigma_f' (2N_f)^b $],[Basquin high-cycle stress-life fit; $b<0$, cycles $N_f$, fully reversed elastic cycling. Material data required; mean stress affects life.],"fatigue-fracture-04",[Stress amplitude falls with allowable cycles.]),
- mc("05","Mean-stress correction",[$ sigma_a/S_e+sigma_m/S_u<=1 $],[Linear Goodman model for tensile mean stress; $S_e$ endurance strength, $S_u$ ultimate tensile strength. Use design safety factor where appropriate.],"fatigue-fracture-05",[Nominal admissible region below line.]),
- mc("06","Miner cumulative damage",[$ D=sum_i n_i/N_i, quad D approx 1 $],[Linear cumulative fatigue model; n applied cycles at level i, N constant-amplitude life at same conditions. No load-sequence effects.],"fatigue-fracture-06",[Damage increments by life fraction.]),
- mc("07","Creep deformation",[$ dot(epsilon)_c=A sigma^n exp(-Q/(R T)) $],[Norton–Arrhenius steady creep model; T absolute K; Q activation energy J/mol; empirical A,n. Dominant mechanism and regime must be known.],"fatigue-fracture-07",[Primary, secondary and tertiary creep stages.]),
- mc("08","Fracture modes",[$ K_I, quad K_(I I), quad K_(I I I) $],[Mode I opening, II in-plane sliding, III out-of-plane tearing. Mixed-mode criteria require calibrated fracture envelope; toughness not universal.],"fatigue-fracture-08",[I opens; II slides; III tears out of plane.]),
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card
+#page-header("MECHANICS", "Fracture, Fatigue & Creep", "19B", "How parts fail below the static strength")
+#sheet(
+  fig-card("19B-01", "Stress intensity at a crack",
+    [$ K_I=Y sigma sqrt(pi a), quad sigma_y approx K_I/sqrt(2 pi r) $],
+    [$K_I$ [MPa√m] sets the strength of the stress peak near the tip: crack length $a$ [m], remote stress $sigma$, shape factor $Y$ (about 1.12 for a short edge crack; 1 for a center crack of length $2 a$). Fracture when $K_I$ reaches the toughness $K_"Ic"$.],
+    [A small plastic zone cuts off the theoretical peak.]),
+  fig-card("19B-02", "Crack opening modes",
+    [$ K_I, quad K_"II", quad K_"III" $],
+    [I opening: pulled apart, the most dangerous one. II sliding: sheared along the crack. III tearing: sheared sideways like cutting with scissors. Cracks under mixed load usually turn until they grow in mode I.],
+    [Arrows show how the crack faces move.]),
+  fig-card("19B-03", "Critical crack length",
+    [$ a_c=1/pi (K_"Ic"/(Y sigma))^2, quad G=K_I^2/E', quad E'=E/(1-nu^2) $],
+    [Longest crack a part survives at stress $sigma$. $G$ [J/m²] is the energy released per new crack area; $E'$ is for plane strain, $E'=E$ for thin sheet. $K_"Ic"$ about 30 for strong aluminum, 50–150 for steel [MPa√m].],
+    [Edge crack; at 200 MPa the strong alloy fails from 5 mm.]),
+  fig-card("19B-04", "Fatigue: S–N curve",
+    [$ sigma_a=sigma'_f (2 N_f)^b $],
+    [Stress amplitude $sigma_a$ against cycles to failure $N_f$ (Wöhler curve); $b$ is about −0.05 to −0.12. Many steels show an endurance limit, aluminum does not. Curves usually give 50% failure probability: use a safe one.],
+    [Typical smooth specimens, load fully reversed.]),
+  fig-card("19B-05", "Mean stress: Goodman diagram",
+    [$ sigma_a/S_e+sigma_m/S_u=1/n, quad sigma_(a,m)=(sigma_max minus.plus sigma_min)/2 $],
+    [Tensile mean stress $sigma_m$ lowers the allowed amplitude $sigma_a$ (upper sign). $S_e$ endurance limit, $S_u$ tensile strength, $S_y$ yield strength, $n$ safety factor. Compressive surface stress from shot peening helps.],
+    [Example $S_e$ = 200, $S_y$ = 400, $S_u$ = 600 MPa.]),
+  fig-card("19B-06", "Miner's rule",
+    [$ D=sum_i n_i/N_i, quad "failure at" D approx 1 $],
+    [$n_i$ cycles applied at a load level, $N_i$ life at that level. Each cycle uses up a share of the life. The order of loads is ignored, so real parts fail between about $D=0.3$ and 3. For real signals count the cycles by rainflow counting.],
+    [Three load levels use 70% of the life.]),
+  fig-card("19B-07", "Fatigue crack growth (Paris law)",
+    [$ (dif a)/(dif N)=C (Delta K)^m, quad Delta K=Y Delta sigma sqrt(pi a) $],
+    [Growth per cycle in region II; $m$ is about 3 for steel, 3–4 for aluminum. Below the threshold $Delta K_"th"$ cracks sleep, near $K_"Ic"$ they run away. Integration gives the inspection interval from the smallest crack one can find.],
+    [Typical steel: $C$ = 6.9 × 10⁻¹² m per cycle, $m$ = 3.]),
+  fig-card("19B-08", "Creep",
+    [$ dot(epsilon)=A sigma^n e^(-Q\/(R T)) $],
+    [Slow, permanent stretching under constant load; matters above about 40% of the melting temperature in kelvin, so solder creeps even at room temperature. $Q$ activation energy [J/mol], $n$ often 3–8.],
+    [Primary, steady and accelerating stage; schematic.]),
 )
-#page-footer([Empirical laws are conditional: use measured material data and applicable engineering standards.])
+#page-footer([Example values are typical, not design data. Electronics solder life and damage models: see 30R1. Microstructure behind the numbers: see 35B.])

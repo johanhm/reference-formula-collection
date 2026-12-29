@@ -1,67 +1,37 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#let function-card(n, title, formula, facts, plot, caption) = card(n, title, formula, facts, image("../../../assets/plots/functions/" + plot + ".svg", width: 100%, height: 33.6mm, fit: "contain"), caption)
-#page-header("MATHEMATICS", "Functions & Calculus Preview", "04A", "Real-valued functions · Cartesian coordinates")
-#grid(columns: (1fr,1fr,1fr), gutter: 1mm, row-gutter: 0mm,
- function-card("04.01", "Linear", [$ f(x) = m x + b $], [
-  $m = (y_2-y_1)/(x_2-x_1)$ (slope) \
-  $f(0)=b$; root $x=-b/m$ if $m != 0$. \
-  Domain: $RR$.
- ], "linear", [Example: $y=0.85x+1$]),
- function-card("04.02", "Quadratic", [$ f(x) = a x^2 + b x + c $], [
-  $x_(1,2)=(-b plus.minus sqrt(b^2-4 a c))/(2a)$ \
-  Vertex: $x_v=-b/(2a)$, $y_v=f(x_v)$. \
-  $a != 0$; real roots iff $b^2-4 a c >= 0$.
- ], "quadratic", [Example: $y=x^2-1$]),
- function-card("04.03", "Polynomial", [$ f(x) = sum_(k=0)^n a_k x^k $], [
-  $n$ integer, $n>=0$; $a_n != 0$. \
-  Roots satisfy $f(x)=0$; at most $n$ real roots. \
-  Domain: $RR$.
- ], "polynomial", [Example: $y=x^3-2x$]),
- function-card("04.04", "Powers & roots", [$ f(x)=x^p, quad root(n,x)=x^(1/n) $], [
-  $x^p x^q=x^(p+q)$; $(x^p)^q=x^(p q)$ for $x>0$. \
-  $sqrt(x)$ defined for $x>=0$ over $RR$. \
-  $x^2$ and $sqrt(x)$ are inverses on $x>=0$.
- ], "power", [Solid: square · dashed: square root]),
- function-card("04.05", "Reciprocal", [$ f(x)=k/x quad (x!=0) $], [
-  $x=0$ vertical asymptote; $y=0$ horizontal. \
-  $lim_(x -> plus.minus infinity) k/x = 0$. \
-  $k!=0$; inverse proportion $x y=k$.
- ], "reciprocal", [Example: $y=1/x$]),
- function-card("04.06", "Absolute value", [$ f(x) = abs(x) $], [
-  $abs(x)= cases(x space "if" x>=0, -x space "if" x<0) $ \
-  $abs(x)>=0$; $abs(x)^2=x^2$. \
-  Symmetric about $y$-axis.
- ], "absolute", [Example: $y=abs(x)$]),
- function-card("04.07", "Exponential", [$ f(x) = a^x quad (a>0, a!=1) $], [
-  Growth: $a>1$; decay: $0<a<1$. \
-  $a^0=1$, $a^(x+y)=a^x a^y$. \
-  Domain $RR$; range $(0,infinity)$.
- ], "exponential", [Solid: growth · dashed: decay]),
- function-card("04.08", "Logarithm", [$ f(x)=log_a x quad (x>0) $], [
-  $log_a x=y <=> a^y=x$; $a>0, a!=1$. \
-  $log_a (u v)=log_a u+log_a v$ for $u,v>0$. \
-  $ln x=log_e x$; $log_a 1=0$.
- ], "log", [Solid: natural log · dashed: base 2]),
- function-card("04.09", "Trigonometric", [$ y= A sin(omega x+phi)+c $], [
-  Amplitude $abs(A)$; period $T=2pi/abs(omega)$. \
-  $sin^2 x+cos^2 x=1$; $tan x=(sin x)/(cos x)$. \
-  Angles in radians; $A, omega!=0$.
- ], "trig", [Solid: sine · dashed: cosine]),
- function-card("04.10", "Limit & continuity", [$ lim_(x -> a) f(x)=L $], [
-  Limit exists if both one-sided limits match. \
-  Continuous at $a$ iff $lim_(x -> a) f(x)=f(a)$. \
-  A function value can differ from its limit.
- ], "limit", [Hole: limit · filled point: actual value]),
- function-card("04.11", "Derivative", [$ f'(x)=lim_(h -> 0) (f(x+h)-f(x))/h $], [
-  $(x^n)'=n x^(n-1)$; $(e^x)'=e^x$. \
-  $(u v)' = u'v+u v'$; $(f compose g)'=(f' compose g) g'$. \
-  Tangent: $y=f(a)+f'(a)(x-a)$.
- ], "derivative", [Solid: $x^2$ · dashed: tangent at $x=1$]),
- function-card("04.12", "Integral", [$ integral_a^b f(x) dif x = F(b)-F(a) $], [
-  $F'=f$; $integral f(x) dif x=F(x)+C$. \
-  $integral x^n dif x=x^(n+1)/(n+1)+C$, $n!= -1$. \
-  Definite integral = signed area.
- ], "integral", [Hatched region: $integral_a^b f(x) dif x$]),
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card
+#page-header("MATHEMATICS", "Elementary Functions", "04A", "Lines · polynomials · powers · exponentials · logarithms")
+#sheet(
+  fig-card("04A-01", "Linear function",
+    [$ y = m x + b, quad m = (y_2 - y_1)/(x_2 - x_1) $],
+    [$m$ is the slope, the change of $y$ per unit of $x$, and $b$ the value at $x = 0$. The root is $x = -b\/m$ for $m != 0$. Its graph is a straight line. If $b = 0$, $y$ is proportional to $x$.],
+    [All lines have $b = 1$; only the slope changes.]),
+  fig-card("04A-02", "Quadratic function",
+    [$ a x^2 + b x + c = 0 quad => quad x_(1,2) = (-b plus.minus sqrt(b^2 - 4 a c))/(2 a) $],
+    [The graph is a parabola with its vertex at $x = -b\/(2a)$; it opens upwards for $a > 0$. The discriminant $D = b^2 - 4 a c$ decides: two real roots, one double root or none (then two complex roots, see 06A).],
+    [Left: $a$ sets width and direction. Right: $D$ counts the real roots.]),
+  fig-card("04A-03", "Polynomial",
+    [$ p(x) = a_n x^n + dots + a_1 x + a_0 = a_n (x - x_1) dots.c (x - x_n) $],
+    [Degree $n$ with $a_n != 0$. There are exactly $n$ complex roots, so at most $n$ real ones, and at most $n - 1$ turning points. For large $abs(x)$ only the term $a_n x^n$ matters. A root $x_1$ means that $(x - x_1)$ is a factor.],
+    [$x^3 - 3x$ and $0.5 x^4 - 2 x^2 + 0.5$. Black: roots, white: turning points.]),
+  fig-card("04A-04", "Powers & roots",
+    [$ x^p x^q = x^(p + q), quad (x^p)^q = x^(p q), quad x^(1\/n) = root(n, x) $],
+    [Valid for $x > 0$ and any real $p$, $q$. $x^0 = 1$ and $x^(-n) = 1\/x^n$. Power laws are everywhere in engineering: area grows with $r^2$, volume with $r^3$, drag with $v^2$ and drag power with $v^3$.],
+    [Higher powers are smaller below 1 and larger above 1.]),
+  fig-card("04A-05", "Reciprocal function",
+    [$ y = k/x quad <=> quad x y = k quad (x != 0) $],
+    [Inverse proportion: doubling $x$ halves $y$. Examples are pressure and volume of a gas at constant temperature, or current and resistance at constant voltage. The curve never touches the axes.],
+    [Hyperbolas for three values of $k$.]),
+  fig-card("04A-06", "Absolute value",
+    [$ abs(x) = cases(x quad & "for" x >= 0, -x quad & "for" x < 0), quad abs(x - a) = "distance to" a $],
+    [Always $abs(x) >= 0$ and $sqrt(x^2) = abs(x)$. The function has a corner at 0, so it has no derivative there. It folds the negative part of a curve upwards, exactly as an ideal rectifier does with a voltage.],
+    [Left: the basic shape. Right: rectified sine wave.]),
+  fig-card("04A-07", "Exponential function",
+    [$ a^(x + y) = a^x a^y, quad a^x = e^(x ln a), quad N(t) = N_0 e^(-t\/tau) $],
+    [Equal steps in $x$ multiply $y$ by an equal factor. $a^0 = 1$ for every $a > 0$. Decay with time constant $tau$: 37% is left after $tau$, 5% after $3 tau$, 0.7% after $5 tau$. Doubling or half time is $tau ln 2 approx 0.69 tau$.],
+    [Growth for $a > 1$. $e^x$ is its own derivative.]),
+  fig-card("04A-08", "Logarithm",
+    [$ y = log_a x <=> a^y = x, quad log_a (u v) = log_a u + log_a v $],
+    [Defined only for $x > 0$, with $a > 0$ and $a != 1$. It answers “which power of $a$ gives $x$?”. $log_a u^k = k log_a u$ and $log_a x = (ln x)\/(ln a)$. In physics lg means base 10 and ln base $e$; in code `log` is often ln.],
+    [Every curve passes through (1, 0) and reaches 1 at its base.]),
 )
-
-#page-footer([For full calculus see chapters 9–10. Notation: $RR$ real numbers; $e approx 2.71828$; $pi approx 3.14159$; $C$ integration constant.])
+#page-footer([Real-valued functions. Shifting, inverse, symmetry and calculus preview: see 04B. Hyperbolic and other special functions: see 60.])

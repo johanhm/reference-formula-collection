@@ -1,0 +1,33 @@
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("MACHINES & INTELLIGENT SYSTEMS", "Neural Networks & AI with Physics", "47B", "Backpropagation · convolution · attention · diffusion · PINN")
+#sheet(
+  wide-card("47B-01", "Physics and machine learning share their mathematics",
+    [$ p(x) prop e^(-E(x)\/T) quad <=> quad p_i = "softmax"(-E_i\/T) $],
+    [Many methods of modern AI were taken from statistical physics, and AI now helps physics: protein structure, plasma control, weather forecasts and particle detection. The 2024 Nobel Prize in Physics honored Hopfield and Hinton for this link.],
+    [The same equation, read in two fields. The link is mathematical; a network is not a physical system at temperature $T$.]),
+  fig-card("47B-02", "Neural network & backpropagation",
+    [$ bold(a)^l = sigma(W^l bold(a)^(l-1) + bold(b)^l), quad (partial L)/(partial W^l) = bold(delta)^l (bold(a)^(l-1))^T $],
+    [Layers of weighted sums with a nonlinear step $sigma$, for example $"ReLU" = max(0, z)$. The chain rule sends the error back: $bold(delta)^l = (W^(l+1))^T bold(delta)^(l+1) dot.o sigma'(bold(z)^l)$. $bold(z)$ is the sum before $sigma$.],
+    [Every line is one weight to learn.]),
+  fig-card("47B-03", "Convolution layer",
+    [$ y_(i j) = sum_m sum_n k_(m n) x_(i+m, j+n), quad n_"out" = floor((n - k + 2p)/s) + 1 $],
+    [One small kernel slides over the whole image, so a pattern is found wherever it is. Far fewer weights than a full connection. $k$ kernel size, $p$ padding, $s$ stride. Strictly this is a cross-correlation.],
+    [An edge kernel reacts only where brightness changes.]),
+  fig-card("47B-04", "Attention (transformer)",
+    [$ op("Attention")(Q, K, V) = op("softmax")((Q K^T)/sqrt(d_k)) V $],
+    [Every word asks a question ($Q$), offers a key ($K$) and holds a value ($V$); the output is a weighted mean of values. $d_k$ key length. Cost grows with the square of text length. Language models predict the next token this way.],
+    [Illustrative scores; every row sums to one.]),
+  fig-card("47B-05", "Diffusion model",
+    [$ bold(x)_t = sqrt(overline(alpha)_t) bold(x)_0 + sqrt(1 - overline(alpha)_t) bold(epsilon), quad L = E norm(bold(epsilon) - bold(epsilon)_theta (bold(x)_t, t))^2 $],
+    [Destroy data with normal noise $bold(epsilon)$, train a network to predict that noise, then run backwards from pure noise to new samples. $overline(alpha)_t$ falls from 1 to 0. Mathematics of 13E, used for images.],
+    [Two-peak data distribution at four noise levels.]),
+  fig-card("47B-06", "Physics-informed learning",
+    [$ L = 1/N sum_i (u(t_i) - u_i)^2 + lambda/M sum_j (cal(R)[u](t_j))^2 $],
+    [$cal(R)[u] = u'' + 2 zeta omega_0 u' + omega_0^2 u$ is the residual of the known equation. The physics term replaces missing data and can also find unknown $zeta$, $omega_0$. A PINN uses a neural network for $u$.],
+    [Same idea with a polynomial as the flexible model.]),
+  fig-card("47B-07", "Reinforcement learning",
+    [$ Q(s, a) <- Q(s, a) + alpha [r + gamma max_(a') Q(s', a') - Q(s, a)] $],
+    [Learns from reward $r$ by trial. $Q$ is the expected discounted future reward of action $a$ in state $s$; discount $gamma < 1$. Known model: solve the Bellman equation by value iteration. Test in simulation first.],
+    [Best action and value of each cell, $gamma = 0.9$.]),
+)
+#page-footer([$dot.o$ element-wise product. Models give plausible, not guaranteed, answers: validate before use. Optimal control: see 33D.])

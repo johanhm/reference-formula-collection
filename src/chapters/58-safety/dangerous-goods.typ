@@ -1,0 +1,33 @@
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("BUSINESS, PEOPLE & SAFETY", "Dangerous Goods & Exposure", "58C", "Transport classes · batteries · chemicals · laser · noise · air")
+#sheet(
+  wide-card("58C-01", "Classes of dangerous goods in transport",
+    [$ "class" + "UN number" + "packing group" $],
+    [One worldwide system of the United Nations, used on road (ADR), rail (RID), sea (IMDG Code) and air (ICAO, IATA); full titles in 62. The sender classifies, packs, labels and declares; everyone involved must be trained.],
+    [Danger labels, simplified symbols; the usual colors are written below. Last label (9A): batteries only.]),
+  fig-card("58C-02", "Orange plate & UN number",
+    [$ "hazard number"/"UN number" $],
+    [The upper number tells the fire brigade the danger, the lower one the substance. Packing group I means high, II medium, III low danger. Small amounts can be shipped more simply as limited quantities.],
+    [Hazard numbers on road and rail in Europe.]),
+  fig-card("58C-03", "Shipping lithium batteries",
+    [$ E = Q U, quad "SOC" <= 30% "by air" $],
+    [Every type must pass the tests of section 38.3 of the UN "Manual of Tests and Criteria", prototypes under special rules. Cells up to 20 Wh and batteries up to 100 Wh have easier rules. Damaged batteries never go by air.],
+    [Sodium-ion: UN 3551 alone, UN 3552 with equipment.]),
+  fig-card("58C-04", "Pictograms on chemicals",
+    [$ "risk" = "hazard" times "exposure" $],
+    [Globally Harmonized System (GHS), red frame. H-codes state the hazard, P-codes the precaution. Read the safety data sheet first: section 4 first aid, 7 storage, 8 protection. Never fill chemicals into drink bottles.],
+    [One example of an H-code for each pictogram.]),
+  fig-card("58C-05", "Laser classes",
+    [$ phi thin d_"NOHD" + a = sqrt(4 P \/ (pi E_"MPE")) $],
+    [Nominal ocular hazard distance: $P$ power, $phi$ divergence, $a$ beam diameter, $E_"MPE"$ permitted irradiance. The eye focuses a beam about 100 000 times stronger on the retina. Infrared is invisible: no blink reflex.],
+    [After IEC 60825-1, "Safety of laser products".]),
+  fig-card("58C-06", "Noise",
+    [$ L_("EX",8"h") = L_"Aeq" + 10 lg (T/(8 thin "h")) $],
+    [Hearing loss is permanent and starts unnoticed near 4 kHz. Rule of thumb: if you must raise your voice at 1 m distance, it is above 85 dB(A). First make the source quieter, then enclose it, then protect the ears.],
+    [Limits of the EU noise directive 2003/10/EC.]),
+  fig-card("58C-07", "Ventilation of a room",
+    [$ c(t) = G/dot(V) (1 - e^(-dot(V) t\/V)) $],
+    [$G$ gas or vapor released per time, $dot(V)$ fresh air flow, $V$ room volume, ideal mixing. Valid for solvents, welding fumes, battery charging (hydrogen) and carbon dioxide. Real rooms mix badly: use a safety factor of 3 to 10.],
+    [Example: hydrogen in a charging room.]),
+)
+#page-footer([Rules change every two years: check the edition valid today. Radiation dose: see 38. Chemical bonding and energy: see 34. Labels on products: see 57D. Safety signs: see 61E.])

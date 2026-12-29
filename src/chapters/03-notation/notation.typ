@@ -1,49 +1,33 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#page-header("FOUNDATIONS","Constants & Notation","03A","Mathematical conventions · common operators")
-#let c(n,t,f,d,s) = card(n,t,f,d,block(width:100%,height:32mm,inset:1mm)[#set text(size:9pt); #s],[])
-#grid(columns:(1fr,1fr),gutter:2mm,row-gutter:0mm,
-c("03.01","Mathematical constants",[$ pi=3.14159265 dots, quad e=2.71828183 dots $],
-[$pi$ is the Euclidean circle circumference-to-diameter ratio. $e$ is the natural exponential base.],
-[$phi=(1+sqrt(5))/2 approx 1.618034$ (golden ratio).\
-$gamma = lim_(n->infinity) (sum_(k=1)^n 1/k-ln n) approx 0.577216$ (Euler–Mascheroni constant).\
-These are dimensionless mathematical constants, not measured physical parameters.]),
-c("03.02","Equality, approximation and asymptotics",[$ a equiv b, quad a approx b, quad f tilde g $],
-[Equality is exact; identity holds over the stated domain. Approximate equality requires an error context.],
-[$f tilde g$ as $x->a$ means $f/g->1$, provided ratio is defined.\
-$f=O(g)$ means $abs(f)<=C abs(g)$ locally in the stated limit for some finite $C$.\
-$f=o(g)$ means $f/g->0$. See chapter 39 for complexity.]),
-c("03.03","Sum, product and factorial",[$ sum_(k=m)^n a_k, quad product_(k=m)^n a_k $],
-[Summation and multiplication run over integer indices. Empty sum = 0; empty product = 1.],
-[$n! = product_(k=1)^n k$, $0! =1$.\
-$binom(n,k)=n!/(k!(n-k)!)$ for integers $0<=k<=n$.\
-Index changes may alter bounds; e.g. $sum_(k=0)^n a_k=sum_(j=1)^(n+1) a_(j-1)$.]),
-c("03.04","Intervals and rounding",[$ floor(x)<=x<=ceil(x) $],
-[$floor(x)$ is greatest integer not exceeding $x$; $ceil(x)$ is least integer not below $x$.],
-[$(a,b):a<x<b$; $[a,b]:a<=x<=b$.\
-Half-open $[a,b):a<=x<b$.\
-$floor(-1.3)=-2$, $ceil(-1.3)=-1$.\
-Rounding to nearest: ties need a rule (e.g. even). Truncation toward zero is not floor for negative non-integers.]),
-c("03.05","Greek symbols in context",[$ alpha, beta, gamma, delta, epsilon, theta, lambda, mu $],
-[Symbols are conventions rather than universal meanings; look for local definitions and dimensions.],
-[#table(columns:(1fr,2fr,1fr,2fr),inset:.7mm,stroke:.35pt,
-[$rho$],[density],[$omega$],[angular freq.],
-[$sigma$],[stress, deviation],[$tau$],[shear, time scale],
-[$eta$],[efficiency, viscosity],[$nu$],[frequency, kinematic viscosity],
-[$lambda$],[eigenvalue, wavelength],[$phi$],[phase, potential],
-[$Delta$],[finite change],[$partial$],[partial derivative])]),
-c("03.06","Differentials and derivative symbols",[$ (dif y)/(dif x), quad (partial f)/(partial x), quad nabla f $],
-[Ordinary derivative of a one-variable function; partial derivative holds other independent coordinates fixed.],
-[$dot(x)=(dif x)/(dif t)$; $dot.double(x)=(dif^2 x)/(dif t^2)$.\
-$Delta x=x_2-x_1$ finite difference.\
-$dif x$ differential; $delta x$ often denotes a variation.\
-$integral_a^b f(x) dif x$ definite integral. Detailed validity: chapters 9–10.]),
-c("03.07","Scalar, vector and matrix",[$ a, quad bold(v), quad bold(A) $],
-[Scalars have one component; vectors and tensors need specified bases and transformation rules.],
-[$v_i$ is component $i$; $A_(i j)$ entry at row $i$, column $j$. $A^T$ transpose, $A^*$ conjugate (for scalar), $A^dagger$ conjugate transpose (here).\
-$abs(x)$ scalar absolute value; $norm(v)$ vector norm. See chapter 7.]),
-c("03.08","Unit and quantity conventions",[$ Q = {Q} [Q]_"unit" $],
-[Quantity = numerical value times unit. Here subscript unit distinguishes a unit from the dimensional notation in chapter 2.],
-[Italic variable, upright unit: $m=5 "kg"$. Use a space between number and unit (except degree/minute/second of plane angle).\
-Rad and sr are coherent dimension-one units. Frequency Hz denotes cycles/s, angular frequency rad/s; $omega=2pi f$.])
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("FOUNDATIONS", "Constants & Notation", "03A", "Mathematical constants · asymptotics · sums · rounding · vectors · quantities")
+#sheet(
+  wide-card("03A-01", "Four mathematical constants",
+    [$ pi = 3.14159265 dots quad & e = 2.71828183 dots \ phi = (1 + sqrt(5))\/2 = 1.61803399 dots quad & gamma = 0.57721566 dots $],
+    [Pure numbers without unit and without uncertainty. $pi$ belongs to circles and waves, $e$ to growth and decay, $phi$ to the golden section. The Euler–Mascheroni constant is $gamma = lim_(n -> oo) (1 + 1\/2 + dots + 1\/n - ln n)$.],
+    [Where each constant comes from. More digits are rarely needed: 3.1416 is accurate to 0.0003%.]),
+  fig-card("03A-02", "Equality, approximation & order",
+    [$ f tilde g: f/g -> 1, quad f = O(g): abs(f/g) <= C, quad f = o(g): f/g -> 0 $],
+    [$=$ is exact, $equiv$ holds for all values, $approx$ needs a stated accuracy. The three symbols above compare the growth of two functions as $x$ tends to a limit, often $oo$. They are the language of algorithm cost, see 39.],
+    [Same three cases, seen as the ratio of the functions.]),
+  fig-card("03A-03", "Sum, product & factorial",
+    [$ sum_(k=1)^n a_k = a_1 + a_2 + dots + a_n, quad n! = product_(k=1)^n k $],
+    [The index $k$ runs through all integers from the lower to the upper limit. An empty sum is 0 and an empty product is 1, so $0! = 1$. $n$ different objects can be arranged in $n!$ ways, which grows faster than any exponential.],
+    [Left: a sum as blocks. Right: growth on a logarithmic scale.]),
+  fig-card("03A-04", "Intervals & rounding",
+    [$ floor(x) <= x <= ceil(x), quad [a, b) = {x : a <= x < b} $],
+    [Floor $floor(x)$ rounds down, ceiling $ceil(x)$ rounds up: $floor(-1.3) = -2$ and $ceil(-1.3) = -1$. Cutting off the decimals gives −1 instead. When rounding to the nearest number, a rule is needed for ties, for example “to the even digit”.],
+    [Left: three intervals. Right: the floor function jumps at every integer.]),
+  fig-card("03A-05", "Difference, differential & integral",
+    [$ (dif y)/(dif x) = lim_(Delta x -> 0) (Delta y)/(Delta x), quad dot(x) = (dif x)/(dif t), quad integral_a^b f(x) dif x $],
+    [$Delta$ is a finite change, $dif$ a change along the tangent. $partial$ replaces $dif$ if other variables are held constant. A dot means a time derivative, a prime $f'$ any derivative. The integral sign is a stretched S for “sum”.],
+    [For small steps $dif y$ and $Delta y$ become equal. Details: see 09.]),
+  fig-card("03A-06", "Scalar, vector, matrix & tensor",
+    [$ bold(v) = v_1 bold(e)_1 + v_2 bold(e)_2 + v_3 bold(e)_3, quad A_(i j)^T = A_(j i) $],
+    [Vectors are written in bold, with an arrow, or as $v_i$; $abs(bold(v))$ is the length. The numbers $v_i$ depend on the chosen axes $bold(e)_i$, the vector itself does not. In $A_(i j)$ the row always comes first. Matrix rules: see 07.],
+    [The number of indices grows from 0 to 3.]),
+  fig-card("03A-07", "Writing quantities & units",
+    [$ "quantity" = "number" times "unit" $],
+    [Variables are italic and units upright: $m = 5$ kg. Leave a space between number and unit, except for angles (30°). Label an axis $p$/kPa or $p$ [kPa]. Do not mix up frequency $f$ [Hz] and angular frequency $omega = 2 pi f$ [rad/s].],
+    [Changing the unit changes the number, never the quantity.]),
 )
-#page-footer([Mathematical notation varies by discipline. See chapter 43 for physical constants and SI conversions.])
+#page-footer([Notation follows common engineering use; other books may differ. Reading tables for all symbols: see 03B–03F.])

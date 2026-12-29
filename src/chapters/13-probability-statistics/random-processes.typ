@@ -1,0 +1,33 @@
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("MATHEMATICS", "Random Processes & Time Series", "13E", "Random walk · diffusion · Markov · forecasting")
+#sheet(
+  wide-card("13E-01", "One random walk, four fields",
+    [$ (partial u)/(partial t) = D (partial^2 u)/(partial x^2), quad op("Var")[x] = 2 D t, quad sigma prop sqrt(t) $],
+    [Many small independent steps always lead to the same diffusion equation. This is why heat flow, molecules in a liquid, share prices and the uncertainty of a Kalman filter share their mathematics.],
+    [Uncertainty grows with the square root of time, not with time.]),
+  fig-card("13E-02", "Wiener process",
+    [$ W(t) - W(s) tilde N(0, t-s), quad dif X = mu dif t + sigma dif W $],
+    [Continuous limit of the random walk (Brownian motion) with independent increments. Because $(dif W)^2 = dif t$, the chain rule needs an extra term (Itô), see 50B.],
+    [One simulated path.]),
+  fig-card("13E-03", "Poisson process",
+    [$ P(N(t)=k) = ((lambda t)^k e^(-lambda t))/k!, quad E[N] = lambda t $],
+    [Independent events at a constant average rate $lambda$: random failures, incoming calls, radioactive decay. Gaps between events are exponential with mean $1\/lambda$.],
+    [Ticks mark events; they naturally form clusters.]),
+  fig-card("13E-04", "Markov chain",
+    [$ bold(pi)_(n+1) = bold(pi)_n P, quad bold(pi) = bold(pi) P, quad sum_j P_(i j) = 1 $],
+    [The next state depends only on the present one. $P_(i j)$ is the probability to go from $i$ to $j$. An irreducible, aperiodic finite chain settles at a unique $bold(pi)$. Used for availability and queues.],
+    [Two-state repair model with daily steps.]),
+  fig-card("13E-05", "Mean-reverting process",
+    [$ dif X = (mu - X)/tau dif t + sigma dif W, quad op("Var")_oo = (sigma^2 tau)/2 $],
+    [Ornstein–Uhlenbeck process: noise plus a restoring pull with time constant $tau$. Models filtered noise, sensor bias drift, interest rates and the speed of a Brownian particle.],
+    [Two starts end in the same steady scatter.]),
+  fig-card("13E-06", "Autoregressive model",
+    [$ x_k = c + phi.alt x_(k-1) + epsilon_k, quad rho_k = phi.alt^k, quad abs(phi.alt) < 1 $],
+    [AR(1): today depends on yesterday plus noise. Correlated samples carry less information: effective count $n_"eff" approx n (1-phi.alt)\/(1+phi.alt)$. ARMA adds past noise, ARIMA adds differencing.],
+    [Autocorrelation shows the memory.]),
+  fig-card("13E-07", "Trend, season & forecast",
+    [$ x_t = T_t + S_t + R_t, quad hat(x)_(t+1) = alpha x_t + (1-alpha) hat(x)_t $],
+    [Split into trend, season and remainder. Exponential smoothing: a large $alpha$ follows fast, a small one filters noise. Test forecasts on later data only, never on shuffled data.],
+    [Three years of data, one year of forecast.]),
+)
+#page-footer([Simulated paths use fixed random seeds. Physical diffusion: see 22C. Kalman filter: see 33E. Option pricing: see 50B.])

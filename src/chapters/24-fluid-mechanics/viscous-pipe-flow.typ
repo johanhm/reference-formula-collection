@@ -1,0 +1,33 @@
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("THERMAL & FLUID ENGINEERING", "Viscous Flow & Pipes", "24B", "Viscosity · Reynolds number · friction · valves · boundary layer")
+#sheet(
+  fig-card("24B-01", "Viscosity",
+    [$ tau = mu (dif c)/(dif y), quad nu = mu/rho $],
+    [Shear stress $tau$ [Pa] is proportional to the velocity gradient in a Newtonian fluid. $mu$ dynamic viscosity [Pa s], $nu$ kinematic viscosity [m²/s]; 1 cSt = 1 mm²/s. At 20 °C: water 1.0, air 0.018 mPa s. Oil gets thinner when warm.],
+    [Fluid between plates; right: fluids that do not follow Newton's law.]),
+  fig-card("24B-02", "Reynolds number",
+    [$ "Re" = (rho c L)/mu = (c L)/nu $],
+    [Ratio of inertia to friction; $L$ is a typical length, in pipes the inner diameter $D$. Pipe flow is laminar below about 2300 and usually turbulent above 4000. Models with equal $"Re"$ and equal shape have similar flow.],
+    [Mean velocity $overline(c)$ is equal; the turbulent profile is fuller and steeper at the wall.]),
+  wide-card("24B-03", "Pipe friction: Darcy–Weisbach & Moody chart",
+    [$ Delta p = f_D L/D (rho c^2)/2, quad 1/sqrt(f_D) = -2 log_10 (k_s/(3.7 D) + 2.51/("Re" sqrt(f_D))) $],
+    [Pressure loss of a straight pipe of length $L$. $f_D$ is the Darcy friction factor, four times the Fanning factor. Laminar: $f_D = 64\/"Re"$. Turbulent: Colebrook equation with wall roughness $k_s$: drawn tube 0.0015 mm, steel 0.045 mm, cast iron 0.26 mm.],
+    [Curves for relative roughness $k_s\/D$. At high Reynolds number only the roughness counts, and the loss grows with the square of the flow.]),
+  fig-card("24B-04", "Laminar pipe flow",
+    [$ Q = (pi D^4 Delta p)/(128 mu L), quad c(r) = 2 overline(c) (1 - (4 r^2)/D^2) $],
+    [Hagen–Poiseuille law for a long round pipe and a Newtonian fluid. The loss grows only linearly with the flow. A gap of height $s$ and width $b$ leaks $Q = b s^3 Delta p\/(12 mu L)$: half the clearance gives one eighth of the leakage.],
+    [The fourth power: 19% more diameter doubles the flow.]),
+  fig-card("24B-05", "Orifices, valves & fittings",
+    [$ Q = C_d A sqrt((2 Delta p)/rho), quad Delta p = K (rho c^2)/2 $],
+    [Turbulent flow through an opening of area $A$; $C_d approx 0.6$ for a sharp edge. Fittings are described by a loss coefficient $K$: 90° bend 0.3 to 1, open ball valve 0.05, sudden outlet 1. The flow depends little on viscosity, so on temperature.],
+    [The jet contracts behind the edge; doubling the flow needs four times $Delta p$.]),
+  fig-card("24B-06", "Boundary layer",
+    [$ delta/x approx 5/sqrt("Re"_x), quad C_f = tau_w/(rho U^2\/2) = 0.664/sqrt("Re"_x) $],
+    [In a thin layer the velocity rises from zero at the wall to $U$; $delta$ is the height where 99% is reached. Formulas for a laminar flat plate without pressure gradient. Above $"Re"_x approx 5 times 10^5$ the layer usually becomes turbulent.],
+    [Air at 5 m/s; thickness drawn enlarged against the length.]),
+  fig-card("24B-07", "Navier–Stokes equations",
+    [$ rho ((partial arrow(c))/(partial t) + arrow(c) dot nabla arrow(c)) = -nabla p + mu nabla^2 arrow(c) + rho arrow(g), quad nabla dot arrow(c) = 0 $],
+    [Newton's second law per volume [N/m³] for an incompressible Newtonian fluid, plus conservation of mass. The term $arrow(c) dot nabla arrow(c)$ is nonlinear and makes turbulence. Few exact solutions exist; numerical solution: see 42B.],
+    [What accelerates a small fluid element.]),
+)
+#page-footer([Incompressible flow; for gases below about Mach 0.3. Flow in long pressure lines with fast valves: see water hammer in 26B.])

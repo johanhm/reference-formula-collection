@@ -1,6 +1,6 @@
 # Technical references
 
-Sources used to orient the chapter content. Equations and figures are authored as original compact reference material. Use the linked primary or educational reference for fuller derivations and the applicable standards for engineering decisions.
+Sources used to orient the chapter content. Equations and figures are authored as original compact reference material. Use the linked primary or educational reference for fuller derivations and the applicable standards for engineering decisions. Full titles of standards, laws and regulations are printed in chapter 62.
 
 ## 01. Mathematical logic, sets, axioms & proof
 
@@ -33,7 +33,7 @@ Sources used to orient the chapter content. Equations and figures are authored a
 - <https://openstax.org/books/precalculus-2e/pages/5-introduction-to-trigonometric-functions>
 - <https://openstax.org/books/precalculus-2e/pages/8-introduction-to-further-applications-of-trigonometry>
 
-## 06. Complex numbers
+## 06. Complex numbers & fractals
 
 - <https://openstax.org/books/precalculus-2e/pages/3-key-concepts>
 - <https://dlmf.nist.gov/4>
@@ -212,6 +212,13 @@ Sources used to orient the chapter content. Equations and figures are authored a
 - <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32026R1738>
 - <https://environment.ec.europa.eu/topics/waste-and-recycling/end-life-vehicles_en>
 - <https://public.mdsystem.com/en>
+- <https://eur-lex.europa.eu/eli/reg/2026/1738/oj>
+- <https://ti.com/document-viewer/lit/html/SNOAAA1>
+- <https://www.ti.com/support-quality/faqs/qualification-summary-faqs.html>
+- <https://saemobilus.sae.org/standards/as5553e-counterfeit-electrical-electronic-electromechanical-eee-parts-avoidance-detection-mitigation-disposition>
+- <https://policy.trade.ec.europa.eu/development-and-sustainability/conflict-minerals-regulation/regulation-explained_en>
+- <https://www.ipc.org/TOC/J-STD-020F_TOC.pdf>
+- <https://webshop.vda.de/QMC/en/volume-06-part-03-edition-2023_en>
 
 ## 31. Electrical machines & power systems
 
@@ -265,10 +272,14 @@ Sources used to orient the chapter content. Equations and figures are authored a
 - <https://www.epa.gov/radiation/radiation-terms-and-units>
 - <https://openstax.org/books/college-physics-2e/pages/31-section-summary>
 
-## 39. Algorithms, data structures & complexity (Big O)
+## 39. Algorithms, software & networks
 
 - <https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/syllabus/>
 - <https://www.ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/lecture-8-binary-heaps/>
+- <https://semver.org/>
+- <https://calver.org/>
+- <https://opensource.org/licenses>
+- <https://www.rfc-editor.org/rfc/rfc9293>
 
 ## 40. Discrete mathematics & information theory
 
@@ -303,13 +314,105 @@ Sources used to orient the chapter content. Equations and figures are authored a
 - <https://www.openfoam.com/documentation/guides/latest/doc/guide-schemes.html>
 - <https://www.grc.nasa.gov/www/wind/valid/tutorial/spatconv.html>
 
-## 43. Physical constants & conversion tables
+## 43. Particle physics & fundamental fields
+
+- <https://pdg.lbl.gov/>
+- <https://home.cern/science/physics/standard-model>
+- <https://openstax.org/details/books/university-physics-volume-3>
+
+## 44. Black holes, cosmology & the universe
+
+- <https://openstax.org/details/books/astronomy-2e>
+- <https://science.nasa.gov/universe/>
+- <https://openstax.org/details/books/university-physics-volume-3>
+
+## 45. Machine elements & manufacturing
+
+- <https://ocw.mit.edu/courses/2-72-elements-of-mechanical-design-spring-2009/>
+
+## 46. Robotics, embedded systems & vehicle networks
+
+- <https://modernrobotics.northwestern.edu/>
+
+## 47. Machine learning & AI with physics
+
+- <https://www.deeplearningbook.org/>
+
+## 48. Economics
+
+- <https://openstax.org/details/books/principles-economics-3e>
+
+## 49. Accounting & corporate finance
+
+- <https://openstax.org/details/books/principles-finance>
+- <https://openstax.org/details/books/principles-financial-accounting>
+
+## 50. Investing & financial mathematics
+
+- <https://openstax.org/details/books/principles-finance>
+- <https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/>
+
+## 51. Strategy, marketing & operations
+
+- <https://openstax.org/details/books/principles-management>
+- <https://openstax.org/details/books/principles-marketing>
+
+## 52. Communication & project management
+
+- <https://owl.purdue.edu/owl/general_writing/academic_writing/index.html>
+- <https://www.nasa.gov/reference/system-engineering-handbook-appendix/>
+- <https://openstax.org/details/books/principles-management>
+
+## 53. Rhetoric & presenting
+
+- <https://owl.purdue.edu/owl/general_writing/academic_writing/index.html>
+
+## 54. Psychology, learning & teamwork
+
+- <https://openstax.org/details/books/psychology-2e>
+- <https://openstax.org/details/books/principles-management>
+
+## 55. Negotiation, decisions & ethics
+
+- <https://openstax.org/details/books/principles-management>
+- <https://commission.europa.eu/law/law-topic/data-protection_en>
+
+## 56. Innovation & entrepreneurship
+
+- <https://openstax.org/details/books/entrepreneurship>
+
+## 57. Compliance, part numbers & labels
+
+- <https://eur-lex.europa.eu/eli/reg/2008/765/oj/eng>
+- <https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng>
+- <https://eur-lex.europa.eu/eli/reg/2023/1230/oj/eng>
+- <https://eur-lex.europa.eu/eli/reg/2026/1738/oj/eng>
+- <https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng>
+- <https://eur-lex.europa.eu/legal-content/EN/AUTO/?uri=CELEX:02023R1542-20261111>
+- <https://single-market-economy.ec.europa.eu/single-market/digital-product-passport/batteries_en>
+- <https://digital-strategy.ec.europa.eu/en/policies/cra-reporting>
+- <https://www.vehicle-certification-agency.gov.uk/conformity-of-production/what-is-cop/>
+- <https://legislation.gov.uk/eur/2018/858/annex/IV/adopted>
+- <https://www.spilma.com/en/guides/ece-r10-automotive-emc-e-mark>
+
+## 58. Safety, explosion protection & dangerous goods
+
+- <https://eur-lex.europa.eu/eli/dir/2014/34/oj/eng>
+- <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A31999L0092>
+- <https://www.iata.org/en/iata-repository/pressroom/fact-sheets/fact-sheet---lithium-batteries/>
+- <https://www.icao.int/dangerous-goods/Technical-Instructions>
+- <https://unece.org/sustainable-development/press/un-expert-body-dangerous-goods-transport-adopts-new-battery>
+- <https://www.pilz.com/en-INT/support/law-standards-norms/iso-standards/efficiency-guards/safety-distance>
+- <https://webstore.iec.ch/en/publication/62417>
+- <https://webstore.iec.ch/en/publication/62980>
+
+## 59. Physical constants & conversion tables
 
 - <https://www.bipm.org/en/measurement-units/si-defining-constants/>
 - <https://physics.nist.gov/cuu/pdf/all.pdf>
 - <https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9>
 
-## 44. Mathematical identities & special functions
+## 60. Mathematical identities & special functions
 
 - <https://dlmf.nist.gov/>
 - <https://dlmf.nist.gov/4.13>
@@ -320,3 +423,18 @@ Sources used to orient the chapter content. Equations and figures are authored a
 - <https://dlmf.nist.gov/18>
 - <https://dlmf.nist.gov/19>
 
+## 61. Drawing symbols
+
+- <https://www.iso.org/obp/ui>
+- <https://www.electropedia.org/>
+
+## 62. Standards & regulations
+
+- <https://www.iso.org/obp/ui>
+- <https://webstore.iec.ch/en/publication/64645>
+- <https://webstore.iec.ch/en/publication/63699>
+- <https://www.iso.org/standard/87899.html>
+- <https://www.iso.org/standard/9001>
+- <https://www.iso.org/standard/54106.html>
+- <https://www.shopulstandards.com/ProductDetail.aspx?productId=UL94>
+- <https://treaties.un.org/doc/Publication/CN/2026/CN.395.2026-Eng.pdf>

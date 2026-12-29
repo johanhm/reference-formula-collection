@@ -12,8 +12,9 @@ This project values accurate, compact and reproducible reference material. Use E
    python scripts/check_catalog.py
    python scripts/build_pdf.py
    ```
-5. Render and review every affected page. Check formula variables, dimensions, sign conventions, validity limits, links, and plot examples. State what was verified and any limitations.
-6. Open a pull request with the rationale and rendered PDF evidence; the GitHub Actions build should pass.
+5. Figures are drawn with `scripts/figkit.py` in `scripts/generate_NN_*.py` and saved as `assets/chapters/NN/<card>.svg`. Labels print at about 7.5 pt. Cite other sheets by their code (`see 33C`), and give standards with their full official title in chapter 62.
+6. Render and review every affected page. Check formula variables, dimensions, sign conventions, validity limits, links, and plot examples. State what was verified and any limitations.
+7. Open a pull request with the rationale and rendered PDF evidence; the GitHub Actions build should pass.
 
 Never commit the compiled PDF, local test environments, caches, personal data or proprietary materials. Contributions must be original or compatible with the project's applicable license and include required attributions.
 

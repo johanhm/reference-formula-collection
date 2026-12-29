@@ -3,7 +3,25 @@
 Notable changes are recorded here. Versions use CalVer `YYYY.ww.patch` (ISO week-year, week and within-week patch counter). Each edition begins at patch 0 in a new week, and increments for subsequent editions in that week.
 
 ## [Unreleased]
-- No changes recorded yet.
+### Added
+- Eighteen new chapters (45 to 63 in total): particle physics and fundamental fields; black holes, cosmology and the observable universe; machine elements and manufacturing; robotics, embedded systems and vehicle networks; machine learning and AI with physics; economics; accounting and corporate finance; financial mathematics and investing; strategy and operations; communication, organization and project management; rhetoric and presenting; psychology, leadership and learning; negotiation, decisions, ethics and law; innovation and entrepreneurship; compliance; safety, explosion protection (ATEX) and dangerous goods; a library of drawing symbols; and a guide to standards and laws.
+- Fractals; Kalman and other filters; robust and predictive control; probability, statistics and stochastic processes; atoms, bonds, periodic table and batteries; map of the nuclides and decay chains; general relativity.
+- Software sheets: network layers and protocols, interfaces for mechanical engineers, architecture styles and design patterns, compilers and just-in-time compilation, tools, CI/CD, licenses, data centers, semantic and calendar versioning.
+- Compliance sheets: self-declaration and type approval, electromagnetic compatibility, conformity of production and audits, cybersecurity and data protection, battery passport, part numbers and labels.
+- Full official titles for more than 200 standards, regulations and directives.
+- `scripts/figkit.py` and `scripts/symbolkit.py`, small drawing kits without external dependencies.
+
+### Changed
+- Rewrote the existing chapters as sheets of compact cards, each with formula, conditions and a drawing or plot. All figures were redrawn in one classic black-and-white style and in the typeface of the book.
+- Constants, special functions and the index moved to chapters 59, 60 and 63. Every sheet has a unique code, and all cross-references use it.
+- The index is more compact, prints subscripts correctly and places page numbers on the title line. Figure generators run in parallel.
+- American spelling throughout; official titles keep their original spelling.
+
+### Removed
+- Superseded figure generators and figures; they remain in the Git history.
+
+### Limitations
+- All chapters are drafts without independent review. Values marked typical are for orientation. Pages on law, compliance, safety and investing are no professional advice; dates and limits must be checked against the current official text.
 
 ## [2026.53.2] - 2026-12-29
 ### Fixed

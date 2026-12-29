@@ -1,0 +1,33 @@
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("MATERIALS & CHEMISTRY", "Material Properties & Selection", "35C", "Strength · grain size · stiffness · fatigue · creep · band gap")
+#sheet(
+  fig-card("35C-01", "Stress–strain curves compared",
+    [$ sigma = F/A_0, quad epsilon = (Delta L)/L_0, quad E = sigma/epsilon "(elastic part)" $],
+    [Force $F$ on the original area $A_0$. Slope: stiffness $E$. Highest point: tensile strength. Length: ductility. Area below: toughness, the energy per volume until fracture [J/m³]. A strong material is not always a tough one.],
+    [Typical room-temperature curves; × marks fracture.]),
+  fig-card("35C-02", "Grain size strengthening (Hall–Petch)",
+    [$ sigma_y = sigma_0 + k_y/sqrt(d) $],
+    [Dislocations stop at grain borders, so smaller grains of size $d$ [m] raise the yield stress $sigma_y$. One of the few ways to gain strength and toughness together. Not valid below about 20 nm, and in hot parts fine grains creep faster.],
+    [Mild steel: $sigma_0 = 70$ MPa, $k_y = 0.74$ MPa·√m.]),
+  wide-card("35C-03", "Which material makes the lightest part?",
+    [$ M_"tie" = E/rho, quad M_"beam" = sqrt(E)/rho, quad M_"plate" = root(3, E)/rho $],
+    [Choose the largest index $M$ for a part of given stiffness and length: a tie is pulled, a beam or plate is bent. Steel, aluminum and titanium are equal as ties, but in bending the light ones win, because extra thickness counts more than $E$. For strength use $sigma_y\/rho$ (tie) or $sigma_y^(2\/3)\/rho$ (beam).],
+    [Material chart after Ashby. Points on one line are equally light: dashed for ties ($E\/rho$), dotted for beams ($sqrt(E)\/rho$), both drawn through steel. Up and left is better.]),
+  fig-card("35C-04", "Fiber composites",
+    [$ E_parallel = v_f E_f + (1 - v_f) E_m, quad 1/E_perp = v_f/E_f + (1 - v_f)/E_m $],
+    [Along the fibers both parts stretch equally, across them they carry equal stress. These are the upper and lower bounds for any mix. Lay fibers in the load direction; $v_f$ is the volume share of fibers, usually 0.5–0.65.],
+    [Glass fiber 72 GPa in epoxy 3.5 GPa.]),
+  fig-card("35C-05", "Fatigue strength (Basquin)",
+    [$ sigma_a = sigma'_f (2 N_f)^b $],
+    [Repeated load breaks a part far below its static strength. $sigma_a$ stress amplitude, $N_f$ cycles to failure, $b approx -0.05$ to $-0.12$. Aluminum has no safe limit. Notches, rough surface, corrosion and tension reduce life (see 19).],
+    [Typical polished test bars, zero mean stress; not design values.]),
+  fig-card("35C-06", "Creep",
+    [$ dot(epsilon)_s = A sigma^n e^(-Q_c\/(R T)) $],
+    [Slow stretching under constant load; $dot(epsilon)_s$ is the rate in the steady stage, $n approx 3$ to 8. Important above about 0.4 of the melting temperature in kelvin. For tin solder, room temperature is already 0.6.],
+    [Typical creep test in three stages.]),
+  fig-card("35C-07", "Band gap: conductor to insulator",
+    [$ sigma = e (n mu_n + p mu_p), quad n_i prop T^(3\/2) e^(-E_g\/(2 k_B T)) $],
+    [Electrons need the gap energy $E_g$ to become mobile. $n, p$ carriers per m³, $mu$ mobility [m²/(V s)]. A metal conducts worse when hot, a semiconductor better. A wide gap allows high voltage and high temperature.],
+    [Gray: filled with electrons. Gaps at 300 K in eV. LED light: 1240 nm·eV/$E_g$.]),
+)
+#page-footer([Example values illustrate typical behavior and are not design allowables. Beams, plasticity and fracture: see 18–19. Devices: see 30.])

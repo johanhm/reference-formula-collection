@@ -1,14 +1,33 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#let mc(n,title,formula,facts,diagram,caption) = card(n,title,formula,facts,image("../../../assets/chapters/20/" + diagram + ".svg",height:33.6mm,width:100%,fit:"contain"),caption)
-#page-header("MECHANICS", "Vibrations & resonance", "20", "Free, forced and coupled linear oscillators")
-#grid(columns:(1fr,1fr),gutter:2mm,row-gutter:0mm,
- mc("01","Simple harmonic motion",[$ x=A cos(omega t+phi), quad a=-omega^2 x $],[$A$ amplitude m; $omega=2 pi f$ rad/s; phase $phi$ rad. Linear oscillator, no damping or forcing.],"vibration-01",[Displacement and velocity are in quadrature.]),
- mc("02","Spring–mass oscillator",[$ omega_n=sqrt(k/m), quad T=2 pi/omega_n $],[Mass kg; spring stiffness N/m; natural frequency rad/s and period s. Single degree of freedom, undamped linear spring.],"vibration-02",[Linear restoring force opposes x.]),
- mc("03","Viscous damping ratio",[$ m dot.double(x)+c dot(x)+k x=0, quad zeta=c/(2 sqrt(k m)) $],[Viscous damping $c$ N·s/m. $zeta<1$ underdamped, =1 critical, >1 overdamped. Linear viscous model.],"vibration-03",[All curves start at rest; critical damping avoids oscillation.]),
- mc("04","Underdamped response",[$ x=e^(-zeta omega_n t) A cos(omega_d t+phi), quad omega_d=omega_n sqrt(1-zeta^2) $],[Applicable to $0<=zeta<1$; initial displacement and velocity determine amplitude/phase. Envelope decays exponentially.],"vibration-04",[Loss of amplitude due to dissipation.]),
- mc("05","Harmonic force response",[$ M=1/sqrt((1-r^2)^2+(2 zeta r)^2), quad r=omega/omega_n $],[For $F=F_0 cos(omega t)$, steady displacement amplitude $X=M F_0/k$. Neglect initial transient. $M$ dimensionless.],"vibration-05",[Small damping amplifies response near resonance.]),
- mc("06","Phase lag",[$ theta="atan2"(2 zeta r, 1-r^2) $],[Steady displacement is $X cos(omega t-theta)$. Phase moves from zero to $pi$ through resonance at $pi/2$.],"vibration-06",[Force-to-displacement phase lag.]),
- mc("07","Base-excitation isolation",[$ T_x=sqrt((1+(2 zeta r)^2)/((1-r^2)^2+(2 zeta r)^2)) $],[Absolute displacement ratio $X/Y$ for harmonic base displacement Y. Isolation $T_x<1$ when $r>sqrt(2)$.],"vibration-07",[Isolation above √2; damping limits resonance.]),
- mc("08","Multiple-degree modes",[$ (bold(K)-omega_i^2 bold(M)) bold(phi)_i=bold(0) $],[Linear undamped system; mass matrix M kg and stiffness matrix K N/m. Eigenpairs determine modal shapes and frequencies.],"vibration-08",[Coupled masses have distinct mode shapes.]),
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("MECHANICS", "Vibration & Resonance", "20A", "Free, damped and forced oscillation · isolation · mode shapes")
+#sheet(
+  fig-card("20A-01", "Simple harmonic motion",
+    [$ x=A cos(omega t+phi), quad v_"max"=omega A, quad a=-omega^2 x $],
+    [$A$ amplitude [m], $omega=2 pi f$ [rad/s], $phi$ phase [rad], period $T=1\/f$. It appears whenever the restoring force is proportional to the displacement. At 100 Hz, an amplitude of only 0.1 mm already means 39.5 m/s², or 4 $g$.],
+    [Velocity leads by 90°; acceleration is opposite to displacement.]),
+  fig-card("20A-02", "Natural frequency",
+    [$ omega_n=sqrt(k/m), quad f_n=omega_n/(2 pi), quad f_n approx (15.8 "Hz")/sqrt(delta_"st" "in mm") $],
+    [Stiffness $k$ [N/m] over mass $m$ [kg]: stiffer is faster, heavier is slower. The last form needs only the static sag $delta_"st"$ of the spring under the weight: 1 mm gives about 16 Hz, 25 mm about 3 Hz.],
+    [Four systems with the same mathematics.]),
+  fig-card("20A-03", "Damping ratio",
+    [$ m dot.double(x)+c dot(x)+k x=0, quad zeta=c/(2 sqrt(k m)) $],
+    [$c$ viscous damping [N·s/m]. $zeta < 1$ swings, $zeta=1$ is critical damping (fastest return without swinging), $zeta > 1$ creeps back. Typical values: welded steel 0.01, bolted frame 0.03, car suspension 0.2–0.4.],
+    [Released from rest at $x_0$.]),
+  fig-card("20A-04", "Free decay & logarithmic decrement",
+    [$ x=A e^(-zeta omega_n t) cos(omega_d t+phi), quad delta=ln x_1/x_2=(2 pi zeta)/sqrt(1-zeta^2) $],
+    [Damped frequency $omega_d=omega_n sqrt(1-zeta^2)$, almost equal to $omega_n$ for light damping. Simple measurement: hit the part, read two neighboring peaks $x_1$, $x_2$ and use $zeta approx delta\/(2 pi)$.],
+    [Example $zeta$ = 0.05: each peak is 27% lower than the last.]),
+  wide-card("20A-05", "Forced vibration & resonance",
+    [$ (X k)/F_0=1/sqrt((1-r^2)^2+(2 zeta r)^2), quad tan theta=(2 zeta r)/(1-r^2), quad r=omega/omega_n $],
+    [Steady response to a force $F_0 cos omega t$; $X$ is the amplitude and $theta$ the phase lag. Slow force: stiffness decides. At resonance only damping limits the motion, with gain $1\/(2 zeta)$. Fast force: mass decides and the part moves opposite to the force. Keep operating speeds away from $r=1$ or cross it quickly.],
+    [Every curve passes 90° exactly at the natural frequency.]),
+  fig-card("20A-06", "Vibration isolation",
+    [$ T_x=X/Y=sqrt((1+(2 zeta r)^2)/((1-r^2)^2+(2 zeta r)^2)) $],
+    [Transmitted motion $X$ of a mass on a shaking base $Y$; the same curve holds for force passed to the floor. Isolation starts at $r=sqrt(2)$: choose soft mounts. More damping tames the start-up but makes isolation worse.],
+    [Below 1 the mount helps, above 1 it does harm.]),
+  fig-card("20A-07", "Mode shapes",
+    [$ (bold(K)-omega_i^2 bold(M)) bold(phi.alt)_i=bold(0), quad "cantilever:" omega_1=3.52 sqrt((E I)/(m L^3)) $],
+    [A system with $n$ masses has $n$ natural frequencies, each with its own shape $bold(phi.alt)_i$. Any free motion is a mix of modes. A force at a node of a mode does not excite it. $m$ is the total mass of the beam.],
+    [Two equal masses and three equal springs; slender cantilever.]),
 )
-#page-footer([Use consistent angular frequencies; resonance and isolation formulas assume linear behavior.])
+#page-footer([Linear systems with small motion. Machine vibration limits: ISO 20816-1, Mechanical vibration — Measurement and evaluation of machine vibration — Part 1: General guidelines.])

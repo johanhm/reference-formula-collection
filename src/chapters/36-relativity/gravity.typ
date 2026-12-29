@@ -1,0 +1,33 @@
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("MODERN PHYSICS", "General Relativity", "36C", "Gravity as curved space-time: clocks · light · orbits · waves")
+#sheet(
+  fig-card("36C-01", "Equivalence principle",
+    [$ m_"inertial" = m_"gravitational" quad => quad "gravity" = "acceleration" $],
+    [In a small closed cabin nobody can tell gravity from acceleration, or free fall from empty space. So gravity is not a normal force: free bodies follow the straightest path in curved space-time. Tested to about 1 part in 10¹⁵.],
+    [Left and middle feel the same. Right: weightless.]),
+  fig-card("36C-02", "Gravitational time dilation",
+    [$ (dif tau)/(dif t) = sqrt(1 - r_s/r), quad r_s = (2 G M)/c^2 $],
+    [Rate of a clock at rest at distance $r$ from a mass $M$ (spherical, not rotating), compared with a clock far away. $r_s$ is the Schwarzschild radius: 9 mm for the Earth, 3 km for the Sun. Deeper means slower.],
+    [Neutron star with 1.4 solar masses and 12 km radius.]),
+  fig-card("36C-03", "Gravitational redshift",
+    [$ f_"rec"/f_"src" = sqrt((1 - r_s\/r_"src")/(1 - r_s\/r_"rec")), quad (Delta f)/f approx -(g h)/c^2 $],
+    [Light sent upward arrives with lower frequency, because the lower clock runs slower. Source and receiver are at rest. Second form: small height $h$ near the ground, 1.1 × 10⁻¹⁶ per meter; optical clocks can now measure 1 cm.],
+    [$z = f_"src"\/f_"rec" - 1$ for light from the surface.]),
+  fig-card("36C-04", "Satellite clocks (GPS)",
+    [$ (dif tau)/(dif t) approx 1 + Phi/c^2 - v^2/(2 c^2), quad Phi = -(G M)/r $],
+    [Weak gravity and slow motion. High clocks gain because of gravity and lose because of speed. GPS: +46 µs and −7 µs per day. Without this correction the position error would grow by more than 10 km per day.],
+    [Circular orbit compared with a clock on the ground.]),
+  wide-card("36C-05", "Light near a black hole",
+    [$ delta approx (4 G M)/(c^2 b) = (2 r_s)/b, quad b_"crit" = (3 sqrt(3))/2 r_s approx 2.6 r_s $],
+    [Mass bends light by the angle $delta$ [rad]; $b$ is the distance at which the ray would pass without bending. The first formula needs $b >> r_s$. At the edge of the Sun it gives 1.75″, measured in 1919. Galaxies act as lenses and can turn a source behind them into a ring.],
+    [Rays calculated for a non-rotating hole. This dark disk was imaged by the Event Horizon Telescope in 2019. Inside the hole: see 44A.]),
+  fig-card("36C-06", "Orbits that turn (perihelion advance)",
+    [$ Delta phi = (6 pi G M)/(c^2 a (1 - e^2)) quad "per orbit" $],
+    [Extra rotation [rad] of an ellipse with semi-major axis $a$ and eccentricity $e$. It explained the unknown 43″ per century of Mercury in 1915: the first success of the theory. In the pulsar pair PSR B1913+16 it is 4.2° per year.],
+    [Relativistic part only; the other planets add more.]),
+  fig-card("36C-07", "Gravitational waves",
+    [$ h = (Delta L)/L approx 4/r ((G M_c)/c^2)^(5\/3) ((pi f)/c)^(2\/3) $],
+    [Ripples of space moving at $c$. Strain $h$ from two circling masses at distance $r$; $f$ wave frequency, $M_c$ chirp mass. First detected in 2015: $h approx 10^(-21)$, so 4 km change by about 1/400 of a proton width.],
+    [Top: ring of free masses in a wave. Bottom: two black holes merge ($M_c = 30$ Suns).]),
+)
+#page-footer([$G = 6.674 times 10^(-11)$ m³/(kg s²). Field equations, horizon and Hawking radiation: see 44A. Expanding space: see 44B.])

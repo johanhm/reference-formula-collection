@@ -1,0 +1,33 @@
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("BUSINESS, PEOPLE & SAFETY", "Human Factors & Ergonomics", "54C", "Error · reaction · reach · posture · attention · fatigue")
+#sheet(
+  wide-card("54C-01", "Human error & layers of defense",
+    [$ P_"harm" = product_i P_i quad "if independent" $],
+    [Every barrier has holes; harm happens when they line up (Reason's Swiss cheese model). Shared causes, such as time pressure, open many holes at once. Do not ask who was guilty, ask why it made sense at that moment.],
+    [Left: four barriers. Right: errors differ in cause, so they need different remedies.]),
+  fig-card("54C-02", "Hick's law: choices cost time",
+    [$ T = a + b log_2 (n + 1) $],
+    [Valid for equally likely, well-known choices; $b approx 0.15 "s/bit"$. Group menus and controls, show only what is needed now, and use a clear default. Simple visual reaction takes about 0.2 to 0.25 s, braking in traffic 1 s or more.],
+    [Example with $a = 0.2 "s"$.]),
+  fig-card("54C-03", "Fitts' law: hitting a target",
+    [$ T = a + b log_2 (D/W + 1) $],
+    [Large and near targets are fast, small and distant ones slow. Make the emergency stop big and easy to reach. The logarithm is the index of difficulty in ISO/TS 9241-411, the test method for mice and touch screens (title in 62).],
+    [Example with $a = 0.1 "s"$, $b = 0.15 "s/bit"$.]),
+  fig-card("54C-04", "Design for real bodies",
+    [$ x_P = mu + z_P sigma, quad z_95 = 1.645 $],
+    [Body sizes are close to normal distributions, different by country and generation. There is no average person: one who is average in ten dimensions practically does not exist. Therefore make things adjustable.],
+    [Illustrative values: 1650 ± 65 mm, 1780 ± 70 mm.]),
+  fig-card("54C-05", "Healthy desk work",
+    [$ L_"static" -> "short", quad "posture" -> "changing" $],
+    [The best posture is the next one: stand up at least once an hour. Look 20 s into the distance every 20 min. Pain that stays needs a change of the workplace, not patience. Principles: ISO 6385 (title in 62).],
+    [Starting values for a screen workplace.]),
+  fig-card("54C-06", "Inspection: missed or false alarm",
+    [$ d' = z_"hit" - z_"false alarm" $],
+    [Signal detection theory: moving the limit only trades one error for the other. Only a larger distance $d'$ helps: better light, magnification, a reference sample, breaks. A single visual check misses many defects.],
+    [Example with $d' = 2$.]),
+  fig-card("54C-07", "Fatigue & time of day",
+    [$ 17 thin "h awake" approx 0.05% "blood alcohol" $],
+    [Reaction and judgment after 17 hours without sleep compare to 0.05% alcohol in the blood (Williamson and Feyer, 2000). Plan difficult and dangerous work in the morning, routine after lunch, and never decide at 3 a.m.],
+    [Schematic course for a day worker.]),
+)
+#page-footer([Barriers and residual risk: see 58A. Independent probabilities: see 13. Human-centered design: ISO 9241-210 (title in 62).])

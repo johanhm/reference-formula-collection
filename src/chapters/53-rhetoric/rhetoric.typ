@@ -1,0 +1,33 @@
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("BUSINESS, PEOPLE & SAFETY", "Rhetoric & Argument", "53A", "Trust · reason · feeling · proof · story")
+#sheet(
+  wide-card("53A-01", "Three ways to convince",
+    [$ "effect" approx "ethos" times "logos" times "pathos" $],
+    [Aristotle's model, written as a product because one factor near zero spoils the rest: perfect data from someone nobody trusts change nothing. Engineers usually have enough logos; check the other two first.],
+    [Memory aid, not a measured law.]),
+  fig-card("53A-02", "Building an argument",
+    [$ "data" arrow.r^"warrant" "claim" $],
+    [Toulmin's model: the warrant is the rule that connects data and claim. It is often left unsaid, and that is where people disagree. State how sure you are, and name the case in which you would be wrong.],
+    [The parts of a complete technical argument.]),
+  fig-card("53A-03", "Two kinds of reasoning",
+    [$ (P => Q), P tack.r Q, quad quad (P => Q), Q tack.r.not P $],
+    [A valid chain with a wrong first line still gives a wrong result, so check the premises. "The fault causes heat, it is hot, so it is this fault" is not valid: other causes give heat as well.],
+    [Tests are inductive: they support, they do not prove.]),
+  fig-card("53A-04", "Bad arguments to recognize",
+    [$ A "before" B arrow.r.double.not A "causes" B $],
+    [A fallacy sounds convincing but proves nothing. Answer calmly with a question: "What would show that this is wrong?" or "What is the comparison group?" Check your own slides for them first.],
+    [Typical sentences from meetings.]),
+  fig-card("53A-05", "Story arc",
+    [$ "situation" -> "complication" -> "question" -> "answer" $],
+    [People remember a story better than a list. Start with what everyone accepts, add what went wrong, and let the question arise in the listener. Then your answer is wanted. One example with a name and a place is enough.],
+    [Opening of a failure analysis report.]),
+  fig-card("53A-06", "Rhetorical devices",
+    [$ 70 thin "µm" approx "one hair" $],
+    [Small tools of language that make a technical message clear and easy to keep. Use one or two per talk; more sounds like advertising. A comparison must be correct in size as well as in feeling.],
+    [Examples in engineering language.]),
+  fig-card("53A-07", "Know your audience",
+    [$ "goal" = "position now" + "one step" $],
+    [Before preparing slides, write down three things: what the listeners know, what they fear or want, and what they should do afterwards. A decision maker needs risk, cost and options; a specialist needs the method.],
+    [One talk can move opinions by about one step.]),
+)
+#page-footer([Conclusion first, clear requests and conflict: see 52B. Biases that arguments can exploit: see 54A. Logic: see 01.])

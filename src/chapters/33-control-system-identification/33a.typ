@@ -1,14 +1,37 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#let ec(n, title, formula, facts, plot, caption) = card(n, title, formula, facts, image("../../../assets/chapters/33/" + plot + ".svg", width: 100%, height: 33.6mm, fit: "contain"), caption)
-#page-header("ELECTRICAL & SYSTEMS ENGINEERING", "Feedback control", "33A", "Dynamic systems · feedback and stability")
-#grid(columns: (1fr, 1fr), gutter: 2mm, row-gutter: 0mm,
-  ec("33A-01", "State-space model", [$ dot(bold(x))=A bold(x)+B bold(u), quad bold(y)=C bold(x)+D bold(u) $], [Continuous LTI model; states/inputs/outputs with physical units. $G(s)=C(s I-A)^(-1)B+D$ for zero initial state.], "33A-01", "State dynamics and measured output map."),
-  ec("33A-02", "Feedback sensitivity", [$ T=G C/(1+G C), quad S=1/(1+G C), quad S+T=1 $], [SISO unity negative feedback; C controller, G plant. Closed-loop characteristic $1+G C=0$. Stable interconnection required.], "33A-02", "Reference r, tracking error, control, output y."),
-  ec("33A-03", "First-order step", [$ G(s)=K/(tau s+1), quad y(t)=K(1-e^(-t/tau)) $], [Unit step, zero initial state, $tau>0$ [s]. 63.2% at τ; 2% settling about 4τ. DC gain K.], "33A-03", "Stable first-order unit-step response."),
-  ec("33A-04", "Second-order response", [$ G(s)=omega_n^2/(s^2+2 zeta omega_n s+omega_n^2) $], [Canonical no-zero normalized system. For $0<zeta<1$: $M_p=e^(-pi zeta/sqrt(1-zeta^2))$; $t_s approx 4/(zeta omega_n)$ (2%).], "33A-04", "Unit step: underdamped vs critically damped."),
-  ec("33A-05", "Stability and poles", [$ "continuous:" Re(s_i)<0, quad "discrete:" abs(z_i)<1 $], [Finite-dimensional asymptotic stability requires all system eigenvalues strictly in indicated region; transfer poles alone may hide internal modes.], "33A-05", "Stable continuous left-half-plane poles."),
-  ec("33A-06", "PID control", [$ u=K_p e+K_i integral e dif t+K_d (dif e)/(dif t) $], [Parallel ideal form. Use filtered derivative, anti-windup for saturation, sample-aware discrete implementation. Gains depend on physical units.], "33A-06", "PID as controller C(s) in unity feedback."),
-  ec("33A-07", "Gain & phase margins", [$ P M=180 degree+arg L(j omega_c), quad G M=1/abs(L(j omega_p)) $], [$L=C G$ open loop; $abs(L(j omega_c))=1$, phase −180° at $omega_p$. Multiple crossings require full Nyquist analysis.], "33A-07", "Gain crossover where curve meets 0 dB."),
-  ec("33A-08", "Controllability/observability", [$ op("rank")([B, A B, dots, A^(n-1)B])=n $], [Observable iff $op("rank")([C; C A; dots; C A^(n-1)])=n$ (vertical stack). Finite-dimensional LTI with state dimension n.], "33A-08", "Input influences state; output reveals state."),
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card
+#page-header("ELECTRICAL & SYSTEMS ENGINEERING", "Feedback Control", "33A", "Feedback loop · step response · stability margins · PID")
+#sheet(
+  fig-card("33A-01", "Feedback loop & sensitivity",
+    [$ T = (C G)/(1 + C G), quad S = 1/(1 + C G), quad y = T (r - n) + G S d $],
+    [The controller $C$ acts on the error $e$ between the reference $r$ and the measured value. Because $S + T = 1$, good tracking and low noise exclude each other at the same frequency: be fast at low, quiet at high frequency.],
+    [$G$ plant, $T$ closed loop, $S$ sensitivity (what remains of a disturbance).]),
+  fig-card("33A-02", "Block diagram algebra",
+    [$ Y/R = "forward path"/(1 + "loop gain") $],
+    [Blocks in series multiply, parallel blocks add. For negative feedback divide by one plus the product around the loop, for positive feedback by one minus it. All blocks are transfer functions of linear systems starting at rest.],
+    [Three rules reduce almost every diagram.]),
+  fig-card("33A-03", "First-order step response",
+    [$ G(s) = K/(tau s + 1), quad y(t) = K (1 - e^(-t\/tau)) $],
+    [One energy store: RC circuit, heating, motor speed. $K$ is the final value for a unit step, $tau$ [s] the time constant. Rise from 10 to 90% takes $2.2 tau$, settling to 2% takes about $4 tau$. The bandwidth is $1\/tau$ [rad/s].],
+    [After each $tau$ the remaining error shrinks to 37%.]),
+  fig-card("33A-04", "Second-order step response",
+    [$ G = omega_n^2/(s^2 + 2 zeta omega_n s + omega_n^2), quad M_p = e^(-pi zeta \/ sqrt(1 - zeta^2)), quad t_p = pi/(omega_n sqrt(1 - zeta^2)) $],
+    [Overshoot $M_p$ at time $t_p$ for damping $0 < zeta < 1$; $omega_n$ [rad/s] is the natural frequency. Settling takes about $3\/(zeta omega_n)$ to 5% and $4\/(zeta omega_n)$ to 2%. $zeta = 0.7$ is a good compromise with 5% overshoot.],
+    [Two energy stores, for example mass and spring.]),
+  fig-card("33A-05", "Poles & stability",
+    [$ "Re" s_i < 0, quad abs(z_i) < 1, quad z = e^(s T_s) $],
+    [Poles are the roots of $1 + C G = 0$. Continuous systems need all of them in the left half plane, sampled systems inside the unit circle. Far left means fast. A canceled unstable pole stays inside and still grows.],
+    [The same three poles in continuous time and after sampling with $T_s$.]),
+  fig-card("33A-06", "Gain & phase margin",
+    [$ "PM" = 180 degree + arg L(j omega_c), quad "GM" = 1/abs(L(j omega_180)) $],
+    [Open loop $L = C G$ with $abs(L) = 1$ at $omega_c$ and phase −180° at $omega_180$. Aim for 45–60° and at least 6 dB. A delay $T_d$ costs the phase $omega_c T_d$ [rad]. Rule: damping $zeta approx "PM"\/100 degree$.],
+    [$L = 1.5\/[s (1 + s) (1 + s\/8)]$: enough gain margin, but too little phase.]),
+  fig-card("33A-07", "Nyquist criterion",
+    [$ Z = N + P $],
+    [$P$ unstable poles of the open loop, $Z$ of the closed loop (must be 0), $N$ clockwise turns of $L(j omega)$ around −1 for $omega$ from $-oo$ to $oo$. It also decides cases with delay or several crossings, where margins mislead.],
+    [Same plant, gains 4 and 18 (limit 9); only $omega > 0$ drawn; circle: $abs(L) = 1$.]),
+  fig-card("33A-08", "PID controller",
+    [$ u = K_p e + K_i integral e dif t + K_d (dif e)/(dif t) $],
+    [P reacts to the error now, I removes the remaining error, D brakes early. Filter the D part, apply it to the measurement only, and stop the integrator when the output is limited. The units of the gains follow from $u$ and $e$.],
+    [Set point step at 0.5 s and load step at 8 s, simulated.]),
 )
-#page-footer([SI units unless stated; diagrams idealized. Formula conditions are specified per card.])
+#page-footer([PID tuning, anti-windup and loop shaping: see 33C. State feedback: see 33D. Laplace transform: see 12. Real-time scheduling: see 46B.])

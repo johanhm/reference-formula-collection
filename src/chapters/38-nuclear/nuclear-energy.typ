@@ -1,0 +1,33 @@
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("MODERN PHYSICS", "Nuclear Energy: Fission & Fusion", "38C", "Binding energy · chain reaction · cross-section · decay heat")
+#sheet(
+  wide-card("38C-01", "Why both fission and fusion release energy",
+    [$ B = a_v A - a_s A^(2\/3) - a_c Z(Z-1)/A^(1\/3) - a_a (A-2Z)^2/A plus.minus delta $],
+    [Semi-empirical mass formula (liquid-drop fit): volume, surface, Coulomb, asymmetry and pairing terms; $a_v, a_s, a_c, a_a$ = 15.75, 17.8, 0.711, 23.7 MeV. Poor for very light nuclei. Moving towards the peak near iron and nickel releases the difference in $B$.],
+    [Line: formula for the most stable $Z$. Dots: measured values. Bars: logarithmic scale.]),
+  fig-card("38C-02", "Nuclear fission",
+    [$ n + attach(U, tl: 235) -> "2 fragments" + nu n + Q, quad Q approx 200 "MeV" $],
+    [On average $nu approx 2.4$ neutrons for slow (thermal) neutrons. About 85% of $Q$ is kinetic energy of the fragments, which becomes heat. Fragments are neutron-rich and therefore radioactive.],
+    [One of many possible fragment pairs.]),
+  fig-card("38C-03", "Chain reaction",
+    [$ N_(i+1) = k N_i, quad rho = (k-1)/k $],
+    [Multiplication factor $k$: neutrons in one generation divided by the previous one. $k=1$ is critical, meaning steady, not dangerous. About 0.65% delayed neutrons make control by rods possible. $rho$ is reactivity.],
+    [Small changes of $k$ compound quickly.]),
+  fig-card("38C-04", "Cross-section & reaction rate",
+    [$ R = N sigma phi, quad phi(x) = phi_0 e^(-N sigma x), quad lambda = 1/(N sigma) $],
+    [$sigma$ [m²] expresses probability as an area, $N$ nuclei per m³, $phi$ particles per m² and s, $R$ reactions per m³ and s, $lambda$ mean free path. $sigma$ depends strongly on energy.],
+    [Thin slab hit by a parallel beam.]),
+  fig-card("38C-05", "Nuclear fusion",
+    [$ attach(H, tl: 2) + attach(H, tl: 3) -> attach("He", tl: 4) + n + 17.6 "MeV", quad n T tau_E gt.tilde 3 times 10^(21) "keV s/m"^3 $],
+    [Nuclei must come close enough to tunnel through the Coulomb barrier: about 10⁸ K. The triple product of density, temperature and confinement time $tau_E$ measures progress towards ignition.],
+    [Barrier and nuclear well (schematic).]),
+  fig-card("38C-06", "Decay heat after shutdown",
+    [$ P/P_0 approx 0.0622 (t^(-0.2) - (t + T)^(-0.2)) $],
+    [Way–Wigner estimate; $t$ is time since shutdown and $T$ time in operation, both in seconds. Fission stops at once, but fragments keep decaying, so a reactor must be cooled for a long time.],
+    [After one year at constant power $P_0$.]),
+  fig-card("38C-07", "How the Sun shines",
+    [$ 4 attach(H, tl: 1) -> attach("He", tl: 4) + 2 e^+ + 2 nu_e + 26.7 "MeV" $],
+    [Net result of the proton–proton chain at about 1.5 × 10⁷ K, including annihilation of the positrons. The first step needs the weak force and is very slow. The Sun turns 4.3 million tonnes per second into energy.],
+    [Mass difference of 0.7% becomes radiation.]),
+)
+#page-footer([Educational overview, not design data. Radioactive decay, activity and dose: see 38A and 38B. Rest energy and beta decay: see 43B.])

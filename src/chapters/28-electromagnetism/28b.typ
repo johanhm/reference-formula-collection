@@ -1,14 +1,33 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#let ec(n, title, formula, facts, plot, caption) = card(n, title, formula, facts, image("../../../assets/chapters/28/" + plot + ".svg", width: 100%, height: 33.6mm, fit: "contain"), caption)
-#page-header("ELECTRICAL & SYSTEMS ENGINEERING", "Magnetism & Maxwell", "28B", "Magnetostatic and time-varying fields")
-#grid(columns: (1fr, 1fr), gutter: 2mm, row-gutter: 0mm,
-  ec("28B-01", "Lorentz force", [$ bold(F)=q (bold(E)+bold(v) times bold(B)) $], [$B$ [T], $v$ [m/s]. Magnetic force does no work; straight conductor $bold(F)=I bold(l) times bold(B)$.], "28B-01", "Positive charge, B into page; force upward."),
-  ec("28B-02", "Magnetic field of currents", [$ B=mu I/(2 pi r), quad B=mu n I $], [First: infinite straight wire; second: long solenoid, $n=N/l$ [m⁻¹]. $B$ [T], $H=B/mu$ [A/m] for linear medium.], "28B-02", "Circular field around a straight wire."),
-  ec("28B-03", "Magnetic flux", [$ Phi=integral_S bold(B) dot dif bold(A), quad nabla dot bold(B)=0 $], [$Phi$ [Wb]; uniform field $Phi=B A cos theta$. Closed surface net zero; no magnetic monopoles in classical EM.], "28B-03", "Closed magnetic flux paths."),
-  ec("28B-04", "Faraday–Lenz law", [$ e=-N (dif Phi)/(dif t) $], [$e$ [V], linkage $lambda=N Phi$ [Wb-turn]. Minus sign: induced response opposes flux change under right-hand orientation.], "28B-04", "Sinusoidal flux → induced voltage in quadrature."),
-  ec("28B-05", "Inductance & energy", [$ lambda=L I, quad W=1/2 L I^2, quad u_B=B^2/(2 mu) $], [Linear magnetic circuit, no saturation; $L$ [H]. Long solenoid $L=mu N^2 A/l$. Energy density [J/m³].], "28B-05", "Ideal coil links flux with N turns."),
-  ec("28B-06", "Maxwell differential laws", [$ nabla times bold(E)=-partial_t bold(B), quad nabla times bold(H)=bold(J)+partial_t bold(D) $], [Together with $nabla dot bold(D)=rho_f$, $nabla dot bold(B)=0$. $J$ [A/m²]; displacement current preserves charge continuity.], "28B-06", "Ampère–Maxwell: displacement current in gap."),
-  ec("28B-07", "Magnetic circuit", [$ cal(R)=l/(mu A), quad Phi=N I/cal(R) $], [Reluctance [A/Wb]; ideal uniform cross section, linear material, negligible leakage/fringing. Series reluctances add.], "28B-07", "Closed high-permeability core."),
-  ec("28B-08", "EM propagation & power", [$ c=1/sqrt(mu epsilon), quad bold(S)=bold(E) times bold(H) $], [Uniform lossless medium, plane wave: $E/H=sqrt(mu/epsilon)$ [Ω], $S$ [W/m²]; vacuum $c=299792458$ m/s.], "28B-08", "In phase; fields mutually orthogonal in space."),
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("ELECTRICAL & SYSTEMS ENGINEERING", "Magnetism & Maxwell", "28B", "Four laws · force · induction · magnetic circuit · waves")
+#sheet(
+  wide-card("28B-01", "Maxwell's equations",
+    [$ nabla dot bold(D) &= rho_f quad quad & nabla times bold(E) &= -partial bold(B)\/partial t \ nabla dot bold(B) &= 0 & nabla times bold(H) &= bold(J) + partial bold(D)\/partial t $],
+    [Charge is the source of electric field lines; magnetic lines are always closed. A changing $bold(B)$ makes loops of $bold(E)$; a current density $bold(J)$ [A/m²] or a changing $bold(D)$ makes loops of $bold(H)$. In linear material $bold(D) = epsilon bold(E)$ and $bold(B) = mu bold(H)$. The term $partial bold(D)\/partial t$ (displacement current) closes the circuit through a capacitor.],
+    [All of electrical engineering in four pictures; circuit theory is the slow, lumped limit.]),
+  fig-card("28B-02", "Lorentz force",
+    [$ bold(F) = q(bold(E) + bold(v) times bold(B)), quad bold(F) = I bold(l) times bold(B), quad r = (m v)/(abs(q) B) $],
+    [$B$ in T, $v$ in m/s. The magnetic part does no work: it only bends the path to radius $r$. A negative charge feels the opposite force. A 10 cm wire with 10 A across 1 T feels 1 N; this is the motor principle.],
+    [Positive charge moving in a field into the page.]),
+  fig-card("28B-03", "Magnetic field of currents",
+    [$ B = (mu I)/(2 pi r), quad B = (mu N I)/l, quad integral.cont bold(H) dot dif bold(l) = I_"enclosed" $],
+    [Long straight wire at distance $r$; long solenoid with $N$ turns on length $l$. Right hand: thumb along the current, fingers curl along $bold(B)$. 10 A gives 0.2 mT at 1 cm. $H = B\/mu$ in A/m, $mu = mu_0 mu_r$.],
+    [Dots: current towards you; crosses: away from you.]),
+  fig-card("28B-04", "Flux & induction (Faraday–Lenz)",
+    [$ Phi = integral_S bold(B) dot dif bold(A) = B A cos theta, quad e = -N (dif Phi)/(dif t) $],
+    [$Phi$ in Wb = V·s; $theta$ is the angle between $bold(B)$ and the area normal. The minus sign is Lenz's rule: the induced current opposes the change of flux. 100 turns with 1 mWb peak at 50 Hz give 31.4 V peak.],
+    [Moving magnet; sinusoidal flux and its voltage.]),
+  fig-card("28B-05", "Inductance & stored energy",
+    [$ L = (N Phi)/I = (mu N^2 A)/l, quad v = L (dif i)/(dif t), quad W = 1/2 L I^2 $],
+    [$L$ in H, constant while the core is not saturated; second form for a long coil. The energy sits in the field with density $B^2\/(2 mu)$. An air coil with 100 turns, 1 cm² and 5 cm length has 25 µH.],
+    [Flux linkage $N Phi$ grows in proportion to the current.]),
+  fig-card("28B-06", "Magnetic circuit with air gap",
+    [$ Phi = (N I)/(cal(R)_"core" + cal(R)_"gap"), quad cal(R) = l/(mu A) $],
+    [Like Ohm's law: ampere-turns drive flux through reluctances $cal(R)$ [A/Wb]. 100 mm of core with $mu_r = 2000$ equals only 0.05 mm of air, so a 1 mm gap decides. A gap makes $L$ stable and delays saturation.],
+    [Core with gap; hysteresis loop with remanence $B_r$ and coercivity $H_c$.]),
+  fig-card("28B-07", "Plane electromagnetic wave",
+    [$ c = 1/sqrt(mu epsilon) = lambda f, quad E/H = sqrt(mu/epsilon), quad bold(S) = bold(E) times bold(H) $],
+    [Far from the source, in a uniform lossless medium. $bold(E)$ and $bold(H)$ are in phase and at right angles. In vacuum $c$ = 299 792 458 m/s and $E\/H$ = 376.7 Ω. The Poynting vector $bold(S)$ is power per area; its mean is $E_"peak" H_"peak"\/2$.],
+    [Snapshot in space; the pattern moves with speed $c$.]),
 )
-#page-footer([SI units unless stated; diagrams idealized. Formula conditions are specified per card.])
+#page-footer([$mu_0 approx 4 pi dot 10^(-7)$ H/m; $mu_r$ of electrical steel and ferrite is about 1000 to 10 000. Inductors: see 30H. Machines: see 31. Radio: see 28C.])

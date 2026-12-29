@@ -1,0 +1,33 @@
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("BUSINESS, PEOPLE & SAFETY", "Psychology for Engineers", "54A", "Biases · motivation · stress · learning · judgment")
+#sheet(
+  wide-card("54A-01", "Thinking errors everybody makes",
+    [$ "judgment" = "truth" + "bias" + "noise" $],
+    [A bias is a systematic error of thinking, like the offset of a sensor; noise is the scatter between people or days. Averaging removes noise, not bias. Knowing a bias does not switch it off: only a fixed procedure helps.],
+    [Seven common biases and their countermeasures.]),
+  fig-card("54A-02", "Motivation",
+    [$ M = "expectancy" times "instrumentality" times "value" $],
+    [Vroom's model: I act if effort leads to success, success to a result, and the result matters to me. One zero makes $M = 0$. Self-determination theory names the three needs that keep motivation alive without control.],
+    [Three needs behind inner motivation.]),
+  fig-card("54A-03", "Stress & performance",
+    [$ "performance" = f("stress", "difficulty") $],
+    [Yerkes–Dodson rule: some tension helps, too much hurts, and hard tasks suffer earlier. For complex work remove time pressure and noise. Before a talk, breathe out slowly; practice moves the peak to the right.],
+    [Qualitative curves, no fixed numbers.]),
+  fig-card("54A-04", "Flow: skill meets difficulty",
+    [$ "difficulty" approx "skill" + "a little" $],
+    [With clear goals and quick feedback, people forget the time and work at their best. Skill grows, so the same task becomes boring: raise the difficulty in small steps. Protect blocks of 60 to 90 minutes without interruption.],
+    [Line: steps of a good learning path.]),
+  fig-card("54A-05", "Learning that lasts",
+    [$ "learning" = "recall" + "spacing" + "sleep" $],
+    [Reading again feels good but fades quickly. Close the book and write down what you remember, explain it to somebody, mix similar topics, and repeat after days instead of hours (forgetting curve: 52A).],
+    [Students and texts: Roediger & Karpicke, 2006.]),
+  fig-card("54A-06", "Losses weigh more than gains",
+    [$ v = cases(x^0.88 & x >= 0, -2.25 (-x)^0.88 quad & x < 0) $],
+    [Prospect theory with the median values of Tversky and Kahneman (1992). People avoid a sure loss even at a high risk. Every change looks like a loss first: say what stays, and what is lost without the change.],
+    [Value function relative to today's state.]),
+  fig-card("54A-07", "How sure is sure?",
+    [$ B = 1/N sum_(i=1)^N (p_i - o_i)^2 $],
+    [$p_i$ stated probability, $o_i$ outcome (1 or 0). A person is calibrated if events called 80% sure happen in 80% of cases. Keep a list of your own forecasts: it is the quickest way to improve estimates.],
+    [Dots: typical shape, illustrative values.]),
+)
+#page-footer([Bias and noise of instruments: see 41A. Bayesian updating: see 13. Using biases in negotiations: see 55A. Fatigue and human error: see 54C.])

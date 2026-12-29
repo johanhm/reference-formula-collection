@@ -1,14 +1,33 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#let fcard(n,title,formula,facts,fig,caption) = card(n,title,formula,facts,image("../../../assets/chapters/41/" + fig + ".svg",height:33.6mm,width:100%,fit:"contain"),caption)
-#page-header("ENGINEERING METHODS","Measurement & Uncertainty","41","Metrology · propagation · experiments")
-#grid(columns:(1fr,1fr),gutter:2mm,row-gutter:0mm,
- fcard("01", "Error, bias & precision", [$ e=x-x_"ref", quad b=E[X]-x_"ref" $], [Error is difference from a reference value; systematic effect contributes bias. Precision concerns spread of repeated observations, not closeness to reference.], "precision", [Illustrative error distributions: centered versus biased]),
- fcard("02", "Repeatability & mean", [$ overline(x)=1/n sum_i x_i, quad u(overline(x))=s/sqrt(n) $], [Independent, identically distributed repeated measurements; sample standard deviation $s$ uses n−1 degrees of freedom. Correlation changes effective uncertainty.], "repeat", [Standard error of the mean versus count]),
- fcard("03", "Uncertainty propagation", [$ u_c^2 (y) approx sum_(i,j) c_i c_j "cov"(x_i,x_j) $], [First-order Taylor expansion, $c_i=frac(partial f, partial x_i)$. If uncorrelated: sum of squared $c_i u_i$. Include systematic correction uncertainty.], "propagation", [Example independent components with unit sensitivities]),
- fcard("04", "Coverage interval", [$ U=k u_c, quad y plus.minus U $], [Expanded uncertainty $U$ uses stated coverage factor $k$ and distribution assumptions. For normal well-determined uncertainty, k≈2 gives about 95% coverage.], "confidence", [Lower and upper coverage bounds around an estimate]),
- fcard("05", "Least squares calibration", [$ min_(a,b) sum_i (y_i-a-b x_i)^2 $], [Ordinary least squares for a line assumes fixed or precisely known x and uncorrelated homoscedastic residuals for usual inference. Weight otherwise.], "regression", [Fit minimizes squared vertical residuals]),
- fcard("06", "Factorial experiments", [$ "runs"=2^k r $], [Full two-level factorial with k factors and r replicates (without center points); randomize runs and block nuisance variation. Estimate interactions, not only main effects.], "factorial", [Two factors at two levels form four combinations]),
- fcard("07", "Calibration model", [$ y=a+b x, quad hat(x)=(y-a)/b $], [Model relation between reference input and instrument indication; b≠0. Include calibration uncertainty, drift, hysteresis and model validity.], "calibration", [Illustrative linear calibration]),
- fcard("08", "Signal-to-noise ratio", [$ "SNR"_"dB"=10 log_10 (P_s/P_n) $], [Compare signal and noise powers over a stated bandwidth. For RMS amplitudes with equal impedance, use 20 log₁₀ of the amplitude ratio.], "snr", [dB ratio versus linear power ratio]),
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("COMPUTING & ENGINEERING METHODS", "Measurement & Uncertainty", "41A", "Error · evaluation · combination · coverage")
+#sheet(
+  fig-card("41A-01", "Accuracy & precision",
+    [$ e = x - x_"ref", quad b = E[x] - x_"ref" $],
+    [Error $e$ is one reading minus the reference value. The bias $b$ is the average error; precision describes the scatter only. Averaging many readings reduces scatter but never the bias: only a calibration can reveal it.],
+    [The center of each target is the reference value.]),
+  fig-card("41A-02", "Repeated readings (Type A)",
+    [$ overline(x) = 1/n sum_i x_i, quad s^2 = 1/(n-1) sum_i (x_i - overline(x))^2, quad u(overline(x)) = s/sqrt(n) $],
+    [Type A: the standard uncertainty $u$ comes from the scatter $s$ of $n$ own readings. Four times more readings halve it, but only if the readings are independent. Slow drift is not averaged away.],
+    [The mean settles while single readings keep their scatter.]),
+  fig-card("41A-03", "Limits & certificates (Type B)",
+    [$ u_"rect" = a/sqrt(3), quad u_"tri" = a/sqrt(6), quad u_"cert" = U/k $],
+    [Type B: the uncertainty comes from other knowledge, such as data sheets, limits $plus.minus a$ or a certificate that states $U$ and $k$. Both types are standard deviations and are combined in the same way.],
+    [Gray: the part of each distribution inside one standard uncertainty.]),
+  fig-card("41A-04", "Combining uncertainties",
+    [$ u_c^2 = sum_i (c_i u_i)^2 + 2 sum_(i<j) rho_(i j) c_i u_i c_j u_j, quad c_i = (partial f)/(partial x_i) $],
+    [Combined standard uncertainty $u_c$ of $y = f(x_1, x_2, ...)$; the sensitivity $c_i$ converts input $i$ to output units. Independent inputs have correlation $rho = 0$. A shared error adds up in a sum and cancels in a difference.],
+    [Contributions of 3 and 4 give 5, 7 or 1, depending on the correlation.]),
+  wide-card("41A-05", "Uncertainty budget",
+    [$ P = V^2/R, quad w_i = (c_i u_i)^2/u_c^2, quad c_V = (2 V)/R, quad c_R = -V^2/R^2 $],
+    [One row per source of uncertainty. Compare the contributions $abs(c_i u_i)$, all in the unit of the result, and improve the largest one first: removing the last row here would change nothing. The shares $w_i$ add up to 100% only for independent inputs.],
+    [Power in a resistor from $V = 12.0$ V and $R = 10.0$ Ω, both measured.]),
+  fig-card("41A-06", "Coverage factor",
+    [$ U = k u_c, quad y - U <= Y <= y + U $],
+    [The expanded uncertainty $U$ gives an interval that contains the true value $Y$ with the stated coverage probability. For a normal distribution $k = 2$ means about 95%. Always state $k$; a bare "±" can mean anything.],
+    [Normal distribution of the result with standard uncertainty $u = u_c$.]),
+  fig-card("41A-07", "Few readings need a larger factor",
+    [$ nu_"eff" = u_c^4/(sum_i (c_i u_i)^4 \/nu_i), quad k = t_(0.975, nu_"eff") $],
+    [With few readings the scatter $s$ is itself uncertain. Use $nu = n-1$ degrees of freedom for $n$ readings and $nu -> oo$ for a reliable Type B value, combine them (Welch–Satterthwaite) and take $k$ from the t distribution.],
+    [Factor for 95% coverage. Below about 10 readings $k = 2$ is too small.]),
 )
-#page-footer([See chapter conditions and reference index; plotted examples are explanatory, not engineering design data.])
+#page-footer([Method: ISO/IEC Guide 98-3, _Uncertainty of measurement — Part 3: Guide to the expression of uncertainty in measurement (GUM:1995)_. t distribution: see 13C.])

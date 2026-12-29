@@ -1,40 +1,33 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#page-header("MATHEMATICS","Plane & Solid Geometry","05B","Measures · analytic geometry · conic sections")
-#let c(n,t,f,d,s) = card(n,t,f,d,block(width:100%,height:32mm,inset:1mm)[#set text(size:9pt); #s],[])
-#let g(n,t,f,d,p,caption) = card(n,t,f,d,image("../../../assets/chapters/05/"+p+".svg",width:100%,height:33mm,fit:"contain"),caption)
-#grid(columns:(1fr,1fr),gutter:2mm,row-gutter:0mm,
-c("05.09","Plane areas",[$ K_"triangle"=sqrt(s(s-a)(s-b)(s-c)) $],
-[Heron's formula with semiperimeter $s=(a+b+c)/2$; positive sides satisfy triangle inequalities.],
-[#table(columns:(1.5fr,1.5fr,1.5fr),inset:.8mm,stroke:.35pt,
-[Shape],[Area],[Perimeter],
-[Rectangle],[$a b$],[$2(a+b)$],
-[Parallelogram],[$b h$],[$2(a+b)$],
-[Trapezoid],[$(a+b)h/2$],[sum of sides],
-[Regular $n$-gon],[$n l^2/(4 tan(pi/n))$],[$n l$])]),
-g("05.10","Circle and sector",[$ A=pi r^2, quad C=2pi r $],
-[Sector area $A_s=r^2 theta/2$; arc length $s=r theta$; chord length $2r sin(theta/2)$ for $0<=theta<=2pi$.],"sector",[Sector $theta=60°$; radius marked.]),
-c("05.11","Solid volumes and surface areas",[$ V_"sphere"=4pi r^3/3 $],
-[Right circular cylinder and cone; cone slant length $l=sqrt(r^2+h^2)$. Surface area includes bases.],
-[#table(columns:(1.2fr,1.8fr,1.8fr),inset:.8mm,stroke:.35pt,
-[Solid],[Volume],[Area],[Cuboid],[$a b c$],[$2(a b+b c+c a)$],
-[Sphere],[$4pi r^3/3$],[$4pi r^2$],
-[Cylinder],[$pi r^2 h$],[$2pi r(h+r)$],
-[Cone],[$pi r^2 h/3$],[$pi r(r+l)$])]),
-c("05.12","Cartesian distance and lines",[$ d=sqrt((x_2-x_1)^2+(y_2-y_1)^2) $],
-[Euclidean plane. A nondegenerate line satisfies $a x+b y+c=0$, $(a,b)!=(0,0)$.],
-[Distance from $(x_0,y_0)$ to line: $abs(a x_0+b y_0+c)/sqrt(a^2+b^2)$.\
-Midpoint: $((x_1+x_2)/2,(y_1+y_2)/2)$.\
-Parallel lines have proportional normal vectors $(a,b)$. Perpendicular normals have zero dot product.]),
-g("05.13","Ellipse",[$ x^2/a^2+y^2/b^2=1 $],
-[$a>=b>0$. Foci $(plus.minus c,0)$, $c=sqrt(a^2-b^2)$. Eccentricity $c/a<1$; area $pi a b$.],"ellipse",[Ellipse $a=2$, $b=1$.]),
-g("05.14","Parabola",[$ y^2=4p x quad (p>0) $],
-[Focus $(p,0)$, directrix $x=-p$; every point has equal distance from focus and directrix.],"parabola",[Parabola $p=1/2$.]),
-g("05.15","Hyperbola",[$ x^2/a^2-y^2/b^2=1 $],
-[$a,b>0$. Foci $(plus.minus sqrt(a^2+b^2),0)$. Asymptotes $y=plus.minus (b/a)x$.],"hyperbola",[Hyperbola $a=1$, $b=0.7$.]),
-c("05.16","Coordinate transformation",[$ vec(x',y')=mat(cos theta,-sin theta;sin theta,cos theta) vec(x,y) $],
-[Active counterclockwise rotation of a point in a fixed orthonormal basis; inverse rotation uses $-theta$.],
-[Polar: $x=r cos theta$, $y=r sin theta$, $r=sqrt(x^2+y^2)$.\
-Cylindrical: $(r cos theta,r sin theta,z)$.\
-Spherical: $(r sin phi cos theta,r sin phi sin theta,r cos phi)$, azimuth $theta$, inclination $phi$ from +z.])
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("MATHEMATICS", "Plane Geometry & Conic Sections", "05B", "Areas · circle · distance · ellipse · parabola")
+#sheet(
+  wide-card("05B-01", "Areas of plane figures",
+    [$ A_"triangle" = 1/2 a b sin gamma = sqrt(s(s - a)(s - b)(s - c)), quad s = (a + b + c)/2 $],
+    [The height $h$ is always perpendicular to the base. Heron's formula needs only the three sides; $s$ is half the perimeter. Example: sides 3, 4 and 5 m give $s = $ 6 m and $A = $ 6 m². Split any other polygon into triangles. A regular hexagon has $A = 1.5 sqrt(3) thin l^2 approx 2.60 thin l^2$. A circle has the largest area for a given perimeter.],
+    [$a$, $b$: base or parallel sides; $l$: side length of a regular polygon with $n$ sides; $R$, $r$: outer and inner radius.]),
+  fig-card("05B-02", "Circle, sector & segment",
+    [$ s = r theta, quad A_"sector" = (r^2 theta)/2, quad A_"segment" = r^2/2 (theta - sin theta) $],
+    [Angles in radians. A full circle has the circumference $2 pi r$ and the area $pi r^2 = pi d^2\/4$. Doubling the diameter of a wire or pipe gives four times the cross-section. Circle equation: $(x - x_0)^2 + (y - y_0)^2 = r^2$.],
+    [$theta$: central angle; $s$: arc length.]),
+  fig-card("05B-03", "Distances",
+    [$ d = sqrt(Delta x^2 + Delta y^2), quad d_"line" = abs(a x_0 + b y_0 + c)/sqrt(a^2 + b^2) $],
+    [The distance to a line is measured at a right angle to it. The midpoint has the mean coordinates. Two lines with slopes $m_1$ and $m_2$ are parallel if $m_1 = m_2$ and perpendicular if $m_1 m_2 = -1$. In space, add $Delta z^2$ under the root.],
+    [The vector $(a, b)$ is perpendicular to the line.]),
+  fig-card("05B-04", "Similarity & scaling",
+    [$ a'/a = b'/b = k, quad A' = k^2 A, quad V' = k^3 V $],
+    [Similar figures have equal angles and one common scale factor $k$. Weight grows with $k^3$, but the cross-section that carries it only with $k^2$. Large structures therefore need thicker members, and small bodies cool faster.],
+    [Left: intercept theorem. Right: double the edge length.]),
+  fig-card("05B-05", "Ellipse",
+    [$ x^2/a^2 + y^2/b^2 = 1, quad e = sqrt(1 - b^2/a^2), quad A = pi a b $],
+    [Valid for semi-axes $a >= b > 0$. The foci lie at $x = plus.minus sqrt(a^2 - b^2)$. The eccentricity $e$ is 0 for a circle and close to 1 for a long, thin ellipse. A planet's orbit is an ellipse with the Sun in one focus.],
+    [$F_1$, $F_2$: foci; $r_1$, $r_2$: distances to a point on the curve.]),
+  fig-card("05B-06", "Parabola",
+    [$ y^2 = 4 p x, quad "focus" (p, 0), quad "directrix" x = -p $],
+    [Each point is as far from the focus as from the directrix. For a dish of diameter $D$ and depth $h$, the focal length is $p = D^2\/(16 h)$. In the form $y = a x^2$, $p = 1\/(4 a)$. A thrown object follows a parabola if air drag is negligible.],
+    [Left: equal distances $r$. Right: why dishes are parabolic.]),
+  fig-card("05B-07", "Hyperbola",
+    [$ x^2/a^2 - y^2/b^2 = 1, quad e = sqrt(1 + b^2/a^2), quad y = plus.minus b/a x $],
+    [The two straight lines are the asymptotes. The foci lie at $x = plus.minus sqrt(a^2 + b^2)$. Two synchronized radio stations place a receiver on a hyperbola, because it measures the difference of the arrival times.],
+    [The dotted box with half-sides $a$ and $b$ fixes the asymptotes.]),
 )
-#page-footer([Euclidean geometry. All lengths use the same unit: areas scale as length² and volumes as length³.])
+#page-footer([Second moments of area for bending: see 16. All four conics from one equation: see 05C-04. Vectors and projections: see 07.])

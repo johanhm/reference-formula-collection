@@ -1,0 +1,33 @@
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("COMPONENT ENGINEERING", "Vehicle Supply, ESD & EMC", "30R7", "Supply range · load dump · transients · ESD · emission · immunity")
+#sheet(
+  wide-card("30R7-01", "Supply voltage in the vehicle",
+    [$ V_"rated" >= V_"clamped" + "margin" $],
+    [ISO 16750-2, Road vehicles — Environmental conditions and testing for electrical and electronic equipment — Part 2: Electrical loads. In practice: 40 V parts for a clamped 12 V system, 75 to 100 V parts for 24 V. The function must survive every case, but need not work in all.],
+    [Typical test levels at the supply pins; the agreed edition and the vehicle maker's own rules decide.]),
+  fig-card("30R7-02", "Load dump & clamping",
+    [$ I_"PP" = (V_s - V_C)/R_i, quad E = integral V_C i dif t $],
+    [The battery cable opens while the generator charges it, and the voltage jumps for up to 0.4 s. The suppressor (TVS) must clamp at $V_C$ below the rating of all parts and absorb $E$ [J]; $R_i$ is the source resistance.],
+    [12 V system, $V_s = 101$ V, $R_i = 2$ Ω. Limiters inside the generator avoid this.]),
+  fig-card("30R7-03", "Fast transients on supply lines",
+    [$ v = -L (dif i)/(dif t), quad hat(i) = V_s/R_i $],
+    [ISO 7637-2, Road vehicles — Electrical disturbances from conduction and coupling — Part 2: Electrical transient conduction along supply lines only. Source resistance $R_i$: 2 Ω for 2a, 50 Ω for 3a and 3b.],
+    [Highest severity level of each test pulse; bursts of 3a and 3b last one hour.]),
+  fig-card("30R7-04", "Electrostatic discharge",
+    [$ E = 1/2 C V^2, quad hat(i)_"HBM" = V/(1500 "Ω"), quad hat(i)_"system" approx 3.75 "A/kV" $],
+    [A chip rated 2 kV (human body model, HBM) is only safe in a protected factory. Outside pins need more: ISO 10605, Road vehicles — Test methods for electrical disturbances from electrostatic discharge.],
+    [Same word, very different stress: never compare the kilovolts directly.]),
+  fig-card("30R7-05", "Spectrum of a switching edge",
+    [$ f_1 = 1/(pi t_"on"), quad f_2 = 1/(pi t_r) $],
+    [Envelope of a trapezoid: flat, then −20 dB per decade above $f_1$, and −40 dB per decade above $f_2$. The rise time $t_r$ [s], not the clock frequency, sets the noise in the radio band. Slower edges cost switching loss (see 30R2).],
+    [12 V, 400 kHz, half duty. Gray band: FM radio, 87.5–108 MHz.]),
+  fig-card("30R7-06", "Emission measurement",
+    [$ U_"dBµV" = 20 log_10 (V\/1 "µV"), quad 60 "dBµV" = 1 "mV" $],
+    [CISPR 25, Vehicles, boats and internal combustion engines — Radio disturbance characteristics — Limits and methods of measurement for the protection of on-board receivers.],
+    [The network fixes the supply impedance. Of five classes, class 5 has the lowest limits.]),
+  fig-card("30R7-07", "Immunity to radio fields",
+    [$ I_"harness" = 60 "to" 200 "mA", quad f = 1 "to" 400 "MHz" $],
+    [Current injected into the harness: ISO 11452-4, Road vehicles — Component test methods for electrical disturbances from narrowband radiated electromagnetic energy — Part 4: Harness excitation methods.],
+    [Test setup and the result classes A to E of the function (typical levels).]),
+)
+#page-footer([Inductance, coupling and filters: see 30I. Suppressor diodes: see 30F. Decibels: see 28C. Values are typical test levels, not limits for your product.])

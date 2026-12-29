@@ -1,0 +1,33 @@
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card, wide-card
+#page-header("BUSINESS, PEOPLE & SAFETY", "Problem Solving & Decisions", "55B", "Root cause · priorities · criteria · information · roles")
+#sheet(
+  wide-card("55B-01", "Finding the root cause",
+    [$ "symptom" arrow.l "cause" arrow.l "root cause" $],
+    [First collect possible causes in groups (Ishikawa or fishbone diagram), then test them against facts: what is different where it fails? Then ask "why" until you reach something you can change permanently, usually a rule or a process.],
+    [Example: field failures of a crimped connector.]),
+  fig-card("55B-02", "8D report",
+    [$ "contain" -> "correct" -> "prevent" $],
+    [Eight disciplines, the standard answer to a complaint in the automotive industry. D3 protects the customer now; D4 must explain both why the defect occurred and why it was not detected. Close it only with proof that it works.],
+    [Typical times; customers may demand others.]),
+  fig-card("55B-03", "Pareto: the vital few",
+    [$ S_k = 1/N sum_(i=1)^k n_i, quad n_1 >= n_2 >= ... $],
+    [Sort causes by size and add them up ($N$ total count): often about 20% of the causes give 80% of the effect. Weight by cost or danger, not only by count: one burning part is more important than a hundred scratches.],
+    [Share of complaints by type, example data.]),
+  fig-card("55B-04", "Weighted decision matrix",
+    [$ S_j = sum_i w_i s_(i j) $],
+    [$w_i$ weight of criterion $i$, $s_(i j)$ score of option $j$. Set the weights before you score. Must-criteria (law, safety) are passed or failed and never averaged. The discussion about weights is worth more than the final number.],
+    [Scores 1 to 5, arrow: weighted score.]),
+  fig-card("55B-05", "When do you know enough?",
+    [$ C(t) = C_"error" (t) + C_"delay" (t) -> min $],
+    [Decisions that are easy to reverse: decide quickly and correct later. Decisions that are hard to reverse (tooling, chip mask, contract): invest in analysis. Write down the reasons and the date on which you check them again.],
+    [The more reversible, the further left.]),
+  fig-card("55B-06", "What is information worth?",
+    [$ "EVPI" = "E"[max_a x] - max_a "E"[x] $],
+    [Expected value of perfect information: the upper limit for the price of any test, study or prototype. Real tests are not perfect and are worth less. If no result could change your decision, do not test at all.],
+    [Decision tree with one uncertain result.]),
+  fig-card("55B-07", "Who decides? RACI",
+    [$ sum "A" = 1 "in every row" $],
+    [Responsible, accountable, consulted, informed. Rows without an A stay undone; rows with two A end in conflict. Many C make a process slow. Agree on the table at the start of a project, not in the first crisis.],
+    [Example for a new electronic component.]),
+)
+#page-footer([Decision tree: see 51A. Risk matrix: see 52C. Failure modes (FMEA) and Weibull: see 30. Is the difference real? Tests: see 13.])

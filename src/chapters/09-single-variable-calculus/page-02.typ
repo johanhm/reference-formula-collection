@@ -1,45 +1,37 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#page-header("MATHEMATICS", "Single-variable calculus", "09.02", "Integration and integral applications")
-#grid(columns: (1fr, 1fr), gutter: 1mm, row-gutter: 0mm,
-  card("01", "Fundamental theorem", [$ dif/(dif x) integral_a^x f(t) dif t=f(x) $], [
-  $f$ continuous; definite integral is signed. \
-  If upper/lower bounds depend on $x$: \
-  $dif/(dif x) integral_(u(x))^(v(x)) f(t) dif t=f(v)v'-f(u)u'$.
-  ], image("../../../assets/chapters/09/09.02.01.svg", width: 100%, height: 33.6mm, fit: "contain"), [Accumulated area of x² from 0]),
-  card("02", "Substitution rule", [$ integral f(g(x))g'(x) dif x=integral f(u) dif u $], [
-  $u=g(x)$ differentiable; change bounds $g(a),g(b)$. \
-  E.g. $integral 2x e^(x^2) dif x=e^(x^2)+C$. \
-  Chain rule in reverse.
-  ], image("../../../assets/chapters/09/09.02.02.svg", width: 100%, height: 33.6mm, fit: "contain"), [Exponential substitution]),
-  card("03", "Integration by parts", [$ integral u dif v=u v-integral v dif u $], [
-  $u,v$ continuously differentiable. \
-  Definite form: evaluate $u v$ at bounds. \
-  E.g. $integral x e^x dif x=(x-1)e^x+C$.
-  ], image("../../../assets/chapters/09/09.02.03.svg", width: 100%, height: 33.6mm, fit: "contain"), [Product rule reversed]),
-  card("04", "Partial fractions", [$ 1/((x-a)(x-b))=(1/(a-b))(1/(x-a)-1/(x-b)) $], [
-  Distinct real poles $a != b$; split proper rationals. \
-  Repeated factor: terms $A_j/(x-a)^j$. \
-  Irreducible quadratic: linear numerator.
-  ], image("../../../assets/chapters/09/09.02.04.svg", width: 100%, height: 33.6mm, fit: "contain"), [Poles at x = 1 and x = 2]),
-  card("05", "Improper integral", [$ integral_1^infinity x^(-p) dif x=1/(p-1), quad p>1 $], [
-  Define unbounded integrals by one-sided limits. \
-  At a finite singularity split the interval. \
-  Each side must converge; cancellation is not enough.
-  ], image("../../../assets/chapters/09/09.02.05.svg", width: 100%, height: 33.6mm, fit: "contain"), [Convergent and divergent tail areas]),
-  card("06", "Area between curves", [$ A=integral_a^b abs(f(x)-g(x)) dif x $], [
-  Split at intersections; do not cancel signed areas. \
-  With cross section $S(x)$: $V=integral S(x) dif x$. \
-  Rotate about x-axis: $S=pi(R^2-r^2)$.
-  ], image("../../../assets/chapters/09/09.02.06.svg", width: 100%, height: 33.6mm, fit: "contain"), [Vertical strips between functions]),
-  card("07", "Arc length & surface", [$ L=integral_a^b sqrt(1+y'^2) dif x $], [
-  Smooth graph; parametric length $integral norm(r'(t)) dif t$. \
-  Surface of revolution about x-axis: \
-  $S=2pi integral_a^b abs(y) sqrt(1+y'^2) dif x$.
-  ], image("../../../assets/chapters/09/09.02.07.svg", width: 100%, height: 33.6mm, fit: "contain"), [Infinitesimal arc element ds]),
-  card("08", "Average & RMS", [$ overline(f)=1/(b-a) integral_a^b f dif x, quad f_(r m s)=sqrt(overline(f^2)) $], [
-  Periodic signals: average over one period $T$. \
-  For $f=A sin(omega t)$, $overline(f)=0$, $f_(r m s)=abs(A)/sqrt(2)$. \
-  RMS has the same units as $f$.
-  ], image("../../../assets/chapters/09/09.02.08.svg", width: 100%, height: 33.6mm, fit: "contain"), [Sine with ±RMS levels]),
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card
+#page-header("MATHEMATICS", "Integration", "09B", "Area · substitution · by parts · volumes · mean values")
+#sheet(
+  fig-card("09B-01", "Integral & fundamental theorem",
+    [$ integral_a^b f(x) dif x = F(b) - F(a), quad dif/(dif x) integral_a^x f(t) dif t = f(x) $],
+    [Limit of a sum of thin strips; area below the axis counts as negative. $f$ is continuous and $F' = f$. The unit is the unit of $f$ times that of $x$. With moving limits $u(x)$, $v(x)$ the derivative is $f(v) v' - f(u) u'$.],
+    [Integration and differentiation undo each other.]),
+  fig-card("09B-02", "Substitution",
+    [$ integral_a^b f(g(x)) g'(x) dif x = integral_(g(a))^(g(b)) f(u) dif u, quad u = g(x) $],
+    [The chain rule backwards. Look for a function next to its own derivative, and change the limits as well. Special case: $integral f'\/f dif x = ln abs(f) + C$. For $sqrt(a^2 - x^2)$ try $x = a sin t$, for $sqrt(x^2 + a^2)$ try $x = a sinh t$.],
+    [The strips change width and height, but the area stays the same.]),
+  fig-card("09B-03", "Integration by parts",
+    [$ integral u dif v = u v - integral v dif u $],
+    [The product rule backwards: it moves the derivative to the other factor. Good for a power times $e^x$, sine or cosine ($u$ is the power), and for $ln x$ or $arctan x$ (take $dif v = dif x$). With limits, evaluate $u v$ at both ends.],
+    [Gray and hatched area add up to $u_2 v_2 - u_1 v_1$.]),
+  fig-card("09B-04", "Partial fractions",
+    [$ (p x + q)/((x - a)(x - b)) = A/(x - a) + B/(x - b), quad A = (p a + q)/(a - b), quad B = (p b + q)/(b - a) $],
+    [The numerator must have the lower degree; otherwise divide first. A pole of order $m$ needs all terms $A_j\/(x - a)^j$ up to $j = m$; a quadratic factor without real roots needs a numerator $B x + C$. Also inverts Laplace transforms (12).],
+    [Each simple term integrates to a logarithm.]),
+  fig-card("09B-05", "Improper integral",
+    [$ integral_1^oo (dif x)/x^p = 1/(p - 1) quad (p > 1), quad integral_0^1 (dif x)/x^p = 1/(1 - p) quad (p < 1) $],
+    [An infinite range or an infinite value is treated as a limit. Split the range at every critical point; each part must converge by itself. A slow tail such as $1\/x$ never settles, however small it looks.],
+    [Two similar tails with very different areas.]),
+  fig-card("09B-06", "Area & volume",
+    [$ A = integral_a^b abs(f - g) dif x, quad V = integral_a^b S(x) dif x, quad V_"rot" = pi integral_a^b r^2 dif x $],
+    [Split the range where the curves cross, so that areas do not cancel. $S(x)$ is the area of the cross-section; for a hollow body of revolution $S = pi (r_o^2 - r_i^2)$. Rotation about the $y$-axis: $V = 2 pi integral x abs(f) dif x$.],
+    [Slice, write down one slice, add them all.]),
+  fig-card("09B-07", "Arc length & surface",
+    [$ L = integral_a^b sqrt(1 + (y')^2) dif x, quad A_S = 2 pi integral_a^b abs(y) sqrt(1 + (y')^2) dif x $],
+    [For a path $bold(r)(t)$: $L = integral norm(bold(r)') dif t$, that is, speed times time. $A_S$ is the surface made by rotation about the $x$-axis. Most of these integrals have no closed form and are computed numerically (14A).],
+    [$dif s^2 = dif x^2 + dif y^2$ is the key to both formulas.]),
+  fig-card("09B-08", "Mean & RMS value",
+    [$ overline(f) = 1/T integral_0^T f dif t, quad f_"rms" = sqrt(1/T integral_0^T f^2 dif t) $],
+    [An RMS current heats a resistor like the same direct current: $P = R I_"rms"^2$. With peak $A$: sine $A\/sqrt(2)$, triangle $A\/sqrt(3)$, square wave $A$. A signal with mean and ripple: $f_"rms"^2 = overline(f)^2 + f_"ripple,rms"^2$.],
+    [Mains voltage of 230 V RMS has a peak of 325 V.]),
 )
-#page-footer([Symbols and conditions follow local definitions. Vectors are Cartesian unless stated otherwise.])
+#page-footer([Table of integrals: see 09C. Integrals over areas and volumes: see 10A. Numerical integration: see 14A.])

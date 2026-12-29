@@ -1,14 +1,37 @@
-#import "../../style/page.typ": page-header, page-footer, card
-#let fcard(n,title,formula,facts,fig,caption) = card(n,title,formula,facts,image("../../../assets/chapters/30/" + fig + ".svg",height:33.6mm,width:100%,fit:"contain"),caption)
-#page-header("COMPONENT ENGINEERING","Materials & lifecycle control","30R6","Compliance scope · changes · availability")
-#grid(columns:(1fr,1fr),gutter:2mm,row-gutter:0mm,
- fcard("30R6-01", "RoHS scope and material basis", [$ w=m_"substance"/m_"homogeneous material" $], [EU RoHS Directive governs in-scope EEE; substance limits apply per homogeneous material, with exemptions and scope exclusions. Transport generally excluded with exceptions; verify applicable vehicle rules.], "component-engineering-06-01", "Assess separable homogeneous materials, not assembly average."),
- fcard("30R6-02", "REACH and SVHC", [$ w=m_"SVHC"/m_"article" $], [EU REACH Candidate List article communication threshold >0.1% w/w; obligations depend on article, actor, use and current list. Regulation also has authorization/restrictions; not a blanket ban.], "component-engineering-06-02", "Check current substance list and article-level evidence."),
- fcard("30R6-03", "ELV and material declaration", [$ "material data" -> "applicable law" -> "evidence" $], [EU ELV Directive 2000/53/EC and successor Regulation (EU) 2026/1738 have phased transition and vehicle-category scope. Verify dates, exemptions, market and customer requirements.], "component-engineering-06-03", "Scope and exemptions must be evaluated for actual part."),
- fcard("30R6-04", "Product change notification", [$ "change" -> "impact review" -> "qualification" $], [PCN identifies material/process/site/package or form-fit-function changes. Obtain affected part IDs, implementation dates, validation evidence, samples, lot traceability and customer approval when required.], "component-engineering-06-04", "Illustrative change-control sequence; contractual dates vary."),
- fcard("30R6-05", "End-of-life and last-time buy", [$ Q_"buy"=max(0,D_"forecast"+S_"reserve"-I_"available") $], [Illustrative net demand quantity; use realistic demand horizon, yields, stock life, lead time and storage qualification. EOL notice specifies last order and shipment; evaluate redesign/alternates.], "component-engineering-06-05", "Order window and delivery window are distinct."),
- fcard("30R6-06", "Alternates and form-fit-function", [$ "equivalent footprint" != "equivalent behavior" $], [Compare electrical limits, tolerances, thermal, EMC, reliability, diagnostic/firmware and manufacturing impacts. Qualification data and actual application test before release.], "component-engineering-06-06", "Alternate part review extends beyond mechanical compatibility."),
- fcard("30R6-07", "Traceability and counterfeit risk", [$ "part ID" + "lot/date" + "source" + "records" $], [Control authorized supply sources; retain lot/date code, process revision and test records. Nonstandard sourcing requires risk-specific authenticity and condition assessment.], "component-engineering-06-07", "Trace material through authorized custody and build."),
- fcard("30R6-08", "Lifecycle risk and evidence", [$ "risk"="impact" times "likelihood" $], [Qualitative ranking is not physical probability unless calibrated. Review single-source dependency, lifecycle status, safety criticality, lead-time uncertainty and mitigation ownership.], "component-engineering-06-08", "Illustrative risk matrix, not a normative scoring scheme."),
+#import "/src/style/page.typ": page-header, page-footer, sheet, fig-card
+#page-header("COMPONENT ENGINEERING", "Material Compliance & Lifecycle", "30R6", "RoHS · REACH · vehicles · conflict minerals · changes · last-time buy")
+#sheet(
+  fig-card("30R6-01", "RoHS: limits per material",
+    [$ w = m_"substance"/m_"homogeneous material" <= 0.1% quad ("Cd" 0.01%) $],
+    [Directive 2011/65/EU on the restriction of the use of certain hazardous substances in electrical and electronic equipment. A homogeneous material cannot be separated further. Vehicles are out of scope.],
+    [Capacitor on a board: every layer must pass on its own; exemptions expire.]),
+  fig-card("30R6-02", "REACH: substances of very high concern",
+    [$ w = m_"substance"/m_"article" > 0.1% => "duty to inform" $],
+    [Regulation (EC) No 1907/2006 concerning the Registration, Evaluation, Authorisation and Restriction of Chemicals. The limit counts for each article inside a product. The Candidate List grows twice a year.],
+    [A small article decides, not the mass of the whole device.]),
+  fig-card("30R6-03", "Vehicles & material data sheets",
+    [$ sum_i m_i = m_"part", quad "declared" = 100% $],
+    [In force: Directive 2000/53/EC on end-of life vehicles. From September 2028: Regulation (EU) 2026/1738 on circularity requirements for vehicle design and on management of end-of-life vehicles. Check the vehicle class.],
+    [International Material Data System (IMDS): no accepted sheet, no part approval.]),
+  fig-card("30R6-04", "Conflict minerals (3TG)",
+    [$ "tin, tantalum, tungsten, gold" -> "smelter list" $],
+    [US law (Dodd–Frank Act, section 1502) and Regulation (EU) 2017/821 ask where these metals come from. Suppliers answer with the Conflict Minerals Reporting Template (CMRT), which names every smelter.],
+    [Only few smelters exist, so the check happens there.]),
+  fig-card("30R6-05", "Lifecycle mismatch",
+    [$ t_"needed" = t_"development" + t_"production" + t_"service" $],
+    [A vehicle needs parts for 20 years or more; many chips are sold for less than 10. Prefer young parts with a published supply promise, check their status every year and plan the exit before the last order date.],
+    [The part is gone before half of the vehicle's need is over.]),
+  fig-card("30R6-06", "Product change notification (PCN)",
+    [$ "change" -> "risk" -> "evidence" -> "customer approval" $],
+    [J-STD-046, Customer Notification Standard for Product/Process Changes by Electronic Product Suppliers. No answer in time counts as acceptance. Vehicle customers must often approve first, so stock of unchanged parts buys time.],
+    [Days after the notice; the supply contract may set other times.]),
+  fig-card("30R6-07", "Last-time buy",
+    [$ Q = sum_t D_t (1 + s) + z sigma_D - I $],
+    [Yearly demand $D_t$, scrap share $s$, reserve $z sigma_D$ for uncertain demand, stock $I$. J-STD-048, Notification Standard for Product Discontinuance, asks for at least 6 months to order and 12 to deliver. Add dry storage and capital cost.],
+    [Ten years of service need 33 500 pieces: 3% scrap, $z = 1.65$, 2000 in stock.]),
+  fig-card("30R6-08", "Obsolescence risk",
+    [$ "risk" = "chance" times "effect" $],
+    [Sort the parts list by risk once a year. Number of makers, age of the technology, sales trend and time for a redesign set the score. Full method: IEC 62402, Obsolescence management. Early action costs least, a redesign most.],
+    [Dark fields need an owner, a date and a budget.]),
 )
-#page-footer([Illustrations and example parameters are non-normative; use current official standards, datasheets and agreed requirements.])
+#page-footer([(EU) 2017/821: supply chain due diligence obligations for Union importers of tin, tantalum and tungsten, their ores, and gold originating from conflict-affected and high-risk areas.])
