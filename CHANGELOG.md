@@ -2,26 +2,36 @@
 
 Notable changes are recorded here. Versions use CalVer `YYYY.ww.patch` (ISO week-year, week and within-week patch counter). Each edition begins at patch 0 in a new week, and increments for subsequent editions in that week.
 
-## [Unreleased]
+## [2026.53.3] - 2026-12-30
+
+Expanded engineering reference edition: 63 chapter areas across 11 parts (previously 45 across 8). The catalog now contains 193 authored sheet sources, with a 221-page A4 layout including the 28-page alphabetical index of 1,518 canonical terms.
+
 ### Added
-- Eighteen new chapters (45 to 63 in total): particle physics and fundamental fields; black holes, cosmology and the observable universe; machine elements and manufacturing; robotics, embedded systems and vehicle networks; machine learning and AI with physics; economics; accounting and corporate finance; financial mathematics and investing; strategy and operations; communication, organization and project management; rhetoric and presenting; psychology, leadership and learning; negotiation, decisions, ethics and law; innovation and entrepreneurship; compliance; safety, explosion protection (ATEX) and dangerous goods; a library of drawing symbols; and a guide to standards and laws.
-- Fractals; Kalman and other filters; robust and predictive control; probability, statistics and stochastic processes; atoms, bonds, periodic table and batteries; map of the nuclides and decay chains; general relativity.
-- Software sheets: network layers and protocols, interfaces for mechanical engineers, architecture styles and design patterns, compilers and just-in-time compilation, tools, CI/CD, licenses, data centers, semantic and calendar versioning.
-- Compliance sheets: self-declaration and type approval, electromagnetic compatibility, conformity of production and audits, cybersecurity and data protection, battery passport, part numbers and labels.
-- Full official titles for more than 200 standards, regulations and directives.
-- `scripts/figkit.py` and `scripts/symbolkit.py`, small drawing kits without external dependencies.
+- **Mathematics and physics:** function behavior, solids and coordinate systems, fractals, calculus and transform tables, probability distributions, statistical inference, random processes, statistical mechanics, general relativity, atomic and quantum technology, particle physics and fundamental fields, black holes and cosmology.
+- **Mechanical, electrical and control engineering:** expanded thermodynamics, heat transfer, viscous pipe flow, aerodynamics, hydraulic machines and power cycles; radio engineering, 19 sheets on electronics and component engineering, digital filter design, time-frequency analysis, modern, robust and predictive control, and Kalman filtering. New chapters cover machine elements, manufacturing, robotics, embedded systems and vehicle networks.
+- **Chemistry, materials and nuclear engineering:** periodic table and applied chemistry, material properties, nuclear energy, nuclide maps and decay chains.
+- **Computing and intelligent systems:** programming languages and compilers, networks and interfaces, software architecture and design patterns, software delivery, CI/CD, licenses, data centers, and machine learning with physical models.
+- **Engineering working life:** economics, accounting, corporate finance, investing, strategy and operations, communication and project management, rhetoric and presenting, psychology and teamwork, negotiation and decision-making, ethics, innovation and entrepreneurship.
+- **Compliance and safety:** product and vehicle approval, EMC, cybersecurity, data protection, conformity of production, part identification and labeling, machine and electrical safety, explosion protection (ATEX) and dangerous goods.
+- **Reference appendices:** five drawing-symbol sheets spanning electrical, logic/software, mechanical, fluid-power and process/safety diagrams; five standards and regulations sheets with 261 listed entries, identifiers, descriptive titles (abridged where necessary) and explanations of their purpose.
+- Shared, standard-library drawing tools `figkit.py` and `symbolkit.py`, supporting consistent monochrome curves, diagrams and symbol charts.
 
 ### Changed
-- Rewrote the existing chapters as sheets of compact cards, each with formula, conditions and a drawing or plot. All figures were redrawn in one classic black-and-white style and in the typeface of the book.
-- Constants, special functions and the index moved to chapters 59, 60 and 63. Every sheet has a unique code, and all cross-references use it.
-- The index is more compact, prints subscripts correctly and places page numbers on the title line. Figure generators run in parallel.
-- American spelling throughout; official titles keep their original spelling.
+- Reorganized the existing content into indexed, compact formula and reference cards, with a consistent black-and-white visual language, print-sized labels and reproducible SVG figures.
+- Assigned unique sheet codes and card identifiers throughout, reorganized the parts, and moved physical constants, special functions and the alphabetical index to chapters 59, 60 and 63 respectively.
+- Expanded the canonical term index and retained clickable printed-page references; validated catalog completeness and glossary reference resolution during CI.
+- Added parallel figure regeneration while retaining checked-in figures and keeping authored Typst content independent of the generators.
+- Updated the README, contributor guidance, technical references and source organization.
+
+### Fixed
+- Improved the rendering of subscripts in the alphabetical index and placed page references alongside entry titles.
+- Standardized American English spelling in authored text while preserving official document titles.
 
 ### Removed
-- Superseded figure generators and figures; they remain in the Git history.
+- Superseded figure generators and graphical assets; the earlier versions remain in Git history.
 
 ### Limitations
-- All chapters are drafts without independent review. Values marked typical are for orientation. Pages on law, compliance, safety and investing are no professional advice; dates and limits must be checked against the current official text.
+- All chapters are drafts, not an independently reviewed or certified engineering reference. Typical values and simplified diagrams are illustrative. Verify legal, regulatory, safety-critical, financial and engineering decisions against the applicable current authoritative sources and qualified expertise.
 
 ## [2026.53.2] - 2026-12-29
 ### Fixed
