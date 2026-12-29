@@ -11,7 +11,8 @@
           "status": "draft",
           "pages": [
             "src/chapters/01-foundations/foundations.typ",
-            "src/chapters/01-foundations/relations.typ"
+            "src/chapters/01-foundations/relations.typ",
+            "src/chapters/01-foundations/logic-symbols.typ"
           ],
           "terms": [
             {
@@ -115,6 +116,48 @@
               "symbol": "—",
               "definition": "A valid instance disproving a universal claim.",
               "ref": "01.08"
+            },
+            {
+              "term": "Universal quantifier",
+              "symbol": "∀",
+              "definition": "Statement asserted for every element of the specified domain.",
+              "ref": "01C"
+            },
+            {
+              "term": "Existential quantifier",
+              "symbol": "∃",
+              "definition": "Statement asserted for at least one element of a domain.",
+              "ref": "01C"
+            },
+            {
+              "term": "Unique existence",
+              "symbol": "∃!",
+              "definition": "There is exactly one element satisfying the predicate.",
+              "ref": "01C"
+            },
+            {
+              "term": "Exclusive OR",
+              "symbol": "⊕",
+              "definition": "True if exactly one of two propositions is true.",
+              "ref": "01C"
+            },
+            {
+              "term": "Logical entailment",
+              "symbol": "⊨",
+              "definition": "Truth of a conclusion in every model satisfying the premises.",
+              "ref": "01C"
+            },
+            {
+              "term": "Provability",
+              "symbol": "⊢",
+              "definition": "Derivability of a statement in a specified formal system.",
+              "ref": "01C"
+            },
+            {
+              "term": "Cartesian product",
+              "symbol": "A × B",
+              "definition": "Set of all ordered pairs with first entry in A and second in B.",
+              "ref": "01C"
             }
           ],
           "sources": [
@@ -122,14 +165,17 @@
             "https://openstax.org/books/contemporary-mathematics/pages/3-introduction"
           ],
           "page_start": 2,
-          "page_count": 2
+          "page_count": 3
         },
         {
           "number": 2,
           "title": "Scientific notation, SI units & dimensional analysis",
           "status": "draft",
           "pages": [
-            "src/chapters/02-si-dimensions/units.typ"
+            "src/chapters/02-si-dimensions/units.typ",
+            "src/chapters/02-si-dimensions/base-unit-definitions.typ",
+            "src/chapters/02-si-dimensions/si-prefixes.typ",
+            "src/chapters/02-si-dimensions/derived-units.typ"
           ],
           "terms": [
             {
@@ -173,22 +219,91 @@
               "symbol": "Π",
               "definition": "For n variables with dimension matrix rank r, n−r independent dimensionless groups can describe a dimensionally homogeneous relation.",
               "ref": "02.08"
+            },
+            {
+              "term": "Defining constant",
+              "symbol": "h, c, e, k, Nₐ, ΔνCs, Kcd",
+              "definition": "Physical or specified constant with an exact numerical SI value fixing the system of units.",
+              "ref": "02B"
+            },
+            {
+              "term": "Kibble balance",
+              "symbol": "—",
+              "definition": "Instrument realizing mass through mechanical and quantum-electrical measurements linked to Planck constant.",
+              "ref": "02B"
+            },
+            {
+              "term": "International Prototype of the Kilogram",
+              "symbol": "IPK",
+              "definition": "Platinum–iridium artefact formerly defining the kilogram (1889–2019).",
+              "ref": "02B"
+            },
+            {
+              "term": "Realization of a unit",
+              "symbol": "—",
+              "definition": "Practical experimental procedure for establishing a unit according to its definition.",
+              "ref": "02B"
+            },
+            {
+              "term": "Triple point",
+              "symbol": "—",
+              "definition": "Thermodynamic condition where three phases of a substance coexist in equilibrium.",
+              "ref": "02B"
+            },
+            {
+              "term": "SI prefix",
+              "symbol": "k, M, µ, …",
+              "definition": "Decimal power-of-ten multiplier attached to a unit symbol.",
+              "ref": "02C"
+            },
+            {
+              "term": "Binary prefix",
+              "symbol": "Ki, Mi, Gi",
+              "definition": "Non-SI prefix denoting an integer power of 1024.",
+              "ref": "02C"
+            },
+            {
+              "term": "Coherent derived unit",
+              "symbol": "Pa, N, J, …",
+              "definition": "Unit obtained by products and powers of SI base units with no additional numeric factor.",
+              "ref": "02D"
+            },
+            {
+              "term": "Pascal",
+              "symbol": "Pa",
+              "definition": "SI pressure and stress unit; N/m² = kg m⁻¹ s⁻².",
+              "ref": "02D"
+            },
+            {
+              "term": "Sievert",
+              "symbol": "Sv",
+              "definition": "SI unit for weighted radiation dose quantities, with dimensions of J/kg.",
+              "ref": "02D"
             }
           ],
           "sources": [
             "https://www.bipm.org/en/measurement-units/si-base-units",
             "https://www.bipm.org/en/measurement-units/si-prefixes",
-            "https://www.bipm.org/en/publications/si-brochure"
+            "https://www.bipm.org/en/publications/si-brochure",
+            "https://www.bipm.org/en/history-si",
+            "https://www.bipm.org/en/measurement-units/si-defining-constants/",
+            "https://www.bipm.org/en/physical-metrology-department/kilogram-realization",
+            "https://www.bipm.org/en/cgpm-2022/resolution-3"
           ],
-          "page_start": 4,
-          "page_count": 1
+          "page_start": 5,
+          "page_count": 4
         },
         {
           "number": 3,
           "title": "Constants, symbols & mathematical notation",
           "status": "draft",
           "pages": [
-            "src/chapters/03-notation/notation.typ"
+            "src/chapters/03-notation/notation.typ",
+            "src/chapters/03-notation/symbol-arithmetic.typ",
+            "src/chapters/03-notation/symbol-calculus.typ",
+            "src/chapters/03-notation/symbol-linear-stat.typ",
+            "src/chapters/03-notation/symbol-greek.typ",
+            "src/chapters/03-notation/symbol-special.typ"
           ],
           "terms": [
             {
@@ -244,14 +359,116 @@
               "symbol": "ω",
               "definition": "Phase change per unit time in radians per second; ω = 2πf.",
               "ref": "03.08"
+            },
+            {
+              "term": "Proportionality",
+              "symbol": "∝",
+              "definition": "Two quantities differ by a fixed multiplicative constant.",
+              "ref": "03B"
+            },
+            {
+              "term": "Congruence",
+              "symbol": "≡",
+              "definition": "Equivalence relation; for modular arithmetic, equal remainders modulo a specified integer.",
+              "ref": "03B"
+            },
+            {
+              "term": "Radical",
+              "symbol": "√",
+              "definition": "Notation for a root, with the principal root used where specified.",
+              "ref": "03B"
+            },
+            {
+              "term": "Divisibility",
+              "symbol": "a | b",
+              "definition": "b is an integer multiple of a, for integers and nonzero a.",
+              "ref": "03B"
+            },
+            {
+              "term": "Nabla",
+              "symbol": "∇",
+              "definition": "Vector differential operator using spatial partial derivatives in Cartesian coordinates.",
+              "ref": "03C"
+            },
+            {
+              "term": "Differential",
+              "symbol": "dx",
+              "definition": "Linear first-order variation of a differentiable quantity.",
+              "ref": "03C"
+            },
+            {
+              "term": "Closed line integral",
+              "symbol": "∮",
+              "definition": "Integral along a path whose end and beginning coincide.",
+              "ref": "03C"
+            },
+            {
+              "term": "Variation",
+              "symbol": "δ",
+              "definition": "Perturbation of a quantity or a function, with context-specific meaning.",
+              "ref": "03C"
+            },
+            {
+              "term": "Hadamard product",
+              "symbol": "⊙",
+              "definition": "Entry-by-entry multiplication of matching arrays.",
+              "ref": "03D"
+            },
+            {
+              "term": "Adjoint",
+              "symbol": "†",
+              "definition": "Conjugate transpose for matrices over complex inner product spaces.",
+              "ref": "03D"
+            },
+            {
+              "term": "Kronecker delta",
+              "symbol": "δᵢⱼ",
+              "definition": "One when the two indices match, otherwise zero.",
+              "ref": "03D"
+            },
+            {
+              "term": "Levi-Civita symbol",
+              "symbol": "εᵢⱼₖ",
+              "definition": "Alternating sign symbol for triples of distinct indices in three dimensions.",
+              "ref": "03D"
+            },
+            {
+              "term": "Greek alphabet",
+              "symbol": "Α–Ω, α–ω",
+              "definition": "Twenty-four letters frequently used as context-specific mathematical or physical symbols.",
+              "ref": "03E"
+            },
+            {
+              "term": "Dirac delta",
+              "symbol": "δ(t)",
+              "definition": "Distribution that extracts a function value when integrated against a test function.",
+              "ref": "03F"
+            },
+            {
+              "term": "Heaviside step",
+              "symbol": "H(t)",
+              "definition": "Discontinuous unit step function, zero before the origin and one after it.",
+              "ref": "03F"
+            },
+            {
+              "term": "Convolution",
+              "symbol": "∗",
+              "definition": "Integral or sum of products of a function and a shifted function.",
+              "ref": "03F"
+            },
+            {
+              "term": "Reduced Planck constant",
+              "symbol": "ℏ",
+              "definition": "Planck constant divided by two pi.",
+              "ref": "03F"
             }
           ],
           "sources": [
             "https://www.bipm.org/en/publications/si-brochure",
             "https://dlmf.nist.gov/"
           ],
-          "page_start": 5,
-          "page_count": 1
+          "page_start": 9,
+          "page_count": 6
         }
       ]
     },
@@ -320,7 +537,7 @@
           "sources": [
             "https://openstax.org/books/precalculus-2e/pages/3-key-concepts"
           ],
-          "page_start": 6,
+          "page_start": 15,
           "page_count": 2
         },
         {
@@ -391,7 +608,7 @@
             "https://openstax.org/books/precalculus-2e/pages/5-introduction-to-trigonometric-functions",
             "https://openstax.org/books/precalculus-2e/pages/8-introduction-to-further-applications-of-trigonometry"
           ],
-          "page_start": 8,
+          "page_start": 17,
           "page_count": 2
         },
         {
@@ -455,7 +672,7 @@
             "https://openstax.org/books/precalculus-2e/pages/3-key-concepts",
             "https://dlmf.nist.gov/4"
           ],
-          "page_start": 10,
+          "page_start": 19,
           "page_count": 1
         },
         {
@@ -599,7 +816,7 @@
             "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/",
             "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/positive-definite-matrices-and-applications/singular-value-decomposition/"
           ],
-          "page_start": 11,
+          "page_start": 20,
           "page_count": 3
         },
         {
@@ -683,7 +900,7 @@
             "https://openstax.org/books/calculus-volume-2/pages/6-introduction",
             "https://dlmf.nist.gov/4"
           ],
-          "page_start": 14,
+          "page_start": 23,
           "page_count": 2
         },
         {
@@ -796,7 +1013,7 @@
             "https://openstax.org/details/books/calculus-volume-1",
             "https://openstax.org/details/books/calculus-volume-2"
           ],
-          "page_start": 16,
+          "page_start": 25,
           "page_count": 2
         },
         {
@@ -908,7 +1125,7 @@
           "sources": [
             "https://openstax.org/details/books/calculus-volume-3"
           ],
-          "page_start": 18,
+          "page_start": 27,
           "page_count": 2
         },
         {
@@ -1021,7 +1238,7 @@
             "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/",
             "https://ocw.mit.edu/courses/18-152-introduction-to-partial-differential-equations-fall-2011/"
           ],
-          "page_start": 20,
+          "page_start": 29,
           "page_count": 2
         },
         {
@@ -1134,7 +1351,7 @@
             "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/",
             "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/"
           ],
-          "page_start": 22,
+          "page_start": 31,
           "page_count": 2
         },
         {
@@ -1247,7 +1464,7 @@
             "https://openstax.org/details/books/introductory-statistics-2e",
             "https://www.itl.nist.gov/div898/handbook/"
           ],
-          "page_start": 24,
+          "page_start": 33,
           "page_count": 2
         },
         {
@@ -1360,7 +1577,7 @@
             "https://dlmf.nist.gov/3",
             "https://ocw.mit.edu/courses/18-335j-introduction-to-numerical-methods-spring-2019/"
           ],
-          "page_start": 26,
+          "page_start": 35,
           "page_count": 2
         }
       ]
@@ -1479,7 +1696,7 @@
             "https://openstax.org/details/books/university-physics-volume-1",
             "https://engineeringstatics.org/"
           ],
-          "page_start": 28,
+          "page_start": 37,
           "page_count": 2
         },
         {
@@ -1544,7 +1761,7 @@
             "https://engineeringstatics.org/",
             "https://openstax.org/details/books/university-physics-volume-1"
           ],
-          "page_start": 30,
+          "page_start": 39,
           "page_count": 2
         },
         {
@@ -1657,7 +1874,7 @@
             "https://openstax.org/books/university-physics-volume-1/pages/7-summary",
             "https://openstax.org/books/university-physics-volume-1/pages/9-introduction"
           ],
-          "page_start": 32,
+          "page_start": 41,
           "page_count": 2
         },
         {
@@ -1769,7 +1986,7 @@
           "sources": [
             "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/lecture-notes/"
           ],
-          "page_start": 34,
+          "page_start": 43,
           "page_count": 2
         },
         {
@@ -1882,7 +2099,7 @@
             "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/lecture-notes/",
             "https://ocw.mit.edu/courses/3-032-mechanical-behavior-of-materials-fall-2007/"
           ],
-          "page_start": 36,
+          "page_start": 45,
           "page_count": 2
         },
         {
@@ -1995,7 +2212,7 @@
             "https://openstax.org/books/university-physics-volume-1/pages/15-summary",
             "https://openstax.org/books/university-physics-volume-1/pages/17-summary"
           ],
-          "page_start": 38,
+          "page_start": 47,
           "page_count": 2
         },
         {
@@ -2110,7 +2327,7 @@
             "https://openstax.org/books/university-physics-volume-3/pages/3-summary",
             "https://openstax.org/books/university-physics-volume-3/pages/4-summary"
           ],
-          "page_start": 40,
+          "page_start": 49,
           "page_count": 2
         }
       ]
@@ -2204,7 +2421,7 @@
             "https://webbook.nist.gov/chemistry/fluid/",
             "https://web.mit.edu/16.unified/www/FALL/thermodynamics/"
           ],
-          "page_start": 42,
+          "page_start": 51,
           "page_count": 1
         },
         {
@@ -2293,7 +2510,7 @@
             "https://ocw.mit.edu/courses/3-185-transport-phenomena-in-materials-engineering-fall-2003/resources/lectures/",
             "https://web.mit.edu/16.unified/www/FALL/thermodynamics/"
           ],
-          "page_start": 43,
+          "page_start": 52,
           "page_count": 1
         },
         {
@@ -2381,7 +2598,7 @@
             "https://www.grc.nasa.gov/www/k-12/airplane/bern.html",
             "https://www.energy.gov/ehss/articles/doe-hdbk-10121-92"
           ],
-          "page_start": 44,
+          "page_start": 53,
           "page_count": 1
         },
         {
@@ -2471,7 +2688,7 @@
             "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/aerodynamic-forces/",
             "https://ocw.mit.edu/courses/2-26-compressible-fluid-dynamics-spring-2004/"
           ],
-          "page_start": 45,
+          "page_start": 54,
           "page_count": 1
         },
         {
@@ -2559,7 +2776,7 @@
             "https://www.energy.gov/eere/amo/pumping-system-assessment-tool",
             "https://www.energy.gov/ehss/articles/doe-hdbk-10121-92"
           ],
-          "page_start": 46,
+          "page_start": 55,
           "page_count": 1
         },
         {
@@ -2648,7 +2865,7 @@
             "https://www.grc.nasa.gov/www/k-12/airplane/brayton.html",
             "https://www.energy.gov/eere/vehicles/articles/internal-combustion-engine-basics"
           ],
-          "page_start": 47,
+          "page_start": 56,
           "page_count": 1
         }
       ]
@@ -2766,7 +2983,7 @@
           "sources": [
             "https://openstax.org/details/books/university-physics-volume-2"
           ],
-          "page_start": 48,
+          "page_start": 57,
           "page_count": 2
         },
         {
@@ -2879,7 +3096,7 @@
             "https://openstax.org/details/books/university-physics-volume-2",
             "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/"
           ],
-          "page_start": 50,
+          "page_start": 59,
           "page_count": 2
         },
         {
@@ -2993,7 +3210,7 @@
             "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/",
             "https://www.analog.com/en/resources/technical-articles/mt-001-taking-the-mystery-out-of-the-infamous-formula-snr-6-02n-1-76db-and-why-you-should-care.html"
           ],
-          "page_start": 52,
+          "page_start": 61,
           "page_count": 2
         },
         {
@@ -3106,7 +3323,7 @@
             "https://ocw.mit.edu/courses/6-685-electric-machines-fall-2013/",
             "https://ocw.mit.edu/courses/6-061-introduction-to-electric-power-systems-spring-2011/"
           ],
-          "page_start": 54,
+          "page_start": 63,
           "page_count": 2
         },
         {
@@ -3219,7 +3436,7 @@
             "https://www.dspguide.com/",
             "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/"
           ],
-          "page_start": 56,
+          "page_start": 65,
           "page_count": 2
         },
         {
@@ -3333,7 +3550,7 @@
             "https://ocw.mit.edu/courses/6-241j-dynamic-systems-and-control-spring-2011/",
             "https://ocw.mit.edu/courses/6-435-system-identification-spring-2005/"
           ],
-          "page_start": 58,
+          "page_start": 67,
           "page_count": 2
         }
       ]
@@ -3454,7 +3671,7 @@
             "https://openstax.org/books/chemistry/pages/14-6-buffers",
             "https://openstax.org/books/chemistry-2e/pages/14-summary"
           ],
-          "page_start": 60,
+          "page_start": 69,
           "page_count": 2
         },
         {
@@ -3568,7 +3785,7 @@
             "https://ocw.mit.edu/courses/3-185-transport-phenomena-in-materials-engineering-fall-2003/resources/lectures/",
             "https://ocw.mit.edu/courses/3-020-thermodynamics-of-materials-spring-2021/resources/lecture-notes/"
           ],
-          "page_start": 62,
+          "page_start": 71,
           "page_count": 2
         },
         {
@@ -3683,7 +3900,7 @@
             "https://openstax.org/books/university-physics-volume-3/pages/5-8-relativistic-momentum",
             "https://openstax.org/books/university-physics-volume-3/pages/5-introduction"
           ],
-          "page_start": 64,
+          "page_start": 73,
           "page_count": 2
         },
         {
@@ -3797,7 +4014,7 @@
             "https://openstax.org/books/university-physics-volume-3/pages/8-introduction",
             "https://ocw.mit.edu/courses/22-51-quantum-theory-of-radiation-interactions-fall-2012/9cdcc3c1e36da2ae3e2f925d5b435ab6_MIT22_51F12_Ch3.pdf"
           ],
-          "page_start": 66,
+          "page_start": 75,
           "page_count": 2
         },
         {
@@ -3915,7 +4132,7 @@
             "https://www.epa.gov/radiation/radiation-terms-and-units",
             "https://openstax.org/books/college-physics-2e/pages/31-section-summary"
           ],
-          "page_start": 68,
+          "page_start": 77,
           "page_count": 2
         }
       ]
@@ -4034,7 +4251,7 @@
             "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/syllabus/",
             "https://www.ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/lecture-8-binary-heaps/"
           ],
-          "page_start": 70,
+          "page_start": 79,
           "page_count": 2
         },
         {
@@ -4147,7 +4364,7 @@
             "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/",
             "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/"
           ],
-          "page_start": 72,
+          "page_start": 81,
           "page_count": 2
         },
         {
@@ -4373,7 +4590,7 @@
             "https://itl.nist.gov/div898/handbook/pri/section4/pri43.htm",
             "https://www.itl.nist.gov/div898/handbook/pri/section3/pri3364.htm"
           ],
-          "page_start": 74,
+          "page_start": 83,
           "page_count": 4
         },
         {
@@ -4489,7 +4706,7 @@
             "https://www.openfoam.com/documentation/guides/latest/doc/guide-schemes.html",
             "https://www.grc.nasa.gov/www/wind/valid/tutorial/spatconv.html"
           ],
-          "page_start": 78,
+          "page_start": 87,
           "page_count": 2
         }
       ]
@@ -4609,7 +4826,7 @@
             "https://physics.nist.gov/cuu/pdf/all.pdf",
             "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9"
           ],
-          "page_start": 80,
+          "page_start": 89,
           "page_count": 2
         },
         {
@@ -4728,7 +4945,7 @@
             "https://dlmf.nist.gov/18",
             "https://dlmf.nist.gov/19"
           ],
-          "page_start": 82,
+          "page_start": 91,
           "page_count": 2
         },
         {
@@ -4740,8 +4957,8 @@
           ],
           "terms": [],
           "sources": [],
-          "page_start": 84,
-          "page_count": 14
+          "page_start": 93,
+          "page_count": 15
         }
       ]
     }

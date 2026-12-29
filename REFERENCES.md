@@ -13,6 +13,11 @@ Sources used to orient the chapter content. Equations and figures are authored a
 - <https://www.bipm.org/en/measurement-units/si-prefixes>
 - <https://www.bipm.org/en/publications/si-brochure>
 
+- <https://www.bipm.org/en/history-si>
+- <https://www.bipm.org/en/measurement-units/si-defining-constants/>
+- <https://www.bipm.org/en/physical-metrology-department/kilogram-realization>
+- <https://www.bipm.org/en/cgpm-2022/resolution-3>
+
 ## 03. Constants, symbols & mathematical notation
 
 - <https://www.bipm.org/en/publications/si-brochure>

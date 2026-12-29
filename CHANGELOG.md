@@ -5,6 +5,12 @@ Notable changes are recorded here. Versions use CalVer `YYYY.ww.patch` (ISO week
 ## [Unreleased]
 - No changes recorded yet.
 
+## [2026.53.1] - 2026-12-29
+### Added
+- Dedicated illustrated-by-worked-example symbol guides for logic, sets, arithmetic, calculus, linear algebra, statistics, transforms and Greek notation.
+- Seven modern SI unit definitions and their historical context, the full SI prefix table with decimal factors and powers of ten, and all 22 named derived SI units expanded into base units.
+- Linked glossary entries for the new notation and metrology concepts.
+
 ## [2026.53.0] - 2026-12-29
 ### Added
 - Initial print-first engineering reference across the 45 approved chapter areas, from mathematics through mechanics, thermal and electrical engineering, modern physics, computing and reference appendices.

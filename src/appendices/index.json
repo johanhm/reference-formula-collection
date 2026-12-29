@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "term_count": 635,
+  "term_count": 665,
   "pages": [
     {
       "left": [
@@ -14,7 +14,7 @@
           "chapters": [
             36
           ],
-          "page_start": 64
+          "page_start": 73
         },
         {
           "term": "Absolute convergence",
@@ -26,7 +26,7 @@
           "chapters": [
             8
           ],
-          "page_start": 14
+          "page_start": 23
         },
         {
           "term": "Absorbed dose",
@@ -38,7 +38,7 @@
           "chapters": [
             38
           ],
-          "page_start": 68
+          "page_start": 77
         },
         {
           "term": "Acceleration",
@@ -50,7 +50,7 @@
           "chapters": [
             15
           ],
-          "page_start": 28
+          "page_start": 37
         },
         {
           "term": "Acid dissociation constant",
@@ -62,7 +62,7 @@
           "chapters": [
             34
           ],
-          "page_start": 60
+          "page_start": 69
         },
         {
           "term": "Acoustic intensity",
@@ -74,7 +74,7 @@
           "chapters": [
             20
           ],
-          "page_start": 38
+          "page_start": 47
         },
         {
           "term": "Activation energy",
@@ -88,7 +88,7 @@
             34,
             35
           ],
-          "page_start": 60
+          "page_start": 69
         },
         {
           "term": "Activity (chemistry)",
@@ -100,7 +100,7 @@
           "chapters": [
             34
           ],
-          "page_start": 60
+          "page_start": 69
         },
         {
           "term": "Activity (radioactivity)",
@@ -112,7 +112,7 @@
           "chapters": [
             38
           ],
-          "page_start": 68
+          "page_start": 77
         },
         {
           "term": "Adjacency matrix",
@@ -124,7 +124,19 @@
           "chapters": [
             40
           ],
-          "page_start": 72
+          "page_start": 81
+        },
+        {
+          "term": "Adjoint",
+          "symbol": "†",
+          "definition": "Conjugate transpose for matrices over complex inner product spaces.",
+          "refs": [
+            "03D"
+          ],
+          "chapters": [
+            3
+          ],
+          "page_start": 9
         },
         {
           "term": "Affinity laws",
@@ -136,7 +148,7 @@
           "chapters": [
             26
           ],
-          "page_start": 46
+          "page_start": 55
         },
         {
           "term": "Air-column resonance",
@@ -148,7 +160,7 @@
           "chapters": [
             20
           ],
-          "page_start": 38
+          "page_start": 47
         },
         {
           "term": "Airy function",
@@ -160,7 +172,7 @@
           "chapters": [
             44
           ],
-          "page_start": 82
+          "page_start": 91
         },
         {
           "term": "Aliasing",
@@ -174,7 +186,7 @@
             12,
             32
           ],
-          "page_start": 22
+          "page_start": 31
         },
         {
           "term": "Alpha decay",
@@ -186,7 +198,7 @@
           "chapters": [
             38
           ],
-          "page_start": 68
+          "page_start": 77
         },
         {
           "term": "Amortized complexity",
@@ -198,7 +210,7 @@
           "chapters": [
             39
           ],
-          "page_start": 70
+          "page_start": 79
         },
         {
           "term": "Analysis of variance",
@@ -210,7 +222,7 @@
           "chapters": [
             41
           ],
-          "page_start": 74
+          "page_start": 83
         },
         {
           "term": "Angular frequency",
@@ -222,7 +234,7 @@
           "chapters": [
             3
           ],
-          "page_start": 5
+          "page_start": 9
         },
         {
           "term": "Angular impulse",
@@ -234,7 +246,7 @@
           "chapters": [
             17
           ],
-          "page_start": 32
+          "page_start": 41
         },
         {
           "term": "Angular momentum",
@@ -246,7 +258,7 @@
           "chapters": [
             17
           ],
-          "page_start": 32
+          "page_start": 41
         },
         {
           "term": "Angular velocity",
@@ -258,7 +270,7 @@
           "chapters": [
             15
           ],
-          "page_start": 28
+          "page_start": 37
         },
         {
           "term": "Arc length",
@@ -270,8 +282,10 @@
           "chapters": [
             9
           ],
-          "page_start": 16
-        },
+          "page_start": 25
+        }
+      ],
+      "right": [
         {
           "term": "ARX model",
           "symbol": "A(z),B(z)",
@@ -282,10 +296,8 @@
           "chapters": [
             33
           ],
-          "page_start": 58
-        }
-      ],
-      "right": [
+          "page_start": 67
+        },
         {
           "term": "Assembly",
           "symbol": "",
@@ -296,7 +308,7 @@
           "chapters": [
             42
           ],
-          "page_start": 78
+          "page_start": 87
         },
         {
           "term": "Asymptotic equivalence",
@@ -308,7 +320,7 @@
           "chapters": [
             3
           ],
-          "page_start": 5
+          "page_start": 9
         },
         {
           "term": "Asymptotic stability",
@@ -320,7 +332,7 @@
           "chapters": [
             33
           ],
-          "page_start": 58
+          "page_start": 67
         },
         {
           "term": "Atomic orbital",
@@ -332,7 +344,7 @@
           "chapters": [
             37
           ],
-          "page_start": 66
+          "page_start": 75
         },
         {
           "term": "Atomic packing factor",
@@ -344,7 +356,7 @@
           "chapters": [
             35
           ],
-          "page_start": 62
+          "page_start": 71
         },
         {
           "term": "Attenuation coefficient",
@@ -356,7 +368,7 @@
           "chapters": [
             38
           ],
-          "page_start": 68
+          "page_start": 77
         },
         {
           "term": "Autocorrelation",
@@ -368,7 +380,7 @@
           "chapters": [
             32
           ],
-          "page_start": 56
+          "page_start": 65
         },
         {
           "term": "Avogadro constant",
@@ -380,7 +392,7 @@
           "chapters": [
             43
           ],
-          "page_start": 80
+          "page_start": 89
         },
         {
           "term": "Axiom",
@@ -404,7 +416,7 @@
           "chapters": [
             31
           ],
-          "page_start": 54
+          "page_start": 63
         },
         {
           "term": "Basis",
@@ -416,7 +428,7 @@
           "chapters": [
             7
           ],
-          "page_start": 11
+          "page_start": 20
         },
         {
           "term": "Beat frequency",
@@ -428,7 +440,7 @@
           "chapters": [
             21
           ],
-          "page_start": 40
+          "page_start": 49
         },
         {
           "term": "Bessel function",
@@ -440,7 +452,7 @@
           "chapters": [
             44
           ],
-          "page_start": 82
+          "page_start": 91
         },
         {
           "term": "Best efficiency point",
@@ -452,7 +464,7 @@
           "chapters": [
             26
           ],
-          "page_start": 46
+          "page_start": 55
         },
         {
           "term": "Beta decay",
@@ -464,7 +476,7 @@
           "chapters": [
             38
           ],
-          "page_start": 68
+          "page_start": 77
         },
         {
           "term": "Beta function",
@@ -476,7 +488,7 @@
           "chapters": [
             44
           ],
-          "page_start": 82
+          "page_start": 91
         },
         {
           "term": "Bias",
@@ -488,7 +500,7 @@
           "chapters": [
             41
           ],
-          "page_start": 74
+          "page_start": 83
         },
         {
           "term": "Biconditional",
@@ -512,7 +524,7 @@
           "chapters": [
             39
           ],
-          "page_start": 70
+          "page_start": 79
         },
         {
           "term": "Bijection",
@@ -536,7 +548,7 @@
           "chapters": [
             12
           ],
-          "page_start": 22
+          "page_start": 31
         },
         {
           "term": "Binary heap",
@@ -548,8 +560,24 @@
           "chapters": [
             39
           ],
-          "page_start": 70
+          "page_start": 79
         },
+        {
+          "term": "Binary prefix",
+          "symbol": "Ki, Mi, Gi",
+          "definition": "Non-SI prefix denoting an integer power of 1024.",
+          "refs": [
+            "02C"
+          ],
+          "chapters": [
+            2
+          ],
+          "page_start": 5
+        }
+      ]
+    },
+    {
+      "left": [
         {
           "term": "Binary search",
           "symbol": "",
@@ -560,7 +588,7 @@
           "chapters": [
             39
           ],
-          "page_start": 70
+          "page_start": 79
         },
         {
           "term": "Binary search tree",
@@ -572,12 +600,8 @@
           "chapters": [
             39
           ],
-          "page_start": 70
-        }
-      ]
-    },
-    {
-      "left": [
+          "page_start": 79
+        },
         {
           "term": "Binding energy",
           "symbol": "",
@@ -588,7 +612,7 @@
           "chapters": [
             38
           ],
-          "page_start": 68
+          "page_start": 77
         },
         {
           "term": "Binomial distribution",
@@ -600,7 +624,7 @@
           "chapters": [
             13
           ],
-          "page_start": 24
+          "page_start": 33
         },
         {
           "term": "Binomial theorem",
@@ -612,7 +636,7 @@
           "chapters": [
             4
           ],
-          "page_start": 6
+          "page_start": 15
         },
         {
           "term": "Biot number",
@@ -624,7 +648,7 @@
           "chapters": [
             23
           ],
-          "page_start": 43
+          "page_start": 52
         },
         {
           "term": "Bisection",
@@ -636,7 +660,7 @@
           "chapters": [
             14
           ],
-          "page_start": 26
+          "page_start": 35
         },
         {
           "term": "Boltzmann constant",
@@ -648,7 +672,7 @@
           "chapters": [
             43
           ],
-          "page_start": 80
+          "page_start": 89
         },
         {
           "term": "Boolean algebra",
@@ -660,7 +684,7 @@
           "chapters": [
             40
           ],
-          "page_start": 72
+          "page_start": 81
         },
         {
           "term": "Boost converter",
@@ -672,7 +696,7 @@
           "chapters": [
             30
           ],
-          "page_start": 52
+          "page_start": 61
         },
         {
           "term": "Boundary layer",
@@ -684,7 +708,7 @@
           "chapters": [
             24
           ],
-          "page_start": 44
+          "page_start": 53
         },
         {
           "term": "Boundary-value problem",
@@ -696,7 +720,7 @@
           "chapters": [
             11
           ],
-          "page_start": 20
+          "page_start": 29
         },
         {
           "term": "Brake mean effective pressure",
@@ -708,7 +732,7 @@
           "chapters": [
             27
           ],
-          "page_start": 47
+          "page_start": 56
         },
         {
           "term": "Brake specific fuel consumption",
@@ -720,7 +744,7 @@
           "chapters": [
             27
           ],
-          "page_start": 47
+          "page_start": 56
         },
         {
           "term": "Branch cut",
@@ -732,7 +756,7 @@
           "chapters": [
             6
           ],
-          "page_start": 10
+          "page_start": 19
         },
         {
           "term": "Brayton cycle",
@@ -744,7 +768,7 @@
           "chapters": [
             27
           ],
-          "page_start": 47
+          "page_start": 56
         },
         {
           "term": "Breadth-first search",
@@ -756,7 +780,7 @@
           "chapters": [
             39
           ],
-          "page_start": 70
+          "page_start": 79
         },
         {
           "term": "Buckingham Pi theorem",
@@ -768,7 +792,7 @@
           "chapters": [
             2
           ],
-          "page_start": 4
+          "page_start": 5
         },
         {
           "term": "Buffer solution",
@@ -780,7 +804,7 @@
           "chapters": [
             34
           ],
-          "page_start": 60
+          "page_start": 69
         },
         {
           "term": "Buoyancy",
@@ -792,7 +816,7 @@
           "chapters": [
             24
           ],
-          "page_start": 44
+          "page_start": 53
         },
         {
           "term": "Burgers vector",
@@ -804,7 +828,7 @@
           "chapters": [
             35
           ],
-          "page_start": 62
+          "page_start": 71
         },
         {
           "term": "Bus admittance matrix",
@@ -816,8 +840,10 @@
           "chapters": [
             31
           ],
-          "page_start": 54
-        },
+          "page_start": 63
+        }
+      ],
+      "right": [
         {
           "term": "Calibration",
           "symbol": "",
@@ -828,7 +854,7 @@
           "chapters": [
             41
           ],
-          "page_start": 74
+          "page_start": 83
         },
         {
           "term": "Cancellation",
@@ -840,10 +866,8 @@
           "chapters": [
             8
           ],
-          "page_start": 14
-        }
-      ],
-      "right": [
+          "page_start": 23
+        },
         {
           "term": "Cantilever",
           "symbol": "δ",
@@ -854,7 +878,7 @@
           "chapters": [
             18
           ],
-          "page_start": 34
+          "page_start": 43
         },
         {
           "term": "Capacitance",
@@ -866,7 +890,7 @@
           "chapters": [
             28
           ],
-          "page_start": 48
+          "page_start": 57
         },
         {
           "term": "Carnot efficiency",
@@ -878,7 +902,7 @@
           "chapters": [
             22
           ],
-          "page_start": 42
+          "page_start": 51
         },
         {
           "term": "Carrier mobility",
@@ -890,7 +914,19 @@
           "chapters": [
             30
           ],
-          "page_start": 52
+          "page_start": 61
+        },
+        {
+          "term": "Cartesian product",
+          "symbol": "A × B",
+          "definition": "Set of all ordered pairs with first entry in A and second in B.",
+          "refs": [
+            "01C"
+          ],
+          "chapters": [
+            1
+          ],
+          "page_start": 2
         },
         {
           "term": "Ceiling",
@@ -902,7 +938,7 @@
           "chapters": [
             3
           ],
-          "page_start": 5
+          "page_start": 9
         },
         {
           "term": "Cell potential",
@@ -914,7 +950,7 @@
           "chapters": [
             34
           ],
-          "page_start": 60
+          "page_start": 69
         },
         {
           "term": "Center of mass",
@@ -926,7 +962,7 @@
           "chapters": [
             17
           ],
-          "page_start": 32
+          "page_start": 41
         },
         {
           "term": "Center-load deflection",
@@ -938,7 +974,7 @@
           "chapters": [
             18
           ],
-          "page_start": 34
+          "page_start": 43
         },
         {
           "term": "Central limit theorem",
@@ -950,7 +986,7 @@
           "chapters": [
             13
           ],
-          "page_start": 24
+          "page_start": 33
         },
         {
           "term": "Centroid",
@@ -962,7 +998,7 @@
           "chapters": [
             16
           ],
-          "page_start": 30
+          "page_start": 39
         },
         {
           "term": "Channel capacity",
@@ -974,7 +1010,7 @@
           "chapters": [
             40
           ],
-          "page_start": 72
+          "page_start": 81
         },
         {
           "term": "Characteristic equation",
@@ -986,7 +1022,7 @@
           "chapters": [
             11
           ],
-          "page_start": 20
+          "page_start": 29
         },
         {
           "term": "Characteristic impedance",
@@ -998,7 +1034,7 @@
           "chapters": [
             21
           ],
-          "page_start": 40
+          "page_start": 49
         },
         {
           "term": "Chebyshev polynomial",
@@ -1010,7 +1046,7 @@
           "chapters": [
             44
           ],
-          "page_start": 82
+          "page_start": 91
         },
         {
           "term": "Chinese remainder theorem",
@@ -1022,7 +1058,7 @@
           "chapters": [
             40
           ],
-          "page_start": 72
+          "page_start": 81
         },
         {
           "term": "Choking",
@@ -1034,7 +1070,19 @@
           "chapters": [
             25
           ],
-          "page_start": 45
+          "page_start": 54
+        },
+        {
+          "term": "Closed line integral",
+          "symbol": "∮",
+          "definition": "Integral along a path whose end and beginning coincide.",
+          "refs": [
+            "03C"
+          ],
+          "chapters": [
+            3
+          ],
+          "page_start": 9
         },
         {
           "term": "Closed-loop gain",
@@ -1046,7 +1094,7 @@
           "chapters": [
             30
           ],
-          "page_start": 52
+          "page_start": 61
         },
         {
           "term": "Coefficient of restitution",
@@ -1058,8 +1106,24 @@
           "chapters": [
             17
           ],
-          "page_start": 32
+          "page_start": 41
         },
+        {
+          "term": "Coherent derived unit",
+          "symbol": "Pa, N, J, …",
+          "definition": "Unit obtained by products and powers of SI base units with no additional numeric factor.",
+          "refs": [
+            "02D"
+          ],
+          "chapters": [
+            2
+          ],
+          "page_start": 5
+        }
+      ]
+    },
+    {
+      "left": [
         {
           "term": "Combination",
           "symbol": "",
@@ -1070,7 +1134,7 @@
           "chapters": [
             40
           ],
-          "page_start": 72
+          "page_start": 81
         },
         {
           "term": "Combined standard uncertainty",
@@ -1082,7 +1146,7 @@
           "chapters": [
             41
           ],
-          "page_start": 74
+          "page_start": 83
         },
         {
           "term": "Commutator",
@@ -1094,7 +1158,7 @@
           "chapters": [
             37
           ],
-          "page_start": 66
+          "page_start": 75
         },
         {
           "term": "Complete elliptic integral",
@@ -1106,7 +1170,7 @@
           "chapters": [
             44
           ],
-          "page_start": 82
+          "page_start": 91
         },
         {
           "term": "Complex argument",
@@ -1118,12 +1182,8 @@
           "chapters": [
             6
           ],
-          "page_start": 10
-        }
-      ]
-    },
-    {
-      "left": [
+          "page_start": 19
+        },
         {
           "term": "Complex conjugate",
           "symbol": "z̄",
@@ -1134,7 +1194,7 @@
           "chapters": [
             6
           ],
-          "page_start": 10
+          "page_start": 19
         },
         {
           "term": "Complex modulus",
@@ -1146,7 +1206,7 @@
           "chapters": [
             6
           ],
-          "page_start": 10
+          "page_start": 19
         },
         {
           "term": "Complex number",
@@ -1158,7 +1218,7 @@
           "chapters": [
             6
           ],
-          "page_start": 10
+          "page_start": 19
         },
         {
           "term": "Composite trapezoidal rule",
@@ -1170,7 +1230,7 @@
           "chapters": [
             14
           ],
-          "page_start": 26
+          "page_start": 35
         },
         {
           "term": "Compressibility factor",
@@ -1182,7 +1242,7 @@
           "chapters": [
             22
           ],
-          "page_start": 42
+          "page_start": 51
         },
         {
           "term": "Compression ratio",
@@ -1194,7 +1254,7 @@
           "chapters": [
             27
           ],
-          "page_start": 47
+          "page_start": 56
         },
         {
           "term": "Condition number",
@@ -1208,7 +1268,7 @@
             7,
             14
           ],
-          "page_start": 11
+          "page_start": 20
         },
         {
           "term": "Conditional convergence",
@@ -1220,7 +1280,7 @@
           "chapters": [
             8
           ],
-          "page_start": 14
+          "page_start": 23
         },
         {
           "term": "Conditional probability",
@@ -1232,7 +1292,7 @@
           "chapters": [
             13
           ],
-          "page_start": 24
+          "page_start": 33
         },
         {
           "term": "Confidence interval",
@@ -1244,19 +1304,21 @@
           "chapters": [
             13
           ],
-          "page_start": 24
+          "page_start": 33
         },
         {
           "term": "Congruence",
-          "symbol": "",
-          "definition": "Integers have the same remainder modulo a positive divisor.",
+          "symbol": "≡",
+          "definition": "Equivalence relation; for modular arithmetic, equal remainders modulo a specified integer.",
           "refs": [
+            "03B",
             "40.08"
           ],
           "chapters": [
+            3,
             40
           ],
-          "page_start": 72
+          "page_start": 9
         },
         {
           "term": "Conservative field",
@@ -1268,7 +1330,7 @@
           "chapters": [
             10
           ],
-          "page_start": 18
+          "page_start": 27
         },
         {
           "term": "Constitutive law",
@@ -1280,7 +1342,7 @@
           "chapters": [
             19
           ],
-          "page_start": 36
+          "page_start": 45
         },
         {
           "term": "Contrapositive",
@@ -1304,7 +1366,7 @@
           "chapters": [
             42
           ],
-          "page_start": 78
+          "page_start": 87
         },
         {
           "term": "Controllability",
@@ -1316,7 +1378,7 @@
           "chapters": [
             33
           ],
-          "page_start": 58
+          "page_start": 67
         },
         {
           "term": "Convection–diffusion",
@@ -1328,7 +1390,7 @@
           "chapters": [
             42
           ],
-          "page_start": 78
+          "page_start": 87
         },
         {
           "term": "Conversion efficiency",
@@ -1340,19 +1402,23 @@
           "chapters": [
             31
           ],
-          "page_start": 54
-        },
+          "page_start": 63
+        }
+      ],
+      "right": [
         {
           "term": "Convolution",
-          "symbol": "f*g",
-          "definition": "Integral of overlapping shifted functions, yielding LTI system response.",
+          "symbol": "∗",
+          "definition": "Integral or sum of products of a function and a shifted function.",
           "refs": [
+            "03F",
             "12.01.05"
           ],
           "chapters": [
+            3,
             12
           ],
-          "page_start": 22
+          "page_start": 9
         },
         {
           "term": "Coriolis acceleration",
@@ -1364,7 +1430,7 @@
           "chapters": [
             15
           ],
-          "page_start": 28
+          "page_start": 37
         },
         {
           "term": "Correlation",
@@ -1376,7 +1442,7 @@
           "chapters": [
             13
           ],
-          "page_start": 24
+          "page_start": 33
         },
         {
           "term": "Correlation of uncertainty components",
@@ -1388,7 +1454,7 @@
           "chapters": [
             41
           ],
-          "page_start": 74
+          "page_start": 83
         },
         {
           "term": "Coulomb force",
@@ -1400,10 +1466,8 @@
           "chapters": [
             28
           ],
-          "page_start": 48
-        }
-      ],
-      "right": [
+          "page_start": 57
+        },
         {
           "term": "Count rate",
           "symbol": "R_count",
@@ -1414,7 +1478,7 @@
           "chapters": [
             38
           ],
-          "page_start": 68
+          "page_start": 77
         },
         {
           "term": "Counterexample",
@@ -1438,7 +1502,7 @@
           "chapters": [
             42
           ],
-          "page_start": 78
+          "page_start": 87
         },
         {
           "term": "Coverage probability",
@@ -1450,7 +1514,7 @@
           "chapters": [
             41
           ],
-          "page_start": 74
+          "page_start": 83
         },
         {
           "term": "Creep",
@@ -1464,7 +1528,7 @@
             19,
             35
           ],
-          "page_start": 36
+          "page_start": 45
         },
         {
           "term": "Critical angle",
@@ -1476,7 +1540,7 @@
           "chapters": [
             21
           ],
-          "page_start": 40
+          "page_start": 49
         },
         {
           "term": "Cross product",
@@ -1488,7 +1552,7 @@
           "chapters": [
             7
           ],
-          "page_start": 11
+          "page_start": 20
         },
         {
           "term": "Cross-section method",
@@ -1500,7 +1564,7 @@
           "chapters": [
             9
           ],
-          "page_start": 16
+          "page_start": 25
         },
         {
           "term": "Cumulative distribution function",
@@ -1512,7 +1576,7 @@
           "chapters": [
             13
           ],
-          "page_start": 24
+          "page_start": 33
         },
         {
           "term": "Curl",
@@ -1524,7 +1588,7 @@
           "chapters": [
             10
           ],
-          "page_start": 18
+          "page_start": 27
         },
         {
           "term": "Curvature",
@@ -1536,7 +1600,7 @@
           "chapters": [
             9
           ],
-          "page_start": 16
+          "page_start": 25
         },
         {
           "term": "Cutoff frequency",
@@ -1548,7 +1612,7 @@
           "chapters": [
             29
           ],
-          "page_start": 50
+          "page_start": 59
         },
         {
           "term": "Damped natural frequency",
@@ -1560,7 +1624,7 @@
           "chapters": [
             20
           ],
-          "page_start": 38
+          "page_start": 47
         },
         {
           "term": "Damping ratio",
@@ -1574,7 +1638,7 @@
             20,
             29
           ],
-          "page_start": 38
+          "page_start": 47
         },
         {
           "term": "Darcy friction factor",
@@ -1586,7 +1650,7 @@
           "chapters": [
             24
           ],
-          "page_start": 44
+          "page_start": 53
         },
         {
           "term": "Data structure",
@@ -1598,7 +1662,7 @@
           "chapters": [
             39
           ],
-          "page_start": 70
+          "page_start": 79
         },
         {
           "term": "de Broglie wavelength",
@@ -1610,7 +1674,7 @@
           "chapters": [
             37
           ],
-          "page_start": 66
+          "page_start": 75
         },
         {
           "term": "De Moivre's theorem",
@@ -1622,8 +1686,12 @@
           "chapters": [
             6
           ],
-          "page_start": 10
-        },
+          "page_start": 19
+        }
+      ]
+    },
+    {
+      "left": [
         {
           "term": "Decay constant",
           "symbol": "",
@@ -1634,7 +1702,7 @@
           "chapters": [
             38
           ],
-          "page_start": 68
+          "page_start": 77
         },
         {
           "term": "Decibel",
@@ -1646,7 +1714,7 @@
           "chapters": [
             4
           ],
-          "page_start": 6
+          "page_start": 15
         },
         {
           "term": "Decibel addition",
@@ -1658,7 +1726,7 @@
           "chapters": [
             20
           ],
-          "page_start": 38
+          "page_start": 47
         },
         {
           "term": "Decimal prefix",
@@ -1670,7 +1738,7 @@
           "chapters": [
             2
           ],
-          "page_start": 4
+          "page_start": 5
         },
         {
           "term": "Decimation",
@@ -1682,7 +1750,19 @@
           "chapters": [
             32
           ],
-          "page_start": 56
+          "page_start": 65
+        },
+        {
+          "term": "Defining constant",
+          "symbol": "h, c, e, k, Nₐ, ΔνCs, Kcd",
+          "definition": "Physical or specified constant with an exact numerical SI value fixing the system of units.",
+          "refs": [
+            "02B"
+          ],
+          "chapters": [
+            2
+          ],
+          "page_start": 5
         },
         {
           "term": "Degree",
@@ -1694,12 +1774,8 @@
           "chapters": [
             40
           ],
-          "page_start": 72
-        }
-      ]
-    },
-    {
-      "left": [
+          "page_start": 81
+        },
         {
           "term": "Derived unit",
           "symbol": "Pa, N, J, W",
@@ -1710,7 +1786,7 @@
           "chapters": [
             2
           ],
-          "page_start": 4
+          "page_start": 5
         },
         {
           "term": "Determinant",
@@ -1722,7 +1798,7 @@
           "chapters": [
             7
           ],
-          "page_start": 11
+          "page_start": 20
         },
         {
           "term": "Deviatoric tensor",
@@ -1734,7 +1810,7 @@
           "chapters": [
             7
           ],
-          "page_start": 11
+          "page_start": 20
         },
         {
           "term": "DFT",
@@ -1746,7 +1822,7 @@
           "chapters": [
             12
           ],
-          "page_start": 22
+          "page_start": 31
         },
         {
           "term": "Diesel cycle",
@@ -1758,19 +1834,21 @@
           "chapters": [
             27
           ],
-          "page_start": 47
+          "page_start": 56
         },
         {
           "term": "Differential",
-          "symbol": "df",
-          "definition": "First-order linear variation of a differentiable function.",
+          "symbol": "dx",
+          "definition": "Linear first-order variation of a differentiable quantity.",
           "refs": [
+            "03C",
             "09.01.06"
           ],
           "chapters": [
+            3,
             9
           ],
-          "page_start": 16
+          "page_start": 9
         },
         {
           "term": "Differential resistance",
@@ -1782,7 +1860,7 @@
           "chapters": [
             30
           ],
-          "page_start": 52
+          "page_start": 61
         },
         {
           "term": "Differentiation",
@@ -1794,7 +1872,7 @@
           "chapters": [
             9
           ],
-          "page_start": 16
+          "page_start": 25
         },
         {
           "term": "Diffraction",
@@ -1806,7 +1884,7 @@
           "chapters": [
             21
           ],
-          "page_start": 40
+          "page_start": 49
         },
         {
           "term": "Diffraction order",
@@ -1818,7 +1896,7 @@
           "chapters": [
             21
           ],
-          "page_start": 40
+          "page_start": 49
         },
         {
           "term": "Diffusion",
@@ -1830,7 +1908,7 @@
           "chapters": [
             35
           ],
-          "page_start": 62
+          "page_start": 71
         },
         {
           "term": "Diffusion length",
@@ -1842,7 +1920,7 @@
           "chapters": [
             35
           ],
-          "page_start": 62
+          "page_start": 71
         },
         {
           "term": "Diffusion number",
@@ -1854,7 +1932,7 @@
           "chapters": [
             42
           ],
-          "page_start": 78
+          "page_start": 87
         },
         {
           "term": "Diffusivity",
@@ -1866,7 +1944,7 @@
           "chapters": [
             11
           ],
-          "page_start": 20
+          "page_start": 29
         },
         {
           "term": "Dijkstra algorithm",
@@ -1878,7 +1956,7 @@
           "chapters": [
             39
           ],
-          "page_start": 70
+          "page_start": 79
         },
         {
           "term": "Dimension",
@@ -1890,8 +1968,10 @@
           "chapters": [
             2
           ],
-          "page_start": 4
-        },
+          "page_start": 5
+        }
+      ],
+      "right": [
         {
           "term": "Dimensional homogeneity",
           "symbol": "",
@@ -1902,7 +1982,7 @@
           "chapters": [
             2
           ],
-          "page_start": 4
+          "page_start": 5
         },
         {
           "term": "Diode ideality factor",
@@ -1914,7 +1994,19 @@
           "chapters": [
             30
           ],
-          "page_start": 52
+          "page_start": 61
+        },
+        {
+          "term": "Dirac delta",
+          "symbol": "δ(t)",
+          "definition": "Distribution that extracts a function value when integrated against a test function.",
+          "refs": [
+            "03F"
+          ],
+          "chapters": [
+            3
+          ],
+          "page_start": 9
         },
         {
           "term": "Discrete Fourier transform",
@@ -1926,7 +2018,7 @@
           "chapters": [
             32
           ],
-          "page_start": 56
+          "page_start": 65
         },
         {
           "term": "Displacement current density",
@@ -1938,7 +2030,7 @@
           "chapters": [
             28
           ],
-          "page_start": 48
+          "page_start": 57
         },
         {
           "term": "Displacement volume",
@@ -1950,7 +2042,7 @@
           "chapters": [
             26
           ],
-          "page_start": 46
+          "page_start": 55
         },
         {
           "term": "Distributed-load deflection",
@@ -1962,7 +2054,7 @@
           "chapters": [
             18
           ],
-          "page_start": 34
+          "page_start": 43
         },
         {
           "term": "Divergence",
@@ -1974,10 +2066,8 @@
           "chapters": [
             10
           ],
-          "page_start": 18
-        }
-      ],
-      "right": [
+          "page_start": 27
+        },
         {
           "term": "Divergence theorem",
           "symbol": "∯∂V",
@@ -1988,7 +2078,19 @@
           "chapters": [
             10
           ],
-          "page_start": 18
+          "page_start": 27
+        },
+        {
+          "term": "Divisibility",
+          "symbol": "a | b",
+          "definition": "b is an integer multiple of a, for integers and nonzero a.",
+          "refs": [
+            "03B"
+          ],
+          "chapters": [
+            3
+          ],
+          "page_start": 9
         },
         {
           "term": "Doppler effect",
@@ -2000,7 +2102,7 @@
           "chapters": [
             20
           ],
-          "page_start": 38
+          "page_start": 47
         },
         {
           "term": "Dot product",
@@ -2012,7 +2114,7 @@
           "chapters": [
             7
           ],
-          "page_start": 11
+          "page_start": 20
         },
         {
           "term": "dq reference frame",
@@ -2024,7 +2126,7 @@
           "chapters": [
             31
           ],
-          "page_start": 54
+          "page_start": 63
         },
         {
           "term": "Drag",
@@ -2036,7 +2138,7 @@
           "chapters": [
             15
           ],
-          "page_start": 28
+          "page_start": 37
         },
         {
           "term": "Drag coefficient",
@@ -2048,7 +2150,7 @@
           "chapters": [
             25
           ],
-          "page_start": 45
+          "page_start": 54
         },
         {
           "term": "Duty cycle",
@@ -2060,7 +2162,7 @@
           "chapters": [
             30
           ],
-          "page_start": 52
+          "page_start": 61
         },
         {
           "term": "Dynamic magnification",
@@ -2072,7 +2174,7 @@
           "chapters": [
             20
           ],
-          "page_start": 38
+          "page_start": 47
         },
         {
           "term": "Dynamic programming",
@@ -2084,7 +2186,7 @@
           "chapters": [
             39
           ],
-          "page_start": 70
+          "page_start": 79
         },
         {
           "term": "Dynamic viscosity",
@@ -2096,7 +2198,7 @@
           "chapters": [
             24
           ],
-          "page_start": 44
+          "page_start": 53
         },
         {
           "term": "Eccentricity",
@@ -2108,7 +2210,7 @@
           "chapters": [
             5
           ],
-          "page_start": 8
+          "page_start": 17
         },
         {
           "term": "Effective degrees of freedom",
@@ -2120,7 +2222,7 @@
           "chapters": [
             41
           ],
-          "page_start": 74
+          "page_start": 83
         },
         {
           "term": "Eigenstate",
@@ -2132,7 +2234,7 @@
           "chapters": [
             37
           ],
-          "page_start": 66
+          "page_start": 75
         },
         {
           "term": "Eigenvalue",
@@ -2144,7 +2246,7 @@
           "chapters": [
             7
           ],
-          "page_start": 11
+          "page_start": 20
         },
         {
           "term": "Elastic collision",
@@ -2156,8 +2258,12 @@
           "chapters": [
             17
           ],
-          "page_start": 32
-        },
+          "page_start": 41
+        }
+      ]
+    },
+    {
+      "left": [
         {
           "term": "Elastic potential energy",
           "symbol": "U",
@@ -2168,7 +2274,7 @@
           "chapters": [
             17
           ],
-          "page_start": 32
+          "page_start": 41
         },
         {
           "term": "Electric displacement",
@@ -2180,7 +2286,7 @@
           "chapters": [
             28
           ],
-          "page_start": 48
+          "page_start": 57
         },
         {
           "term": "Electric energy density",
@@ -2192,7 +2298,7 @@
           "chapters": [
             28
           ],
-          "page_start": 48
+          "page_start": 57
         },
         {
           "term": "Electric field",
@@ -2204,7 +2310,7 @@
           "chapters": [
             28
           ],
-          "page_start": 48
+          "page_start": 57
         },
         {
           "term": "Electric potential",
@@ -2216,7 +2322,7 @@
           "chapters": [
             28
           ],
-          "page_start": 48
+          "page_start": 57
         },
         {
           "term": "Electrical energy",
@@ -2228,7 +2334,7 @@
           "chapters": [
             31
           ],
-          "page_start": 54
+          "page_start": 63
         },
         {
           "term": "Electrical resistance",
@@ -2240,7 +2346,7 @@
           "chapters": [
             29
           ],
-          "page_start": 50
+          "page_start": 59
         },
         {
           "term": "Electromagnetic wave",
@@ -2252,12 +2358,8 @@
           "chapters": [
             21
           ],
-          "page_start": 40
-        }
-      ]
-    },
-    {
-      "left": [
+          "page_start": 49
+        },
         {
           "term": "Element stiffness matrix",
           "symbol": "",
@@ -2268,7 +2370,7 @@
           "chapters": [
             42
           ],
-          "page_start": 78
+          "page_start": 87
         },
         {
           "term": "Emission spectrum",
@@ -2280,7 +2382,7 @@
           "chapters": [
             38
           ],
-          "page_start": 68
+          "page_start": 77
         },
         {
           "term": "Emissivity",
@@ -2292,7 +2394,7 @@
           "chapters": [
             23
           ],
-          "page_start": 43
+          "page_start": 52
         },
         {
           "term": "Energy eigenstate",
@@ -2304,7 +2406,7 @@
           "chapters": [
             37
           ],
-          "page_start": 66
+          "page_start": 75
         },
         {
           "term": "Energy release rate",
@@ -2316,7 +2418,7 @@
           "chapters": [
             19
           ],
-          "page_start": 36
+          "page_start": 45
         },
         {
           "term": "Engineering stress",
@@ -2328,7 +2430,7 @@
           "chapters": [
             18
           ],
-          "page_start": 34
+          "page_start": 43
         },
         {
           "term": "Enthalpy",
@@ -2340,7 +2442,7 @@
           "chapters": [
             22
           ],
-          "page_start": 42
+          "page_start": 51
         },
         {
           "term": "Entropy generation",
@@ -2352,7 +2454,7 @@
           "chapters": [
             22
           ],
-          "page_start": 42
+          "page_start": 51
         },
         {
           "term": "Equilibrium",
@@ -2364,7 +2466,7 @@
           "chapters": [
             11
           ],
-          "page_start": 20
+          "page_start": 29
         },
         {
           "term": "Equivalence point",
@@ -2376,7 +2478,7 @@
           "chapters": [
             34
           ],
-          "page_start": 60
+          "page_start": 69
         },
         {
           "term": "Equivalence ratio",
@@ -2388,7 +2490,7 @@
           "chapters": [
             27
           ],
-          "page_start": 47
+          "page_start": 56
         },
         {
           "term": "Equivalence relation",
@@ -2412,7 +2514,7 @@
           "chapters": [
             16
           ],
-          "page_start": 30
+          "page_start": 39
         },
         {
           "term": "Error function",
@@ -2424,7 +2526,7 @@
           "chapters": [
             44
           ],
-          "page_start": 82
+          "page_start": 91
         },
         {
           "term": "Euler critical load",
@@ -2436,7 +2538,7 @@
           "chapters": [
             18
           ],
-          "page_start": 34
+          "page_start": 43
         },
         {
           "term": "Euler method",
@@ -2448,8 +2550,10 @@
           "chapters": [
             14
           ],
-          "page_start": 26
-        },
+          "page_start": 35
+        }
+      ],
+      "right": [
         {
           "term": "Euler turbomachinery work",
           "symbol": "w",
@@ -2460,7 +2564,7 @@
           "chapters": [
             26
           ],
-          "page_start": 46
+          "page_start": 55
         },
         {
           "term": "Euler's formula",
@@ -2472,7 +2576,7 @@
           "chapters": [
             6
           ],
-          "page_start": 10
+          "page_start": 19
         },
         {
           "term": "Euler's number",
@@ -2484,7 +2588,7 @@
           "chapters": [
             3
           ],
-          "page_start": 5
+          "page_start": 9
         },
         {
           "term": "Euler–Mascheroni constant",
@@ -2496,7 +2600,7 @@
           "chapters": [
             3
           ],
-          "page_start": 5
+          "page_start": 9
         },
         {
           "term": "Eutectic point",
@@ -2508,7 +2612,7 @@
           "chapters": [
             35
           ],
-          "page_start": 62
+          "page_start": 71
         },
         {
           "term": "Exact differential equation",
@@ -2520,7 +2624,19 @@
           "chapters": [
             11
           ],
-          "page_start": 20
+          "page_start": 29
+        },
+        {
+          "term": "Exclusive OR",
+          "symbol": "⊕",
+          "definition": "True if exactly one of two propositions is true.",
+          "refs": [
+            "01C"
+          ],
+          "chapters": [
+            1
+          ],
+          "page_start": 2
         },
         {
           "term": "Exergy",
@@ -2532,7 +2648,19 @@
           "chapters": [
             22
           ],
-          "page_start": 42
+          "page_start": 51
+        },
+        {
+          "term": "Existential quantifier",
+          "symbol": "∃",
+          "definition": "Statement asserted for at least one element of a domain.",
+          "refs": [
+            "01C"
+          ],
+          "chapters": [
+            1
+          ],
+          "page_start": 2
         },
         {
           "term": "Expanded uncertainty",
@@ -2544,10 +2672,8 @@
           "chapters": [
             41
           ],
-          "page_start": 74
-        }
-      ],
-      "right": [
+          "page_start": 83
+        },
         {
           "term": "Expectation value",
           "symbol": "⟨A⟩",
@@ -2558,7 +2684,7 @@
           "chapters": [
             37
           ],
-          "page_start": 66
+          "page_start": 75
         },
         {
           "term": "Exponential distribution",
@@ -2570,7 +2696,7 @@
           "chapters": [
             13
           ],
-          "page_start": 24
+          "page_start": 33
         },
         {
           "term": "F statistic",
@@ -2582,7 +2708,7 @@
           "chapters": [
             41
           ],
-          "page_start": 74
+          "page_start": 83
         },
         {
           "term": "Factor of safety",
@@ -2594,7 +2720,7 @@
           "chapters": [
             18
           ],
-          "page_start": 34
+          "page_start": 43
         },
         {
           "term": "Factorial",
@@ -2606,7 +2732,7 @@
           "chapters": [
             3
           ],
-          "page_start": 5
+          "page_start": 9
         },
         {
           "term": "Factorial design",
@@ -2618,7 +2744,7 @@
           "chapters": [
             41
           ],
-          "page_start": 74
+          "page_start": 83
         },
         {
           "term": "Faraday constant",
@@ -2632,7 +2758,7 @@
             34,
             43
           ],
-          "page_start": 60
+          "page_start": 69
         },
         {
           "term": "Fatigue",
@@ -2644,7 +2770,7 @@
           "chapters": [
             35
           ],
-          "page_start": 62
+          "page_start": 71
         },
         {
           "term": "Final value theorem",
@@ -2656,7 +2782,7 @@
           "chapters": [
             12
           ],
-          "page_start": 22
+          "page_start": 31
         },
         {
           "term": "Fine-structure constant",
@@ -2668,7 +2794,7 @@
           "chapters": [
             43
           ],
-          "page_start": 80
+          "page_start": 89
         },
         {
           "term": "Finite element mesh",
@@ -2680,7 +2806,7 @@
           "chapters": [
             42
           ],
-          "page_start": 78
+          "page_start": 87
         },
         {
           "term": "Finite impulse response",
@@ -2692,7 +2818,7 @@
           "chapters": [
             32
           ],
-          "page_start": 56
+          "page_start": 65
         },
         {
           "term": "First moment of area",
@@ -2704,7 +2830,7 @@
           "chapters": [
             18
           ],
-          "page_start": 34
+          "page_start": 43
         },
         {
           "term": "First-order identification",
@@ -2716,8 +2842,12 @@
           "chapters": [
             33
           ],
-          "page_start": 58
-        },
+          "page_start": 67
+        }
+      ]
+    },
+    {
+      "left": [
         {
           "term": "Flexural rigidity",
           "symbol": "EI",
@@ -2728,7 +2858,7 @@
           "chapters": [
             18
           ],
-          "page_start": 34
+          "page_start": 43
         },
         {
           "term": "Floor",
@@ -2740,7 +2870,7 @@
           "chapters": [
             3
           ],
-          "page_start": 5
+          "page_start": 9
         },
         {
           "term": "Flow coefficient",
@@ -2752,7 +2882,7 @@
           "chapters": [
             26
           ],
-          "page_start": 46
+          "page_start": 55
         },
         {
           "term": "Flux",
@@ -2764,7 +2894,7 @@
           "chapters": [
             10
           ],
-          "page_start": 18
+          "page_start": 27
         },
         {
           "term": "Flux weakening",
@@ -2776,7 +2906,7 @@
           "chapters": [
             31
           ],
-          "page_start": 54
+          "page_start": 63
         },
         {
           "term": "Focal length",
@@ -2788,7 +2918,7 @@
           "chapters": [
             21
           ],
-          "page_start": 40
+          "page_start": 49
         },
         {
           "term": "Forgetting factor",
@@ -2800,7 +2930,7 @@
           "chapters": [
             33
           ],
-          "page_start": 58
+          "page_start": 67
         },
         {
           "term": "Four-momentum",
@@ -2812,7 +2942,7 @@
           "chapters": [
             36
           ],
-          "page_start": 64
+          "page_start": 73
         },
         {
           "term": "Fourier series",
@@ -2824,7 +2954,7 @@
           "chapters": [
             12
           ],
-          "page_start": 22
+          "page_start": 31
         },
         {
           "term": "Fourier spectrum",
@@ -2836,12 +2966,8 @@
           "chapters": [
             32
           ],
-          "page_start": 56
-        }
-      ]
-    },
-    {
-      "left": [
+          "page_start": 65
+        },
         {
           "term": "Fourier transform",
           "symbol": "F(ω)",
@@ -2852,7 +2978,7 @@
           "chapters": [
             12
           ],
-          "page_start": 22
+          "page_start": 31
         },
         {
           "term": "Fracture mode",
@@ -2864,7 +2990,7 @@
           "chapters": [
             19
           ],
-          "page_start": 36
+          "page_start": 45
         },
         {
           "term": "Friction angle",
@@ -2876,7 +3002,7 @@
           "chapters": [
             16
           ],
-          "page_start": 30
+          "page_start": 39
         },
         {
           "term": "Fundamental theorem of calculus",
@@ -2888,7 +3014,7 @@
           "chapters": [
             9
           ],
-          "page_start": 16
+          "page_start": 25
         },
         {
           "term": "Galerkin method",
@@ -2900,7 +3026,7 @@
           "chapters": [
             42
           ],
-          "page_start": 78
+          "page_start": 87
         },
         {
           "term": "Gamma function",
@@ -2912,7 +3038,7 @@
           "chapters": [
             44
           ],
-          "page_start": 82
+          "page_start": 91
         },
         {
           "term": "Gamma transition",
@@ -2924,7 +3050,7 @@
           "chapters": [
             38
           ],
-          "page_start": 68
+          "page_start": 77
         },
         {
           "term": "Gauge pressure",
@@ -2936,7 +3062,7 @@
           "chapters": [
             43
           ],
-          "page_start": 80
+          "page_start": 89
         },
         {
           "term": "Gaussian kernel",
@@ -2948,7 +3074,7 @@
           "chapters": [
             44
           ],
-          "page_start": 82
+          "page_start": 91
         },
         {
           "term": "Gaussian quadrature",
@@ -2960,7 +3086,7 @@
           "chapters": [
             42
           ],
-          "page_start": 78
+          "page_start": 87
         },
         {
           "term": "Geometric series",
@@ -2972,7 +3098,7 @@
           "chapters": [
             8
           ],
-          "page_start": 14
+          "page_start": 23
         },
         {
           "term": "Gibbs energy",
@@ -2984,7 +3110,7 @@
           "chapters": [
             34
           ],
-          "page_start": 60
+          "page_start": 69
         },
         {
           "term": "Glide ratio",
@@ -2996,8 +3122,10 @@
           "chapters": [
             25
           ],
-          "page_start": 45
-        },
+          "page_start": 54
+        }
+      ],
+      "right": [
         {
           "term": "Goodman diagram",
           "symbol": "σ_a, σ_m",
@@ -3008,7 +3136,7 @@
           "chapters": [
             19
           ],
-          "page_start": 36
+          "page_start": 45
         },
         {
           "term": "Gradient",
@@ -3020,7 +3148,7 @@
           "chapters": [
             10
           ],
-          "page_start": 18
+          "page_start": 27
         },
         {
           "term": "Gradient descent",
@@ -3032,7 +3160,7 @@
           "chapters": [
             14
           ],
-          "page_start": 26
+          "page_start": 35
         },
         {
           "term": "Grain boundary",
@@ -3044,7 +3172,7 @@
           "chapters": [
             35
           ],
-          "page_start": 62
+          "page_start": 71
         },
         {
           "term": "Gram–Schmidt",
@@ -3056,7 +3184,7 @@
           "chapters": [
             7
           ],
-          "page_start": 11
+          "page_start": 20
         },
         {
           "term": "Gravitational redshift",
@@ -3068,7 +3196,7 @@
           "chapters": [
             36
           ],
-          "page_start": 64
+          "page_start": 73
         },
         {
           "term": "Gravitational time dilation",
@@ -3080,7 +3208,19 @@
           "chapters": [
             36
           ],
-          "page_start": 64
+          "page_start": 73
+        },
+        {
+          "term": "Greek alphabet",
+          "symbol": "Α–Ω, α–ω",
+          "definition": "Twenty-four letters frequently used as context-specific mathematical or physical symbols.",
+          "refs": [
+            "03E"
+          ],
+          "chapters": [
+            3
+          ],
+          "page_start": 9
         },
         {
           "term": "Group delay",
@@ -3092,7 +3232,7 @@
           "chapters": [
             32
           ],
-          "page_start": 56
+          "page_start": 65
         },
         {
           "term": "Group velocity",
@@ -3104,7 +3244,7 @@
           "chapters": [
             21
           ],
-          "page_start": 40
+          "page_start": 49
         },
         {
           "term": "Guard band",
@@ -3116,10 +3256,20 @@
           "chapters": [
             41
           ],
-          "page_start": 74
-        }
-      ],
-      "right": [
+          "page_start": 83
+        },
+        {
+          "term": "Hadamard product",
+          "symbol": "⊙",
+          "definition": "Entry-by-entry multiplication of matching arrays.",
+          "refs": [
+            "03D"
+          ],
+          "chapters": [
+            3
+          ],
+          "page_start": 9
+        },
         {
           "term": "Hagen–Poiseuille law",
           "symbol": "Q",
@@ -3130,7 +3280,7 @@
           "chapters": [
             24
           ],
-          "page_start": 44
+          "page_start": 53
         },
         {
           "term": "Half-life",
@@ -3142,7 +3292,7 @@
           "chapters": [
             38
           ],
-          "page_start": 68
+          "page_start": 77
         },
         {
           "term": "Hamiltonian",
@@ -3154,7 +3304,7 @@
           "chapters": [
             37
           ],
-          "page_start": 66
+          "page_start": 75
         },
         {
           "term": "Hamming distance",
@@ -3166,7 +3316,7 @@
           "chapters": [
             40
           ],
-          "page_start": 72
+          "page_start": 81
         },
         {
           "term": "Harmonic coefficient",
@@ -3178,7 +3328,7 @@
           "chapters": [
             12
           ],
-          "page_start": 22
+          "page_start": 31
         },
         {
           "term": "Harmonic function",
@@ -3190,7 +3340,7 @@
           "chapters": [
             11
           ],
-          "page_start": 20
+          "page_start": 29
         },
         {
           "term": "Head loss",
@@ -3202,7 +3352,7 @@
           "chapters": [
             24
           ],
-          "page_start": 44
+          "page_start": 53
         },
         {
           "term": "Heat-capacity ratio",
@@ -3214,7 +3364,7 @@
           "chapters": [
             22
           ],
-          "page_start": 42
+          "page_start": 51
         },
         {
           "term": "Heat-exchanger effectiveness",
@@ -3226,7 +3376,19 @@
           "chapters": [
             23
           ],
-          "page_start": 43
+          "page_start": 52
+        },
+        {
+          "term": "Heaviside step",
+          "symbol": "H(t)",
+          "definition": "Discontinuous unit step function, zero before the origin and one after it.",
+          "refs": [
+            "03F"
+          ],
+          "chapters": [
+            3
+          ],
+          "page_start": 9
         },
         {
           "term": "Heisenberg uncertainty",
@@ -3238,8 +3400,12 @@
           "chapters": [
             37
           ],
-          "page_start": 66
-        },
+          "page_start": 75
+        }
+      ]
+    },
+    {
+      "left": [
         {
           "term": "Hermite polynomial",
           "symbol": "Hn",
@@ -3250,7 +3416,7 @@
           "chapters": [
             44
           ],
-          "page_start": 82
+          "page_start": 91
         },
         {
           "term": "Heron's formula",
@@ -3262,7 +3428,7 @@
           "chapters": [
             5
           ],
-          "page_start": 8
+          "page_start": 17
         },
         {
           "term": "Hessian",
@@ -3274,7 +3440,7 @@
           "chapters": [
             10
           ],
-          "page_start": 18
+          "page_start": 27
         },
         {
           "term": "Hoop stress",
@@ -3286,7 +3452,7 @@
           "chapters": [
             18
           ],
-          "page_start": 34
+          "page_start": 43
         },
         {
           "term": "Hydraulic power",
@@ -3298,7 +3464,7 @@
           "chapters": [
             26
           ],
-          "page_start": 46
+          "page_start": 55
         },
         {
           "term": "Hydrostatic pressure",
@@ -3310,7 +3476,7 @@
           "chapters": [
             24
           ],
-          "page_start": 44
+          "page_start": 53
         },
         {
           "term": "Hyperbola",
@@ -3322,7 +3488,7 @@
           "chapters": [
             5
           ],
-          "page_start": 8
+          "page_start": 17
         },
         {
           "term": "Hyperbolic sine",
@@ -3334,7 +3500,7 @@
           "chapters": [
             44
           ],
-          "page_start": 82
+          "page_start": 91
         },
         {
           "term": "Hypergeometric function",
@@ -3346,7 +3512,7 @@
           "chapters": [
             44
           ],
-          "page_start": 82
+          "page_start": 91
         },
         {
           "term": "Hysteresis error",
@@ -3358,7 +3524,7 @@
           "chapters": [
             41
           ],
-          "page_start": 74
+          "page_start": 83
         },
         {
           "term": "Impedance",
@@ -3370,7 +3536,7 @@
           "chapters": [
             29
           ],
-          "page_start": 50
+          "page_start": 59
         },
         {
           "term": "Implication",
@@ -3394,7 +3560,7 @@
           "chapters": [
             9
           ],
-          "page_start": 16
+          "page_start": 25
         },
         {
           "term": "Improper integral",
@@ -3406,12 +3572,8 @@
           "chapters": [
             9
           ],
-          "page_start": 16
-        }
-      ]
-    },
-    {
-      "left": [
+          "page_start": 25
+        },
         {
           "term": "Impulse",
           "symbol": "J",
@@ -3422,7 +3584,7 @@
           "chapters": [
             17
           ],
-          "page_start": 32
+          "page_start": 41
         },
         {
           "term": "Impulse response",
@@ -3434,7 +3596,7 @@
           "chapters": [
             32
           ],
-          "page_start": 56
+          "page_start": 65
         },
         {
           "term": "Inclusion–exclusion",
@@ -3446,7 +3608,7 @@
           "chapters": [
             40
           ],
-          "page_start": 72
+          "page_start": 81
         },
         {
           "term": "Indeterminate form",
@@ -3458,7 +3620,7 @@
           "chapters": [
             9
           ],
-          "page_start": 16
+          "page_start": 25
         },
         {
           "term": "Induced EMF",
@@ -3470,7 +3632,7 @@
           "chapters": [
             28
           ],
-          "page_start": 48
+          "page_start": 57
         },
         {
           "term": "Inductance",
@@ -3482,7 +3644,7 @@
           "chapters": [
             28
           ],
-          "page_start": 48
+          "page_start": 57
         },
         {
           "term": "Induction",
@@ -3506,7 +3668,7 @@
           "chapters": [
             32
           ],
-          "page_start": 56
+          "page_start": 65
         },
         {
           "term": "Initial condition term",
@@ -3518,7 +3680,7 @@
           "chapters": [
             12
           ],
-          "page_start": 22
+          "page_start": 31
         },
         {
           "term": "Initial-value problem",
@@ -3530,8 +3692,10 @@
           "chapters": [
             11
           ],
-          "page_start": 20
-        },
+          "page_start": 29
+        }
+      ],
+      "right": [
         {
           "term": "Inner product",
           "symbol": "⟨u,v⟩",
@@ -3542,7 +3706,7 @@
           "chapters": [
             7
           ],
-          "page_start": 11
+          "page_start": 20
         },
         {
           "term": "Integrating factor",
@@ -3554,7 +3718,7 @@
           "chapters": [
             11
           ],
-          "page_start": 20
+          "page_start": 29
         },
         {
           "term": "Integration by parts",
@@ -3566,7 +3730,7 @@
           "chapters": [
             9
           ],
-          "page_start": 16
+          "page_start": 25
         },
         {
           "term": "Interaction effect",
@@ -3578,7 +3742,7 @@
           "chapters": [
             41
           ],
-          "page_start": 74
+          "page_start": 83
         },
         {
           "term": "Internal energy",
@@ -3590,7 +3754,19 @@
           "chapters": [
             22
           ],
-          "page_start": 42
+          "page_start": 51
+        },
+        {
+          "term": "International Prototype of the Kilogram",
+          "symbol": "IPK",
+          "definition": "Platinum–iridium artefact formerly defining the kilogram (1889–2019).",
+          "refs": [
+            "02B"
+          ],
+          "chapters": [
+            2
+          ],
+          "page_start": 5
         },
         {
           "term": "Interpolation",
@@ -3602,7 +3778,7 @@
           "chapters": [
             14
           ],
-          "page_start": 26
+          "page_start": 35
         },
         {
           "term": "Intersection",
@@ -3626,7 +3802,7 @@
           "chapters": [
             30
           ],
-          "page_start": 52
+          "page_start": 61
         },
         {
           "term": "Ionization",
@@ -3638,7 +3814,7 @@
           "chapters": [
             38
           ],
-          "page_start": 68
+          "page_start": 77
         },
         {
           "term": "Ionization energy",
@@ -3650,7 +3826,7 @@
           "chapters": [
             37
           ],
-          "page_start": 66
+          "page_start": 75
         },
         {
           "term": "Isentropic compressor efficiency",
@@ -3662,7 +3838,7 @@
           "chapters": [
             26
           ],
-          "page_start": 46
+          "page_start": 55
         },
         {
           "term": "Isentropic process",
@@ -3674,7 +3850,7 @@
           "chapters": [
             22
           ],
-          "page_start": 42
+          "page_start": 51
         },
         {
           "term": "Isentropic turbine efficiency",
@@ -3686,7 +3862,7 @@
           "chapters": [
             26
           ],
-          "page_start": 46
+          "page_start": 55
         },
         {
           "term": "Jacobian",
@@ -3698,10 +3874,8 @@
           "chapters": [
             10
           ],
-          "page_start": 18
-        }
-      ],
-      "right": [
+          "page_start": 27
+        },
         {
           "term": "Jacobian determinant",
           "symbol": "|J|",
@@ -3712,7 +3886,7 @@
           "chapters": [
             10
           ],
-          "page_start": 18
+          "page_start": 27
         },
         {
           "term": "Kernel",
@@ -3724,7 +3898,19 @@
           "chapters": [
             7
           ],
-          "page_start": 11
+          "page_start": 20
+        },
+        {
+          "term": "Kibble balance",
+          "symbol": "",
+          "definition": "Instrument realizing mass through mechanical and quantum-electrical measurements linked to Planck constant.",
+          "refs": [
+            "02B"
+          ],
+          "chapters": [
+            2
+          ],
+          "page_start": 5
         },
         {
           "term": "Kinetic energy",
@@ -3736,7 +3922,7 @@
           "chapters": [
             17
           ],
-          "page_start": 32
+          "page_start": 41
         },
         {
           "term": "Kinetic friction",
@@ -3748,7 +3934,7 @@
           "chapters": [
             15
           ],
-          "page_start": 28
+          "page_start": 37
         },
         {
           "term": "Kirchhoff laws",
@@ -3760,7 +3946,7 @@
           "chapters": [
             29
           ],
-          "page_start": 50
+          "page_start": 59
         },
         {
           "term": "KKT conditions",
@@ -3772,20 +3958,26 @@
           "chapters": [
             14
           ],
-          "page_start": 26
+          "page_start": 35
         },
         {
           "term": "Kronecker delta",
           "symbol": "δᵢⱼ",
-          "definition": "Equals one for matching indices and zero otherwise.",
+          "definition": "One when the two indices match, otherwise zero.",
           "refs": [
+            "03D",
             "07.17"
           ],
           "chapters": [
+            3,
             7
           ],
-          "page_start": 11
-        },
+          "page_start": 9
+        }
+      ]
+    },
+    {
+      "left": [
         {
           "term": "Lagrange multiplier",
           "symbol": "λ",
@@ -3796,7 +3988,7 @@
           "chapters": [
             10
           ],
-          "page_start": 18
+          "page_start": 27
         },
         {
           "term": "Lambert W function",
@@ -3808,7 +4000,7 @@
           "chapters": [
             44
           ],
-          "page_start": 82
+          "page_start": 91
         },
         {
           "term": "Laplace pair",
@@ -3820,7 +4012,7 @@
           "chapters": [
             12
           ],
-          "page_start": 22
+          "page_start": 31
         },
         {
           "term": "Laplace transform",
@@ -3832,7 +4024,7 @@
           "chapters": [
             12
           ],
-          "page_start": 22
+          "page_start": 31
         },
         {
           "term": "Laplacian",
@@ -3844,7 +4036,7 @@
           "chapters": [
             10
           ],
-          "page_start": 18
+          "page_start": 27
         },
         {
           "term": "Latent heat",
@@ -3856,7 +4048,7 @@
           "chapters": [
             22
           ],
-          "page_start": 42
+          "page_start": 51
         },
         {
           "term": "Law of cosines",
@@ -3868,7 +4060,7 @@
           "chapters": [
             5
           ],
-          "page_start": 8
+          "page_start": 17
         },
         {
           "term": "Least squares",
@@ -3884,7 +4076,7 @@
             13,
             33
           ],
-          "page_start": 11
+          "page_start": 20
         },
         {
           "term": "Legendre polynomial",
@@ -3896,7 +4088,19 @@
           "chapters": [
             44
           ],
-          "page_start": 82
+          "page_start": 91
+        },
+        {
+          "term": "Levi-Civita symbol",
+          "symbol": "εᵢⱼₖ",
+          "definition": "Alternating sign symbol for triples of distinct indices in three dimensions.",
+          "refs": [
+            "03D"
+          ],
+          "chapters": [
+            3
+          ],
+          "page_start": 9
         },
         {
           "term": "Lift coefficient",
@@ -3908,7 +4112,7 @@
           "chapters": [
             25
           ],
-          "page_start": 45
+          "page_start": 54
         },
         {
           "term": "Limits of agreement",
@@ -3920,7 +4124,7 @@
           "chapters": [
             41
           ],
-          "page_start": 74
+          "page_start": 83
         },
         {
           "term": "Line integral",
@@ -3932,7 +4136,7 @@
           "chapters": [
             10
           ],
-          "page_start": 18
+          "page_start": 27
         },
         {
           "term": "Line loss",
@@ -3944,7 +4148,7 @@
           "chapters": [
             31
           ],
-          "page_start": 54
+          "page_start": 63
         },
         {
           "term": "Linear function",
@@ -3956,7 +4160,7 @@
           "chapters": [
             4
           ],
-          "page_start": 6
+          "page_start": 15
         },
         {
           "term": "Linear mass density",
@@ -3968,7 +4172,7 @@
           "chapters": [
             21
           ],
-          "page_start": 40
+          "page_start": 49
         },
         {
           "term": "Linearity error",
@@ -3980,12 +4184,8 @@
           "chapters": [
             41
           ],
-          "page_start": 74
-        }
-      ]
-    },
-    {
-      "left": [
+          "page_start": 83
+        },
         {
           "term": "Little O",
           "symbol": "o(g)",
@@ -3996,7 +4196,7 @@
           "chapters": [
             3
           ],
-          "page_start": 5
+          "page_start": 9
         },
         {
           "term": "Load factor",
@@ -4008,7 +4208,7 @@
           "chapters": [
             39
           ],
-          "page_start": 70
+          "page_start": 79
         },
         {
           "term": "Log mean temperature difference",
@@ -4020,7 +4220,7 @@
           "chapters": [
             23
           ],
-          "page_start": 43
+          "page_start": 52
         },
         {
           "term": "Logarithm",
@@ -4032,7 +4232,19 @@
           "chapters": [
             4
           ],
-          "page_start": 6
+          "page_start": 15
+        },
+        {
+          "term": "Logical entailment",
+          "symbol": "⊨",
+          "definition": "Truth of a conclusion in every model satisfying the premises.",
+          "refs": [
+            "01C"
+          ],
+          "chapters": [
+            1
+          ],
+          "page_start": 2
         },
         {
           "term": "Logistic function",
@@ -4044,7 +4256,7 @@
           "chapters": [
             44
           ],
-          "page_start": 82
+          "page_start": 91
         },
         {
           "term": "Lorentz factor",
@@ -4056,8 +4268,10 @@
           "chapters": [
             36
           ],
-          "page_start": 64
-        },
+          "page_start": 73
+        }
+      ],
+      "right": [
         {
           "term": "Lorentz force",
           "symbol": "F",
@@ -4068,7 +4282,7 @@
           "chapters": [
             28
           ],
-          "page_start": 48
+          "page_start": 57
         },
         {
           "term": "Lower heating value",
@@ -4080,7 +4294,7 @@
           "chapters": [
             27
           ],
-          "page_start": 47
+          "page_start": 56
         },
         {
           "term": "Lower-bound binary search",
@@ -4092,7 +4306,7 @@
           "chapters": [
             39
           ],
-          "page_start": 70
+          "page_start": 79
         },
         {
           "term": "Mach angle",
@@ -4104,7 +4318,7 @@
           "chapters": [
             25
           ],
-          "page_start": 45
+          "page_start": 54
         },
         {
           "term": "Mach number",
@@ -4116,7 +4330,7 @@
           "chapters": [
             25
           ],
-          "page_start": 45
+          "page_start": 54
         },
         {
           "term": "Maclaurin series",
@@ -4128,7 +4342,7 @@
           "chapters": [
             8
           ],
-          "page_start": 14
+          "page_start": 23
         },
         {
           "term": "Magnetic flux",
@@ -4140,7 +4354,7 @@
           "chapters": [
             28
           ],
-          "page_start": 48
+          "page_start": 57
         },
         {
           "term": "Magnetic permeability",
@@ -4152,7 +4366,7 @@
           "chapters": [
             28
           ],
-          "page_start": 48
+          "page_start": 57
         },
         {
           "term": "Magnetic saturation",
@@ -4164,7 +4378,7 @@
           "chapters": [
             31
           ],
-          "page_start": 54
+          "page_start": 63
         },
         {
           "term": "Mass diffusivity",
@@ -4176,7 +4390,7 @@
           "chapters": [
             23
           ],
-          "page_start": 43
+          "page_start": 52
         },
         {
           "term": "Mass flow rate",
@@ -4188,7 +4402,7 @@
           "chapters": [
             24
           ],
-          "page_start": 44
+          "page_start": 53
         },
         {
           "term": "Mass moment of inertia",
@@ -4200,7 +4414,7 @@
           "chapters": [
             15
           ],
-          "page_start": 28
+          "page_start": 37
         },
         {
           "term": "Matrix product",
@@ -4212,7 +4426,7 @@
           "chapters": [
             7
           ],
-          "page_start": 11
+          "page_start": 20
         },
         {
           "term": "Maximum power transfer",
@@ -4224,7 +4438,7 @@
           "chapters": [
             29
           ],
-          "page_start": 50
+          "page_start": 59
         },
         {
           "term": "Mean value theorem",
@@ -4236,7 +4450,7 @@
           "chapters": [
             9
           ],
-          "page_start": 16
+          "page_start": 25
         },
         {
           "term": "Measurement drift",
@@ -4248,7 +4462,7 @@
           "chapters": [
             41
           ],
-          "page_start": 74
+          "page_start": 83
         },
         {
           "term": "Mechanical energy",
@@ -4260,10 +4474,8 @@
           "chapters": [
             17
           ],
-          "page_start": 32
-        }
-      ],
-      "right": [
+          "page_start": 41
+        },
         {
           "term": "Method of sections",
           "symbol": "ΣM=0",
@@ -4274,7 +4486,7 @@
           "chapters": [
             16
           ],
-          "page_start": 30
+          "page_start": 39
         },
         {
           "term": "Metric horsepower",
@@ -4286,7 +4498,7 @@
           "chapters": [
             43
           ],
-          "page_start": 80
+          "page_start": 89
         },
         {
           "term": "Metrological traceability",
@@ -4298,7 +4510,7 @@
           "chapters": [
             41
           ],
-          "page_start": 74
+          "page_start": 83
         },
         {
           "term": "Miller indices",
@@ -4310,7 +4522,7 @@
           "chapters": [
             35
           ],
-          "page_start": 62
+          "page_start": 71
         },
         {
           "term": "Miner damage",
@@ -4322,7 +4534,7 @@
           "chapters": [
             19
           ],
-          "page_start": 36
+          "page_start": 45
         },
         {
           "term": "Mirror radius of curvature",
@@ -4334,8 +4546,12 @@
           "chapters": [
             21
           ],
-          "page_start": 40
-        },
+          "page_start": 49
+        }
+      ]
+    },
+    {
+      "left": [
         {
           "term": "Mode shape",
           "symbol": "φ_i",
@@ -4346,7 +4562,7 @@
           "chapters": [
             20
           ],
-          "page_start": 38
+          "page_start": 47
         },
         {
           "term": "Modified Bessel function",
@@ -4358,7 +4574,7 @@
           "chapters": [
             44
           ],
-          "page_start": 82
+          "page_start": 91
         },
         {
           "term": "Modular inverse",
@@ -4370,7 +4586,7 @@
           "chapters": [
             40
           ],
-          "page_start": 72
+          "page_start": 81
         },
         {
           "term": "Modulation",
@@ -4382,7 +4598,7 @@
           "chapters": [
             12
           ],
-          "page_start": 22
+          "page_start": 31
         },
         {
           "term": "Molar concentration",
@@ -4394,7 +4610,7 @@
           "chapters": [
             34
           ],
-          "page_start": 60
+          "page_start": 69
         },
         {
           "term": "Molar gas constant",
@@ -4406,7 +4622,7 @@
           "chapters": [
             43
           ],
-          "page_start": 80
+          "page_start": 89
         },
         {
           "term": "Momentum conservation",
@@ -4418,7 +4634,7 @@
           "chapters": [
             17
           ],
-          "page_start": 32
+          "page_start": 41
         },
         {
           "term": "Momentum flux",
@@ -4430,7 +4646,7 @@
           "chapters": [
             24
           ],
-          "page_start": 44
+          "page_start": 53
         },
         {
           "term": "Moore–Penrose pseudoinverse",
@@ -4442,7 +4658,7 @@
           "chapters": [
             7
           ],
-          "page_start": 11
+          "page_start": 20
         },
         {
           "term": "MOSFET overdrive",
@@ -4454,7 +4670,7 @@
           "chapters": [
             30
           ],
-          "page_start": 52
+          "page_start": 61
         },
         {
           "term": "MOSFET saturation",
@@ -4466,7 +4682,7 @@
           "chapters": [
             30
           ],
-          "page_start": 52
+          "page_start": 61
         },
         {
           "term": "Moving average",
@@ -4478,7 +4694,7 @@
           "chapters": [
             32
           ],
-          "page_start": 56
+          "page_start": 65
         },
         {
           "term": "Multiple integral",
@@ -4490,7 +4706,7 @@
           "chapters": [
             10
           ],
-          "page_start": 18
+          "page_start": 27
         },
         {
           "term": "Mutual information",
@@ -4502,7 +4718,19 @@
           "chapters": [
             40
           ],
-          "page_start": 72
+          "page_start": 81
+        },
+        {
+          "term": "Nabla",
+          "symbol": "∇",
+          "definition": "Vector differential operator using spatial partial derivatives in Cartesian coordinates.",
+          "refs": [
+            "03C"
+          ],
+          "chapters": [
+            3
+          ],
+          "page_start": 9
         },
         {
           "term": "Natural background radiation",
@@ -4514,7 +4742,7 @@
           "chapters": [
             38
           ],
-          "page_start": 68
+          "page_start": 77
         },
         {
           "term": "Natural frequency",
@@ -4526,7 +4754,7 @@
           "chapters": [
             20
           ],
-          "page_start": 38
+          "page_start": 47
         },
         {
           "term": "Navier–Stokes equations",
@@ -4540,12 +4768,8 @@
             24,
             42
           ],
-          "page_start": 44
-        }
-      ]
-    },
-    {
-      "left": [
+          "page_start": 53
+        },
         {
           "term": "Net positive suction head",
           "symbol": "NPSH",
@@ -4556,7 +4780,7 @@
           "chapters": [
             26
           ],
-          "page_start": 46
+          "page_start": 55
         },
         {
           "term": "Neutral axis",
@@ -4568,7 +4792,7 @@
           "chapters": [
             18
           ],
-          "page_start": 34
+          "page_start": 43
         },
         {
           "term": "Newton method",
@@ -4580,7 +4804,7 @@
           "chapters": [
             14
           ],
-          "page_start": 26
+          "page_start": 35
         },
         {
           "term": "Newton optimization",
@@ -4592,7 +4816,7 @@
           "chapters": [
             14
           ],
-          "page_start": 26
+          "page_start": 35
         },
         {
           "term": "Newton's second law",
@@ -4604,8 +4828,10 @@
           "chapters": [
             15
           ],
-          "page_start": 28
-        },
+          "page_start": 37
+        }
+      ],
+      "right": [
         {
           "term": "Newtonian gravitational constant",
           "symbol": "G",
@@ -4616,7 +4842,7 @@
           "chapters": [
             43
           ],
-          "page_start": 80
+          "page_start": 89
         },
         {
           "term": "Noise margin",
@@ -4628,7 +4854,7 @@
           "chapters": [
             30
           ],
-          "page_start": 52
+          "page_start": 61
         },
         {
           "term": "Normal acceleration",
@@ -4640,7 +4866,7 @@
           "chapters": [
             15
           ],
-          "page_start": 28
+          "page_start": 37
         },
         {
           "term": "Normal distribution",
@@ -4652,7 +4878,7 @@
           "chapters": [
             13
           ],
-          "page_start": 24
+          "page_start": 33
         },
         {
           "term": "Normal shock",
@@ -4664,7 +4890,7 @@
           "chapters": [
             25
           ],
-          "page_start": 45
+          "page_start": 54
         },
         {
           "term": "Normalized angular frequency",
@@ -4676,7 +4902,7 @@
           "chapters": [
             32
           ],
-          "page_start": 56
+          "page_start": 65
         },
         {
           "term": "Nuclide",
@@ -4688,7 +4914,7 @@
           "chapters": [
             38
           ],
-          "page_start": 68
+          "page_start": 77
         },
         {
           "term": "Nusselt number",
@@ -4700,7 +4926,7 @@
           "chapters": [
             23
           ],
-          "page_start": 43
+          "page_start": 52
         },
         {
           "term": "Nyquist rate",
@@ -4712,7 +4938,7 @@
           "chapters": [
             32
           ],
-          "page_start": 56
+          "page_start": 65
         },
         {
           "term": "Orbital period",
@@ -4724,7 +4950,7 @@
           "chapters": [
             15
           ],
-          "page_start": 28
+          "page_start": 37
         },
         {
           "term": "Orbital quantum number",
@@ -4736,7 +4962,7 @@
           "chapters": [
             37
           ],
-          "page_start": 66
+          "page_start": 75
         },
         {
           "term": "Order of convergence",
@@ -4748,7 +4974,7 @@
           "chapters": [
             42
           ],
-          "page_start": 78
+          "page_start": 87
         },
         {
           "term": "Otto cycle",
@@ -4760,7 +4986,7 @@
           "chapters": [
             27
           ],
-          "page_start": 47
+          "page_start": 56
         },
         {
           "term": "Overshoot",
@@ -4772,7 +4998,7 @@
           "chapters": [
             33
           ],
-          "page_start": 58
+          "page_start": 67
         },
         {
           "term": "Oxidation-reduction",
@@ -4784,7 +5010,7 @@
           "chapters": [
             34
           ],
-          "page_start": 60
+          "page_start": 69
         },
         {
           "term": "P-series",
@@ -4796,7 +5022,7 @@
           "chapters": [
             8
           ],
-          "page_start": 14
+          "page_start": 23
         },
         {
           "term": "p-value",
@@ -4808,10 +5034,8 @@
           "chapters": [
             13
           ],
-          "page_start": 24
-        }
-      ],
-      "right": [
+          "page_start": 33
+        },
         {
           "term": "Packing fraction",
           "symbol": "",
@@ -4822,7 +5046,7 @@
           "chapters": [
             35
           ],
-          "page_start": 62
+          "page_start": 71
         },
         {
           "term": "Paired comparison",
@@ -4834,7 +5058,7 @@
           "chapters": [
             41
           ],
-          "page_start": 74
+          "page_start": 83
         },
         {
           "term": "Parabola",
@@ -4846,7 +5070,7 @@
           "chapters": [
             5
           ],
-          "page_start": 8
+          "page_start": 17
         },
         {
           "term": "Parallel-axis theorem",
@@ -4858,7 +5082,7 @@
           "chapters": [
             15
           ],
-          "page_start": 28
+          "page_start": 37
         },
         {
           "term": "Paris law",
@@ -4870,8 +5094,12 @@
           "chapters": [
             19
           ],
-          "page_start": 36
-        },
+          "page_start": 45
+        }
+      ]
+    },
+    {
+      "left": [
         {
           "term": "Partial derivative",
           "symbol": "∂f/∂x",
@@ -4882,7 +5110,7 @@
           "chapters": [
             10
           ],
-          "page_start": 18
+          "page_start": 27
         },
         {
           "term": "Partial fraction",
@@ -4894,7 +5122,7 @@
           "chapters": [
             9
           ],
-          "page_start": 16
+          "page_start": 25
         },
         {
           "term": "Partial fractions",
@@ -4906,7 +5134,7 @@
           "chapters": [
             4
           ],
-          "page_start": 6
+          "page_start": 15
         },
         {
           "term": "Partial order",
@@ -4930,7 +5158,19 @@
           "chapters": [
             11
           ],
-          "page_start": 20
+          "page_start": 29
+        },
+        {
+          "term": "Pascal",
+          "symbol": "Pa",
+          "definition": "SI pressure and stress unit; N/m² = kg m⁻¹ s⁻².",
+          "refs": [
+            "02D"
+          ],
+          "chapters": [
+            2
+          ],
+          "page_start": 5
         },
         {
           "term": "PDE classification",
@@ -4942,7 +5182,7 @@
           "chapters": [
             11
           ],
-          "page_start": 20
+          "page_start": 29
         },
         {
           "term": "Per-unit system",
@@ -4954,7 +5194,7 @@
           "chapters": [
             31
           ],
-          "page_start": 54
+          "page_start": 63
         },
         {
           "term": "Perfectly inelastic collision",
@@ -4966,7 +5206,7 @@
           "chapters": [
             17
           ],
-          "page_start": 32
+          "page_start": 41
         },
         {
           "term": "Period",
@@ -4978,7 +5218,7 @@
           "chapters": [
             5
           ],
-          "page_start": 8
+          "page_start": 17
         },
         {
           "term": "Permittivity",
@@ -4990,7 +5230,7 @@
           "chapters": [
             28
           ],
-          "page_start": 48
+          "page_start": 57
         },
         {
           "term": "Persistent excitation",
@@ -5002,7 +5242,7 @@
           "chapters": [
             33
           ],
-          "page_start": 58
+          "page_start": 67
         },
         {
           "term": "Phase fraction",
@@ -5014,7 +5254,7 @@
           "chapters": [
             35
           ],
-          "page_start": 62
+          "page_start": 71
         },
         {
           "term": "Phase lag",
@@ -5026,7 +5266,7 @@
           "chapters": [
             20
           ],
-          "page_start": 38
+          "page_start": 47
         },
         {
           "term": "Phase margin",
@@ -5038,7 +5278,7 @@
           "chapters": [
             33
           ],
-          "page_start": 58
+          "page_start": 67
         },
         {
           "term": "Phasor",
@@ -5052,7 +5292,7 @@
             6,
             29
           ],
-          "page_start": 10
+          "page_start": 19
         },
         {
           "term": "Photon",
@@ -5064,7 +5304,7 @@
           "chapters": [
             37
           ],
-          "page_start": 66
+          "page_start": 75
         },
         {
           "term": "Pi",
@@ -5076,7 +5316,7 @@
           "chapters": [
             3
           ],
-          "page_start": 5
+          "page_start": 9
         },
         {
           "term": "PID controller",
@@ -5088,12 +5328,8 @@
           "chapters": [
             33
           ],
-          "page_start": 58
-        }
-      ]
-    },
-    {
-      "left": [
+          "page_start": 67
+        },
         {
           "term": "Planck constant",
           "symbol": "h",
@@ -5104,7 +5340,7 @@
           "chapters": [
             43
           ],
-          "page_start": 80
+          "page_start": 89
         },
         {
           "term": "Plastic strain",
@@ -5116,7 +5352,7 @@
           "chapters": [
             19
           ],
-          "page_start": 36
+          "page_start": 45
         },
         {
           "term": "Poisson distribution",
@@ -5128,7 +5364,7 @@
           "chapters": [
             13
           ],
-          "page_start": 24
+          "page_start": 33
         },
         {
           "term": "Poisson equation",
@@ -5140,8 +5376,10 @@
           "chapters": [
             28
           ],
-          "page_start": 48
-        },
+          "page_start": 57
+        }
+      ],
+      "right": [
         {
           "term": "Poisson ratio",
           "symbol": "ν",
@@ -5152,7 +5390,7 @@
           "chapters": [
             19
           ],
-          "page_start": 36
+          "page_start": 45
         },
         {
           "term": "Polar coordinates",
@@ -5164,7 +5402,7 @@
           "chapters": [
             5
           ],
-          "page_start": 8
+          "page_start": 17
         },
         {
           "term": "Polar velocity",
@@ -5176,7 +5414,7 @@
           "chapters": [
             15
           ],
-          "page_start": 28
+          "page_start": 37
         },
         {
           "term": "Polarization",
@@ -5188,7 +5426,7 @@
           "chapters": [
             21
           ],
-          "page_start": 40
+          "page_start": 49
         },
         {
           "term": "Polynomial",
@@ -5200,7 +5438,7 @@
           "chapters": [
             4
           ],
-          "page_start": 6
+          "page_start": 15
         },
         {
           "term": "Polytropic process",
@@ -5212,7 +5450,7 @@
           "chapters": [
             22
           ],
-          "page_start": 42
+          "page_start": 51
         },
         {
           "term": "Positive definite matrix",
@@ -5224,7 +5462,7 @@
           "chapters": [
             7
           ],
-          "page_start": 11
+          "page_start": 20
         },
         {
           "term": "Potential energy",
@@ -5236,7 +5474,7 @@
           "chapters": [
             17
           ],
-          "page_start": 32
+          "page_start": 41
         },
         {
           "term": "Power",
@@ -5248,7 +5486,7 @@
           "chapters": [
             17
           ],
-          "page_start": 32
+          "page_start": 41
         },
         {
           "term": "Power angle",
@@ -5260,7 +5498,7 @@
           "chapters": [
             31
           ],
-          "page_start": 54
+          "page_start": 63
         },
         {
           "term": "Power factor",
@@ -5272,7 +5510,7 @@
           "chapters": [
             29
           ],
-          "page_start": 50
+          "page_start": 59
         },
         {
           "term": "Power set",
@@ -5298,7 +5536,7 @@
           "chapters": [
             32
           ],
-          "page_start": 56
+          "page_start": 65
         },
         {
           "term": "Poynting vector",
@@ -5310,7 +5548,7 @@
           "chapters": [
             28
           ],
-          "page_start": 48
+          "page_start": 57
         },
         {
           "term": "Prandtl number",
@@ -5322,7 +5560,7 @@
           "chapters": [
             23
           ],
-          "page_start": 43
+          "page_start": 52
         },
         {
           "term": "Prefix code",
@@ -5334,7 +5572,7 @@
           "chapters": [
             40
           ],
-          "page_start": 72
+          "page_start": 81
         },
         {
           "term": "Pressure coefficient",
@@ -5346,7 +5584,7 @@
           "chapters": [
             25
           ],
-          "page_start": 45
+          "page_start": 54
         },
         {
           "term": "Principal inverse",
@@ -5358,7 +5596,7 @@
           "chapters": [
             5
           ],
-          "page_start": 8
+          "page_start": 17
         },
         {
           "term": "Principal stress",
@@ -5370,7 +5608,7 @@
           "chapters": [
             19
           ],
-          "page_start": 36
+          "page_start": 45
         },
         {
           "term": "Probability measure",
@@ -5382,10 +5620,8 @@
           "chapters": [
             13
           ],
-          "page_start": 24
-        }
-      ],
-      "right": [
+          "page_start": 33
+        },
         {
           "term": "Projectile motion",
           "symbol": "R",
@@ -5396,7 +5632,7 @@
           "chapters": [
             15
           ],
-          "page_start": 28
+          "page_start": 37
         },
         {
           "term": "Projection",
@@ -5408,7 +5644,7 @@
           "chapters": [
             7
           ],
-          "page_start": 11
+          "page_start": 20
         },
         {
           "term": "Proper time",
@@ -5421,14 +5657,42 @@
           "chapters": [
             36
           ],
-          "page_start": 64
+          "page_start": 73
         },
+        {
+          "term": "Proportionality",
+          "symbol": "∝",
+          "definition": "Two quantities differ by a fixed multiplicative constant.",
+          "refs": [
+            "03B"
+          ],
+          "chapters": [
+            3
+          ],
+          "page_start": 9
+        }
+      ]
+    },
+    {
+      "left": [
         {
           "term": "Proposition",
           "symbol": "P",
           "definition": "Statement to which a truth value can be assigned.",
           "refs": [
             "01A"
+          ],
+          "chapters": [
+            1
+          ],
+          "page_start": 2
+        },
+        {
+          "term": "Provability",
+          "symbol": "⊢",
+          "definition": "Derivability of a statement in a specified formal system.",
+          "refs": [
+            "01C"
           ],
           "chapters": [
             1
@@ -5445,7 +5709,7 @@
           "chapters": [
             26
           ],
-          "page_start": 46
+          "page_start": 55
         },
         {
           "term": "Pure error",
@@ -5457,7 +5721,7 @@
           "chapters": [
             41
           ],
-          "page_start": 74
+          "page_start": 83
         },
         {
           "term": "Q value",
@@ -5469,7 +5733,7 @@
           "chapters": [
             38
           ],
-          "page_start": 68
+          "page_start": 77
         },
         {
           "term": "QR factorization",
@@ -5481,7 +5745,7 @@
           "chapters": [
             7
           ],
-          "page_start": 11
+          "page_start": 20
         },
         {
           "term": "Quadratic function",
@@ -5493,7 +5757,7 @@
           "chapters": [
             4
           ],
-          "page_start": 6
+          "page_start": 15
         },
         {
           "term": "Quality factor",
@@ -5505,7 +5769,7 @@
           "chapters": [
             29
           ],
-          "page_start": 50
+          "page_start": 59
         },
         {
           "term": "Quantifier",
@@ -5529,7 +5793,7 @@
           "chapters": [
             30
           ],
-          "page_start": 52
+          "page_start": 61
         },
         {
           "term": "Quantum tunnelling",
@@ -5541,7 +5805,7 @@
           "chapters": [
             37
           ],
-          "page_start": 66
+          "page_start": 75
         },
         {
           "term": "Quicksort",
@@ -5553,7 +5817,7 @@
           "chapters": [
             39
           ],
-          "page_start": 70
+          "page_start": 79
         },
         {
           "term": "Radian",
@@ -5565,7 +5829,19 @@
           "chapters": [
             5
           ],
-          "page_start": 8
+          "page_start": 17
+        },
+        {
+          "term": "Radical",
+          "symbol": "√",
+          "definition": "Notation for a root, with the principal root used where specified.",
+          "refs": [
+            "03B"
+          ],
+          "chapters": [
+            3
+          ],
+          "page_start": 9
         },
         {
           "term": "Radius of convergence",
@@ -5577,7 +5853,7 @@
           "chapters": [
             8
           ],
-          "page_start": 14
+          "page_start": 23
         },
         {
           "term": "Radix sort",
@@ -5589,7 +5865,7 @@
           "chapters": [
             39
           ],
-          "page_start": 70
+          "page_start": 79
         },
         {
           "term": "Randomized complete block",
@@ -5601,7 +5877,7 @@
           "chapters": [
             41
           ],
-          "page_start": 74
+          "page_start": 83
         },
         {
           "term": "Rank",
@@ -5613,7 +5889,7 @@
           "chapters": [
             7
           ],
-          "page_start": 11
+          "page_start": 20
         },
         {
           "term": "Rankine cycle",
@@ -5625,7 +5901,7 @@
           "chapters": [
             27
           ],
-          "page_start": 47
+          "page_start": 56
         },
         {
           "term": "Rapidity",
@@ -5637,7 +5913,7 @@
           "chapters": [
             36
           ],
-          "page_start": 64
+          "page_start": 73
         },
         {
           "term": "Rate constant",
@@ -5649,7 +5925,7 @@
           "chapters": [
             34
           ],
-          "page_start": 60
+          "page_start": 69
         },
         {
           "term": "Rayleigh criterion",
@@ -5661,12 +5937,8 @@
           "chapters": [
             21
           ],
-          "page_start": 40
-        }
-      ]
-    },
-    {
-      "left": [
+          "page_start": 49
+        },
         {
           "term": "Rayleigh number",
           "symbol": "Ra",
@@ -5677,8 +5949,10 @@
           "chapters": [
             23
           ],
-          "page_start": 43
-        },
+          "page_start": 52
+        }
+      ],
+      "right": [
         {
           "term": "RC time constant",
           "symbol": "τ=RC",
@@ -5689,7 +5963,7 @@
           "chapters": [
             29
           ],
-          "page_start": 50
+          "page_start": 59
         },
         {
           "term": "Reaction extent",
@@ -5701,7 +5975,7 @@
           "chapters": [
             34
           ],
-          "page_start": 60
+          "page_start": 69
         },
         {
           "term": "Reaction order",
@@ -5713,7 +5987,7 @@
           "chapters": [
             34
           ],
-          "page_start": 60
+          "page_start": 69
         },
         {
           "term": "Reaction quotient",
@@ -5725,7 +5999,7 @@
           "chapters": [
             34
           ],
-          "page_start": 60
+          "page_start": 69
         },
         {
           "term": "Reactive power",
@@ -5737,7 +6011,19 @@
           "chapters": [
             29
           ],
-          "page_start": 50
+          "page_start": 59
+        },
+        {
+          "term": "Realization of a unit",
+          "symbol": "",
+          "definition": "Practical experimental procedure for establishing a unit according to its definition.",
+          "refs": [
+            "02B"
+          ],
+          "chapters": [
+            2
+          ],
+          "page_start": 5
         },
         {
           "term": "Reciprocal function",
@@ -5749,7 +6035,7 @@
           "chapters": [
             4
           ],
-          "page_start": 6
+          "page_start": 15
         },
         {
           "term": "Recurrence",
@@ -5761,7 +6047,7 @@
           "chapters": [
             39
           ],
-          "page_start": 70
+          "page_start": 79
         },
         {
           "term": "Redshift",
@@ -5773,7 +6059,7 @@
           "chapters": [
             36
           ],
-          "page_start": 64
+          "page_start": 73
         },
         {
           "term": "Reduced mass",
@@ -5785,7 +6071,19 @@
           "chapters": [
             17
           ],
-          "page_start": 32
+          "page_start": 41
+        },
+        {
+          "term": "Reduced Planck constant",
+          "symbol": "ℏ",
+          "definition": "Planck constant divided by two pi.",
+          "refs": [
+            "03F"
+          ],
+          "chapters": [
+            3
+          ],
+          "page_start": 9
         },
         {
           "term": "Refractive index",
@@ -5797,7 +6095,7 @@
           "chapters": [
             21
           ],
-          "page_start": 40
+          "page_start": 49
         },
         {
           "term": "Refrigeration COP",
@@ -5809,7 +6107,7 @@
           "chapters": [
             27
           ],
-          "page_start": 47
+          "page_start": 56
         },
         {
           "term": "Regressor",
@@ -5821,7 +6119,7 @@
           "chapters": [
             33
           ],
-          "page_start": 58
+          "page_start": 67
         },
         {
           "term": "Relative velocity",
@@ -5833,7 +6131,7 @@
           "chapters": [
             15
           ],
-          "page_start": 28
+          "page_start": 37
         },
         {
           "term": "Relativistic kinetic energy",
@@ -5845,7 +6143,7 @@
           "chapters": [
             36
           ],
-          "page_start": 64
+          "page_start": 73
         },
         {
           "term": "Relativity of simultaneity",
@@ -5857,7 +6155,7 @@
           "chapters": [
             36
           ],
-          "page_start": 64
+          "page_start": 73
         },
         {
           "term": "Reluctance",
@@ -5869,7 +6167,7 @@
           "chapters": [
             28
           ],
-          "page_start": 48
+          "page_start": 57
         },
         {
           "term": "Remainder",
@@ -5881,7 +6179,7 @@
           "chapters": [
             8
           ],
-          "page_start": 14
+          "page_start": 23
         },
         {
           "term": "Repeatability",
@@ -5893,7 +6191,7 @@
           "chapters": [
             41
           ],
-          "page_start": 74
+          "page_start": 83
         },
         {
           "term": "Reproducibility",
@@ -5905,7 +6203,7 @@
           "chapters": [
             41
           ],
-          "page_start": 74
+          "page_start": 83
         },
         {
           "term": "Residual (measurement)",
@@ -5917,7 +6215,7 @@
           "chapters": [
             41
           ],
-          "page_start": 74
+          "page_start": 83
         },
         {
           "term": "Residual (numerical solution)",
@@ -5929,7 +6227,7 @@
           "chapters": [
             14
           ],
-          "page_start": 26
+          "page_start": 35
         },
         {
           "term": "Residual norm",
@@ -5941,10 +6239,12 @@
           "chapters": [
             42
           ],
-          "page_start": 78
+          "page_start": 87
         }
-      ],
-      "right": [
+      ]
+    },
+    {
+      "left": [
         {
           "term": "Resolution uncertainty",
           "symbol": "u_q",
@@ -5955,7 +6255,7 @@
           "chapters": [
             41
           ],
-          "page_start": 74
+          "page_start": 83
         },
         {
           "term": "Response surface",
@@ -5967,7 +6267,7 @@
           "chapters": [
             41
           ],
-          "page_start": 74
+          "page_start": 83
         },
         {
           "term": "Response time",
@@ -5979,7 +6279,7 @@
           "chapters": [
             41
           ],
-          "page_start": 74
+          "page_start": 83
         },
         {
           "term": "Rest energy",
@@ -5991,7 +6291,7 @@
           "chapters": [
             36
           ],
-          "page_start": 64
+          "page_start": 73
         },
         {
           "term": "Rest length",
@@ -6003,7 +6303,7 @@
           "chapters": [
             36
           ],
-          "page_start": 64
+          "page_start": 73
         },
         {
           "term": "Reverberation time",
@@ -6015,7 +6315,7 @@
           "chapters": [
             20
           ],
-          "page_start": 38
+          "page_start": 47
         },
         {
           "term": "Reynolds number",
@@ -6027,7 +6327,7 @@
           "chapters": [
             24
           ],
-          "page_start": 44
+          "page_start": 53
         },
         {
           "term": "Richardson extrapolation",
@@ -6039,7 +6339,7 @@
           "chapters": [
             42
           ],
-          "page_start": 78
+          "page_start": 87
         },
         {
           "term": "Ridge regularization",
@@ -6051,7 +6351,7 @@
           "chapters": [
             33
           ],
-          "page_start": 58
+          "page_start": 67
         },
         {
           "term": "Ripple voltage",
@@ -6063,7 +6363,7 @@
           "chapters": [
             30
           ],
-          "page_start": 52
+          "page_start": 61
         },
         {
           "term": "RL time constant",
@@ -6075,7 +6375,7 @@
           "chapters": [
             29
           ],
-          "page_start": 50
+          "page_start": 59
         },
         {
           "term": "Robin condition",
@@ -6087,7 +6387,7 @@
           "chapters": [
             11
           ],
-          "page_start": 20
+          "page_start": 29
         },
         {
           "term": "Rolling constraint",
@@ -6099,7 +6399,7 @@
           "chapters": [
             15
           ],
-          "page_start": 28
+          "page_start": 37
         },
         {
           "term": "Root mean square",
@@ -6113,7 +6413,7 @@
             9,
             29
           ],
-          "page_start": 16
+          "page_start": 25
         },
         {
           "term": "Root mean square error",
@@ -6125,7 +6425,7 @@
           "chapters": [
             33
           ],
-          "page_start": 58
+          "page_start": 67
         },
         {
           "term": "Root mean squared error",
@@ -6137,7 +6437,7 @@
           "chapters": [
             13
           ],
-          "page_start": 24
+          "page_start": 33
         },
         {
           "term": "Rotational kinetic energy",
@@ -6149,7 +6449,7 @@
           "chapters": [
             17
           ],
-          "page_start": 32
+          "page_start": 41
         },
         {
           "term": "Rule of mixtures",
@@ -6161,7 +6461,7 @@
           "chapters": [
             35
           ],
-          "page_start": 62
+          "page_start": 71
         },
         {
           "term": "Runge–Kutta 4",
@@ -6173,7 +6473,7 @@
           "chapters": [
             14
           ],
-          "page_start": 26
+          "page_start": 35
         },
         {
           "term": "Rydberg constant",
@@ -6185,7 +6485,7 @@
           "chapters": [
             37
           ],
-          "page_start": 66
+          "page_start": 75
         },
         {
           "term": "Sample variance",
@@ -6197,7 +6497,7 @@
           "chapters": [
             13
           ],
-          "page_start": 24
+          "page_start": 33
         },
         {
           "term": "Scientific notation",
@@ -6209,7 +6509,7 @@
           "chapters": [
             2
           ],
-          "page_start": 4
+          "page_start": 5
         },
         {
           "term": "Second moment of area",
@@ -6221,7 +6521,7 @@
           "chapters": [
             16
           ],
-          "page_start": 30
+          "page_start": 39
         },
         {
           "term": "Section modulus",
@@ -6233,12 +6533,10 @@
           "chapters": [
             18
           ],
-          "page_start": 34
+          "page_start": 43
         }
-      ]
-    },
-    {
-      "left": [
+      ],
+      "right": [
         {
           "term": "Section resultant",
           "symbol": "N,V,M",
@@ -6249,7 +6547,7 @@
           "chapters": [
             16
           ],
-          "page_start": 30
+          "page_start": 39
         },
         {
           "term": "Secular equilibrium",
@@ -6261,7 +6559,7 @@
           "chapters": [
             38
           ],
-          "page_start": 68
+          "page_start": 77
         },
         {
           "term": "Sensitivity coefficient",
@@ -6273,7 +6571,7 @@
           "chapters": [
             41
           ],
-          "page_start": 74
+          "page_start": 83
         },
         {
           "term": "Sensitivity function",
@@ -6285,7 +6583,7 @@
           "chapters": [
             33
           ],
-          "page_start": 58
+          "page_start": 67
         },
         {
           "term": "Separable ODE",
@@ -6297,7 +6595,7 @@
           "chapters": [
             11
           ],
-          "page_start": 20
+          "page_start": 29
         },
         {
           "term": "Separation of variables",
@@ -6309,7 +6607,7 @@
           "chapters": [
             11
           ],
-          "page_start": 20
+          "page_start": 29
         },
         {
           "term": "Sequence",
@@ -6321,7 +6619,7 @@
           "chapters": [
             8
           ],
-          "page_start": 14
+          "page_start": 23
         },
         {
           "term": "Series",
@@ -6333,7 +6631,7 @@
           "chapters": [
             8
           ],
-          "page_start": 14
+          "page_start": 23
         },
         {
           "term": "Set",
@@ -6357,7 +6655,7 @@
           "chapters": [
             31
           ],
-          "page_start": 54
+          "page_start": 63
         },
         {
           "term": "Shannon entropy",
@@ -6369,7 +6667,7 @@
           "chapters": [
             40
           ],
-          "page_start": 72
+          "page_start": 81
         },
         {
           "term": "Shape function",
@@ -6381,7 +6679,7 @@
           "chapters": [
             42
           ],
-          "page_start": 78
+          "page_start": 87
         },
         {
           "term": "Shear force",
@@ -6393,7 +6691,7 @@
           "chapters": [
             16
           ],
-          "page_start": 30
+          "page_start": 39
         },
         {
           "term": "Shear modulus",
@@ -6405,7 +6703,7 @@
           "chapters": [
             18
           ],
-          "page_start": 34
+          "page_start": 43
         },
         {
           "term": "Sherwood number",
@@ -6417,7 +6715,7 @@
           "chapters": [
             23
           ],
-          "page_start": 43
+          "page_start": 52
         },
         {
           "term": "Short-circuit apparent power",
@@ -6429,7 +6727,7 @@
           "chapters": [
             31
           ],
-          "page_start": 54
+          "page_start": 63
         },
         {
           "term": "SI base unit",
@@ -6441,7 +6739,7 @@
           "chapters": [
             2
           ],
-          "page_start": 4
+          "page_start": 5
         },
         {
           "term": "SI defining constants",
@@ -6453,7 +6751,31 @@
           "chapters": [
             43
           ],
-          "page_start": 80
+          "page_start": 89
+        },
+        {
+          "term": "SI prefix",
+          "symbol": "k, M, µ, …",
+          "definition": "Decimal power-of-ten multiplier attached to a unit symbol.",
+          "refs": [
+            "02C"
+          ],
+          "chapters": [
+            2
+          ],
+          "page_start": 5
+        },
+        {
+          "term": "Sievert",
+          "symbol": "Sv",
+          "definition": "SI unit for weighted radiation dose quantities, with dimensions of J/kg.",
+          "refs": [
+            "02D"
+          ],
+          "chapters": [
+            2
+          ],
+          "page_start": 5
         },
         {
           "term": "Signal energy",
@@ -6465,7 +6787,7 @@
           "chapters": [
             32
           ],
-          "page_start": 56
+          "page_start": 65
         },
         {
           "term": "Signal-to-noise ratio",
@@ -6477,7 +6799,7 @@
           "chapters": [
             41
           ],
-          "page_start": 74
+          "page_start": 83
         },
         {
           "term": "Simple harmonic motion",
@@ -6489,8 +6811,12 @@
           "chapters": [
             20
           ],
-          "page_start": 38
-        },
+          "page_start": 47
+        }
+      ]
+    },
+    {
+      "left": [
         {
           "term": "Simpson rule",
           "symbol": "Sₙ",
@@ -6501,7 +6827,7 @@
           "chapters": [
             14
           ],
-          "page_start": 26
+          "page_start": 35
         },
         {
           "term": "Sinc function",
@@ -6513,10 +6839,8 @@
           "chapters": [
             44
           ],
-          "page_start": 82
-        }
-      ],
-      "right": [
+          "page_start": 91
+        },
         {
           "term": "Singular value",
           "symbol": "σⱼ",
@@ -6527,7 +6851,7 @@
           "chapters": [
             7
           ],
-          "page_start": 11
+          "page_start": 20
         },
         {
           "term": "Skin-friction coefficient",
@@ -6539,7 +6863,7 @@
           "chapters": [
             25
           ],
-          "page_start": 45
+          "page_start": 54
         },
         {
           "term": "Slip",
@@ -6551,7 +6875,7 @@
           "chapters": [
             31
           ],
-          "page_start": 54
+          "page_start": 63
         },
         {
           "term": "Solubility product",
@@ -6563,7 +6887,7 @@
           "chapters": [
             34
           ],
-          "page_start": 60
+          "page_start": 69
         },
         {
           "term": "Sonic throat",
@@ -6575,7 +6899,7 @@
           "chapters": [
             25
           ],
-          "page_start": 45
+          "page_start": 54
         },
         {
           "term": "Sound pressure level",
@@ -6587,7 +6911,7 @@
           "chapters": [
             20
           ],
-          "page_start": 38
+          "page_start": 47
         },
         {
           "term": "Sound speed",
@@ -6599,7 +6923,7 @@
           "chapters": [
             20
           ],
-          "page_start": 38
+          "page_start": 47
         },
         {
           "term": "Spacetime interval",
@@ -6611,7 +6935,7 @@
           "chapters": [
             36
           ],
-          "page_start": 64
+          "page_start": 73
         },
         {
           "term": "Span",
@@ -6623,7 +6947,7 @@
           "chapters": [
             7
           ],
-          "page_start": 11
+          "page_start": 20
         },
         {
           "term": "Specific stiffness",
@@ -6635,7 +6959,7 @@
           "chapters": [
             35
           ],
-          "page_start": 62
+          "page_start": 71
         },
         {
           "term": "Specific volume",
@@ -6647,7 +6971,7 @@
           "chapters": [
             22
           ],
-          "page_start": 42
+          "page_start": 51
         },
         {
           "term": "Spectral leakage",
@@ -6659,7 +6983,7 @@
           "chapters": [
             32
           ],
-          "page_start": 56
+          "page_start": 65
         },
         {
           "term": "Spherical coordinates",
@@ -6671,7 +6995,7 @@
           "chapters": [
             10
           ],
-          "page_start": 18
+          "page_start": 27
         },
         {
           "term": "Spherical spreading",
@@ -6683,7 +7007,7 @@
           "chapters": [
             20
           ],
-          "page_start": 38
+          "page_start": 47
         },
         {
           "term": "Stable sort",
@@ -6695,7 +7019,7 @@
           "chapters": [
             39
           ],
-          "page_start": 70
+          "page_start": 79
         },
         {
           "term": "Stagnation pressure",
@@ -6707,7 +7031,7 @@
           "chapters": [
             25
           ],
-          "page_start": 45
+          "page_start": 54
         },
         {
           "term": "Stagnation temperature",
@@ -6719,7 +7043,7 @@
           "chapters": [
             25
           ],
-          "page_start": 45
+          "page_start": 54
         },
         {
           "term": "Standard atmosphere",
@@ -6731,7 +7055,7 @@
           "chapters": [
             43
           ],
-          "page_start": 80
+          "page_start": 89
         },
         {
           "term": "Standard gravity",
@@ -6743,7 +7067,7 @@
           "chapters": [
             43
           ],
-          "page_start": 80
+          "page_start": 89
         },
         {
           "term": "Standing wave",
@@ -6755,7 +7079,7 @@
           "chapters": [
             21
           ],
-          "page_start": 40
+          "page_start": 49
         },
         {
           "term": "Stars and bars",
@@ -6767,7 +7091,7 @@
           "chapters": [
             40
           ],
-          "page_start": 72
+          "page_start": 81
         },
         {
           "term": "State transition matrix",
@@ -6779,8 +7103,10 @@
           "chapters": [
             11
           ],
-          "page_start": 20
-        },
+          "page_start": 29
+        }
+      ],
+      "right": [
         {
           "term": "State-space model",
           "symbol": "A,B,C,D",
@@ -6791,7 +7117,7 @@
           "chapters": [
             33
           ],
-          "page_start": 58
+          "page_start": 67
         },
         {
           "term": "Stationary point",
@@ -6803,12 +7129,8 @@
           "chapters": [
             9
           ],
-          "page_start": 16
-        }
-      ]
-    },
-    {
-      "left": [
+          "page_start": 25
+        },
         {
           "term": "Stefan–Boltzmann constant",
           "symbol": "σ",
@@ -6819,7 +7141,7 @@
           "chapters": [
             43
           ],
-          "page_start": 80
+          "page_start": 89
         },
         {
           "term": "Stencil",
@@ -6831,7 +7153,7 @@
           "chapters": [
             14
           ],
-          "page_start": 26
+          "page_start": 35
         },
         {
           "term": "Stiff equation",
@@ -6843,7 +7165,7 @@
           "chapters": [
             14
           ],
-          "page_start": 26
+          "page_start": 35
         },
         {
           "term": "Stoichiometric combustion",
@@ -6855,7 +7177,7 @@
           "chapters": [
             27
           ],
-          "page_start": 47
+          "page_start": 56
         },
         {
           "term": "Stokes theorem",
@@ -6867,7 +7189,7 @@
           "chapters": [
             10
           ],
-          "page_start": 18
+          "page_start": 27
         },
         {
           "term": "Strain energy",
@@ -6879,7 +7201,7 @@
           "chapters": [
             18
           ],
-          "page_start": 34
+          "page_start": 43
         },
         {
           "term": "Stress concentration factor",
@@ -6891,7 +7213,7 @@
           "chapters": [
             19
           ],
-          "page_start": 36
+          "page_start": 45
         },
         {
           "term": "Stress intensity factor",
@@ -6903,7 +7225,7 @@
           "chapters": [
             19
           ],
-          "page_start": 36
+          "page_start": 45
         },
         {
           "term": "Stress-life curve",
@@ -6915,7 +7237,7 @@
           "chapters": [
             19
           ],
-          "page_start": 36
+          "page_start": 45
         },
         {
           "term": "Studentized residual",
@@ -6927,7 +7249,7 @@
           "chapters": [
             41
           ],
-          "page_start": 74
+          "page_start": 83
         },
         {
           "term": "Sturm–Liouville",
@@ -6939,7 +7261,7 @@
           "chapters": [
             11
           ],
-          "page_start": 20
+          "page_start": 29
         },
         {
           "term": "Substitution",
@@ -6951,7 +7273,7 @@
           "chapters": [
             9
           ],
-          "page_start": 16
+          "page_start": 25
         },
         {
           "term": "Superposition",
@@ -6963,7 +7285,7 @@
           "chapters": [
             37
           ],
-          "page_start": 66
+          "page_start": 75
         },
         {
           "term": "Supremum",
@@ -6987,7 +7309,7 @@
           "chapters": [
             30
           ],
-          "page_start": 52
+          "page_start": 61
         },
         {
           "term": "Symmetrical components",
@@ -6999,7 +7321,7 @@
           "chapters": [
             31
           ],
-          "page_start": 54
+          "page_start": 63
         },
         {
           "term": "Synchronous speed",
@@ -7011,7 +7333,7 @@
           "chapters": [
             31
           ],
-          "page_start": 54
+          "page_start": 63
         },
         {
           "term": "System resistance curve",
@@ -7023,7 +7345,7 @@
           "chapters": [
             26
           ],
-          "page_start": 46
+          "page_start": 55
         },
         {
           "term": "Taylor polynomial",
@@ -7035,7 +7357,7 @@
           "chapters": [
             8
           ],
-          "page_start": 14
+          "page_start": 23
         },
         {
           "term": "Taylor remainder",
@@ -7047,8 +7369,12 @@
           "chapters": [
             9
           ],
-          "page_start": 16
-        },
+          "page_start": 25
+        }
+      ]
+    },
+    {
+      "left": [
         {
           "term": "Temperature interval",
           "symbol": "ΔT",
@@ -7059,7 +7385,7 @@
           "chapters": [
             43
           ],
-          "page_start": 80
+          "page_start": 89
         },
         {
           "term": "Tensor",
@@ -7071,10 +7397,8 @@
           "chapters": [
             7
           ],
-          "page_start": 11
-        }
-      ],
-      "right": [
+          "page_start": 20
+        },
         {
           "term": "Theorem",
           "symbol": "",
@@ -7097,7 +7421,7 @@
           "chapters": [
             23
           ],
-          "page_start": 43
+          "page_start": 52
         },
         {
           "term": "Thermal diffusivity",
@@ -7109,7 +7433,7 @@
           "chapters": [
             23
           ],
-          "page_start": 43
+          "page_start": 52
         },
         {
           "term": "Thermal expansion coefficient",
@@ -7121,7 +7445,7 @@
           "chapters": [
             18
           ],
-          "page_start": 34
+          "page_start": 43
         },
         {
           "term": "Thermal resistance",
@@ -7135,7 +7459,7 @@
             23,
             30
           ],
-          "page_start": 43
+          "page_start": 52
         },
         {
           "term": "Three-phase power",
@@ -7147,7 +7471,7 @@
           "chapters": [
             29
           ],
-          "page_start": 50
+          "page_start": 59
         },
         {
           "term": "Thévenin equivalent",
@@ -7159,7 +7483,7 @@
           "chapters": [
             29
           ],
-          "page_start": 50
+          "page_start": 59
         },
         {
           "term": "Time complexity",
@@ -7171,7 +7495,7 @@
           "chapters": [
             39
           ],
-          "page_start": 70
+          "page_start": 79
         },
         {
           "term": "Time constant",
@@ -7183,7 +7507,7 @@
           "chapters": [
             33
           ],
-          "page_start": 58
+          "page_start": 67
         },
         {
           "term": "Torsion",
@@ -7195,7 +7519,7 @@
           "chapters": [
             18
           ],
-          "page_start": 34
+          "page_start": 43
         },
         {
           "term": "Transconductance",
@@ -7207,7 +7531,7 @@
           "chapters": [
             30
           ],
-          "page_start": 52
+          "page_start": 61
         },
         {
           "term": "Transfer function",
@@ -7219,7 +7543,7 @@
           "chapters": [
             12
           ],
-          "page_start": 22
+          "page_start": 31
         },
         {
           "term": "Transmissibility",
@@ -7231,7 +7555,7 @@
           "chapters": [
             20
           ],
-          "page_start": 38
+          "page_start": 47
         },
         {
           "term": "Tree",
@@ -7243,7 +7567,7 @@
           "chapters": [
             40
           ],
-          "page_start": 72
+          "page_start": 81
         },
         {
           "term": "Tresca criterion",
@@ -7255,7 +7579,19 @@
           "chapters": [
             19
           ],
-          "page_start": 36
+          "page_start": 45
+        },
+        {
+          "term": "Triple point",
+          "symbol": "",
+          "definition": "Thermodynamic condition where three phases of a substance coexist in equilibrium.",
+          "refs": [
+            "02B"
+          ],
+          "chapters": [
+            2
+          ],
+          "page_start": 5
         },
         {
           "term": "True strain",
@@ -7267,7 +7603,7 @@
           "chapters": [
             19
           ],
-          "page_start": 36
+          "page_start": 45
         },
         {
           "term": "Truncation error",
@@ -7279,7 +7615,7 @@
           "chapters": [
             14
           ],
-          "page_start": 26
+          "page_start": 35
         },
         {
           "term": "Turbine efficiency",
@@ -7291,7 +7627,7 @@
           "chapters": [
             26
           ],
-          "page_start": 46
+          "page_start": 55
         },
         {
           "term": "Turns ratio",
@@ -7303,7 +7639,7 @@
           "chapters": [
             31
           ],
-          "page_start": 54
+          "page_start": 63
         },
         {
           "term": "Two-force member",
@@ -7315,7 +7651,7 @@
           "chapters": [
             16
           ],
-          "page_start": 30
+          "page_start": 39
         },
         {
           "term": "Type A / Type B evaluation",
@@ -7327,8 +7663,10 @@
           "chapters": [
             41
           ],
-          "page_start": 74
-        },
+          "page_start": 83
+        }
+      ],
+      "right": [
         {
           "term": "Type B uncertainty model",
           "symbol": "a, q",
@@ -7339,7 +7677,7 @@
           "chapters": [
             41
           ],
-          "page_start": 74
+          "page_start": 83
         },
         {
           "term": "Uncertainty propagation",
@@ -7351,7 +7689,7 @@
           "chapters": [
             13
           ],
-          "page_start": 24
+          "page_start": 33
         },
         {
           "term": "Union",
@@ -7364,11 +7702,19 @@
             1
           ],
           "page_start": 2
-        }
-      ]
-    },
-    {
-      "left": [
+        },
+        {
+          "term": "Unique existence",
+          "symbol": "∃!",
+          "definition": "There is exactly one element satisfying the predicate.",
+          "refs": [
+            "01C"
+          ],
+          "chapters": [
+            1
+          ],
+          "page_start": 2
+        },
         {
           "term": "Unit cell",
           "symbol": "",
@@ -7379,7 +7725,7 @@
           "chapters": [
             35
           ],
-          "page_start": 62
+          "page_start": 71
         },
         {
           "term": "Unit delay",
@@ -7391,7 +7737,7 @@
           "chapters": [
             12
           ],
-          "page_start": 22
+          "page_start": 31
         },
         {
           "term": "Unit roundoff",
@@ -7403,7 +7749,19 @@
           "chapters": [
             14
           ],
-          "page_start": 26
+          "page_start": 35
+        },
+        {
+          "term": "Universal quantifier",
+          "symbol": "∀",
+          "definition": "Statement asserted for every element of the specified domain.",
+          "refs": [
+            "01C"
+          ],
+          "chapters": [
+            1
+          ],
+          "page_start": 2
         },
         {
           "term": "Upwind flux",
@@ -7415,7 +7773,7 @@
           "chapters": [
             42
           ],
-          "page_start": 78
+          "page_start": 87
         },
         {
           "term": "Vacancy",
@@ -7427,7 +7785,7 @@
           "chapters": [
             35
           ],
-          "page_start": 62
+          "page_start": 71
         },
         {
           "term": "Vacuum permeability",
@@ -7439,7 +7797,7 @@
           "chapters": [
             43
           ],
-          "page_start": 80
+          "page_start": 89
         },
         {
           "term": "Vacuum permittivity",
@@ -7451,7 +7809,7 @@
           "chapters": [
             43
           ],
-          "page_start": 80
+          "page_start": 89
         },
         {
           "term": "van 't Hoff equation",
@@ -7463,7 +7821,7 @@
           "chapters": [
             34
           ],
-          "page_start": 60
+          "page_start": 69
         },
         {
           "term": "Vapor quality",
@@ -7475,7 +7833,7 @@
           "chapters": [
             22
           ],
-          "page_start": 42
+          "page_start": 51
         },
         {
           "term": "Variance",
@@ -7487,7 +7845,19 @@
           "chapters": [
             13
           ],
-          "page_start": 24
+          "page_start": 33
+        },
+        {
+          "term": "Variation",
+          "symbol": "δ",
+          "definition": "Perturbation of a quantity or a function, with context-specific meaning.",
+          "refs": [
+            "03C"
+          ],
+          "chapters": [
+            3
+          ],
+          "page_start": 9
         },
         {
           "term": "Velocity",
@@ -7499,7 +7869,7 @@
           "chapters": [
             15
           ],
-          "page_start": 28
+          "page_start": 37
         },
         {
           "term": "Velocity addition",
@@ -7511,7 +7881,7 @@
           "chapters": [
             36
           ],
-          "page_start": 64
+          "page_start": 73
         },
         {
           "term": "Velocity head",
@@ -7523,7 +7893,7 @@
           "chapters": [
             24
           ],
-          "page_start": 44
+          "page_start": 53
         },
         {
           "term": "Virtual short",
@@ -7535,7 +7905,7 @@
           "chapters": [
             30
           ],
-          "page_start": 52
+          "page_start": 61
         },
         {
           "term": "Voltage divider",
@@ -7547,7 +7917,7 @@
           "chapters": [
             29
           ],
-          "page_start": 50
+          "page_start": 59
         },
         {
           "term": "Volumetric efficiency",
@@ -7559,7 +7929,7 @@
           "chapters": [
             27
           ],
-          "page_start": 47
+          "page_start": 56
         },
         {
           "term": "Von Mises stress",
@@ -7571,8 +7941,12 @@
           "chapters": [
             19
           ],
-          "page_start": 36
-        },
+          "page_start": 45
+        }
+      ]
+    },
+    {
+      "left": [
         {
           "term": "Wave equation",
           "symbol": "v",
@@ -7583,7 +7957,7 @@
           "chapters": [
             21
           ],
-          "page_start": 40
+          "page_start": 49
         },
         {
           "term": "Wave speed",
@@ -7595,7 +7969,7 @@
           "chapters": [
             11
           ],
-          "page_start": 20
+          "page_start": 29
         },
         {
           "term": "Wavefunction",
@@ -7607,7 +7981,7 @@
           "chapters": [
             37
           ],
-          "page_start": 66
+          "page_start": 75
         },
         {
           "term": "Wavelength",
@@ -7619,7 +7993,7 @@
           "chapters": [
             21
           ],
-          "page_start": 40
+          "page_start": 49
         },
         {
           "term": "Weak form",
@@ -7631,7 +8005,7 @@
           "chapters": [
             42
           ],
-          "page_start": 78
+          "page_start": 87
         },
         {
           "term": "Weak-field time dilation",
@@ -7643,10 +8017,8 @@
           "chapters": [
             36
           ],
-          "page_start": 64
-        }
-      ],
-      "right": [
+          "page_start": 73
+        },
         {
           "term": "Weight",
           "symbol": "W",
@@ -7657,7 +8029,7 @@
           "chapters": [
             15
           ],
-          "page_start": 28
+          "page_start": 37
         },
         {
           "term": "Weighted least squares",
@@ -7669,7 +8041,7 @@
           "chapters": [
             41
           ],
-          "page_start": 74
+          "page_start": 83
         },
         {
           "term": "Window function",
@@ -7681,7 +8053,7 @@
           "chapters": [
             12
           ],
-          "page_start": 22
+          "page_start": 31
         },
         {
           "term": "Work",
@@ -7693,7 +8065,7 @@
           "chapters": [
             17
           ],
-          "page_start": 32
+          "page_start": 41
         },
         {
           "term": "Young's modulus",
@@ -7705,7 +8077,7 @@
           "chapters": [
             18
           ],
-          "page_start": 34
+          "page_start": 43
         },
         {
           "term": "Z transform",
@@ -7719,7 +8091,7 @@
             12,
             32
           ],
-          "page_start": 22
+          "page_start": 31
         },
         {
           "term": "Zero-point energy",
@@ -7731,9 +8103,10 @@
           "chapters": [
             37
           ],
-          "page_start": 66
+          "page_start": 75
         }
-      ]
+      ],
+      "right": []
     }
   ]
 }
