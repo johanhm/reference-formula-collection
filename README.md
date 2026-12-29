@@ -2,7 +2,7 @@
 
 A compact, print-first reference for university mathematics, physics, mechanical engineering, electrical engineering and computing. A4, classical serif type, black and white, concise formulas with their conditions, and useful plots or engineering diagrams.
 
-**[Download the latest PDF build from GitHub Actions](../../actions/workflows/build-pdf.yml)** (open the latest successful run, then download the `reference-pdf` artifact).
+**[Download the latest published PDF](../../releases/latest/download/reference.pdf)** · [All releases](../../releases) · [CI builds](../../actions/workflows/build-pdf.yml)
 
 The [chapter catalog](catalog.json) tracks all 45 implemented chapter areas, source pages, glossary terms, references, and PDF page ranges. This is a practical first-pass university engineering reference, intended to be expanded and independently reviewed.
 
@@ -27,11 +27,13 @@ python scripts/check_catalog.py
 
 ## Continuous integration
 
-The [Build reference PDF](../../actions/workflows/build-pdf.yml) GitHub Actions workflow runs on pushes and pull requests to `master`, and can be dispatched manually. It verifies the chapter catalog and compiles the book with Typst 0.15.1 via the pinned 0.15.2 Python binding; the resulting PDF is available in the run's **Artifacts** as `reference-pdf`. CI packages the compiled PDF, CHANGELOG, versioned release notes, SHA-256 checksums, build metadata, build-dependency CycloneDX SBOM, and license/third-party notices. It does not deploy a website or write to the repository. Artifacts expire after 90 days; a maintainer may manually publish a version-matching tagged artifact as a persistent GitHub Release.
+The [Build reference PDF](../../actions/workflows/build-pdf.yml) GitHub Actions workflow runs on pushes and pull requests to `master`, and can be dispatched manually. It verifies the chapter catalog and compiles the book with Typst 0.15.1 via the pinned 0.15.2 Python binding; the resulting PDF is available in the run's **Artifacts** as `reference-pdf`. CI packages the compiled PDF, CHANGELOG, versioned release notes, SHA-256 checksums, build metadata, build-dependency CycloneDX SBOM, and license/third-party notices. Artifacts expire after 90 days. A separate publishing job runs only for successful pushes to `master` or manual runs on `master`: it creates a permanent GitHub Release and matching tag for an unpublished version, with the PDF and a complete integrity/notice bundle. It never replaces an existing release. Pull requests and tag builds only build and validate. No website is deployed.
 
 ## Release and integrity
 
-The version in `VERSION` is the content release version. Maintain the [changelog](CHANGELOG.md) and review all altered pages. A `vX.Y.Z` tag builds the matching version; a tag mismatch fails the packaging job.
+The version in `VERSION` uses **CalVer `YYYY.ww.patch`**: ISO week-numbering year, two-digit ISO week (`01`–`53` when valid), and non-negative patch counter, starting at `0` each week. For example, `2026.53.0`, `2026.53.1`, `2027.01.0`. The year is the ISO week-year, which can differ from the calendar year near New Year.
+
+To publish a new edition, update `VERSION`, `CITATION.cff`, and the matching dated section in [CHANGELOG.md](CHANGELOG.md). The changelog date must fall in the version's ISO week. Once a version has been published, increment the patch for another edition in the same week; never reuse an existing release version. Review all altered pages before merging. CI publishes `vYYYY.ww.patch` on successful `master` builds for unpublished versions. A tag mismatch fails the packaging job. Download the standalone PDF or the full release bundle; `RELEASE_SHA256SUMS` verifies the two, and the bundle's `SHA256SUMS` verifies every packaged file.
 
 For a reproducible Linux x86-64 build:
 
@@ -67,7 +69,7 @@ AGENTS.md                   # Editorial and engineering rules for contributors
 
 One concept, one canonical definition, one lookup location. Every formula has its conditions and a visual example when meaningful. Distinguish axioms, definitions, theorems, empirical laws and approximations. All terminology is indexed. Use SI units and print-safe monochrome plots with scales, dimensions and captions.
 
-The former website and original starter PDF remain recoverable through Git history; GitHub Pages is disabled. The repository tracks only sources and vector assets. No generated PDF is committed; CI publishes the PDF build artifact.
+The former website and original starter PDF remain recoverable through Git history; GitHub Pages is disabled. The repository tracks only sources and vector assets. No generated PDF is committed; CI publishes build artifacts and permanent versioned GitHub Releases.
 
 ## License
 

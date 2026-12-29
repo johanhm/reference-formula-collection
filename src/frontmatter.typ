@@ -1,8 +1,9 @@
 #import "style/page.typ": page-header, page-footer
 #let catalog = json("../catalog.json")
+#let version = read("../VERSION").trim()
 #page-header("REFERENCE", "Contents & Coverage", "00", "University mathematics · physics · engineering")
 #v(2mm)
-#text(size: 10pt)[A print-first lookup book. Draft chapters contain substantive reference material; coverage can be expanded over time.]
+#text(size: 10pt)[Edition #version · A print-first lookup book. Draft chapters contain substantive reference material; coverage can be expanded over time.]
 #v(3mm)
 #let part(p) = block(breakable: false, width: 100%, below: 3mm)[
   #text(size: 11pt, weight: "bold")[#p.number. #p.title]

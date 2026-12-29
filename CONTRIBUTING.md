@@ -16,3 +16,7 @@ This project values accurate, compact and reproducible reference material. Use E
 6. Open a pull request with the rationale and rendered PDF evidence; the GitHub Actions build should pass.
 
 Never commit the compiled PDF, local test environments, caches, personal data or proprietary materials. Contributions must be original or compatible with the project's applicable license and include required attributions.
+
+## Release editions
+
+The maintainer selects the next CalVer `YYYY.ww.patch` in `VERSION`, updates the version and date in `CITATION.cff`, and adds the dated matching section in `CHANGELOG.md`. Use the ISO week-year, with patch 0 for each new week and increment for additional editions in that week. A successful master build publishes an unpublished version once; do not overwrite published versions.

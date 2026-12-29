@@ -8,10 +8,10 @@ import json
 import os
 from pathlib import Path
 import platform
-import re
 import shutil
 import subprocess
 from typing import Any
+from calver import validate_calver, release_notes
 
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = (ROOT / "VERSION").read_text().strip()
@@ -46,7 +46,8 @@ def main():
     parser.add_argument("--pdf",type=Path,default=ROOT/"build/reference.pdf")
     parser.add_argument("--output",type=Path,default=ROOT/"build/artifact")
     args=parser.parse_args()
-    assert re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+",VERSION),"VERSION must be SemVer x.y.z"
+    validate_calver(VERSION)
+    notes=release_notes(VERSION,(ROOT/"CHANGELOG.md").read_text(encoding="utf-8"))
     if os.environ.get("GITHUB_REF_TYPE")=="tag":
         assert os.environ.get("GITHUB_REF_NAME")==f"v{VERSION}","Tag must match VERSION"
     assert version("typst")==BINDING,"Unexpected pinned compiler binding"
@@ -87,7 +88,7 @@ def main():
     for line in (ROOT/"requirements-plots.txt").read_text().splitlines():
         if not line.strip():continue
         name,v=line.split("==");components.append(component(f"plot-{name}",name,v,"library",optional_licenses.get(name),optional=True,purl=f"pkg:pypi/{name}@{v}",url=f"https://pypi.org/project/{name}/{v}/"))
-    for name,sha in [("checkout","11d5960a326750d5838078e36cf38b85af677262"),("setup-python","ece7cb06caefa5fff74198d8649806c4678c61a1"),("upload-artifact","ea165f8d65b6e75b540449e92b4886f43607fa02")]:
+    for name,sha in [("checkout","11d5960a326750d5838078e36cf38b85af677262"),("setup-python","ece7cb06caefa5fff74198d8649806c4678c61a1"),("upload-artifact","ea165f8d65b6e75b540449e92b4886f43607fa02"),("download-artifact","d3f86a106a0bac45b974a628896c90dbdf5c8093")]:
         components.append(component(f"action-{name}",f"actions/{name}",sha,"application","MIT",url=f"https://github.com/actions/{name}/tree/{sha}"))
     bom={"bomFormat":"CycloneDX","specVersion":"1.6","version":1,
          "metadata":{"timestamp":stamp,"component":{"bom-ref":"reference-pdf","type":"file","name":"reference.pdf","version":VERSION,
@@ -102,9 +103,6 @@ def main():
                          {"ref":"typst-compiler","dependsOn":["typst-assets"]},
                          {"ref":"typst-assets","dependsOn":["libertinus","newcm"]}]}
     write_json(output/"build-sbom.cdx.json",bom)
-    changes=(ROOT/"CHANGELOG.md").read_text(encoding="utf-8")
-    match=re.search(r"^## \["+re.escape(VERSION)+r"\].*?$(.*?)(?=^## \[|\Z)",changes,re.M|re.S)
-    notes=match.group(0).strip() if match else "See CHANGELOG.md for the change history."
     (output/"RELEASE_NOTES.md").write_text(f"# Reference Formula Collection {VERSION}\n\nSource: {source}\n\n"+notes+"\n",encoding="utf-8")
     files=sorted(p for p in output.rglob("*") if p.is_file() and p.name!="SHA256SUMS")
     (output/"SHA256SUMS").write_text("".join(f"{digest(p)}  {p.relative_to(output).as_posix()}\n" for p in files))
