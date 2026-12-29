@@ -30,7 +30,7 @@ z
   <g id="axes_1">
    <g id="PathCollection_1">
     <defs>
-     <path id="m68e81710d0" d="M 0 2.345208 
+     <path id="m95ed3207d0" d="M 0 2.345208 
 C 0.621956 2.345208 1.218523 2.098102 1.658312 1.658312 
 C 2.098102 1.218523 2.345208 0.621956 2.345208 0 
 C 2.345208 -0.621956 2.098102 -1.218523 1.658312 -1.658312 
@@ -42,8 +42,8 @@ C -1.218523 2.098102 -0.621956 2.345208 0 2.345208
 z
 " style="stroke: #000000"/>
     </defs>
-    <g clip-path="url(#p340c6e70e5)">
-     <use xlink:href="#m68e81710d0" x="50.1228" y="62.39268" style="stroke: #000000"/>
+    <g clip-path="url(#pf0b27037c8)">
+     <use xlink:href="#m95ed3207d0" x="50.1228" y="62.39268" style="stroke: #000000"/>
     </g>
    </g>
    <g id="patch_2">
@@ -52,12 +52,12 @@ C 69.727678 45.727565 66.356271 42.42892 62.297049 40.201954
 C 58.237827 37.974989 53.644322 36.903934 49.018755 37.10589 
 C 44.393188 37.307847 39.910511 38.775177 36.060829 41.347452 
 C 32.211146 43.919728 29.140064 47.499659 27.183352 51.69584 
-" clip-path="url(#p340c6e70e5)" style="fill: none; stroke: #000000; stroke-linejoin: miter"/>
+" clip-path="url(#pf0b27037c8)" style="fill: none; stroke: #000000; stroke-linejoin: miter"/>
    </g>
    <g id="line2d_1">
     <path d="M 50.1228 62.39268 
 L 166.131 62.39268 
-" clip-path="url(#p340c6e70e5)" style="fill: none; stroke: #000000; stroke-width: 1.5; stroke-linecap: square"/>
+" clip-path="url(#pf0b27037c8)" style="fill: none; stroke: #000000; stroke-width: 1.5; stroke-linecap: square"/>
    </g>
    <g id="text_1">
     <!-- $O$ -->
@@ -279,7 +279,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="p340c6e70e5">
+  <clipPath id="pf0b27037c8">
    <rect x="7.938" y="5.4432" width="210.924" height="84.3696"/>
   </clipPath>
  </defs>

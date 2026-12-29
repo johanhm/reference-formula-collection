@@ -1,0 +1,14 @@
+#import "../../style/page.typ": page-header, page-footer, card
+#let fcard(n,title,formula,facts,fig,caption) = card(n,title,formula,facts,image("../../../assets/chapters/35/" + fig + ".svg",height:33.6mm,width:100%,fit:"contain"),caption)
+#page-header("MATERIALS","Materials Science","35","Structures · diffusion · phase fractions · properties")
+#grid(columns:(1fr,1fr),gutter:2mm,row-gutter:0mm,
+ fcard("01", "Cubic crystal structures", [$ "SC": Z=1, quad "BCC": Z=2, quad "FCC": Z=4 $], [For ideal monatomic cubic cells: coordination numbers 6, 8, 12; packing fractions about 0.52, 0.68, 0.74. Counting shares corner/face atoms.], "cells", [Schematic cubic unit cells (corner and representative interior sites)]),
+ fcard("02", "Crystallographic density", [$ rho=(Z M)/(N_A a^3) $], [Cubic cell edge length $a$ [m], molar mass $M$ [kg/mol], atoms per cell $Z$. Ideal monatomic crystal without defects; $rho$ in kg/m³.], "density", [Density scaling with atoms per cell at fixed a and M]),
+ fcard("03", "Fick's diffusion laws", [$ J=-D (d C)/(d x), quad (partial C)/(partial t)=D (partial^2 C)/(partial x^2) $], [Fick I: diffusive flux $J$ [mol/(m² s)]. Fick II shown for constant $D$ [m²/s], no reaction, one dimension.], "diffusion", [A localized concentration spreads and falls in amplitude]),
+ fcard("04", "Thermally activated diffusion", [$ D=D_0 e^(-Q_a/(R T)) $], [Activation energy $Q_a$ [J/mol]; $T$ in kelvin. Arrhenius law approximate in a fixed mechanism and temperature region.], "arrhenius", [Arrhenius plot, example Qₐ/R = 6000 K]),
+ fcard("05", "Hall–Petch relation", [$ sigma_y=sigma_0+k_y d^(-1/2) $], [Empirical grain-size strengthening law; $d$ is mean grain diameter, $sigma_y$ yield stress [Pa]. Constants depend on material and regime.], "hallpetch", [Illustrative yield stress versus inverse square-root grain size]),
+ fcard("06", "Lever rule", [$ f_alpha=(C_beta-C_0)/(C_beta-C_alpha), quad f_beta=1-f_alpha $], [At equilibrium on a binary two-phase tie line; use the same composition basis throughout. $C_alpha,C_beta$ phase compositions; $C_0$ overall.], "lever", [Illustrative phase diagram and tie line (not material data)]),
+ fcard("07", "Composite moduli", [$ E_V=v_f E_f+(1-v_f)E_m $], [Parallel (Voigt) upper bound; series (Reuss) lower bound: $1/E_R=v_f/E_f+(1-v_f)/E_m$. Linear phases, perfect load transfer idealization.], "mixture", [Example with fiber modulus four times matrix modulus]),
+ fcard("08", "Stress–life fatigue", [$ sigma_a=sigma_f' (2N_f)^b $], [Basquin elastic stress-life approximation; cycles to failure $N_f$, exponent $b$ typically negative. Fitted material data depend on mean stress and conditions.], "fatigue", [Illustrative high-cycle S–N curve, not a design allowable]),
+)
+#page-footer([See chapter conditions and reference index; plotted examples are explanatory, not engineering design data.])

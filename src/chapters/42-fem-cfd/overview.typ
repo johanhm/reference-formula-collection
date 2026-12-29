@@ -1,0 +1,14 @@
+#import "../../style/page.typ": page-header, page-footer, card
+#let fcard(n,title,formula,facts,fig,caption) = card(n,title,formula,facts,image("../../../assets/chapters/42/" + fig + ".svg",height:33.6mm,width:100%,fit:"contain"),caption)
+#page-header("ENGINEERING METHODS","Finite Elements & CFD","42","Weak form · discretization · verification")
+#grid(columns:(1fr,1fr),gutter:2mm,row-gutter:0mm,
+ fcard("01", "Discretizing a domain", [$ u_h(x)=sum_i N_i(x) u_i $], [Partition a domain into elements; approximate field with basis/shape functions. The mesh must capture geometry and gradients; refinement alone is not validation.], "mesh", [Example triangular mesh of a rectangular domain]),
+ fcard("02", "Linear element basis", [$ N_1=1-x/L, quad N_2=x/L $], [1D two-node linear element, $0<=x<=L$. Partition of unity $N_1+N_2=1$; nodal coefficients interpolate a field.], "shape", [Linear interpolation basis on a two-node element]),
+ fcard("03", "Axial bar stiffness", [$ bold(K)_e=(E A/L) mat(1,-1;-1,1) $], [Linear elastic uniform 1D bar, Young's modulus E, area A, length L. $bold(f)_e=bold(K)_e bold(u)_e$. Use force and displacement units consistently.], "bar", [Uniform two-node axial element]),
+ fcard("04", "Assembly & boundary conditions", [$ bold(K) bold(u)=bold(f) $], [Assemble element contributions at common global degrees of freedom. Impose essential displacement conditions; natural conditions contribute boundary loads.], "assemble", [Two adjacent elements share a node]),
+ fcard("05", "Mesh convergence", [$ abs(e_h) approx C h^p $], [Asymptotic error law for sufficiently smooth problem and consistent discretization. Estimate order from at least three meshes; distinguish numerical error from model error.], "convergence", [Ideal first- and second-order convergence slopes]),
+ fcard("06", "Finite-volume conservation", [$ (dif)/(dif t) integral_V rho dif V + integral_(partial V) rho bold(u) dot bold(n) dif A=0 $], [Integral mass conservation for a fixed control volume without mass sources. Finite-volume methods balance shared-face fluxes with opposite signs.], "volume", [Fluxes entering and leaving a control volume]),
+ fcard("07", "Courant number", [$ "Co"=(abs(u) Delta t)/(Delta x) $], [For elementary explicit 1D advection schemes stability often requires Co≤1. Exact limit depends on discretization and dimension; diffusion has other restrictions.], "cfl", [Courant number for a given step ratio]),
+ fcard("08", "Residual & solver convergence", [$ r=bold(b)-bold(A) bold(x), quad epsilon=norm(r)/norm(b) $], [For linear systems with nonzero b. Reduced residual indicates algebraic convergence, not necessarily small discretization error; check balances and quantity of interest.], "residual", [Illustrative iterative residual reduction]),
+)
+#page-footer([See chapter conditions and reference index; plotted examples are explanatory, not engineering design data.])

@@ -1,5 +1,5 @@
 #import "../../style/page.typ": page-header, page-footer
-#page-header("FOUNDATIONS", "Logic, Sets & Axioms", "01", "Definitions · logical structure · mathematical reasoning")
+#page-header("FOUNDATIONS", "Logic, Sets & Axioms", "01A", "Definitions · logical structure · mathematical reasoning")
 #set text(size: 10pt)
 #set par(leading: 0.5em, spacing: 0.5mm)
 #let section(title, content) = block(width: 100%, breakable: false, below: 4mm)[

@@ -1,0 +1,20 @@
+name: Reference coverage proposal
+description: Suggest a missing equation, term or area of engineering
+title: "Coverage: "
+body:
+  - type: input
+    id: chapter
+    attributes:
+      label: Relevant chapter
+    validations:
+      required: true
+  - type: textarea
+    id: concept
+    attributes:
+      label: Concept, formula, definitions and useful visualization
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Recommended authoritative sources

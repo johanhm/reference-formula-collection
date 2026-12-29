@@ -1,0 +1,14 @@
+#import "../../style/page.typ": page-header, page-footer, card
+#let ec(n, title, formula, facts, plot, caption) = card(n, title, formula, facts, image("../../../assets/chapters/33/" + plot + ".svg", width: 100%, height: 33.6mm, fit: "contain"), caption)
+#page-header("ELECTRICAL & SYSTEMS ENGINEERING", "System identification", "33B", "Data, estimation · model validation")
+#grid(columns: (1fr, 1fr), gutter: 2mm, row-gutter: 0mm,
+  ec("33B-01", "Parametric model", [$ y_k=phi_k^T theta+epsilon_k, quad bold(y)=Phi theta+bold(epsilon) $], [Regressor φ from inputs, measured states or past outputs. θ physical/empirical parameters. Check identifiability and excitation.], "33B-01", "Compare measured and predicted outputs."),
+  ec("33B-02", "Least-squares estimator", [$ hat(theta)=arg min_theta norm(bold(y)-Phi theta)^2 $], [Full column rank: $(Phi^T Phi)^(-1)Phi^T bold(y)$; numerical QR/SVD preferable to explicit inverse. Units follow model.], "33B-02", "Linear fit through illustrative noisy observations."),
+  ec("33B-03", "Weighted / regularized LS", [$ hat(theta)=(Phi^T W Phi+lambda I)^(-1)Phi^T W bold(y) $], [$W$ positive definite, ridge $lambda>=0$ after appropriate scaling. Inverse exists for lambda>0. λ trades variance against bias.], "33B-03", "One-dimensional ridge shrinkage, normalized singular value 1."),
+  ec("33B-04", "ARX model", [$ y_k=-sum_(i=1)^p a_i y_(k-i)+sum_(j=0)^q b_j u_(k-d-j)+e_k $], [Discrete autoregression with exogenous input; delay d samples; least squares suitable under appropriate noise assumptions. Validate residuals.], "33B-04", "ARX input/output difference equation with delay."),
+  ec("33B-05", "First-order plant fit", [$ y_(k+1)=a y_k+b u_k, quad tau=-T_s/(ln a), quad K=b/(1-a) $], [Zero-order hold, stable real pole $0<a<1$, piecewise-constant input, zero offset. Fit a,b with matched time stamps.], "33B-05", "Fit transient response, not only steady state."),
+  ec("33B-06", "Recursive least squares", [$ K_k=P_(k-1)phi_k/(lambda+phi_k^T P_(k-1)phi_k) $], [$hat(theta)_k=hat(theta)_(k-1)+K_k(y_k-phi_k^T hat(theta)_(k-1))$; $P_k=(P_(k-1)-K_k phi_k^T P_(k-1))/lambda$, $0<lambda<=1$.], "33B-06", "Online adaptation by innovations."),
+  ec("33B-07", "Validation metrics", [$ R M S E=sqrt(1/N sum_k e_k^2), quad e_k=y_k-hat(y)_k $], [Evaluate on separate data; units of output. $R^2=1- sum e^2/sum(y-overline(y))^2$; may be negative; undefined constant y.], "33B-07", "Prediction residual from model mismatch."),
+  ec("33B-08", "Excitation & residual tests", [$ Phi^T Phi>0, quad rho_e[l]=(r_(e e)[l])/(r_(e e)[0]) $], [Require positive-definite Gram matrix on data; persistent excitation supports identifiability; test residual whiteness and input correlation on held-out data. Check model structure.], "33B-08", "Illustrative near-white normalized residual ACF."),
+)
+#page-footer([SI units unless stated; diagrams idealized. Formula conditions are specified per card.])

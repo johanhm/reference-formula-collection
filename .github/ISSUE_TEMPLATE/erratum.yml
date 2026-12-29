@@ -1,0 +1,22 @@
+name: Formula or terminology erratum
+description: Report a scientific, mathematical, labeling or diagram error
+title: "Erratum: "
+body:
+  - type: input
+    id: reference
+    attributes:
+      label: Chapter, panel, or glossary term
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Current claim and proposed correction
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Authoritative source or reproducible derivation
+    validations:
+      required: true

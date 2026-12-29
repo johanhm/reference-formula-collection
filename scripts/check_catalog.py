@@ -1,19 +1,23 @@
-"""Check chapter numbering, publication references, and declared coverage."""
+"""Validate the ordered chapter index, assets and canonical terminology data."""
 import json
 from pathlib import Path
-ROOT = Path(__file__).resolve().parents[1]
-catalog = json.loads((ROOT / "catalog.json").read_text())
-chapters = [chapter for part in catalog["parts"] for chapter in part["chapters"]]
-assert [c["number"] for c in chapters] == list(range(1, 46)), "Expected 45 ordered chapters"
-book = (ROOT / "book.typ").read_text()
-seen = set()
+import subprocess
+import sys
+ROOT=Path(__file__).resolve().parents[1]
+catalog=json.loads((ROOT/"catalog.json").read_text(encoding="utf-8"))
+chapters=[chapter for part in catalog["parts"] for chapter in part["chapters"]]
+assert [c["number"] for c in chapters]==list(range(1,46)),"Expected 45 ordered chapters"
+seen=set()
 for c in chapters:
-    assert c["status"] in {"planned", "draft", "reviewed"}
-    assert bool(c["pages"]) == (c["status"] != "planned"), c["title"]
+    assert c["status"] in {"planned","draft","reviewed"}
+    assert bool(c["pages"])==(c["status"]!="planned"),c["title"]
     for p in c["pages"]:
-        assert p not in seen and (ROOT / p).is_file() and ('"' + p + '"') in book, p
+        file=(ROOT/p).resolve()
+        assert file.is_relative_to(ROOT/"src") and p not in seen and file.is_file(),p
         seen.add(p)
-assert all((ROOT / p).exists() for p in ["src/frontmatter.typ", "src/style/page.typ", "release/reference.pdf"])
-includes = {line.split('"')[1] for line in book.splitlines() if line.startswith("#include ")}
-assert includes == seen | {"src/frontmatter.typ"}, f"Unexpected book/catalog difference: {includes ^ seen}"
-print(f"{len(chapters)} chapters; {sum(c['status'] != 'planned' for c in chapters)} authored chapter areas; {len(seen)} authored pages")
+    for t in c.get("terms",[]):
+        assert t["term"].strip() and t["definition"].strip() and t["ref"].strip(),t
+        assert t["ref"].startswith(f"{c['number']:02d}"),(c["title"],t)
+assert (ROOT/"book.typ").is_file() and (ROOT/"src/frontmatter.typ").exists()
+subprocess.run([sys.executable,str(ROOT/"scripts/refresh_index.py"),"--check"],check=True)
+print(f"{len(chapters)} chapters; {sum(c['status']!='planned' for c in chapters)} authored chapter areas; {1+sum(c['page_count'] for c in chapters)} expected A4 pages")

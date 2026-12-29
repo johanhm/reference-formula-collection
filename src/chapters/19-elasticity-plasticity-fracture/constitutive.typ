@@ -1,0 +1,14 @@
+#import "../../style/page.typ": page-header, page-footer, card
+#let mc(n,title,formula,facts,diagram,caption) = card(n,title,formula,facts,image("../../../assets/chapters/19/" + diagram + ".svg",height:33.6mm,width:100%,fit:"contain"),caption)
+#page-header("MECHANICS", "Elasticity & plasticity", "19", "Constitutive laws · stress transformation · fracture")
+#grid(columns:(1fr,1fr),gutter:2mm,row-gutter:0mm,
+ mc("01","Elastic isotropic constants",[$ G=E/(2(1+nu)), quad K=E/(3(1-2nu)) $],[Isotropic linear elasticity; $E,G,K$ Pa; Poisson ratio $nu=-epsilon_y/epsilon_x$ uniaxial. Stability: $-1<nu<0.5$.],"constitutive-01",[Shear modulus relative to Young’s modulus.]),
+ mc("02","Three-dimensional Hooke law",[$ epsilon_x=(sigma_x-nu(sigma_y+sigma_z))/E $],[Cyclic permutations for y,z; $gamma_(x y)=tau_(x y)/G$. Isotropic, small strain, no thermal strain; stresses in Pa.],"constitutive-02",[Normal stresses couple via Poisson deformation.]),
+ mc("03","Plane stress transformation",[$ sigma_(1,2)=(sigma_x+sigma_y)/2 plus.minus sqrt(((sigma_x-sigma_y)/2)^2+tau_(x y)^2) $],[Principal stresses [Pa] make shear zero. Maximum in-plane shear equals circle radius; $tan(2theta_p)=2tau_(x y)/(sigma_x-sigma_y)$.],"constitutive-03",[Mohr circle: stress transformed by twice physical angle.]),
+ mc("04","Von Mises yield criterion",[$ sigma_v=sqrt(sigma_x^2-sigma_x sigma_y+sigma_y^2+3tau_(x y)^2) $],[Plane stress, ductile isotropic metal; yielding begins when equivalent stress reaches uniaxial yield strength. Not a brittle criterion.],"constitutive-04",[Plane-stress yield locus, zero shear in principal axes.]),
+ mc("05","Plasticity & hardening",[$ epsilon=epsilon_e+epsilon_p, quad sigma=E epsilon_e $],[Small strain elastic–plastic decomposition. Yield stress may evolve with plastic strain. Unloading slope E for ideal rate-independent model.],"constitutive-05",[Linear elasticity followed by plastic hardening.]),
+ mc("06","True versus engineering stress",[$ sigma_t=F/A, quad epsilon_t=ln(L/L_0) $],[Uniform deformation, actual area A. Before necking with constant volume: $sigma_t=sigma_e(1+epsilon_e)$, $epsilon_t=ln(1+epsilon_e)$.],"constitutive-06",[True strain accumulates incremental stretches.]),
+ mc("07","Mode-I stress intensity",[$ K_I=Y sigma sqrt(pi a), quad K_I>=K_(I c) $],[Crack length parameter a [m]; geometry factor Y. Linear elastic fracture mechanics, small-scale yielding; toughness [MPa√m] depends on constraint.],"constitutive-07",[Edge crack opening under tensile remote stress.]),
+ mc("08","Paris fatigue crack growth",[$ (dif a)/(dif N)=C (Delta K)^m $],[Stable fatigue growth regime only; $Delta K=K_max-K_min$. C, m fitted for material, environment and load ratio. Not threshold or final rupture.],"constitutive-08",[Illustrative growth law; not material design data.]),
+)
+#page-footer([Material equations require measured properties, temperature and loading regime; verify assumptions before design.])

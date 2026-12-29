@@ -32,7 +32,7 @@ z
     <path d="M 74.37906 76.10274 
 C 74.37906 74.498919 74.050363 72.903258 73.402904 71.36398 
 C 72.755444 69.824701 71.795811 68.35747 70.553003 67.006627 
-" clip-path="url(#pcabdd59ec6)" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter"/>
+" clip-path="url(#pf0b27037c8)" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter"/>
    </g>
    <g id="patch_3">
     <path d="M 52.120811 76.10274 
@@ -252,7 +252,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="pcabdd59ec6">
+  <clipPath id="pf0b27037c8">
    <rect x="7.938" y="5.4432" width="210.924" height="84.3696"/>
   </clipPath>
  </defs>

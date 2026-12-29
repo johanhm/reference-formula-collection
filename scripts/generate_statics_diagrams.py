@@ -1,6 +1,7 @@
 """Generate print-safe engineering schematics, no external image sources."""
 from pathlib import Path
 import matplotlib
+matplotlib.rcParams['svg.hashsalt'] = 'reference-formula-collection'
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle, Polygon, Arc

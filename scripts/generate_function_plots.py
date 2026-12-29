@@ -2,6 +2,7 @@
 from pathlib import Path
 import numpy as np
 import matplotlib
+matplotlib.rcParams['svg.hashsalt'] = 'reference-formula-collection'
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 

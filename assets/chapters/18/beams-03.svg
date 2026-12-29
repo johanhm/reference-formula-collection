@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="135" viewBox="0 0 360 135"><defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto-start-reverse"><path d="M0 0L6 3L0 6Z" fill="#222"/></marker></defs><rect width="360" height="135" fill="white"/>
+<path d="M63.00 61.00L297.00 61.00" fill="none" stroke="#222" stroke-width="3"/>
+<polyline points="55.00,77.00 63.00,61.00 71.00,77.00 55.00,77.00" fill="none" stroke="#222" stroke-width="1.6"/>
+<polyline points="289.00,77.00 297.00,61.00 305.00,77.00 289.00,77.00" fill="none" stroke="#222" stroke-width="1.6"/>
+<path d="M180.00 13.00L180.00 59.00" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="63.00,61.00 102.00,78.00 141.00,91.00 180.00,96.00 219.00,91.00 258.00,78.00 297.00,61.00" fill="none" stroke="#222" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="180" y="11" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#111">P</text>
+<text x="180" y="115" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#111">L</text>
+</svg>

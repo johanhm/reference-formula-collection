@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="135" viewBox="0 0 360 135"><defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto-start-reverse"><path d="M0 0L6 3L0 6Z" fill="#222"/></marker></defs><rect width="360" height="135" fill="white"/>
+<rect x="78" y="44" width="196" height="54" fill="#eee" stroke="#222" stroke-width="1.5"/>
+<circle cx="78" cy="71" r="27" fill="white" stroke="#222" stroke-width="1.5"/>
+<circle cx="274" cy="71" r="27" fill="white" stroke="#222" stroke-width="1.5"/>
+<path d="M274.00 71.00L274.00 44.00" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M301.00 71.00L334.00 71.00" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M78.00 44.00L274.00 44.00" fill="none" stroke="#222" stroke-width="1.5"/>
+<text x="286" y="56" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#111">r</text>
+<text x="326" y="61" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#111">σa</text>
+<text x="168" y="35" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#111">σh</text>
+</svg>

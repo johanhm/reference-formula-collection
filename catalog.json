@@ -10,20 +10,248 @@
           "title": "Mathematical logic, sets, axioms & proof",
           "status": "draft",
           "pages": [
-            "src/chapters/01-foundations/foundations.typ"
-          ]
+            "src/chapters/01-foundations/foundations.typ",
+            "src/chapters/01-foundations/relations.typ"
+          ],
+          "terms": [
+            {
+              "term": "Axiom",
+              "symbol": "—",
+              "definition": "Premise assumed in a formal system; not proved within it.",
+              "ref": "01A"
+            },
+            {
+              "term": "Theorem",
+              "symbol": "—",
+              "definition": "Statement logically deduced from axioms and earlier results.",
+              "ref": "01A"
+            },
+            {
+              "term": "Proposition",
+              "symbol": "P",
+              "definition": "Statement to which a truth value can be assigned.",
+              "ref": "01A"
+            },
+            {
+              "term": "Implication",
+              "symbol": "P ⇒ Q",
+              "definition": "Logical operation false exactly when P is true and Q is false.",
+              "ref": "01.01"
+            },
+            {
+              "term": "Biconditional",
+              "symbol": "P ⇔ Q",
+              "definition": "True exactly when both propositions have the same truth value.",
+              "ref": "01A"
+            },
+            {
+              "term": "Contrapositive",
+              "symbol": "¬Q ⇒ ¬P",
+              "definition": "Logically equivalent implication to P ⇒ Q.",
+              "ref": "01A"
+            },
+            {
+              "term": "Quantifier",
+              "symbol": "∀, ∃",
+              "definition": "Logical operator expressing universal or existential scope over a domain.",
+              "ref": "01.02"
+            },
+            {
+              "term": "Set",
+              "symbol": "A",
+              "definition": "Collection of distinct objects called elements.",
+              "ref": "01A"
+            },
+            {
+              "term": "Union",
+              "symbol": "A ∪ B",
+              "definition": "Set containing every element in at least one of A or B.",
+              "ref": "01A"
+            },
+            {
+              "term": "Intersection",
+              "symbol": "A ∩ B",
+              "definition": "Set containing elements belonging to both A and B.",
+              "ref": "01A"
+            },
+            {
+              "term": "Power set",
+              "symbol": "𝒫(A)",
+              "definition": "Set of all subsets of A.",
+              "ref": "01.03"
+            },
+            {
+              "term": "Equivalence relation",
+              "symbol": "~",
+              "definition": "Relation that is reflexive, symmetric and transitive.",
+              "ref": "01.04"
+            },
+            {
+              "term": "Partial order",
+              "symbol": "≤",
+              "definition": "Reflexive, antisymmetric, transitive relation; comparability need not hold.",
+              "ref": "01.04"
+            },
+            {
+              "term": "Bijection",
+              "symbol": "f:A→B",
+              "definition": "Function both injective and surjective; admits a two-sided inverse.",
+              "ref": "01.05"
+            },
+            {
+              "term": "Supremum",
+              "symbol": "sup A",
+              "definition": "Least upper bound of a set.",
+              "ref": "01.06"
+            },
+            {
+              "term": "Induction",
+              "symbol": "—",
+              "definition": "Proof technique using a base case and the implication from each case to its successor.",
+              "ref": "01.07"
+            },
+            {
+              "term": "Counterexample",
+              "symbol": "—",
+              "definition": "A valid instance disproving a universal claim.",
+              "ref": "01.08"
+            }
+          ],
+          "sources": [
+            "https://openstax.org/books/contemporary-mathematics/pages/2-introduction",
+            "https://openstax.org/books/contemporary-mathematics/pages/3-introduction"
+          ],
+          "page_start": 2,
+          "page_count": 2
         },
         {
           "number": 2,
           "title": "Scientific notation, SI units & dimensional analysis",
-          "status": "planned",
-          "pages": []
+          "status": "draft",
+          "pages": [
+            "src/chapters/02-si-dimensions/units.typ"
+          ],
+          "terms": [
+            {
+              "term": "Scientific notation",
+              "symbol": "a×10ⁿ",
+              "definition": "Representation of nonzero real value with integer exponent and normalized mantissa magnitude in [1,10).",
+              "ref": "02.01"
+            },
+            {
+              "term": "Dimension",
+              "symbol": "[Q]",
+              "definition": "Expression of a physical quantity as powers of base quantities.",
+              "ref": "02.02"
+            },
+            {
+              "term": "SI base unit",
+              "symbol": "m, kg, s, A, K, mol, cd",
+              "definition": "Coherent units associated with the seven SI base quantities.",
+              "ref": "02.02"
+            },
+            {
+              "term": "Derived unit",
+              "symbol": "Pa, N, J, W",
+              "definition": "Unit expressed as a product of powers of base units.",
+              "ref": "02.03"
+            },
+            {
+              "term": "Decimal prefix",
+              "symbol": "µ, k, M",
+              "definition": "SI symbol denoting a fixed decimal power multiplying a unit.",
+              "ref": "02.05"
+            },
+            {
+              "term": "Dimensional homogeneity",
+              "symbol": "—",
+              "definition": "Requirement that terms added or equated have matching physical dimensions.",
+              "ref": "02.07"
+            },
+            {
+              "term": "Buckingham Pi theorem",
+              "symbol": "Π",
+              "definition": "For n variables with dimension matrix rank r, n−r independent dimensionless groups can describe a dimensionally homogeneous relation.",
+              "ref": "02.08"
+            }
+          ],
+          "sources": [
+            "https://www.bipm.org/en/measurement-units/si-base-units",
+            "https://www.bipm.org/en/measurement-units/si-prefixes",
+            "https://www.bipm.org/en/publications/si-brochure"
+          ],
+          "page_start": 4,
+          "page_count": 1
         },
         {
           "number": 3,
           "title": "Constants, symbols & mathematical notation",
-          "status": "planned",
-          "pages": []
+          "status": "draft",
+          "pages": [
+            "src/chapters/03-notation/notation.typ"
+          ],
+          "terms": [
+            {
+              "term": "Pi",
+              "symbol": "π",
+              "definition": "Ratio of circumference to diameter of a Euclidean circle.",
+              "ref": "03.01"
+            },
+            {
+              "term": "Euler's number",
+              "symbol": "e",
+              "definition": "Base of the natural exponential and logarithm.",
+              "ref": "03.01"
+            },
+            {
+              "term": "Euler–Mascheroni constant",
+              "symbol": "γ",
+              "definition": "Limit of harmonic partial sums minus the natural logarithm of their index.",
+              "ref": "03.01"
+            },
+            {
+              "term": "Asymptotic equivalence",
+              "symbol": "f ~ g",
+              "definition": "Ratio f/g tends to one in the stated limit.",
+              "ref": "03.02"
+            },
+            {
+              "term": "Little O",
+              "symbol": "o(g)",
+              "definition": "Function whose ratio to g tends to zero in the stated limit.",
+              "ref": "03.02"
+            },
+            {
+              "term": "Factorial",
+              "symbol": "n!",
+              "definition": "Product of positive integers through n, with 0! = 1.",
+              "ref": "03.03"
+            },
+            {
+              "term": "Floor",
+              "symbol": "⌊x⌋",
+              "definition": "Greatest integer not greater than x.",
+              "ref": "03.04"
+            },
+            {
+              "term": "Ceiling",
+              "symbol": "⌈x⌉",
+              "definition": "Least integer not less than x.",
+              "ref": "03.04"
+            },
+            {
+              "term": "Angular frequency",
+              "symbol": "ω",
+              "definition": "Phase change per unit time in radians per second; ω = 2πf.",
+              "ref": "03.08"
+            }
+          ],
+          "sources": [
+            "https://www.bipm.org/en/publications/si-brochure",
+            "https://dlmf.nist.gov/"
+          ],
+          "page_start": 5,
+          "page_count": 1
         }
       ]
     },
@@ -36,68 +264,1104 @@
           "title": "Algebra & elementary functions",
           "status": "draft",
           "pages": [
-            "src/chapters/04-algebra-functions/functions.typ"
-          ]
+            "src/chapters/04-algebra-functions/functions.typ",
+            "src/chapters/04-algebra-functions/algebra.typ"
+          ],
+          "terms": [
+            {
+              "term": "Linear function",
+              "symbol": "mx+b",
+              "definition": "Affine function with constant slope m.",
+              "ref": "04.01"
+            },
+            {
+              "term": "Quadratic function",
+              "symbol": "ax²+bx+c",
+              "definition": "Polynomial of degree two with a ≠ 0.",
+              "ref": "04.02"
+            },
+            {
+              "term": "Polynomial",
+              "symbol": "Σ aₖxᵏ",
+              "definition": "Finite sum of nonnegative integer powers with scalar coefficients.",
+              "ref": "04.03"
+            },
+            {
+              "term": "Reciprocal function",
+              "symbol": "k/x",
+              "definition": "Inverse proportional relation for nonzero x.",
+              "ref": "04.05"
+            },
+            {
+              "term": "Logarithm",
+              "symbol": "logₐ x",
+              "definition": "Exponent to which positive base a ≠ 1 must be raised to produce x > 0.",
+              "ref": "04.08"
+            },
+            {
+              "term": "Binomial theorem",
+              "symbol": "(x+y)ⁿ",
+              "definition": "Expansion of a nonnegative integer power of a sum using binomial coefficients.",
+              "ref": "04.14"
+            },
+            {
+              "term": "Partial fractions",
+              "symbol": "—",
+              "definition": "Representation of a proper rational function as sums with factored denominators.",
+              "ref": "04.16"
+            },
+            {
+              "term": "Decibel",
+              "symbol": "dB",
+              "definition": "Logarithmic ratio; 10 log₁₀ of a power ratio.",
+              "ref": "04.19"
+            }
+          ],
+          "sources": [
+            "https://openstax.org/books/precalculus-2e/pages/3-key-concepts"
+          ],
+          "page_start": 6,
+          "page_count": 2
         },
         {
           "number": 5,
           "title": "Geometry & trigonometry",
-          "status": "planned",
-          "pages": []
+          "status": "draft",
+          "pages": [
+            "src/chapters/05-geometry-trigonometry/trigonometry.typ",
+            "src/chapters/05-geometry-trigonometry/geometry.typ"
+          ],
+          "terms": [
+            {
+              "term": "Radian",
+              "symbol": "rad",
+              "definition": "Plane angle subtended by arc of length equal to the radius.",
+              "ref": "05.02"
+            },
+            {
+              "term": "Period",
+              "symbol": "T",
+              "definition": "Positive repetition interval of a nonconstant periodic function; fundamental period is least such interval if it exists.",
+              "ref": "05.03"
+            },
+            {
+              "term": "Principal inverse",
+              "symbol": "—",
+              "definition": "Single-valued inverse on a constrained domain of a non-injective function.",
+              "ref": "05.05"
+            },
+            {
+              "term": "Law of cosines",
+              "symbol": "c²=a²+b²−2ab cos γ",
+              "definition": "Relation between sides of a triangle and included angle.",
+              "ref": "05.08"
+            },
+            {
+              "term": "Heron's formula",
+              "symbol": "K",
+              "definition": "Area of a triangle in terms of its three sides and semiperimeter.",
+              "ref": "05.09"
+            },
+            {
+              "term": "Eccentricity",
+              "symbol": "c/a",
+              "definition": "Ratio of focus distance from center to semimajor axis for an ellipse.",
+              "ref": "05.13"
+            },
+            {
+              "term": "Parabola",
+              "symbol": "y²=4px",
+              "definition": "Locus of points equidistant from a fixed focus and fixed directrix.",
+              "ref": "05.14"
+            },
+            {
+              "term": "Hyperbola",
+              "symbol": "x²/a²−y²/b²=1",
+              "definition": "Locus with constant absolute difference of distances from two foci.",
+              "ref": "05.15"
+            },
+            {
+              "term": "Polar coordinates",
+              "symbol": "(r, θ)",
+              "definition": "Radial distance and angular direction from origin.",
+              "ref": "05.16"
+            }
+          ],
+          "sources": [
+            "https://openstax.org/books/precalculus-2e/pages/5-introduction-to-trigonometric-functions",
+            "https://openstax.org/books/precalculus-2e/pages/8-introduction-to-further-applications-of-trigonometry"
+          ],
+          "page_start": 8,
+          "page_count": 2
         },
         {
           "number": 6,
           "title": "Complex numbers",
-          "status": "planned",
-          "pages": []
+          "status": "draft",
+          "pages": [
+            "src/chapters/06-complex-numbers/complex.typ"
+          ],
+          "terms": [
+            {
+              "term": "Complex number",
+              "symbol": "z=x+iy",
+              "definition": "Pair of real components with arithmetic satisfying imaginary unit i²=−1.",
+              "ref": "06.01"
+            },
+            {
+              "term": "Complex argument",
+              "symbol": "arg z",
+              "definition": "Angular direction of nonzero complex number, defined modulo 2π.",
+              "ref": "06.01"
+            },
+            {
+              "term": "Complex modulus",
+              "symbol": "|z|",
+              "definition": "Nonnegative magnitude √(Re(z)²+Im(z)²).",
+              "ref": "06.01"
+            },
+            {
+              "term": "Complex conjugate",
+              "symbol": "z̄",
+              "definition": "Complex number formed by reversing sign of imaginary component.",
+              "ref": "06.03"
+            },
+            {
+              "term": "Euler's formula",
+              "symbol": "eⁱᶿ=cos θ+i sin θ",
+              "definition": "Complex exponential identity linking circular functions and imaginary exponent.",
+              "ref": "06.04"
+            },
+            {
+              "term": "De Moivre's theorem",
+              "symbol": "zⁿ=rⁿeⁱⁿᶿ",
+              "definition": "Integer power multiplies complex argument by n and raises magnitude to power n.",
+              "ref": "06.05"
+            },
+            {
+              "term": "Branch cut",
+              "symbol": "—",
+              "definition": "Curve removed from domain to define a single-valued analytic branch of multivalued complex function.",
+              "ref": "06.06"
+            },
+            {
+              "term": "Phasor",
+              "symbol": "X",
+              "definition": "Complex amplitude encoding magnitude and phase of a sinusoid at a fixed angular frequency.",
+              "ref": "06.07"
+            }
+          ],
+          "sources": [
+            "https://openstax.org/books/precalculus-2e/pages/3-key-concepts",
+            "https://dlmf.nist.gov/4"
+          ],
+          "page_start": 10,
+          "page_count": 1
         },
         {
           "number": 7,
           "title": "Linear algebra, vectors & tensors",
-          "status": "planned",
-          "pages": []
+          "status": "draft",
+          "pages": [
+            "src/chapters/07-linear-algebra/vectors.typ",
+            "src/chapters/07-linear-algebra/matrices.typ",
+            "src/chapters/07-linear-algebra/tensors.typ"
+          ],
+          "terms": [
+            {
+              "term": "Dot product",
+              "symbol": "a·b",
+              "definition": "Sum of paired products of real coordinates in orthonormal basis.",
+              "ref": "07.02"
+            },
+            {
+              "term": "Projection",
+              "symbol": "proj_b a",
+              "definition": "Vector in span of b whose difference from a is perpendicular to b.",
+              "ref": "07.03"
+            },
+            {
+              "term": "Cross product",
+              "symbol": "a×b",
+              "definition": "Oriented normal vector of two real three-dimensional vectors with magnitude equal to parallelogram area.",
+              "ref": "07.04"
+            },
+            {
+              "term": "Span",
+              "symbol": "span(v₁,…,vₖ)",
+              "definition": "Set of all linear combinations of given vectors.",
+              "ref": "07.05"
+            },
+            {
+              "term": "Basis",
+              "symbol": "—",
+              "definition": "Linearly independent set spanning a vector space.",
+              "ref": "07.05"
+            },
+            {
+              "term": "Inner product",
+              "symbol": "⟨u,v⟩",
+              "definition": "Positive definite Hermitian sesquilinear form, real bilinear in real spaces.",
+              "ref": "07.07"
+            },
+            {
+              "term": "Gram–Schmidt",
+              "symbol": "—",
+              "definition": "Method of producing orthonormal vectors spanning the same successive subspaces as independent input vectors.",
+              "ref": "07.08"
+            },
+            {
+              "term": "Matrix product",
+              "symbol": "AB",
+              "definition": "Matrix whose entries are dot products of rows of A with columns of B; dimensions must conform.",
+              "ref": "07.09"
+            },
+            {
+              "term": "Determinant",
+              "symbol": "det A",
+              "definition": "Scalar alternating multilinear function of square-matrix columns giving signed volume scaling.",
+              "ref": "07.10"
+            },
+            {
+              "term": "Rank",
+              "symbol": "rank A",
+              "definition": "Dimension of column space, equal to row space dimension.",
+              "ref": "07.11"
+            },
+            {
+              "term": "Kernel",
+              "symbol": "ker A",
+              "definition": "Set of vectors mapped to zero by a linear map.",
+              "ref": "07.11"
+            },
+            {
+              "term": "Eigenvalue",
+              "symbol": "λ",
+              "definition": "Scalar for which a linear map sends some nonzero vector v to λv.",
+              "ref": "07.12"
+            },
+            {
+              "term": "Positive definite matrix",
+              "symbol": "A",
+              "definition": "Real symmetric matrix satisfying xᵀAx>0 for all nonzero x.",
+              "ref": "07.13"
+            },
+            {
+              "term": "QR factorization",
+              "symbol": "A=QR",
+              "definition": "Matrix decomposition into orthonormal columns and upper triangular factor.",
+              "ref": "07.14"
+            },
+            {
+              "term": "Least squares",
+              "symbol": "min ‖Ax−b‖²",
+              "definition": "Optimization minimizing squared Euclidean residual norm.",
+              "ref": "07.15"
+            },
+            {
+              "term": "Singular value",
+              "symbol": "σⱼ",
+              "definition": "Nonnegative square root of an eigenvalue of A†A.",
+              "ref": "07.16"
+            },
+            {
+              "term": "Tensor",
+              "symbol": "T",
+              "definition": "Multilinear object whose components transform with basis changes according to its variance.",
+              "ref": "07.18"
+            },
+            {
+              "term": "Kronecker delta",
+              "symbol": "δᵢⱼ",
+              "definition": "Equals one for matching indices and zero otherwise.",
+              "ref": "07.17"
+            },
+            {
+              "term": "Deviatoric tensor",
+              "symbol": "T′",
+              "definition": "Traceless part formed by subtracting one third of trace times identity in three dimensions.",
+              "ref": "07.21"
+            },
+            {
+              "term": "Condition number",
+              "symbol": "κ₂(A)",
+              "definition": "Ratio of largest to smallest singular value for nonsingular square matrix, quantifying worst-case relative sensitivity.",
+              "ref": "07.23"
+            },
+            {
+              "term": "Moore–Penrose pseudoinverse",
+              "symbol": "A⁺",
+              "definition": "Unique generalized inverse producing minimum norm least-squares solutions.",
+              "ref": "07.24"
+            }
+          ],
+          "sources": [
+            "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/",
+            "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/positive-definite-matrices-and-applications/singular-value-decomposition/"
+          ],
+          "page_start": 11,
+          "page_count": 3
         },
         {
           "number": 8,
           "title": "Sequences, series & approximations",
-          "status": "planned",
-          "pages": []
+          "status": "draft",
+          "pages": [
+            "src/chapters/08-series/sequences.typ",
+            "src/chapters/08-series/approximations.typ"
+          ],
+          "terms": [
+            {
+              "term": "Sequence",
+              "symbol": "aₙ",
+              "definition": "Function indexed by natural numbers.",
+              "ref": "08.01"
+            },
+            {
+              "term": "Series",
+              "symbol": "Σ aₙ",
+              "definition": "Limit of partial sums of sequence terms, if limit exists.",
+              "ref": "08.04"
+            },
+            {
+              "term": "Geometric series",
+              "symbol": "Σ arᵏ",
+              "definition": "Series with constant ratio between successive terms; infinite sum a/(1−r) for |r|<1.",
+              "ref": "08.03"
+            },
+            {
+              "term": "P-series",
+              "symbol": "Σ n⁻ᵖ",
+              "definition": "Series of reciprocal powers, converging exactly for p>1.",
+              "ref": "08.04"
+            },
+            {
+              "term": "Absolute convergence",
+              "symbol": "Σ |aₙ|",
+              "definition": "Convergence of series formed by absolute values of terms.",
+              "ref": "08.06"
+            },
+            {
+              "term": "Conditional convergence",
+              "symbol": "—",
+              "definition": "Convergence of a series without absolute convergence.",
+              "ref": "08.06"
+            },
+            {
+              "term": "Radius of convergence",
+              "symbol": "R",
+              "definition": "Distance from center within which a power series converges absolutely and outside which it diverges.",
+              "ref": "08.08"
+            },
+            {
+              "term": "Taylor polynomial",
+              "symbol": "Tₙ(x)",
+              "definition": "Polynomial matching a function's derivatives through degree n at the expansion center.",
+              "ref": "08.09"
+            },
+            {
+              "term": "Maclaurin series",
+              "symbol": "—",
+              "definition": "Taylor series centered at zero.",
+              "ref": "08.09"
+            },
+            {
+              "term": "Remainder",
+              "symbol": "Rₙ(x)",
+              "definition": "Difference between exact function and degree-n Taylor polynomial.",
+              "ref": "08.16"
+            },
+            {
+              "term": "Cancellation",
+              "symbol": "—",
+              "definition": "Loss of significant digits when subtracting nearly equal floating-point numbers.",
+              "ref": "08.16"
+            }
+          ],
+          "sources": [
+            "https://openstax.org/books/calculus-volume-2/pages/5-introduction",
+            "https://openstax.org/books/calculus-volume-2/pages/6-introduction",
+            "https://dlmf.nist.gov/4"
+          ],
+          "page_start": 14,
+          "page_count": 2
         },
         {
           "number": 9,
           "title": "Single-variable calculus",
-          "status": "planned",
-          "pages": []
+          "status": "draft",
+          "pages": [
+            "src/chapters/09-single-variable-calculus/page-01.typ",
+            "src/chapters/09-single-variable-calculus/page-02.typ"
+          ],
+          "terms": [
+            {
+              "term": "Differentiation",
+              "symbol": "f′",
+              "definition": "Local derivative is instantaneous rate of change with respect to the independent variable.",
+              "ref": "09.01.01"
+            },
+            {
+              "term": "Implicit differentiation",
+              "symbol": "dy/dx",
+              "definition": "Differentiating a relation F(x,y)=0 to find local slope without explicitly solving for y.",
+              "ref": "09.01.02"
+            },
+            {
+              "term": "Mean value theorem",
+              "symbol": "c",
+              "definition": "A differentiable graph has an interior tangent parallel to its secant over a closed interval.",
+              "ref": "09.01.03"
+            },
+            {
+              "term": "Stationary point",
+              "symbol": "x*",
+              "definition": "Interior point where the first derivative vanishes; may be minimum, maximum or neither.",
+              "ref": "09.01.04"
+            },
+            {
+              "term": "Taylor remainder",
+              "symbol": "Rₙ",
+              "definition": "Difference between function and Taylor polynomial; bounds approximation error.",
+              "ref": "09.01.05"
+            },
+            {
+              "term": "Differential",
+              "symbol": "df",
+              "definition": "First-order linear variation of a differentiable function.",
+              "ref": "09.01.06"
+            },
+            {
+              "term": "Indeterminate form",
+              "symbol": "0/0",
+              "definition": "A limit expression whose component limits alone do not determine the quotient.",
+              "ref": "09.01.07"
+            },
+            {
+              "term": "Curvature",
+              "symbol": "κ",
+              "definition": "Rate of change of tangent direction per unit arc length; reciprocal of osculating-circle radius.",
+              "ref": "09.01.08"
+            },
+            {
+              "term": "Fundamental theorem of calculus",
+              "symbol": "F′=f",
+              "definition": "Differentiation and definite integration are inverse operations for continuous integrands.",
+              "ref": "09.02.01"
+            },
+            {
+              "term": "Substitution",
+              "symbol": "u",
+              "definition": "Change of integration variable using the derivative of the variable map.",
+              "ref": "09.02.02"
+            },
+            {
+              "term": "Integration by parts",
+              "symbol": "∫u dv",
+              "definition": "Integration technique transferring differentiation from one factor to another.",
+              "ref": "09.02.03"
+            },
+            {
+              "term": "Partial fraction",
+              "symbol": "Aⱼ",
+              "definition": "Decomposition of a rational function into simpler terms associated with its denominator factors.",
+              "ref": "09.02.04"
+            },
+            {
+              "term": "Improper integral",
+              "symbol": "∫∞",
+              "definition": "Limit of integrals with unbounded domain or unbounded integrand.",
+              "ref": "09.02.05"
+            },
+            {
+              "term": "Cross-section method",
+              "symbol": "S(x)",
+              "definition": "Compute volume by integrating the area of slices perpendicular to the chosen coordinate axis.",
+              "ref": "09.02.06"
+            },
+            {
+              "term": "Arc length",
+              "symbol": "ds",
+              "definition": "Infinitesimal distance along a curve, integrated to give its total length.",
+              "ref": "09.02.07"
+            },
+            {
+              "term": "Root mean square",
+              "symbol": "RMS",
+              "definition": "Square root of the mean of squared values, representing effective magnitude.",
+              "ref": "09.02.08"
+            }
+          ],
+          "sources": [
+            "https://openstax.org/details/books/calculus-volume-1",
+            "https://openstax.org/details/books/calculus-volume-2"
+          ],
+          "page_start": 16,
+          "page_count": 2
         },
         {
           "number": 10,
           "title": "Multivariable & vector calculus",
-          "status": "planned",
-          "pages": []
+          "status": "draft",
+          "pages": [
+            "src/chapters/10-multivariable-vector-calculus/page-01.typ",
+            "src/chapters/10-multivariable-vector-calculus/page-02.typ"
+          ],
+          "terms": [
+            {
+              "term": "Partial derivative",
+              "symbol": "∂f/∂x",
+              "definition": "Derivative with respect to one variable while holding the others fixed.",
+              "ref": "10.01.01"
+            },
+            {
+              "term": "Gradient",
+              "symbol": "∇f",
+              "definition": "Vector of first partial derivatives; points in direction of greatest local increase.",
+              "ref": "10.01.02"
+            },
+            {
+              "term": "Jacobian",
+              "symbol": "J",
+              "definition": "Matrix of first partial derivatives of a vector-valued mapping.",
+              "ref": "10.01.03"
+            },
+            {
+              "term": "Hessian",
+              "symbol": "H",
+              "definition": "Square matrix of second partial derivatives of a scalar function.",
+              "ref": "10.01.04"
+            },
+            {
+              "term": "Lagrange multiplier",
+              "symbol": "λ",
+              "definition": "Multiplier in the first-order condition for a constrained extremum.",
+              "ref": "10.01.05"
+            },
+            {
+              "term": "Multiple integral",
+              "symbol": "∫∫D",
+              "definition": "Integral over a two- or higher-dimensional domain.",
+              "ref": "10.01.06"
+            },
+            {
+              "term": "Jacobian determinant",
+              "symbol": "|J|",
+              "definition": "Local scale factor for area or volume under a smooth coordinate change.",
+              "ref": "10.01.07"
+            },
+            {
+              "term": "Spherical coordinates",
+              "symbol": "ρ, θ, φ",
+              "definition": "Radius, azimuth and polar angle parameterizing three-dimensional points.",
+              "ref": "10.01.08"
+            },
+            {
+              "term": "Divergence",
+              "symbol": "∇·F",
+              "definition": "Scalar field describing local net outward flux density.",
+              "ref": "10.02.01"
+            },
+            {
+              "term": "Curl",
+              "symbol": "∇×F",
+              "definition": "Vector field measuring infinitesimal circulation density.",
+              "ref": "10.02.02"
+            },
+            {
+              "term": "Laplacian",
+              "symbol": "∇²",
+              "definition": "Divergence of the gradient; sum of second coordinate derivatives in Cartesian space.",
+              "ref": "10.02.03"
+            },
+            {
+              "term": "Line integral",
+              "symbol": "∫C",
+              "definition": "Integral of a scalar or tangential vector component along a curve.",
+              "ref": "10.02.04"
+            },
+            {
+              "term": "Conservative field",
+              "symbol": "F=∇φ",
+              "definition": "A vector field expressible as a scalar potential gradient.",
+              "ref": "10.02.05"
+            },
+            {
+              "term": "Flux",
+              "symbol": "Φ",
+              "definition": "Surface integral of normal vector-field component.",
+              "ref": "10.02.06"
+            },
+            {
+              "term": "Stokes theorem",
+              "symbol": "∮C",
+              "definition": "Circulation on a boundary equals flux of curl through its oriented surface.",
+              "ref": "10.02.07"
+            },
+            {
+              "term": "Divergence theorem",
+              "symbol": "∯∂V",
+              "definition": "Net outward flux through a closed boundary equals volume integral of field divergence.",
+              "ref": "10.02.08"
+            }
+          ],
+          "sources": [
+            "https://openstax.org/details/books/calculus-volume-3"
+          ],
+          "page_start": 18,
+          "page_count": 2
         },
         {
           "number": 11,
           "title": "Ordinary & partial differential equations",
-          "status": "planned",
-          "pages": []
+          "status": "draft",
+          "pages": [
+            "src/chapters/11-differential-equations/page-01.typ",
+            "src/chapters/11-differential-equations/page-02.typ"
+          ],
+          "terms": [
+            {
+              "term": "Initial-value problem",
+              "symbol": "IVP",
+              "definition": "Differential equation with specified state at an initial independent-variable value.",
+              "ref": "11.01.01"
+            },
+            {
+              "term": "Separable ODE",
+              "symbol": "g(t)h(y)",
+              "definition": "ODE in which dependence on independent and dependent variables factors.",
+              "ref": "11.01.02"
+            },
+            {
+              "term": "Integrating factor",
+              "symbol": "μ",
+              "definition": "Multiplicative factor transforming a linear first-order ODE into a total derivative.",
+              "ref": "11.01.03"
+            },
+            {
+              "term": "Exact differential equation",
+              "symbol": "dU=0",
+              "definition": "Equation expressible as a total differential of a scalar potential.",
+              "ref": "11.01.04"
+            },
+            {
+              "term": "Characteristic equation",
+              "symbol": "r",
+              "definition": "Algebraic equation whose roots determine exponential modes of a constant-coefficient linear ODE.",
+              "ref": "11.01.05"
+            },
+            {
+              "term": "Particular solution",
+              "symbol": "yₚ",
+              "definition": "One solution satisfying the nonhomogeneous equation; adding a homogeneous solution gives the general solution.",
+              "ref": "11.01.06"
+            },
+            {
+              "term": "State transition matrix",
+              "symbol": "e^(At)",
+              "definition": "Matrix exponential propagating an unforced linear time-invariant state.",
+              "ref": "11.01.07"
+            },
+            {
+              "term": "Equilibrium",
+              "symbol": "x*",
+              "definition": "State for which the autonomous vector field vanishes.",
+              "ref": "11.01.08"
+            },
+            {
+              "term": "Boundary-value problem",
+              "symbol": "BVP",
+              "definition": "Differential equation with constraints specified at spatial or interval boundaries.",
+              "ref": "11.02.01"
+            },
+            {
+              "term": "Sturm–Liouville",
+              "symbol": "λ",
+              "definition": "Self-adjoint scalar eigenvalue problem with weight function and boundary conditions.",
+              "ref": "11.02.02"
+            },
+            {
+              "term": "PDE classification",
+              "symbol": "B²−AC",
+              "definition": "Sign of the second-order discriminant determines elliptic, parabolic or hyperbolic type.",
+              "ref": "11.02.03"
+            },
+            {
+              "term": "Diffusivity",
+              "symbol": "α",
+              "definition": "Coefficient quantifying rate of diffusion, with units area per time.",
+              "ref": "11.02.04"
+            },
+            {
+              "term": "Wave speed",
+              "symbol": "c",
+              "definition": "Propagation speed of a disturbance in a homogeneous wave equation.",
+              "ref": "11.02.05"
+            },
+            {
+              "term": "Harmonic function",
+              "symbol": "∇²u=0",
+              "definition": "Twice differentiable scalar field with vanishing Laplacian.",
+              "ref": "11.02.06"
+            },
+            {
+              "term": "Separation of variables",
+              "symbol": "X T",
+              "definition": "Product ansatz reducing suitable PDEs to independent ODEs.",
+              "ref": "11.02.07"
+            },
+            {
+              "term": "Robin condition",
+              "symbol": "a u + b uₙ",
+              "definition": "Linear boundary condition mixing field value and outward normal derivative.",
+              "ref": "11.02.08"
+            }
+          ],
+          "sources": [
+            "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/",
+            "https://ocw.mit.edu/courses/18-152-introduction-to-partial-differential-equations-fall-2011/"
+          ],
+          "page_start": 20,
+          "page_count": 2
         },
         {
           "number": 12,
           "title": "Fourier, Laplace & Z transforms",
-          "status": "planned",
-          "pages": []
+          "status": "draft",
+          "pages": [
+            "src/chapters/12-fourier-laplace-z/page-01.typ",
+            "src/chapters/12-fourier-laplace-z/page-02.typ"
+          ],
+          "terms": [
+            {
+              "term": "Fourier series",
+              "symbol": "aₙ, bₙ",
+              "definition": "Expansion of periodic functions in sinusoidal harmonics of a fundamental frequency.",
+              "ref": "12.01.01"
+            },
+            {
+              "term": "Harmonic coefficient",
+              "symbol": "cₙ",
+              "definition": "Complex weight of the nth periodic exponential component.",
+              "ref": "12.01.02"
+            },
+            {
+              "term": "Fourier transform",
+              "symbol": "F(ω)",
+              "definition": "Integral transform giving the complex angular-frequency spectrum of a signal.",
+              "ref": "12.01.03"
+            },
+            {
+              "term": "Modulation",
+              "symbol": "ω₀",
+              "definition": "Multiplication by a complex exponential translates the spectrum in frequency.",
+              "ref": "12.01.04"
+            },
+            {
+              "term": "Convolution",
+              "symbol": "f*g",
+              "definition": "Integral of overlapping shifted functions, yielding LTI system response.",
+              "ref": "12.01.05"
+            },
+            {
+              "term": "DFT",
+              "symbol": "Xₖ",
+              "definition": "Finite discrete transform from N samples to N periodic spectral bins.",
+              "ref": "12.01.06"
+            },
+            {
+              "term": "Aliasing",
+              "symbol": "fₛ",
+              "definition": "Distinct analog frequencies becoming indistinguishable after discrete sampling.",
+              "ref": "12.01.07"
+            },
+            {
+              "term": "Window function",
+              "symbol": "w[n]",
+              "definition": "Sample weighting used before spectral analysis to control leakage and resolution.",
+              "ref": "12.01.08"
+            },
+            {
+              "term": "Laplace transform",
+              "symbol": "F(s)",
+              "definition": "Integral transform converting causal time functions to complex-frequency functions.",
+              "ref": "12.02.01"
+            },
+            {
+              "term": "Laplace pair",
+              "symbol": "f ↔ F",
+              "definition": "Known time-domain function and corresponding transform.",
+              "ref": "12.02.02"
+            },
+            {
+              "term": "Initial condition term",
+              "symbol": "f(0⁺)",
+              "definition": "Boundary term retained when transforming time derivatives unilaterally.",
+              "ref": "12.02.03"
+            },
+            {
+              "term": "Transfer function",
+              "symbol": "G(s)",
+              "definition": "Output-to-input transform ratio with zero initial conditions.",
+              "ref": "12.02.04"
+            },
+            {
+              "term": "Final value theorem",
+              "symbol": "lim sF(s)",
+              "definition": "Evaluates a finite steady value from the low-frequency Laplace limit under stability conditions.",
+              "ref": "12.02.05"
+            },
+            {
+              "term": "Z transform",
+              "symbol": "X(z)",
+              "definition": "Transform of a discrete-time sequence into complex z-domain.",
+              "ref": "12.02.06"
+            },
+            {
+              "term": "Unit delay",
+              "symbol": "z⁻¹",
+              "definition": "One-sample time shift in a discrete system, represented by multiplication by z⁻¹.",
+              "ref": "12.02.07"
+            },
+            {
+              "term": "Bilinear transform",
+              "symbol": "s ↔ z",
+              "definition": "Rational substitution preserving continuous-time stability under discretization.",
+              "ref": "12.02.08"
+            }
+          ],
+          "sources": [
+            "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/",
+            "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/"
+          ],
+          "page_start": 22,
+          "page_count": 2
         },
         {
           "number": 13,
           "title": "Probability & statistics",
-          "status": "planned",
-          "pages": []
+          "status": "draft",
+          "pages": [
+            "src/chapters/13-probability-statistics/page-01.typ",
+            "src/chapters/13-probability-statistics/page-02.typ"
+          ],
+          "terms": [
+            {
+              "term": "Probability measure",
+              "symbol": "P",
+              "definition": "Nonnegative countably additive function on events with total probability one.",
+              "ref": "13.01.01"
+            },
+            {
+              "term": "Conditional probability",
+              "symbol": "P(A|B)",
+              "definition": "Probability of event A given evidence that B occurred.",
+              "ref": "13.01.02"
+            },
+            {
+              "term": "Cumulative distribution function",
+              "symbol": "F_X",
+              "definition": "Probability that a random variable is at or below a specified value.",
+              "ref": "13.01.03"
+            },
+            {
+              "term": "Variance",
+              "symbol": "σ²",
+              "definition": "Expected squared deviation of a random variable from its mean.",
+              "ref": "13.01.04"
+            },
+            {
+              "term": "Binomial distribution",
+              "symbol": "Bin(n,p)",
+              "definition": "Distribution of success counts in n independent equal-probability Bernoulli trials.",
+              "ref": "13.01.05"
+            },
+            {
+              "term": "Poisson distribution",
+              "symbol": "Pois(λ)",
+              "definition": "Discrete count distribution with equal mean and variance λ.",
+              "ref": "13.01.06"
+            },
+            {
+              "term": "Normal distribution",
+              "symbol": "N(μ,σ²)",
+              "definition": "Continuous symmetric distribution characterized by mean and positive variance.",
+              "ref": "13.01.07"
+            },
+            {
+              "term": "Exponential distribution",
+              "symbol": "Exp(λ)",
+              "definition": "Continuous waiting-time distribution with constant hazard λ.",
+              "ref": "13.01.08"
+            },
+            {
+              "term": "Sample variance",
+              "symbol": "s²",
+              "definition": "Estimate of population variance using squared deviations and n−1 degrees of freedom.",
+              "ref": "13.02.01"
+            },
+            {
+              "term": "Correlation",
+              "symbol": "ρ",
+              "definition": "Dimensionless normalized covariance quantifying linear association.",
+              "ref": "13.02.02"
+            },
+            {
+              "term": "Central limit theorem",
+              "symbol": "CLT",
+              "definition": "Normalized averages of iid finite-variance observations converge in distribution to standard normal.",
+              "ref": "13.02.03"
+            },
+            {
+              "term": "Confidence interval",
+              "symbol": "CI",
+              "definition": "Interval procedure designed to cover an unknown parameter at a specified long-run rate.",
+              "ref": "13.02.04"
+            },
+            {
+              "term": "p-value",
+              "symbol": "p",
+              "definition": "Under the null model, probability of a statistic at least as extreme as observed.",
+              "ref": "13.02.05"
+            },
+            {
+              "term": "Least squares",
+              "symbol": "SSE",
+              "definition": "Estimation criterion minimizing the sum of squared prediction residuals.",
+              "ref": "13.02.06"
+            },
+            {
+              "term": "Root mean squared error",
+              "symbol": "RMSE",
+              "definition": "Square root of mean squared prediction or measurement errors.",
+              "ref": "13.02.07"
+            },
+            {
+              "term": "Uncertainty propagation",
+              "symbol": "JΣJᵀ",
+              "definition": "First-order covariance transformation through differentiable measurement or model mapping.",
+              "ref": "13.02.08"
+            }
+          ],
+          "sources": [
+            "https://openstax.org/details/books/introductory-statistics-2e",
+            "https://www.itl.nist.gov/div898/handbook/"
+          ],
+          "page_start": 24,
+          "page_count": 2
         },
         {
           "number": 14,
           "title": "Numerical methods, errors & optimization",
-          "status": "planned",
-          "pages": []
+          "status": "draft",
+          "pages": [
+            "src/chapters/14-numerical-methods/page-01.typ",
+            "src/chapters/14-numerical-methods/page-02.typ"
+          ],
+          "terms": [
+            {
+              "term": "Unit roundoff",
+              "symbol": "u",
+              "definition": "Maximum relative rounding error bound for normal numbers in round-to-nearest arithmetic.",
+              "ref": "14.01.01"
+            },
+            {
+              "term": "Condition number",
+              "symbol": "κ",
+              "definition": "Sensitivity of exact problem output to perturbation of input, measured in chosen norm.",
+              "ref": "14.01.02"
+            },
+            {
+              "term": "Bisection",
+              "symbol": "[a,b]",
+              "definition": "Root-solving method repeatedly halving a continuous sign-changing bracket.",
+              "ref": "14.01.03"
+            },
+            {
+              "term": "Newton method",
+              "symbol": "xₙ₊₁",
+              "definition": "Iterative root finder using the tangent intersection with the horizontal axis.",
+              "ref": "14.01.04"
+            },
+            {
+              "term": "Interpolation",
+              "symbol": "p(x)",
+              "definition": "Constructing approximate values between known data nodes.",
+              "ref": "14.01.05"
+            },
+            {
+              "term": "Truncation error",
+              "symbol": "O(hᵖ)",
+              "definition": "Discretization error due to replacing exact operations by finite approximations.",
+              "ref": "14.01.06"
+            },
+            {
+              "term": "Composite trapezoidal rule",
+              "symbol": "Tₙ",
+              "definition": "Quadrature using straight-line segments between equally spaced function samples.",
+              "ref": "14.01.07"
+            },
+            {
+              "term": "Simpson rule",
+              "symbol": "Sₙ",
+              "definition": "Composite quadrature based on quadratic interpolants over pairs of subintervals.",
+              "ref": "14.01.08"
+            },
+            {
+              "term": "Euler method",
+              "symbol": "h",
+              "definition": "Explicit one-step time integrator using the slope at the current state.",
+              "ref": "14.02.01"
+            },
+            {
+              "term": "Runge–Kutta 4",
+              "symbol": "RK4",
+              "definition": "Fourth-order explicit single-step integration using four intermediate slopes.",
+              "ref": "14.02.02"
+            },
+            {
+              "term": "Stiff equation",
+              "symbol": "stiffness",
+              "definition": "ODE with widely separated time scales that can restrict explicit methods to very small steps.",
+              "ref": "14.02.03"
+            },
+            {
+              "term": "Residual",
+              "symbol": "r",
+              "definition": "Difference between right-hand side and predicted left-hand side for approximate solution.",
+              "ref": "14.02.04"
+            },
+            {
+              "term": "Stencil",
+              "symbol": "r",
+              "definition": "Weighted pattern of neighbouring discretized values used to approximate PDE derivatives.",
+              "ref": "14.02.05"
+            },
+            {
+              "term": "Gradient descent",
+              "symbol": "η",
+              "definition": "Iterative minimization moving along negative gradient with a chosen step size.",
+              "ref": "14.02.06"
+            },
+            {
+              "term": "Newton optimization",
+              "symbol": "H",
+              "definition": "Second-order method using local quadratic model defined by gradient and Hessian.",
+              "ref": "14.02.07"
+            },
+            {
+              "term": "KKT conditions",
+              "symbol": "λ, μ",
+              "definition": "First-order optimality conditions for equality and inequality constrained differentiable problems.",
+              "ref": "14.02.08"
+            }
+          ],
+          "sources": [
+            "https://dlmf.nist.gov/3",
+            "https://ocw.mit.edu/courses/18-335j-introduction-to-numerical-methods-spring-2019/"
+          ],
+          "page_start": 26,
+          "page_count": 2
         }
       ]
     },
@@ -108,46 +1372,746 @@
         {
           "number": 15,
           "title": "Kinematics & dynamics",
-          "status": "planned",
-          "pages": []
+          "status": "draft",
+          "pages": [
+            "src/chapters/15-kinematics-dynamics/kinematics.typ",
+            "src/chapters/15-kinematics-dynamics/dynamics.typ"
+          ],
+          "terms": [
+            {
+              "term": "Velocity",
+              "symbol": "v",
+              "definition": "Rate of change of the position vector with respect to time.",
+              "ref": "15/kinematics/01"
+            },
+            {
+              "term": "Acceleration",
+              "symbol": "a",
+              "definition": "Time derivative of velocity, with dimension length per time squared.",
+              "ref": "15/kinematics/02"
+            },
+            {
+              "term": "Projectile motion",
+              "symbol": "R",
+              "definition": "Motion under uniform gravity and negligible drag; R denotes horizontal range.",
+              "ref": "15/kinematics/03"
+            },
+            {
+              "term": "Normal acceleration",
+              "symbol": "a_n",
+              "definition": "Component of acceleration normal to the trajectory, equal to v²/ρ.",
+              "ref": "15/kinematics/04"
+            },
+            {
+              "term": "Polar velocity",
+              "symbol": "v",
+              "definition": "Velocity expressed in a rotating radial and transverse basis.",
+              "ref": "15/kinematics/05"
+            },
+            {
+              "term": "Relative velocity",
+              "symbol": "v_B/A",
+              "definition": "Velocity of B measured relative to A.",
+              "ref": "15/kinematics/06"
+            },
+            {
+              "term": "Angular velocity",
+              "symbol": "ω",
+              "definition": "Rate of change of angular position; rad/s.",
+              "ref": "15/kinematics/07"
+            },
+            {
+              "term": "Coriolis acceleration",
+              "symbol": "2ω×v_rel",
+              "definition": "Transport acceleration of a point moving in a rotating reference frame.",
+              "ref": "15/kinematics/08"
+            },
+            {
+              "term": "Newton's second law",
+              "symbol": "ΣF=ma",
+              "definition": "Net force equals the time rate of change of momentum in an inertial frame.",
+              "ref": "15/dynamics/01"
+            },
+            {
+              "term": "Weight",
+              "symbol": "W",
+              "definition": "Gravitational force acting on a mass near a body.",
+              "ref": "15/dynamics/02"
+            },
+            {
+              "term": "Kinetic friction",
+              "symbol": "μ_k",
+              "definition": "Dimensionless coefficient relating sliding friction to normal load.",
+              "ref": "15/dynamics/03"
+            },
+            {
+              "term": "Drag",
+              "symbol": "F_d",
+              "definition": "Resistance force exerted by a fluid opposite the relative motion.",
+              "ref": "15/dynamics/04"
+            },
+            {
+              "term": "Mass moment of inertia",
+              "symbol": "I",
+              "definition": "Integral of squared distance to rotation axis with respect to mass.",
+              "ref": "15/dynamics/05"
+            },
+            {
+              "term": "Parallel-axis theorem",
+              "symbol": "I_O",
+              "definition": "Moment of inertia about a shifted parallel axis equals centroidal inertia plus mass times squared separation.",
+              "ref": "15/dynamics/06"
+            },
+            {
+              "term": "Rolling constraint",
+              "symbol": "v_G=Rω",
+              "definition": "Kinematic relation between translation and rotation for no-slip rolling.",
+              "ref": "15/dynamics/07"
+            },
+            {
+              "term": "Orbital period",
+              "symbol": "T",
+              "definition": "Time needed to complete one closed orbit.",
+              "ref": "15/dynamics/08"
+            }
+          ],
+          "sources": [
+            "https://openstax.org/details/books/university-physics-volume-1",
+            "https://engineeringstatics.org/"
+          ],
+          "page_start": 28,
+          "page_count": 2
         },
         {
           "number": 16,
           "title": "Statics & equilibrium",
           "status": "draft",
           "pages": [
-            "src/chapters/16-statics/statics.typ"
-          ]
+            "src/chapters/16-statics/statics.typ",
+            "src/chapters/16-statics/statics-advanced.typ"
+          ],
+          "terms": [
+            {
+              "term": "Centroid",
+              "symbol": "x̄, ȳ",
+              "definition": "Geometric center of a plane area, defined by its first area moments.",
+              "ref": "16/statics-advanced/01"
+            },
+            {
+              "term": "Second moment of area",
+              "symbol": "I_x",
+              "definition": "Area integral of squared distance from an axis; controls bending stiffness.",
+              "ref": "16/statics-advanced/02"
+            },
+            {
+              "term": "Equivalent resultant",
+              "symbol": "W",
+              "definition": "Single force statically equivalent to a distributed load.",
+              "ref": "16/statics-advanced/03"
+            },
+            {
+              "term": "Section resultant",
+              "symbol": "N,V,M",
+              "definition": "Axial force, shear force and bending moment transmitted through a section.",
+              "ref": "16/statics-advanced/04"
+            },
+            {
+              "term": "Shear force",
+              "symbol": "V",
+              "definition": "Internal force component perpendicular to a beam's longitudinal axis.",
+              "ref": "16/statics-advanced/05"
+            },
+            {
+              "term": "Two-force member",
+              "symbol": "T",
+              "definition": "Straight unloaded member with equal, opposite collinear end forces.",
+              "ref": "16/statics-advanced/06"
+            },
+            {
+              "term": "Method of sections",
+              "symbol": "ΣM=0",
+              "definition": "Equilibrium of a cut truss portion used to find selected member forces.",
+              "ref": "16/statics-advanced/07"
+            },
+            {
+              "term": "Friction angle",
+              "symbol": "φ",
+              "definition": "Angle between limiting static contact resultant and surface normal.",
+              "ref": "16/statics-advanced/08"
+            }
+          ],
+          "sources": [
+            "https://engineeringstatics.org/",
+            "https://openstax.org/details/books/university-physics-volume-1"
+          ],
+          "page_start": 30,
+          "page_count": 2
         },
         {
           "number": 17,
           "title": "Work, energy, momentum & momentum conservation",
-          "status": "planned",
-          "pages": []
+          "status": "draft",
+          "pages": [
+            "src/chapters/17-work-energy-momentum/energy.typ",
+            "src/chapters/17-work-energy-momentum/impact.typ"
+          ],
+          "terms": [
+            {
+              "term": "Work",
+              "symbol": "W",
+              "definition": "Line integral of force along displacement.",
+              "ref": "17/energy/01"
+            },
+            {
+              "term": "Kinetic energy",
+              "symbol": "T",
+              "definition": "Energy associated with motion; one half mass times speed squared for a particle.",
+              "ref": "17/energy/02"
+            },
+            {
+              "term": "Potential energy",
+              "symbol": "U",
+              "definition": "Scalar energy function whose negative gradient gives a conservative force.",
+              "ref": "17/energy/03"
+            },
+            {
+              "term": "Mechanical energy",
+              "symbol": "E",
+              "definition": "Sum of kinetic and potential energy; conserved for an isolated conservative system.",
+              "ref": "17/energy/04"
+            },
+            {
+              "term": "Power",
+              "symbol": "P",
+              "definition": "Instantaneous rate of doing work or transferring energy.",
+              "ref": "17/energy/05"
+            },
+            {
+              "term": "Impulse",
+              "symbol": "J",
+              "definition": "Time integral of net force, equal to momentum change.",
+              "ref": "17/energy/06"
+            },
+            {
+              "term": "Momentum conservation",
+              "symbol": "Σp",
+              "definition": "Total momentum is constant when net external impulse is zero.",
+              "ref": "17/energy/07"
+            },
+            {
+              "term": "Coefficient of restitution",
+              "symbol": "e",
+              "definition": "Ratio of normal relative separation speed to approach speed during impact.",
+              "ref": "17/energy/08"
+            },
+            {
+              "term": "Center of mass",
+              "symbol": "r_G",
+              "definition": "Mass-weighted average position of a system.",
+              "ref": "17/impact/01"
+            },
+            {
+              "term": "Elastic collision",
+              "symbol": "e=1",
+              "definition": "Impact conserving total momentum and kinetic energy.",
+              "ref": "17/impact/02"
+            },
+            {
+              "term": "Angular momentum",
+              "symbol": "H",
+              "definition": "Moment of linear momentum about a reference point.",
+              "ref": "17/impact/03"
+            },
+            {
+              "term": "Rotational kinetic energy",
+              "symbol": "T_rot",
+              "definition": "Energy associated with angular motion of a body.",
+              "ref": "17/impact/04"
+            },
+            {
+              "term": "Angular impulse",
+              "symbol": "∫M dt",
+              "definition": "Time integral of torque, equal to change in angular momentum.",
+              "ref": "17/impact/05"
+            },
+            {
+              "term": "Reduced mass",
+              "symbol": "m_r",
+              "definition": "Equivalent mass used for the relative motion of a two-body system.",
+              "ref": "17/impact/06"
+            },
+            {
+              "term": "Elastic potential energy",
+              "symbol": "U",
+              "definition": "Energy stored by reversible elastic deformation.",
+              "ref": "17/impact/07"
+            },
+            {
+              "term": "Perfectly inelastic collision",
+              "symbol": "e=0",
+              "definition": "Impact in which bodies have equal normal speed after contact.",
+              "ref": "17/impact/08"
+            }
+          ],
+          "sources": [
+            "https://openstax.org/books/university-physics-volume-1/pages/7-summary",
+            "https://openstax.org/books/university-physics-volume-1/pages/9-introduction"
+          ],
+          "page_start": 32,
+          "page_count": 2
         },
         {
           "number": 18,
           "title": "Mechanics of materials (strength of materials)",
-          "status": "planned",
-          "pages": []
+          "status": "draft",
+          "pages": [
+            "src/chapters/18-mechanics-materials/stress-strain.typ",
+            "src/chapters/18-mechanics-materials/beams.typ"
+          ],
+          "terms": [
+            {
+              "term": "Engineering stress",
+              "symbol": "σ",
+              "definition": "Applied axial force divided by original cross-sectional area.",
+              "ref": "18/stress-strain/01"
+            },
+            {
+              "term": "Young's modulus",
+              "symbol": "E",
+              "definition": "Slope of the linear uniaxial stress–strain relation.",
+              "ref": "18/stress-strain/02"
+            },
+            {
+              "term": "Shear modulus",
+              "symbol": "G",
+              "definition": "Slope of the linear elastic shear stress–engineering shear strain relation.",
+              "ref": "18/stress-strain/03"
+            },
+            {
+              "term": "Thermal expansion coefficient",
+              "symbol": "α_T",
+              "definition": "Fractional free length change per unit temperature change.",
+              "ref": "18/stress-strain/04"
+            },
+            {
+              "term": "Torsion",
+              "symbol": "T",
+              "definition": "Twisting moment about a member's longitudinal axis.",
+              "ref": "18/stress-strain/05"
+            },
+            {
+              "term": "Neutral axis",
+              "symbol": "y=0",
+              "definition": "Line in a bent section at which longitudinal normal strain is zero.",
+              "ref": "18/stress-strain/06"
+            },
+            {
+              "term": "First moment of area",
+              "symbol": "Q",
+              "definition": "Integral of distance from neutral axis over the partial section area.",
+              "ref": "18/stress-strain/07"
+            },
+            {
+              "term": "Hoop stress",
+              "symbol": "σ_h",
+              "definition": "Circumferential normal membrane stress in a cylindrical shell.",
+              "ref": "18/stress-strain/08"
+            },
+            {
+              "term": "Flexural rigidity",
+              "symbol": "EI",
+              "definition": "Product of elastic modulus and section second moment of area.",
+              "ref": "18/beams/01"
+            },
+            {
+              "term": "Cantilever",
+              "symbol": "δ",
+              "definition": "Beam fixed at one end and free at the other.",
+              "ref": "18/beams/02"
+            },
+            {
+              "term": "Center-load deflection",
+              "symbol": "δ_max",
+              "definition": "Midspan displacement of simply supported beam under a centered concentrated load.",
+              "ref": "18/beams/03"
+            },
+            {
+              "term": "Distributed-load deflection",
+              "symbol": "δ_max",
+              "definition": "Maximum deflection under a constant load per unit length.",
+              "ref": "18/beams/04"
+            },
+            {
+              "term": "Euler critical load",
+              "symbol": "P_cr",
+              "definition": "Smallest ideal elastic bifurcation load for a slender column.",
+              "ref": "18/beams/05"
+            },
+            {
+              "term": "Section modulus",
+              "symbol": "Z",
+              "definition": "Second moment of area divided by extreme-fiber distance.",
+              "ref": "18/beams/06"
+            },
+            {
+              "term": "Strain energy",
+              "symbol": "U",
+              "definition": "Recoverable elastic energy stored in a deformed structure.",
+              "ref": "18/beams/07"
+            },
+            {
+              "term": "Factor of safety",
+              "symbol": "n",
+              "definition": "Ratio of governing resistance to compatible applied demand.",
+              "ref": "18/beams/08"
+            }
+          ],
+          "sources": [
+            "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/lecture-notes/"
+          ],
+          "page_start": 34,
+          "page_count": 2
         },
         {
           "number": 19,
           "title": "Elasticity, plasticity & fracture mechanics",
-          "status": "planned",
-          "pages": []
+          "status": "draft",
+          "pages": [
+            "src/chapters/19-elasticity-plasticity-fracture/constitutive.typ",
+            "src/chapters/19-elasticity-plasticity-fracture/fatigue-fracture.typ"
+          ],
+          "terms": [
+            {
+              "term": "Poisson ratio",
+              "symbol": "ν",
+              "definition": "Negative ratio of transverse to axial normal strain under uniaxial loading.",
+              "ref": "19/constitutive/01"
+            },
+            {
+              "term": "Constitutive law",
+              "symbol": "ε=C⁻¹σ",
+              "definition": "Material relation linking deformation and applied stress under stated conditions.",
+              "ref": "19/constitutive/02"
+            },
+            {
+              "term": "Principal stress",
+              "symbol": "σ₁, σ₂, σ₃",
+              "definition": "Eigenvalues of the symmetric Cauchy stress tensor.",
+              "ref": "19/constitutive/03"
+            },
+            {
+              "term": "Von Mises stress",
+              "symbol": "σ_v",
+              "definition": "Scalar deviatoric equivalent stress used for ductile yield prediction.",
+              "ref": "19/constitutive/04"
+            },
+            {
+              "term": "Plastic strain",
+              "symbol": "ε_p",
+              "definition": "Irrecoverable portion of total strain remaining after unloaded elastic recovery.",
+              "ref": "19/constitutive/05"
+            },
+            {
+              "term": "True strain",
+              "symbol": "ε_t",
+              "definition": "Logarithm of current-to-initial length ratio in uniaxial deformation.",
+              "ref": "19/constitutive/06"
+            },
+            {
+              "term": "Stress intensity factor",
+              "symbol": "K_I",
+              "definition": "Amplitude of the near-tip elastic singular stress field in opening mode.",
+              "ref": "19/constitutive/07"
+            },
+            {
+              "term": "Paris law",
+              "symbol": "da/dN",
+              "definition": "Empirical relation for stable fatigue crack extension per load cycle.",
+              "ref": "19/constitutive/08"
+            },
+            {
+              "term": "Tresca criterion",
+              "symbol": "σ_eq",
+              "definition": "Yield model based on the maximum principal stress difference.",
+              "ref": "19/fatigue-fracture/01"
+            },
+            {
+              "term": "Energy release rate",
+              "symbol": "G",
+              "definition": "Energy made available by unit increase in crack area.",
+              "ref": "19/fatigue-fracture/02"
+            },
+            {
+              "term": "Stress concentration factor",
+              "symbol": "K_t",
+              "definition": "Ratio of maximum local elastic stress to nominal section stress.",
+              "ref": "19/fatigue-fracture/03"
+            },
+            {
+              "term": "Stress-life curve",
+              "symbol": "S–N",
+              "definition": "Experimental relation between cyclic stress amplitude and cycles to failure.",
+              "ref": "19/fatigue-fracture/04"
+            },
+            {
+              "term": "Goodman diagram",
+              "symbol": "σ_a, σ_m",
+              "definition": "Approximate fatigue limit relating alternating and mean tensile stresses.",
+              "ref": "19/fatigue-fracture/05"
+            },
+            {
+              "term": "Miner damage",
+              "symbol": "D",
+              "definition": "Sum of fatigue life fractions under a linear accumulation approximation.",
+              "ref": "19/fatigue-fracture/06"
+            },
+            {
+              "term": "Creep",
+              "symbol": "ε_c",
+              "definition": "Time-dependent deformation under sustained stress, prominent at elevated temperature.",
+              "ref": "19/fatigue-fracture/07"
+            },
+            {
+              "term": "Fracture mode",
+              "symbol": "I, II, III",
+              "definition": "Classification of relative displacement of crack surfaces.",
+              "ref": "19/fatigue-fracture/08"
+            }
+          ],
+          "sources": [
+            "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/lecture-notes/",
+            "https://ocw.mit.edu/courses/3-032-mechanical-behavior-of-materials-fall-2007/"
+          ],
+          "page_start": 36,
+          "page_count": 2
         },
         {
           "number": 20,
           "title": "Vibrations, resonance & acoustics",
-          "status": "planned",
-          "pages": []
+          "status": "draft",
+          "pages": [
+            "src/chapters/20-vibrations-acoustics/vibration.typ",
+            "src/chapters/20-vibrations-acoustics/acoustics.typ"
+          ],
+          "terms": [
+            {
+              "term": "Simple harmonic motion",
+              "symbol": "ω, A",
+              "definition": "Periodic motion with acceleration proportional and opposite to displacement.",
+              "ref": "20/vibration/01"
+            },
+            {
+              "term": "Natural frequency",
+              "symbol": "ω_n",
+              "definition": "Angular frequency of free undamped vibration.",
+              "ref": "20/vibration/02"
+            },
+            {
+              "term": "Damping ratio",
+              "symbol": "ζ",
+              "definition": "Ratio of actual viscous damping to critical damping.",
+              "ref": "20/vibration/03"
+            },
+            {
+              "term": "Damped natural frequency",
+              "symbol": "ω_d",
+              "definition": "Oscillation frequency of a linear underdamped oscillator.",
+              "ref": "20/vibration/04"
+            },
+            {
+              "term": "Dynamic magnification",
+              "symbol": "M",
+              "definition": "Ratio of harmonic displacement amplitude to static displacement.",
+              "ref": "20/vibration/05"
+            },
+            {
+              "term": "Phase lag",
+              "symbol": "θ",
+              "definition": "Angle by which displacement lags a harmonic applied force.",
+              "ref": "20/vibration/06"
+            },
+            {
+              "term": "Transmissibility",
+              "symbol": "T_x",
+              "definition": "Ratio of response amplitude to imposed excitation amplitude.",
+              "ref": "20/vibration/07"
+            },
+            {
+              "term": "Mode shape",
+              "symbol": "φ_i",
+              "definition": "Relative displacement pattern of one vibration eigenmode.",
+              "ref": "20/vibration/08"
+            },
+            {
+              "term": "Sound speed",
+              "symbol": "c",
+              "definition": "Propagation speed of a small acoustic disturbance.",
+              "ref": "20/acoustics/01"
+            },
+            {
+              "term": "Acoustic intensity",
+              "symbol": "I",
+              "definition": "Mean acoustic power transported per unit area.",
+              "ref": "20/acoustics/02"
+            },
+            {
+              "term": "Sound pressure level",
+              "symbol": "L_p",
+              "definition": "Logarithmic RMS acoustic pressure relative to a stated reference.",
+              "ref": "20/acoustics/03"
+            },
+            {
+              "term": "Decibel addition",
+              "symbol": "L_tot",
+              "definition": "Logarithm of the sum of consistent linear powers or mean squares.",
+              "ref": "20/acoustics/04"
+            },
+            {
+              "term": "Spherical spreading",
+              "symbol": "I",
+              "definition": "Inverse-square intensity reduction of an isotropic point source.",
+              "ref": "20/acoustics/05"
+            },
+            {
+              "term": "Doppler effect",
+              "symbol": "f_o",
+              "definition": "Observed frequency change from relative motion in a propagation medium.",
+              "ref": "20/acoustics/06"
+            },
+            {
+              "term": "Air-column resonance",
+              "symbol": "f_n",
+              "definition": "Standing acoustic resonances imposed by pipe boundary conditions.",
+              "ref": "20/acoustics/07"
+            },
+            {
+              "term": "Reverberation time",
+              "symbol": "T_60",
+              "definition": "Time for sound level to decay by 60 dB after source interruption.",
+              "ref": "20/acoustics/08"
+            }
+          ],
+          "sources": [
+            "https://openstax.org/books/university-physics-volume-1/pages/15-summary",
+            "https://openstax.org/books/university-physics-volume-1/pages/17-summary"
+          ],
+          "page_start": 38,
+          "page_count": 2
         },
         {
           "number": 21,
           "title": "Waves & optics",
-          "status": "planned",
-          "pages": []
+          "status": "draft",
+          "pages": [
+            "src/chapters/21-waves-optics/waves.typ",
+            "src/chapters/21-waves-optics/optics.typ"
+          ],
+          "terms": [
+            {
+              "term": "Wavelength",
+              "symbol": "λ",
+              "definition": "Distance between successive equivalent phases of a periodic wave.",
+              "ref": "21/waves/01"
+            },
+            {
+              "term": "Wave equation",
+              "symbol": "v",
+              "definition": "Partial differential equation relating time and space curvature of a disturbance.",
+              "ref": "21/waves/02"
+            },
+            {
+              "term": "Linear mass density",
+              "symbol": "μ",
+              "definition": "Mass per unit length of a string or slender body.",
+              "ref": "21/waves/03"
+            },
+            {
+              "term": "Group velocity",
+              "symbol": "v_g",
+              "definition": "Velocity of a narrow-band wave packet in a dispersive medium.",
+              "ref": "21/waves/04"
+            },
+            {
+              "term": "Standing wave",
+              "symbol": "λ_n",
+              "definition": "Superposition with stationary nodes and antinodes.",
+              "ref": "21/waves/05"
+            },
+            {
+              "term": "Beat frequency",
+              "symbol": "f_b",
+              "definition": "Amplitude modulation rate from two nearby frequencies.",
+              "ref": "21/waves/06"
+            },
+            {
+              "term": "Characteristic impedance",
+              "symbol": "Z",
+              "definition": "Ratio of pressure to particle velocity for one travelling plane wave.",
+              "ref": "21/waves/07"
+            },
+            {
+              "term": "Electromagnetic wave",
+              "symbol": "E, B",
+              "definition": "Coupled electric and magnetic fields carrying energy through space.",
+              "ref": "21/waves/08"
+            },
+            {
+              "term": "Refractive index",
+              "symbol": "n",
+              "definition": "Ratio of vacuum light speed to phase speed in the medium.",
+              "ref": "21/optics/01"
+            },
+            {
+              "term": "Critical angle",
+              "symbol": "θ_c",
+              "definition": "Internal incidence angle at onset of total internal reflection.",
+              "ref": "21/optics/02"
+            },
+            {
+              "term": "Focal length",
+              "symbol": "f",
+              "definition": "Distance from ideal lens to focus of an initially parallel ray bundle.",
+              "ref": "21/optics/03"
+            },
+            {
+              "term": "Mirror radius of curvature",
+              "symbol": "R",
+              "definition": "Radius of the sphere defining a spherical mirror surface.",
+              "ref": "21/optics/04"
+            },
+            {
+              "term": "Diffraction",
+              "symbol": "β",
+              "definition": "Spreading and interference of waves caused by finite apertures.",
+              "ref": "21/optics/05"
+            },
+            {
+              "term": "Diffraction order",
+              "symbol": "m",
+              "definition": "Integer indexing constructive interference from a periodic grating.",
+              "ref": "21/optics/06"
+            },
+            {
+              "term": "Polarization",
+              "symbol": "θ",
+              "definition": "Orientation of transverse electric-field oscillation.",
+              "ref": "21/optics/07"
+            },
+            {
+              "term": "Rayleigh criterion",
+              "symbol": "θ_min",
+              "definition": "Conventional angular separation criterion for resolving two diffraction-limited point images.",
+              "ref": "21/optics/08"
+            }
+          ],
+          "sources": [
+            "https://openstax.org/books/university-physics-volume-1/pages/16-summary",
+            "https://openstax.org/books/university-physics-volume-3/pages/2-summary",
+            "https://openstax.org/books/university-physics-volume-3/pages/3-summary",
+            "https://openstax.org/books/university-physics-volume-3/pages/4-summary"
+          ],
+          "page_start": 40,
+          "page_count": 2
         }
       ]
     },
@@ -158,38 +2122,534 @@
         {
           "number": 22,
           "title": "Thermodynamics",
-          "status": "planned",
-          "pages": []
+          "status": "draft",
+          "pages": [
+            "src/chapters/22-thermodynamics/thermodynamics-1.typ"
+          ],
+          "terms": [
+            {
+              "term": "Specific volume",
+              "symbol": "v",
+              "definition": "Volume per unit mass, m³/kg.",
+              "ref": "22.01"
+            },
+            {
+              "term": "Internal energy",
+              "symbol": "U",
+              "definition": "Microscopic kinetic and potential energy of a system, excluding bulk kinetic and potential energy, J.",
+              "ref": "22.02"
+            },
+            {
+              "term": "Enthalpy",
+              "symbol": "h",
+              "definition": "Specific thermodynamic property u + pv, J/kg.",
+              "ref": "22.03"
+            },
+            {
+              "term": "Heat-capacity ratio",
+              "symbol": "γ",
+              "definition": "Ratio of constant-pressure and constant-volume specific heat capacities.",
+              "ref": "22.04"
+            },
+            {
+              "term": "Polytropic process",
+              "symbol": "n",
+              "definition": "Quasi-static path obeying pvⁿ = constant.",
+              "ref": "22.05"
+            },
+            {
+              "term": "Entropy generation",
+              "symbol": "S_gen",
+              "definition": "Nonnegative entropy produced by irreversibilities, J/K.",
+              "ref": "22.06"
+            },
+            {
+              "term": "Isentropic process",
+              "symbol": "s",
+              "definition": "Process of constant specific entropy; reversible adiabatic is isentropic.",
+              "ref": "22.07"
+            },
+            {
+              "term": "Carnot efficiency",
+              "symbol": "η_th",
+              "definition": "Maximum thermal efficiency of an engine operating between two thermal reservoirs.",
+              "ref": "22.08"
+            },
+            {
+              "term": "Vapor quality",
+              "symbol": "x",
+              "definition": "Mass fraction of vapor in an equilibrium liquid–vapor mixture.",
+              "ref": "22.09"
+            },
+            {
+              "term": "Latent heat",
+              "symbol": "h_fg",
+              "definition": "Specific enthalpy difference between saturated vapor and saturated liquid, J/kg.",
+              "ref": "22.10"
+            },
+            {
+              "term": "Exergy",
+              "symbol": "ψ",
+              "definition": "Maximum useful work obtainable relative to a specified environment under reversible interaction.",
+              "ref": "22.11"
+            },
+            {
+              "term": "Compressibility factor",
+              "symbol": "Z",
+              "definition": "Ratio pv/(RT), quantifying real-gas deviation from ideal-gas behavior.",
+              "ref": "22.12"
+            }
+          ],
+          "sources": [
+            "https://webbook.nist.gov/chemistry/fluid/",
+            "https://web.mit.edu/16.unified/www/FALL/thermodynamics/"
+          ],
+          "page_start": 42,
+          "page_count": 1
         },
         {
           "number": 23,
           "title": "Heat & mass transfer",
-          "status": "planned",
-          "pages": []
+          "status": "draft",
+          "pages": [
+            "src/chapters/23-heat-mass-transfer/heat-mass-transfer-1.typ"
+          ],
+          "terms": [
+            {
+              "term": "Thermal conductivity",
+              "symbol": "k",
+              "definition": "Material proportionality between conductive heat flux and temperature gradient, W/(m·K).",
+              "ref": "23.01"
+            },
+            {
+              "term": "Thermal resistance",
+              "symbol": "R",
+              "definition": "Temperature difference divided by steady heat rate, K/W.",
+              "ref": "23.02"
+            },
+            {
+              "term": "Thermal diffusivity",
+              "symbol": "α",
+              "definition": "Ratio of thermal conductivity to volumetric heat capacity, m²/s.",
+              "ref": "23.03"
+            },
+            {
+              "term": "Biot number",
+              "symbol": "Bi",
+              "definition": "Ratio of internal conductive resistance scale to surface convective resistance scale.",
+              "ref": "23.04"
+            },
+            {
+              "term": "Nusselt number",
+              "symbol": "Nu",
+              "definition": "Dimensionless convective heat transfer coefficient hL/k_f.",
+              "ref": "23.05"
+            },
+            {
+              "term": "Prandtl number",
+              "symbol": "Pr",
+              "definition": "Ratio of momentum diffusivity to thermal diffusivity.",
+              "ref": "23.06"
+            },
+            {
+              "term": "Rayleigh number",
+              "symbol": "Ra",
+              "definition": "Dimensionless measure of thermal buoyancy relative to viscous and thermal diffusion.",
+              "ref": "23.07"
+            },
+            {
+              "term": "Emissivity",
+              "symbol": "ε",
+              "definition": "Ratio of radiant emission to blackbody emission at the same temperature.",
+              "ref": "23.08"
+            },
+            {
+              "term": "Log mean temperature difference",
+              "symbol": "ΔT_lm",
+              "definition": "Logarithmic mean of positive terminal temperature differences in a heat exchanger, K.",
+              "ref": "23.09"
+            },
+            {
+              "term": "Heat-exchanger effectiveness",
+              "symbol": "ε",
+              "definition": "Actual heat transfer rate divided by maximum thermodynamically possible heat transfer rate.",
+              "ref": "23.10"
+            },
+            {
+              "term": "Mass diffusivity",
+              "symbol": "D_AB",
+              "definition": "Binary diffusion coefficient, m²/s.",
+              "ref": "23.11"
+            },
+            {
+              "term": "Sherwood number",
+              "symbol": "Sh",
+              "definition": "Dimensionless convective mass transfer coefficient k_m L/D.",
+              "ref": "23.12"
+            }
+          ],
+          "sources": [
+            "https://ocw.mit.edu/courses/2-051-introduction-to-heat-transfer-fall-2015/pages/syllabus/",
+            "https://ocw.mit.edu/courses/3-185-transport-phenomena-in-materials-engineering-fall-2003/resources/lectures/",
+            "https://web.mit.edu/16.unified/www/FALL/thermodynamics/"
+          ],
+          "page_start": 43,
+          "page_count": 1
         },
         {
           "number": 24,
           "title": "Fluid mechanics",
-          "status": "planned",
-          "pages": []
+          "status": "draft",
+          "pages": [
+            "src/chapters/24-fluid-mechanics/fluid-mechanics-1.typ"
+          ],
+          "terms": [
+            {
+              "term": "Hydrostatic pressure",
+              "symbol": "p",
+              "definition": "Pressure varying with elevation in a stationary fluid, Pa.",
+              "ref": "24.01"
+            },
+            {
+              "term": "Buoyancy",
+              "symbol": "F_B",
+              "definition": "Net upward hydrostatic force equal to displaced fluid weight, N.",
+              "ref": "24.02"
+            },
+            {
+              "term": "Mass flow rate",
+              "symbol": "ṁ",
+              "definition": "Mass crossing a surface per unit time, kg/s.",
+              "ref": "24.03"
+            },
+            {
+              "term": "Momentum flux",
+              "symbol": "ṁc",
+              "definition": "Convective rate of transfer of momentum, N.",
+              "ref": "24.04"
+            },
+            {
+              "term": "Velocity head",
+              "symbol": "c²/(2g)",
+              "definition": "Kinetic energy per unit weight of fluid, m.",
+              "ref": "24.05"
+            },
+            {
+              "term": "Head loss",
+              "symbol": "h_L",
+              "definition": "Irreversible loss of mechanical energy per unit fluid weight, m.",
+              "ref": "24.06"
+            },
+            {
+              "term": "Dynamic viscosity",
+              "symbol": "μ",
+              "definition": "Ratio of shear stress to shear strain rate for a Newtonian fluid, Pa·s.",
+              "ref": "24.07"
+            },
+            {
+              "term": "Reynolds number",
+              "symbol": "Re",
+              "definition": "Ratio of characteristic inertial to viscous forces.",
+              "ref": "24.08"
+            },
+            {
+              "term": "Hagen–Poiseuille law",
+              "symbol": "Q",
+              "definition": "Volume flow rate for fully developed laminar Newtonian flow in a circular pipe, m³/s.",
+              "ref": "24.09"
+            },
+            {
+              "term": "Darcy friction factor",
+              "symbol": "f_D",
+              "definition": "Dimensionless coefficient of distributed pressure loss in a pipe.",
+              "ref": "24.10"
+            },
+            {
+              "term": "Navier–Stokes equations",
+              "symbol": "ρ, μ",
+              "definition": "Local conservation of momentum for a Newtonian fluid, with pressure, viscous and body forces.",
+              "ref": "24.11"
+            },
+            {
+              "term": "Boundary layer",
+              "symbol": "δ",
+              "definition": "Near-wall region where velocity transitions from wall condition to outer flow.",
+              "ref": "24.12"
+            }
+          ],
+          "sources": [
+            "https://www.grc.nasa.gov/www/k-12/airplane/bern.html",
+            "https://www.energy.gov/ehss/articles/doe-hdbk-10121-92"
+          ],
+          "page_start": 44,
+          "page_count": 1
         },
         {
           "number": 25,
           "title": "Compressible flow & aerodynamics",
-          "status": "planned",
-          "pages": []
+          "status": "draft",
+          "pages": [
+            "src/chapters/25-compressible-flow/compressible-flow-1.typ"
+          ],
+          "terms": [
+            {
+              "term": "Mach number",
+              "symbol": "Ma",
+              "definition": "Local flow speed divided by local sound speed.",
+              "ref": "25.01"
+            },
+            {
+              "term": "Stagnation temperature",
+              "symbol": "T₀",
+              "definition": "Temperature obtained by bringing gas to rest adiabatically with no shaft work.",
+              "ref": "25.02"
+            },
+            {
+              "term": "Stagnation pressure",
+              "symbol": "p₀",
+              "definition": "Pressure obtained by bringing a fluid to rest isentropically, Pa.",
+              "ref": "25.03"
+            },
+            {
+              "term": "Sonic throat",
+              "symbol": "A*",
+              "definition": "Cross-sectional area at Mach 1 in an isentropic streamtube, m².",
+              "ref": "25.04"
+            },
+            {
+              "term": "Choking",
+              "symbol": "ṁ*",
+              "definition": "Maximum mass flux through a fixed throat at fixed upstream stagnation conditions.",
+              "ref": "25.05"
+            },
+            {
+              "term": "Normal shock",
+              "symbol": "Ma₂",
+              "definition": "Thin compressive discontinuity normal to flow that increases entropy and static pressure.",
+              "ref": "25.06"
+            },
+            {
+              "term": "Lift coefficient",
+              "symbol": "C_L",
+              "definition": "Aerodynamic force perpendicular to relative flow divided by dynamic pressure and reference area.",
+              "ref": "25.07"
+            },
+            {
+              "term": "Drag coefficient",
+              "symbol": "C_D",
+              "definition": "Aerodynamic drag divided by dynamic pressure and reference area.",
+              "ref": "25.08"
+            },
+            {
+              "term": "Glide ratio",
+              "symbol": "L/D",
+              "definition": "Lift-to-drag ratio, approximately horizontal distance per altitude loss in steady shallow glide.",
+              "ref": "25.09"
+            },
+            {
+              "term": "Pressure coefficient",
+              "symbol": "C_p",
+              "definition": "Local pressure difference from freestream normalized by freestream dynamic pressure.",
+              "ref": "25.10"
+            },
+            {
+              "term": "Skin-friction coefficient",
+              "symbol": "C_f",
+              "definition": "Wall shear stress normalized by freestream dynamic pressure.",
+              "ref": "25.11"
+            },
+            {
+              "term": "Mach angle",
+              "symbol": "μ_M",
+              "definition": "Angle of weak disturbance wave with supersonic flow direction.",
+              "ref": "25.12"
+            }
+          ],
+          "sources": [
+            "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/mass-flow-rate-equations/",
+            "https://www.grc.nasa.gov/WWW/k-12/VirtualAero/BottleRocket/airplane/normal.html",
+            "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/aerodynamic-forces/",
+            "https://ocw.mit.edu/courses/2-26-compressible-fluid-dynamics-spring-2004/"
+          ],
+          "page_start": 45,
+          "page_count": 1
         },
         {
           "number": 26,
           "title": "Pumps, turbines & fluid machines",
-          "status": "planned",
-          "pages": []
+          "status": "draft",
+          "pages": [
+            "src/chapters/26-fluid-machines/fluid-machines-1.typ"
+          ],
+          "terms": [
+            {
+              "term": "Hydraulic power",
+              "symbol": "P_h",
+              "definition": "Rate of mechanical energy transferred to or from a fluid, W.",
+              "ref": "26.01"
+            },
+            {
+              "term": "Euler turbomachinery work",
+              "symbol": "w",
+              "definition": "Change in rotor angular-momentum flux per unit mass, expressed as specific work.",
+              "ref": "26.02"
+            },
+            {
+              "term": "Pump operating point",
+              "symbol": "Q,H",
+              "definition": "Simultaneous flow and head at which the pump characteristic equals system demand.",
+              "ref": "26.03"
+            },
+            {
+              "term": "System resistance curve",
+              "symbol": "H_sys",
+              "definition": "Required hydraulic head as a function of flow rate for a network.",
+              "ref": "26.04"
+            },
+            {
+              "term": "Best efficiency point",
+              "symbol": "BEP",
+              "definition": "Operating point where the pump hydraulic efficiency is maximal for given speed and impeller.",
+              "ref": "26.05"
+            },
+            {
+              "term": "Affinity laws",
+              "symbol": "N",
+              "definition": "Similarity laws relating flow, head and power to rotational speed of a geometrically fixed machine.",
+              "ref": "26.06"
+            },
+            {
+              "term": "Flow coefficient",
+              "symbol": "φ",
+              "definition": "Volumetric throughput normalized by rotational speed and rotor diameter cubed.",
+              "ref": "26.07"
+            },
+            {
+              "term": "Net positive suction head",
+              "symbol": "NPSH",
+              "definition": "Total suction head above vapor-pressure head relative to pump datum, m.",
+              "ref": "26.08"
+            },
+            {
+              "term": "Displacement volume",
+              "symbol": "V_d",
+              "definition": "Theoretical volume transported per shaft revolution in a positive-displacement machine.",
+              "ref": "26.09"
+            },
+            {
+              "term": "Turbine efficiency",
+              "symbol": "η_t",
+              "definition": "Shaft output power divided by available fluid power.",
+              "ref": "26.10"
+            },
+            {
+              "term": "Isentropic compressor efficiency",
+              "symbol": "η_c",
+              "definition": "Ideal isentropic enthalpy rise divided by actual enthalpy rise.",
+              "ref": "26.11"
+            },
+            {
+              "term": "Isentropic turbine efficiency",
+              "symbol": "η_t",
+              "definition": "Actual enthalpy drop divided by isentropic enthalpy drop.",
+              "ref": "26.12"
+            }
+          ],
+          "sources": [
+            "https://www.energy.gov/eere/amo/pumping-system-assessment-tool",
+            "https://www.energy.gov/ehss/articles/doe-hdbk-10121-92"
+          ],
+          "page_start": 46,
+          "page_count": 1
         },
         {
           "number": 27,
           "title": "Combustion, engines & thermodynamic cycles",
-          "status": "planned",
-          "pages": []
+          "status": "draft",
+          "pages": [
+            "src/chapters/27-combustion-engines-cycles/combustion-engines-cycles-1.typ"
+          ],
+          "terms": [
+            {
+              "term": "Stoichiometric combustion",
+              "symbol": "AFR_st",
+              "definition": "Combustion with exactly the theoretical oxidizer requirement for complete reaction.",
+              "ref": "27.01"
+            },
+            {
+              "term": "Equivalence ratio",
+              "symbol": "φ",
+              "definition": "Stoichiometric air–fuel ratio divided by actual air–fuel ratio.",
+              "ref": "27.02"
+            },
+            {
+              "term": "Lower heating value",
+              "symbol": "LHV",
+              "definition": "Heat released per unit fuel mass with product water remaining vapor, J/kg.",
+              "ref": "27.03"
+            },
+            {
+              "term": "Compression ratio",
+              "symbol": "r",
+              "definition": "Ratio of maximum to minimum cylinder volume.",
+              "ref": "27.04"
+            },
+            {
+              "term": "Brake mean effective pressure",
+              "symbol": "BMEP",
+              "definition": "Equivalent constant pressure yielding net brake work over one swept-volume cycle, Pa.",
+              "ref": "27.05"
+            },
+            {
+              "term": "Brake specific fuel consumption",
+              "symbol": "BSFC",
+              "definition": "Fuel mass consumed per unit shaft-energy output, kg/J or g/kWh.",
+              "ref": "27.06"
+            },
+            {
+              "term": "Otto cycle",
+              "symbol": "η_Otto",
+              "definition": "Idealized spark-ignition air-standard cycle with constant-volume heat addition.",
+              "ref": "27.07"
+            },
+            {
+              "term": "Diesel cycle",
+              "symbol": "r_c",
+              "definition": "Ideal air-standard cycle with constant-pressure heat addition; cutoff ratio is expansion of volume during heat input.",
+              "ref": "27.08"
+            },
+            {
+              "term": "Brayton cycle",
+              "symbol": "r_p",
+              "definition": "Ideal gas-turbine cycle with isentropic compression and expansion and constant-pressure heat addition/rejection.",
+              "ref": "27.09"
+            },
+            {
+              "term": "Rankine cycle",
+              "symbol": "η_R",
+              "definition": "Vapor power cycle using a pump, boiler, turbine and condenser.",
+              "ref": "27.10"
+            },
+            {
+              "term": "Refrigeration COP",
+              "symbol": "COP_R",
+              "definition": "Cooling heat rate divided by compressor work rate.",
+              "ref": "27.11"
+            },
+            {
+              "term": "Volumetric efficiency",
+              "symbol": "η_v",
+              "definition": "Actual fresh charge intake mass relative to reference mass at displacement volume.",
+              "ref": "27.12"
+            }
+          ],
+          "sources": [
+            "https://web.mit.edu/16.unified/www/FALL/thermodynamics/",
+            "https://www.grc.nasa.gov/www/k-12/airplane/brayton.html",
+            "https://www.energy.gov/eere/vehicles/articles/internal-combustion-engine-basics"
+          ],
+          "page_start": 47,
+          "page_count": 1
         }
       ]
     },
@@ -200,38 +2660,681 @@
         {
           "number": 28,
           "title": "Electrostatics & electromagnetism",
-          "status": "planned",
-          "pages": []
+          "status": "draft",
+          "pages": [
+            "src/chapters/28-electromagnetism/28a.typ",
+            "src/chapters/28-electromagnetism/28b.typ"
+          ],
+          "terms": [
+            {
+              "term": "Coulomb force",
+              "symbol": "F",
+              "definition": "Electrostatic interaction force between point charges.",
+              "ref": "28A-01"
+            },
+            {
+              "term": "Electric field",
+              "symbol": "E",
+              "definition": "Force per unit positive test charge; static field equals negative potential gradient.",
+              "ref": "28A-02"
+            },
+            {
+              "term": "Electric displacement",
+              "symbol": "D",
+              "definition": "Electric flux density whose divergence equals free-charge density.",
+              "ref": "28A-03"
+            },
+            {
+              "term": "Electric potential",
+              "symbol": "V",
+              "definition": "Potential energy per unit positive charge, relative to a reference.",
+              "ref": "28A-04"
+            },
+            {
+              "term": "Capacitance",
+              "symbol": "C",
+              "definition": "Charge stored per potential difference, under specified geometry and dielectric conditions.",
+              "ref": "28A-05"
+            },
+            {
+              "term": "Permittivity",
+              "symbol": "ε",
+              "definition": "Material proportionality between electric displacement and electric field in a linear isotropic dielectric.",
+              "ref": "28A-06"
+            },
+            {
+              "term": "Electric energy density",
+              "symbol": "u_E",
+              "definition": "Stored electrostatic energy per unit volume.",
+              "ref": "28A-07"
+            },
+            {
+              "term": "Poisson equation",
+              "symbol": "∇²V",
+              "definition": "Potential equation with charge density as source under constant permittivity.",
+              "ref": "28A-08"
+            },
+            {
+              "term": "Lorentz force",
+              "symbol": "F",
+              "definition": "Force on a charge due to electric and magnetic fields.",
+              "ref": "28B-01"
+            },
+            {
+              "term": "Magnetic permeability",
+              "symbol": "μ",
+              "definition": "Ratio of magnetic flux density to field strength for a linear isotropic material.",
+              "ref": "28B-02"
+            },
+            {
+              "term": "Magnetic flux",
+              "symbol": "Φ",
+              "definition": "Surface integral of normal magnetic flux density.",
+              "ref": "28B-03"
+            },
+            {
+              "term": "Induced EMF",
+              "symbol": "e",
+              "definition": "Voltage generated by rate of change of magnetic flux linkage.",
+              "ref": "28B-04"
+            },
+            {
+              "term": "Inductance",
+              "symbol": "L",
+              "definition": "Flux linkage per current in a linear magnetic circuit.",
+              "ref": "28B-05"
+            },
+            {
+              "term": "Displacement current density",
+              "symbol": "∂D/∂t",
+              "definition": "Time derivative of electric displacement; source of magnetic curl.",
+              "ref": "28B-06"
+            },
+            {
+              "term": "Reluctance",
+              "symbol": "ℛ",
+              "definition": "Resistance of a magnetic circuit to magnetic flux, for a linear material.",
+              "ref": "28B-07"
+            },
+            {
+              "term": "Poynting vector",
+              "symbol": "S",
+              "definition": "Instantaneous electromagnetic energy flux per area.",
+              "ref": "28B-08"
+            }
+          ],
+          "sources": [
+            "https://openstax.org/details/books/university-physics-volume-2"
+          ],
+          "page_start": 48,
+          "page_count": 2
         },
         {
           "number": 29,
           "title": "DC & AC circuits",
-          "status": "planned",
-          "pages": []
+          "status": "draft",
+          "pages": [
+            "src/chapters/29-dc-ac-circuits/29a.typ",
+            "src/chapters/29-dc-ac-circuits/29b.typ"
+          ],
+          "terms": [
+            {
+              "term": "Electrical resistance",
+              "symbol": "R",
+              "definition": "Voltage-to-current ratio of a linear dissipative circuit element.",
+              "ref": "29A-01"
+            },
+            {
+              "term": "Kirchhoff laws",
+              "symbol": "KCL/KVL",
+              "definition": "Conservation of charge at a lumped node and signed loop-voltage balance.",
+              "ref": "29A-02"
+            },
+            {
+              "term": "Voltage divider",
+              "symbol": "V₂",
+              "definition": "Output voltage allocated by series resistance ratio under unloaded conditions.",
+              "ref": "29A-03"
+            },
+            {
+              "term": "Thévenin equivalent",
+              "symbol": "Vth, Rth",
+              "definition": "Linear one-port equivalent voltage source and series resistance.",
+              "ref": "29A-04"
+            },
+            {
+              "term": "Maximum power transfer",
+              "symbol": "Pmax",
+              "definition": "Largest power delivered to a variable resistive load by matching source resistance.",
+              "ref": "29A-05"
+            },
+            {
+              "term": "RC time constant",
+              "symbol": "τ=RC",
+              "definition": "Characteristic time of first-order resistance-capacitance transient.",
+              "ref": "29A-06"
+            },
+            {
+              "term": "RL time constant",
+              "symbol": "τ=L/R",
+              "definition": "Characteristic time of first-order resistance-inductance transient.",
+              "ref": "29A-07"
+            },
+            {
+              "term": "Damping ratio",
+              "symbol": "ζ",
+              "definition": "Dimensionless damping relative to critical damping of a second-order system.",
+              "ref": "29A-08"
+            },
+            {
+              "term": "Root mean square",
+              "symbol": "RMS",
+              "definition": "Square root of mean squared signal over the specified interval.",
+              "ref": "29B-01"
+            },
+            {
+              "term": "Impedance",
+              "symbol": "Z",
+              "definition": "Complex phasor voltage/current ratio at a specified frequency.",
+              "ref": "29B-02"
+            },
+            {
+              "term": "Phasor",
+              "symbol": "V, I",
+              "definition": "Complex sinusoidal amplitude encoding RMS magnitude and phase.",
+              "ref": "29B-03"
+            },
+            {
+              "term": "Quality factor",
+              "symbol": "Q",
+              "definition": "Ratio of resonance frequency to half-power bandwidth for a simple resonator.",
+              "ref": "29B-04"
+            },
+            {
+              "term": "Reactive power",
+              "symbol": "Q",
+              "definition": "Imaginary part of complex sinusoidal power, representing periodic energy exchange.",
+              "ref": "29B-05"
+            },
+            {
+              "term": "Power factor",
+              "symbol": "PF",
+              "definition": "Ratio of real power to apparent power; equals cosine of phase angle for sinusoidal waveforms.",
+              "ref": "29B-06"
+            },
+            {
+              "term": "Three-phase power",
+              "symbol": "P₃φ",
+              "definition": "Total real power of a balanced three-phase sinusoidal system.",
+              "ref": "29B-07"
+            },
+            {
+              "term": "Cutoff frequency",
+              "symbol": "fc",
+              "definition": "Frequency where first-order low-pass amplitude equals 1/√2 of DC gain.",
+              "ref": "29B-08"
+            }
+          ],
+          "sources": [
+            "https://openstax.org/details/books/university-physics-volume-2",
+            "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/"
+          ],
+          "page_start": 50,
+          "page_count": 2
         },
         {
           "number": 30,
           "title": "Electronics & semiconductors",
-          "status": "planned",
-          "pages": []
+          "status": "draft",
+          "pages": [
+            "src/chapters/30-electronics-semiconductors/30a.typ",
+            "src/chapters/30-electronics-semiconductors/30b.typ"
+          ],
+          "terms": [
+            {
+              "term": "Carrier mobility",
+              "symbol": "μ",
+              "definition": "Ratio of carrier drift speed to applied electric field in the low-field regime.",
+              "ref": "30A-01"
+            },
+            {
+              "term": "Intrinsic carrier density",
+              "symbol": "nᵢ",
+              "definition": "Equilibrium electron and hole density of undoped semiconductor.",
+              "ref": "30A-02"
+            },
+            {
+              "term": "Diode ideality factor",
+              "symbol": "η",
+              "definition": "Dimensionless coefficient in the Shockley junction current relation.",
+              "ref": "30A-03"
+            },
+            {
+              "term": "Differential resistance",
+              "symbol": "r_d",
+              "definition": "Local derivative of voltage with respect to current at operating point.",
+              "ref": "30A-04"
+            },
+            {
+              "term": "Transconductance",
+              "symbol": "g_m",
+              "definition": "Small-signal derivative of output current with respect to control voltage.",
+              "ref": "30A-05"
+            },
+            {
+              "term": "MOSFET overdrive",
+              "symbol": "Vov",
+              "definition": "Gate-source voltage minus threshold voltage in enhancement MOSFET.",
+              "ref": "30A-06"
+            },
+            {
+              "term": "MOSFET saturation",
+              "symbol": "I_D",
+              "definition": "Region of long-channel MOSFET operation where current is nearly independent of drain voltage.",
+              "ref": "30A-07"
+            },
+            {
+              "term": "Thermal resistance",
+              "symbol": "RθJA",
+              "definition": "Steady temperature rise per unit device dissipation from junction to ambient.",
+              "ref": "30A-08"
+            },
+            {
+              "term": "Virtual short",
+              "symbol": "v+≈v−",
+              "definition": "Near-equality of ideal op-amp input voltages under stable negative feedback.",
+              "ref": "30B-01"
+            },
+            {
+              "term": "Closed-loop gain",
+              "symbol": "A_v",
+              "definition": "Output-to-input voltage ratio with feedback connected.",
+              "ref": "30B-02"
+            },
+            {
+              "term": "Ripple voltage",
+              "symbol": "ΔV",
+              "definition": "Peak-to-peak periodic variation superposed on DC output.",
+              "ref": "30B-03"
+            },
+            {
+              "term": "Duty cycle",
+              "symbol": "D",
+              "definition": "Fraction of switching period during which a switch conducts.",
+              "ref": "30B-04"
+            },
+            {
+              "term": "Boost converter",
+              "symbol": "V_o/V_i",
+              "definition": "Step-up switching converter; ideal CCM gain is reciprocal of off-duty fraction.",
+              "ref": "30B-05"
+            },
+            {
+              "term": "Switching loss",
+              "symbol": "Psw",
+              "definition": "Mean power dissipated during finite voltage/current transitions.",
+              "ref": "30B-06"
+            },
+            {
+              "term": "Noise margin",
+              "symbol": "NM",
+              "definition": "Voltage tolerance between guaranteed drive levels and receiver thresholds.",
+              "ref": "30B-07"
+            },
+            {
+              "term": "Quantization step",
+              "symbol": "Δ",
+              "definition": "Nominal voltage interval between adjacent quantizer levels.",
+              "ref": "30B-08"
+            }
+          ],
+          "sources": [
+            "https://openstax.org/details/books/university-physics-volume-2",
+            "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/",
+            "https://www.analog.com/en/resources/technical-articles/mt-001-taking-the-mystery-out-of-the-infamous-formula-snr-6-02n-1-76db-and-why-you-should-care.html"
+          ],
+          "page_start": 52,
+          "page_count": 2
         },
         {
           "number": 31,
           "title": "Electrical machines & power systems",
-          "status": "planned",
-          "pages": []
+          "status": "draft",
+          "pages": [
+            "src/chapters/31-electrical-machines-power/31a.typ",
+            "src/chapters/31-electrical-machines-power/31b.typ"
+          ],
+          "terms": [
+            {
+              "term": "Shaft power",
+              "symbol": "P_m",
+              "definition": "Mechanical energy transfer rate as torque times angular speed.",
+              "ref": "31A-01"
+            },
+            {
+              "term": "Turns ratio",
+              "symbol": "a=N₁/N₂",
+              "definition": "Ratio of transformer primary to secondary turns governing ideal voltage and reflected impedance.",
+              "ref": "31A-02"
+            },
+            {
+              "term": "Magnetic saturation",
+              "symbol": "Bsat",
+              "definition": "Region where increasing magnetizing field yields little increase in magnetic flux density.",
+              "ref": "31A-03"
+            },
+            {
+              "term": "Back EMF",
+              "symbol": "E",
+              "definition": "Voltage induced by motor rotation, opposing applied voltage in motor operation.",
+              "ref": "31A-04"
+            },
+            {
+              "term": "Synchronous speed",
+              "symbol": "n_s",
+              "definition": "Mechanical rotation speed of stator magnetic field at specified electrical frequency and pole count.",
+              "ref": "31A-05"
+            },
+            {
+              "term": "Slip",
+              "symbol": "s",
+              "definition": "Fractional difference between synchronous and rotor mechanical speed.",
+              "ref": "31A-06"
+            },
+            {
+              "term": "dq reference frame",
+              "symbol": "d,q",
+              "definition": "Rotating orthogonal axes aligned with rotor magnetic flux and quadrature direction.",
+              "ref": "31A-07"
+            },
+            {
+              "term": "Flux weakening",
+              "symbol": "ψ",
+              "definition": "Reduction of effective machine flux to permit operation above base speed under voltage constraint.",
+              "ref": "31A-08"
+            },
+            {
+              "term": "Electrical energy",
+              "symbol": "E",
+              "definition": "Time integral of electrical power.",
+              "ref": "31B-01"
+            },
+            {
+              "term": "Per-unit system",
+              "symbol": "pu",
+              "definition": "Dimensionless normalization of electrical quantities to selected base values.",
+              "ref": "31B-02"
+            },
+            {
+              "term": "Line loss",
+              "symbol": "P_loss",
+              "definition": "Real power dissipated by resistive transmission conductors.",
+              "ref": "31B-03"
+            },
+            {
+              "term": "Power angle",
+              "symbol": "δ",
+              "definition": "Phase-angle difference between sending and receiving bus voltages.",
+              "ref": "31B-04"
+            },
+            {
+              "term": "Bus admittance matrix",
+              "symbol": "Ybus",
+              "definition": "Matrix mapping complex bus voltages to injected currents in an AC network.",
+              "ref": "31B-05"
+            },
+            {
+              "term": "Symmetrical components",
+              "symbol": "V₀,V₁,V₂",
+              "definition": "Zero-, positive-, and negative-sequence phasor components of an unbalanced three-phase system.",
+              "ref": "31B-06"
+            },
+            {
+              "term": "Short-circuit apparent power",
+              "symbol": "Ssc",
+              "definition": "Three-phase apparent power associated with a specified symmetrical short-circuit current.",
+              "ref": "31B-07"
+            },
+            {
+              "term": "Conversion efficiency",
+              "symbol": "η",
+              "definition": "Ratio of useful real output power to input power in steady operation.",
+              "ref": "31B-08"
+            }
+          ],
+          "sources": [
+            "https://ocw.mit.edu/courses/6-685-electric-machines-fall-2013/",
+            "https://ocw.mit.edu/courses/6-061-introduction-to-electric-power-systems-spring-2011/"
+          ],
+          "page_start": 54,
+          "page_count": 2
         },
         {
           "number": 32,
           "title": "Signals & digital signal processing",
-          "status": "planned",
-          "pages": []
+          "status": "draft",
+          "pages": [
+            "src/chapters/32-signals-dsp/32a.typ",
+            "src/chapters/32-signals-dsp/32b.typ"
+          ],
+          "terms": [
+            {
+              "term": "Signal energy",
+              "symbol": "E",
+              "definition": "Integral or sum of squared signal magnitude over all time.",
+              "ref": "32A-01"
+            },
+            {
+              "term": "Nyquist rate",
+              "symbol": "2B",
+              "definition": "Twice highest baseband frequency, the ideal minimum sampling rate for reconstruction.",
+              "ref": "32A-02"
+            },
+            {
+              "term": "Aliasing",
+              "symbol": "f_alias",
+              "definition": "Irreversible ambiguity of frequencies producing identical sampled values.",
+              "ref": "32A-03"
+            },
+            {
+              "term": "Impulse response",
+              "symbol": "h[n]",
+              "definition": "Response of a linear time-invariant system to a unit impulse.",
+              "ref": "32A-04"
+            },
+            {
+              "term": "Fourier spectrum",
+              "symbol": "X(f)",
+              "definition": "Complex frequency representation of a time-domain signal.",
+              "ref": "32A-05"
+            },
+            {
+              "term": "Discrete Fourier transform",
+              "symbol": "DFT",
+              "definition": "Finite complex sinusoidal decomposition of a sampled sequence.",
+              "ref": "32A-06"
+            },
+            {
+              "term": "Autocorrelation",
+              "symbol": "rxx",
+              "definition": "Similarity of a signal with its shifted complex conjugate.",
+              "ref": "32A-07"
+            },
+            {
+              "term": "Spectral leakage",
+              "symbol": "w[n]",
+              "definition": "Spreading of spectral energy across DFT bins caused by finite observation/window.",
+              "ref": "32A-08"
+            },
+            {
+              "term": "Z transform",
+              "symbol": "X(z)",
+              "definition": "Complex power-series representation of a discrete-time signal with region of convergence.",
+              "ref": "32B-01"
+            },
+            {
+              "term": "Finite impulse response",
+              "symbol": "FIR",
+              "definition": "Filter with finite-duration impulse response.",
+              "ref": "32B-02"
+            },
+            {
+              "term": "Infinite impulse response",
+              "symbol": "IIR",
+              "definition": "Recursive filter with generally nonzero impulse response for indefinitely long time.",
+              "ref": "32B-03"
+            },
+            {
+              "term": "Moving average",
+              "symbol": "N",
+              "definition": "FIR filter output equal to average of N successive input samples.",
+              "ref": "32B-04"
+            },
+            {
+              "term": "Normalized angular frequency",
+              "symbol": "Ω",
+              "definition": "Discrete-time angular frequency in radians per sample.",
+              "ref": "32B-05"
+            },
+            {
+              "term": "Group delay",
+              "symbol": "τ_g",
+              "definition": "Negative derivative of unwrapped phase with respect to angular frequency.",
+              "ref": "32B-06"
+            },
+            {
+              "term": "Power spectral density",
+              "symbol": "PSD",
+              "definition": "Mean-square signal power per unit bandwidth.",
+              "ref": "32B-07"
+            },
+            {
+              "term": "Decimation",
+              "symbol": "M",
+              "definition": "Reduction of sampling rate by keeping every M-th filtered sample.",
+              "ref": "32B-08"
+            }
+          ],
+          "sources": [
+            "https://www.dspguide.com/",
+            "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/"
+          ],
+          "page_start": 56,
+          "page_count": 2
         },
         {
           "number": 33,
           "title": "Control theory & system identification",
-          "status": "planned",
-          "pages": []
+          "status": "draft",
+          "pages": [
+            "src/chapters/33-control-system-identification/33a.typ",
+            "src/chapters/33-control-system-identification/33b.typ"
+          ],
+          "terms": [
+            {
+              "term": "State-space model",
+              "symbol": "A,B,C,D",
+              "definition": "First-order differential equations for internal state and algebraic output relation.",
+              "ref": "33A-01"
+            },
+            {
+              "term": "Sensitivity function",
+              "symbol": "S",
+              "definition": "Ratio describing closed-loop sensitivity to disturbances and model variation.",
+              "ref": "33A-02"
+            },
+            {
+              "term": "Time constant",
+              "symbol": "τ",
+              "definition": "Characteristic first-order response time to reach 1−e⁻¹ of final change.",
+              "ref": "33A-03"
+            },
+            {
+              "term": "Overshoot",
+              "symbol": "Mp",
+              "definition": "Peak response exceeding final value, expressed as fraction of final change.",
+              "ref": "33A-04"
+            },
+            {
+              "term": "Asymptotic stability",
+              "symbol": "sᵢ,zᵢ",
+              "definition": "All zero-input state perturbations decay to equilibrium as time advances.",
+              "ref": "33A-05"
+            },
+            {
+              "term": "PID controller",
+              "symbol": "Kp, Ki, Kd",
+              "definition": "Feedback controller combining proportional, integral and derivative error terms.",
+              "ref": "33A-06"
+            },
+            {
+              "term": "Phase margin",
+              "symbol": "PM",
+              "definition": "Angular distance to −180° phase at unity loop-gain frequency.",
+              "ref": "33A-07"
+            },
+            {
+              "term": "Controllability",
+              "symbol": "rank Cc",
+              "definition": "Ability to drive all state components between arbitrary states in finite time.",
+              "ref": "33A-08"
+            },
+            {
+              "term": "Regressor",
+              "symbol": "φ",
+              "definition": "Known vector of explanatory variables used to predict a dependent measurement.",
+              "ref": "33B-01"
+            },
+            {
+              "term": "Least squares",
+              "symbol": "θ̂",
+              "definition": "Parameter estimate minimizing squared residual norm.",
+              "ref": "33B-02"
+            },
+            {
+              "term": "Ridge regularization",
+              "symbol": "λ",
+              "definition": "Nonnegative penalty strength discouraging large parameter norm.",
+              "ref": "33B-03"
+            },
+            {
+              "term": "ARX model",
+              "symbol": "A(z),B(z)",
+              "definition": "Autoregressive model of output using past output and exogenous input samples.",
+              "ref": "33B-04"
+            },
+            {
+              "term": "First-order identification",
+              "symbol": "a,b",
+              "definition": "Estimate discrete pole and input gain to recover continuous gain/time constant under a hold model.",
+              "ref": "33B-05"
+            },
+            {
+              "term": "Forgetting factor",
+              "symbol": "λ",
+              "definition": "Exponential weighting of historical data in recursive estimation.",
+              "ref": "33B-06"
+            },
+            {
+              "term": "Root mean square error",
+              "symbol": "RMSE",
+              "definition": "Square root of mean squared prediction error.",
+              "ref": "33B-07"
+            },
+            {
+              "term": "Persistent excitation",
+              "symbol": "ΦᵀΦ",
+              "definition": "Input/regressor variability sufficient to identify all model parameters.",
+              "ref": "33B-08"
+            }
+          ],
+          "sources": [
+            "https://ctms.engin.umich.edu/CTMS/index.php?aux=Home",
+            "https://ocw.mit.edu/courses/6-241j-dynamic-systems-and-control-spring-2011/",
+            "https://ocw.mit.edu/courses/6-435-system-identification-spring-2005/"
+          ],
+          "page_start": 58,
+          "page_count": 2
         }
       ]
     },
@@ -242,32 +3345,578 @@
         {
           "number": 34,
           "title": "Engineering chemistry & electrochemistry",
-          "status": "planned",
-          "pages": []
+          "status": "draft",
+          "pages": [
+            "src/chapters/34-chemistry/overview.typ",
+            "src/chapters/34-chemistry/supplement.typ"
+          ],
+          "terms": [
+            {
+              "term": "Reaction extent",
+              "symbol": "",
+              "definition": "Amount of reaction in moles relative to a balanced equation.",
+              "ref": "34.01"
+            },
+            {
+              "term": "Molar concentration",
+              "symbol": "",
+              "definition": "Amount of solute divided by solution volume.",
+              "ref": "34.02"
+            },
+            {
+              "term": "Gibbs energy",
+              "symbol": "",
+              "definition": "Thermodynamic potential G = H − TS.",
+              "ref": "34.03"
+            },
+            {
+              "term": "Reaction quotient",
+              "symbol": "",
+              "definition": "Product of chemical activities raised to signed stoichiometric powers.",
+              "ref": "34.04"
+            },
+            {
+              "term": "Activity",
+              "symbol": "",
+              "definition": "Effective dimensionless concentration relative to a chosen standard state.",
+              "ref": "34.05"
+            },
+            {
+              "term": "Rate constant",
+              "symbol": "",
+              "definition": "Proportionality coefficient in a kinetic rate model.",
+              "ref": "34.06"
+            },
+            {
+              "term": "Cell potential",
+              "symbol": "",
+              "definition": "Reversible electrical potential difference between two electrodes.",
+              "ref": "34.07"
+            },
+            {
+              "term": "Faraday constant",
+              "symbol": "",
+              "definition": "Charge carried by one mole of elementary charges.",
+              "ref": "34.08"
+            },
+            {
+              "term": "Acid dissociation constant",
+              "symbol": "K_a",
+              "definition": "Equilibrium constant of acid dissociation expressed in dimensionless activities.",
+              "ref": "34.09"
+            },
+            {
+              "term": "Buffer solution",
+              "symbol": "pKa",
+              "definition": "Solution containing conjugate acid/base species that resists pH change for small additions of acid or base.",
+              "ref": "34.10"
+            },
+            {
+              "term": "Equivalence point",
+              "symbol": "V_eq",
+              "definition": "Titration point at which the titrant amount exactly equals stoichiometric analyte demand.",
+              "ref": "34.11"
+            },
+            {
+              "term": "Reaction order",
+              "symbol": "m,n",
+              "definition": "Exponent describing dependence of reaction rate on a species concentration.",
+              "ref": "34.12"
+            },
+            {
+              "term": "Activation energy",
+              "symbol": "E_a",
+              "definition": "Parameter controlling the temperature dependence of a reaction rate, J/mol.",
+              "ref": "34.13"
+            },
+            {
+              "term": "van 't Hoff equation",
+              "symbol": "K",
+              "definition": "Relation between temperature dependence of equilibrium constant and reaction enthalpy.",
+              "ref": "34.14"
+            },
+            {
+              "term": "Oxidation-reduction",
+              "symbol": "z",
+              "definition": "Electron transfer between species; oxidation loses electrons and reduction gains them.",
+              "ref": "34.15"
+            },
+            {
+              "term": "Solubility product",
+              "symbol": "K_sp",
+              "definition": "Equilibrium activity product for dissolved ions in equilibrium with a pure solid.",
+              "ref": "34.16"
+            }
+          ],
+          "sources": [
+            "https://openstax.org/details/books/chemistry-2e",
+            "https://openstax.org/books/chemistry-2e/pages/14-7-acid-base-titrations",
+            "https://openstax.org/books/chemistry/pages/14-6-buffers",
+            "https://openstax.org/books/chemistry-2e/pages/14-summary"
+          ],
+          "page_start": 60,
+          "page_count": 2
         },
         {
           "number": 35,
           "title": "Materials science, microstructures & phase diagrams",
-          "status": "planned",
-          "pages": []
+          "status": "draft",
+          "pages": [
+            "src/chapters/35-materials-science/overview.typ",
+            "src/chapters/35-materials-science/supplement.typ"
+          ],
+          "terms": [
+            {
+              "term": "Unit cell",
+              "symbol": "",
+              "definition": "Small repeating geometric unit that tiles a crystal lattice.",
+              "ref": "35.01"
+            },
+            {
+              "term": "Packing fraction",
+              "symbol": "",
+              "definition": "Fraction of cell volume occupied by idealized hard-sphere atoms.",
+              "ref": "35.02"
+            },
+            {
+              "term": "Diffusion",
+              "symbol": "",
+              "definition": "Transport down a chemical-potential gradient; simple model uses concentration gradient.",
+              "ref": "35.03"
+            },
+            {
+              "term": "Activation energy",
+              "symbol": "",
+              "definition": "Energy scale governing thermally activated rate or transport.",
+              "ref": "35.04"
+            },
+            {
+              "term": "Grain boundary",
+              "symbol": "",
+              "definition": "Interface separating crystals of differing orientation.",
+              "ref": "35.05"
+            },
+            {
+              "term": "Phase fraction",
+              "symbol": "",
+              "definition": "Amount of one phase divided by the total, on a specified mass or mole basis.",
+              "ref": "35.06"
+            },
+            {
+              "term": "Rule of mixtures",
+              "symbol": "",
+              "definition": "Idealized property estimate from constituent fractions and properties.",
+              "ref": "35.07"
+            },
+            {
+              "term": "Fatigue",
+              "symbol": "",
+              "definition": "Progressive damage under cyclic loading that may lead to fracture.",
+              "ref": "35.08"
+            },
+            {
+              "term": "Miller indices",
+              "symbol": "(hkl)",
+              "definition": "Integer indices describing orientation of a crystallographic plane.",
+              "ref": "35.09"
+            },
+            {
+              "term": "Atomic packing factor",
+              "symbol": "APF",
+              "definition": "Fraction of unit-cell volume occupied by hard-sphere atoms.",
+              "ref": "35.10"
+            },
+            {
+              "term": "Vacancy",
+              "symbol": "N_v",
+              "definition": "Missing atom at a normally occupied lattice site.",
+              "ref": "35.11"
+            },
+            {
+              "term": "Burgers vector",
+              "symbol": "b",
+              "definition": "Vector describing magnitude and direction of lattice closure failure around a dislocation.",
+              "ref": "35.12"
+            },
+            {
+              "term": "Diffusion length",
+              "symbol": "√(Dt)",
+              "definition": "Characteristic distance over which diffusion transports species during time t.",
+              "ref": "35.13"
+            },
+            {
+              "term": "Eutectic point",
+              "symbol": "T_E,C_E",
+              "definition": "Composition and temperature at which one liquid phase transforms in equilibrium into two solid phases.",
+              "ref": "35.14"
+            },
+            {
+              "term": "Creep",
+              "symbol": "ε(t)",
+              "definition": "Time-dependent deformation under sustained stress, especially at elevated temperature.",
+              "ref": "35.15"
+            },
+            {
+              "term": "Specific stiffness",
+              "symbol": "E/ρ",
+              "definition": "Young's modulus divided by material density, m²/s².",
+              "ref": "35.16"
+            }
+          ],
+          "sources": [
+            "https://ocw.mit.edu/courses/3-012-fundamentals-of-materials-science-fall-2005/",
+            "https://ocw.mit.edu/courses/3-185-transport-phenomena-in-materials-engineering-fall-2003/resources/lectures/",
+            "https://ocw.mit.edu/courses/3-020-thermodynamics-of-materials-spring-2021/resources/lecture-notes/"
+          ],
+          "page_start": 62,
+          "page_count": 2
         },
         {
           "number": 36,
           "title": "Special & general relativity",
-          "status": "planned",
-          "pages": []
+          "status": "draft",
+          "pages": [
+            "src/chapters/36-relativity/overview.typ",
+            "src/chapters/36-relativity/supplement.typ"
+          ],
+          "terms": [
+            {
+              "term": "Lorentz factor",
+              "symbol": "",
+              "definition": "Dimensionless factor relating inertial-frame measurements under boosts.",
+              "ref": "36.01"
+            },
+            {
+              "term": "Proper time",
+              "symbol": "",
+              "definition": "Elapsed time measured by a clock moving along a spacetime path.",
+              "ref": "36.02"
+            },
+            {
+              "term": "Rest length",
+              "symbol": "",
+              "definition": "Length measured in the object's own rest frame.",
+              "ref": "36.03"
+            },
+            {
+              "term": "Velocity addition",
+              "symbol": "",
+              "definition": "Transformation relating particle velocities measured by different inertial observers.",
+              "ref": "36.04"
+            },
+            {
+              "term": "Spacetime interval",
+              "symbol": "",
+              "definition": "Invariant separation between events in Minkowski spacetime.",
+              "ref": "36.05"
+            },
+            {
+              "term": "Rest energy",
+              "symbol": "",
+              "definition": "Energy associated with invariant mass E₀=mc².",
+              "ref": "36.06"
+            },
+            {
+              "term": "Redshift",
+              "symbol": "",
+              "definition": "Shift of received electromagnetic radiation toward lower frequency.",
+              "ref": "36.07"
+            },
+            {
+              "term": "Gravitational time dilation",
+              "symbol": "",
+              "definition": "Clock rate differences arising from spacetime geometry and gravitational potential.",
+              "ref": "36.08"
+            },
+            {
+              "term": "Relativity of simultaneity",
+              "symbol": "Δt'",
+              "definition": "Dependence of coordinate-time ordering of spacelike-separated events on inertial frame.",
+              "ref": "36.09"
+            },
+            {
+              "term": "Proper time",
+              "symbol": "τ",
+              "definition": "Elapsed time recorded by a clock traveling along a timelike worldline.",
+              "ref": "36.10"
+            },
+            {
+              "term": "Rapidity",
+              "symbol": "y",
+              "definition": "Hyperbolic-angle parameter of a Lorentz boost, artanh(v/c).",
+              "ref": "36.11"
+            },
+            {
+              "term": "Relativistic kinetic energy",
+              "symbol": "K",
+              "definition": "Difference between total energy and rest energy, J.",
+              "ref": "36.12"
+            },
+            {
+              "term": "Four-momentum",
+              "symbol": "P^μ",
+              "definition": "Spacetime vector combining relativistic energy divided by c with three-momentum.",
+              "ref": "36.13"
+            },
+            {
+              "term": "Aberration",
+              "symbol": "θ'",
+              "definition": "Apparent change in light propagation direction between relatively moving inertial frames.",
+              "ref": "36.14"
+            },
+            {
+              "term": "Gravitational redshift",
+              "symbol": "f_rec/f_src",
+              "definition": "Frequency change between stationary clocks at differing gravitational potentials.",
+              "ref": "36.15"
+            },
+            {
+              "term": "Weak-field time dilation",
+              "symbol": "Φ",
+              "definition": "Leading-order gravitational and kinematic correction to clock rate in weak static gravity.",
+              "ref": "36.16"
+            }
+          ],
+          "sources": [
+            "https://openstax.org/books/university-physics-volume-3/pages/5-summary",
+            "https://openstax.org/books/university-physics-volume-3/pages/5-5-the-lorentz-transformation",
+            "https://openstax.org/books/university-physics-volume-3/pages/5-8-relativistic-momentum",
+            "https://openstax.org/books/university-physics-volume-3/pages/5-introduction"
+          ],
+          "page_start": 64,
+          "page_count": 2
         },
         {
           "number": 37,
           "title": "Quantum mechanics & atomic physics",
-          "status": "planned",
-          "pages": []
+          "status": "draft",
+          "pages": [
+            "src/chapters/37-quantum/overview.typ",
+            "src/chapters/37-quantum/supplement.typ"
+          ],
+          "terms": [
+            {
+              "term": "Photon",
+              "symbol": "",
+              "definition": "Quantum of electromagnetic radiation.",
+              "ref": "37.01"
+            },
+            {
+              "term": "de Broglie wavelength",
+              "symbol": "",
+              "definition": "Wavelength associated with a particle's momentum.",
+              "ref": "37.02"
+            },
+            {
+              "term": "Wavefunction",
+              "symbol": "",
+              "definition": "Complex probability amplitude representing a quantum state.",
+              "ref": "37.03"
+            },
+            {
+              "term": "Heisenberg uncertainty",
+              "symbol": "",
+              "definition": "Lower bound on product of position and momentum standard deviations.",
+              "ref": "37.04"
+            },
+            {
+              "term": "Energy eigenstate",
+              "symbol": "",
+              "definition": "State with a defined energy eigenvalue of the Hamiltonian.",
+              "ref": "37.05"
+            },
+            {
+              "term": "Zero-point energy",
+              "symbol": "",
+              "definition": "Lowest oscillator energy ℏω/2.",
+              "ref": "37.06"
+            },
+            {
+              "term": "Quantum tunnelling",
+              "symbol": "",
+              "definition": "Nonzero probability of traversing a classically forbidden region.",
+              "ref": "37.07"
+            },
+            {
+              "term": "Ionization energy",
+              "symbol": "",
+              "definition": "Energy required to remove a bound electron to the continuum.",
+              "ref": "37.08"
+            },
+            {
+              "term": "Eigenstate",
+              "symbol": "ψ_n",
+              "definition": "State on which an observable operator acts by multiplication by an eigenvalue.",
+              "ref": "37.09"
+            },
+            {
+              "term": "Expectation value",
+              "symbol": "⟨A⟩",
+              "definition": "Mean of outcomes of repeated measurements of an observable in identically prepared states.",
+              "ref": "37.10"
+            },
+            {
+              "term": "Commutator",
+              "symbol": "[A,B]",
+              "definition": "Operator product difference AB−BA measuring failure of two operators to commute.",
+              "ref": "37.11"
+            },
+            {
+              "term": "Hamiltonian",
+              "symbol": "H",
+              "definition": "Self-adjoint operator representing total energy and generating time evolution.",
+              "ref": "37.12"
+            },
+            {
+              "term": "Superposition",
+              "symbol": "c_n",
+              "definition": "Linear combination of state vectors with complex coefficients respecting normalization.",
+              "ref": "37.13"
+            },
+            {
+              "term": "Orbital quantum number",
+              "symbol": "l",
+              "definition": "Integer quantum number fixing eigenvalue of squared orbital angular momentum.",
+              "ref": "37.14"
+            },
+            {
+              "term": "Atomic orbital",
+              "symbol": "ψ_nlm",
+              "definition": "One-electron quantum state with a spatial probability amplitude.",
+              "ref": "37.15"
+            },
+            {
+              "term": "Rydberg constant",
+              "symbol": "R_H",
+              "definition": "Hydrogen spectral wavenumber scale, approximately 1.097×10⁷ m⁻¹.",
+              "ref": "37.16"
+            }
+          ],
+          "sources": [
+            "https://openstax.org/books/university-physics-volume-3/pages/7-introduction",
+            "https://openstax.org/books/university-physics-volume-3/pages/8-introduction",
+            "https://ocw.mit.edu/courses/22-51-quantum-theory-of-radiation-interactions-fall-2012/9cdcc3c1e36da2ae3e2f925d5b435ab6_MIT22_51F12_Ch3.pdf"
+          ],
+          "page_start": 66,
+          "page_count": 2
         },
         {
           "number": 38,
           "title": "Nuclear physics & radiation",
-          "status": "planned",
-          "pages": []
+          "status": "draft",
+          "pages": [
+            "src/chapters/38-nuclear/overview.typ",
+            "src/chapters/38-nuclear/supplement.typ"
+          ],
+          "terms": [
+            {
+              "term": "Nuclide",
+              "symbol": "",
+              "definition": "Atomic species identified by proton and neutron counts and nuclear state.",
+              "ref": "38.01"
+            },
+            {
+              "term": "Binding energy",
+              "symbol": "",
+              "definition": "Energy required to separate a bound nucleus into free nucleons.",
+              "ref": "38.02"
+            },
+            {
+              "term": "Decay constant",
+              "symbol": "",
+              "definition": "Probability rate of decay per surviving nucleus.",
+              "ref": "38.03"
+            },
+            {
+              "term": "Half-life",
+              "symbol": "",
+              "definition": "Time required for expected radionuclide population or activity to halve.",
+              "ref": "38.04"
+            },
+            {
+              "term": "Activity",
+              "symbol": "",
+              "definition": "Rate of nuclear transformations, measured in becquerels.",
+              "ref": "38.05"
+            },
+            {
+              "term": "Attenuation coefficient",
+              "symbol": "",
+              "definition": "Parameter describing exponential reduction of uncollided intensity per length.",
+              "ref": "38.06"
+            },
+            {
+              "term": "Absorbed dose",
+              "symbol": "",
+              "definition": "Energy deposited by ionizing radiation per unit mass.",
+              "ref": "38.07"
+            },
+            {
+              "term": "Q value",
+              "symbol": "",
+              "definition": "Difference in initial and final rest-mass energies of a nuclear reaction.",
+              "ref": "38.08"
+            },
+            {
+              "term": "Alpha decay",
+              "symbol": "α",
+              "definition": "Emission of a helium-4 nucleus, reducing parent mass number by four and atomic number by two.",
+              "ref": "38/supplement/09"
+            },
+            {
+              "term": "Beta decay",
+              "symbol": "β⁻, β⁺",
+              "definition": "Weak transition involving neutron–proton conversion and emission of an electron or positron and associated neutrino.",
+              "ref": "38/supplement/10"
+            },
+            {
+              "term": "Gamma transition",
+              "symbol": "γ",
+              "definition": "Emission of a photon when a nucleus changes to a lower energy state.",
+              "ref": "38/supplement/11"
+            },
+            {
+              "term": "Emission spectrum",
+              "symbol": "E",
+              "definition": "Distribution of emitted radiation energies; discrete lines or continuous spectra depending on process.",
+              "ref": "38/supplement/12"
+            },
+            {
+              "term": "Secular equilibrium",
+              "symbol": "A_X≈A_Y",
+              "definition": "Approximate equality of parent and daughter activities when parent lifetime greatly exceeds daughter lifetime and daughter is retained.",
+              "ref": "38/supplement/13"
+            },
+            {
+              "term": "Ionization",
+              "symbol": "—",
+              "definition": "Removal of electrons from atoms or molecules, leaving electrically charged species.",
+              "ref": "38/supplement/14"
+            },
+            {
+              "term": "Count rate",
+              "symbol": "R_count",
+              "definition": "Detected events per time interval; influenced by the measurement system and background.",
+              "ref": "38/supplement/15"
+            },
+            {
+              "term": "Natural background radiation",
+              "symbol": "—",
+              "definition": "Ionizing radiation from natural cosmic, terrestrial, atmospheric and internal sources.",
+              "ref": "38/supplement/16"
+            }
+          ],
+          "sources": [
+            "https://openstax.org/books/university-physics-volume-3/pages/10-introduction",
+            "https://www.nist.gov/pml/fundamental-physical-constants",
+            "https://openstax.org/books/university-physics-volume-3/pages/10-3-radioactive-decay",
+            "https://openstax.org/books/university-physics-volume-3/pages/10-summary",
+            "https://www.epa.gov/radiation/radiation-basics",
+            "https://www.epa.gov/radiation/radiation-terms-and-units",
+            "https://openstax.org/books/college-physics-2e/pages/31-section-summary"
+          ],
+          "page_start": 68,
+          "page_count": 2
         }
       ]
     },
@@ -278,26 +3927,570 @@
         {
           "number": 39,
           "title": "Algorithms, data structures & complexity (Big O)",
-          "status": "planned",
-          "pages": []
+          "status": "draft",
+          "pages": [
+            "src/chapters/39-algorithms/overview.typ",
+            "src/chapters/39-algorithms/supplement.typ"
+          ],
+          "terms": [
+            {
+              "term": "Time complexity",
+              "symbol": "",
+              "definition": "Asymptotic operation count as a function of input size.",
+              "ref": "39.01"
+            },
+            {
+              "term": "Big O notation",
+              "symbol": "",
+              "definition": "Asymptotic upper bound on a nonnegative function.",
+              "ref": "39.02"
+            },
+            {
+              "term": "Binary search",
+              "symbol": "",
+              "definition": "Search that halves an ordered candidate interval each step.",
+              "ref": "39.03"
+            },
+            {
+              "term": "Stable sort",
+              "symbol": "",
+              "definition": "Preserves relative order of records with equal keys.",
+              "ref": "39.04"
+            },
+            {
+              "term": "Data structure",
+              "symbol": "",
+              "definition": "Organization supporting specific storage and access operations.",
+              "ref": "39.05"
+            },
+            {
+              "term": "Breadth-first search",
+              "symbol": "",
+              "definition": "Graph traversal processing vertices in increasing distance from the start.",
+              "ref": "39.06"
+            },
+            {
+              "term": "Recurrence",
+              "symbol": "",
+              "definition": "Equation defining a cost or sequence in terms of smaller inputs.",
+              "ref": "39.07"
+            },
+            {
+              "term": "Dynamic programming",
+              "symbol": "",
+              "definition": "Algorithmic method storing solutions to overlapping subproblems.",
+              "ref": "39.08"
+            },
+            {
+              "term": "Quicksort",
+              "symbol": "T(n)",
+              "definition": "Comparison sort recursively partitioning keys around pivots.",
+              "ref": "39B-01"
+            },
+            {
+              "term": "Radix sort",
+              "symbol": "d,K",
+              "definition": "Stable digit-wise sorting with time dependent on key representation rather than comparison lower bound.",
+              "ref": "39B-02"
+            },
+            {
+              "term": "Lower-bound binary search",
+              "symbol": "l,r",
+              "definition": "Search for first position whose value is at least the key, maintaining a half-open interval.",
+              "ref": "39B-03"
+            },
+            {
+              "term": "Load factor",
+              "symbol": "α",
+              "definition": "Ratio of stored entries to hash-table buckets.",
+              "ref": "39B-04"
+            },
+            {
+              "term": "Binary search tree",
+              "symbol": "h",
+              "definition": "Ordered tree supporting search, insertion and deletion in time bounded by height.",
+              "ref": "39B-05"
+            },
+            {
+              "term": "Binary heap",
+              "symbol": "i",
+              "definition": "Complete binary tree with local heap property, implemented compactly in an array.",
+              "ref": "39B-06"
+            },
+            {
+              "term": "Dijkstra algorithm",
+              "symbol": "d(v)",
+              "definition": "Greedy single-source shortest-path algorithm for nonnegative edge weights.",
+              "ref": "39B-07"
+            },
+            {
+              "term": "Amortized complexity",
+              "symbol": "T̄",
+              "definition": "Average operation cost bound over a sequence, without probabilistic assumptions.",
+              "ref": "39B-08"
+            }
+          ],
+          "sources": [
+            "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/syllabus/",
+            "https://www.ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/lecture-8-binary-heaps/"
+          ],
+          "page_start": 70,
+          "page_count": 2
         },
         {
           "number": 40,
           "title": "Discrete mathematics & information theory",
-          "status": "planned",
-          "pages": []
+          "status": "draft",
+          "pages": [
+            "src/chapters/40-discrete-information/overview.typ",
+            "src/chapters/40-discrete-information/supplement.typ"
+          ],
+          "terms": [
+            {
+              "term": "Power set",
+              "symbol": "",
+              "definition": "Set containing all subsets of a given set.",
+              "ref": "40.01"
+            },
+            {
+              "term": "Combination",
+              "symbol": "",
+              "definition": "Unordered selection of a specified number of distinct elements.",
+              "ref": "40.02"
+            },
+            {
+              "term": "Degree",
+              "symbol": "",
+              "definition": "Number of incident edge ends of a vertex.",
+              "ref": "40.03"
+            },
+            {
+              "term": "Boolean algebra",
+              "symbol": "",
+              "definition": "Algebra of truth values and logical operations.",
+              "ref": "40.04"
+            },
+            {
+              "term": "Shannon entropy",
+              "symbol": "",
+              "definition": "Expected information content of a discrete random variable in bits.",
+              "ref": "40.05"
+            },
+            {
+              "term": "Mutual information",
+              "symbol": "",
+              "definition": "Information shared by two random variables.",
+              "ref": "40.06"
+            },
+            {
+              "term": "Hamming distance",
+              "symbol": "",
+              "definition": "Count of differing coordinates in equal-length strings.",
+              "ref": "40.07"
+            },
+            {
+              "term": "Congruence",
+              "symbol": "",
+              "definition": "Integers have the same remainder modulo a positive divisor.",
+              "ref": "40.08"
+            },
+            {
+              "term": "Inclusion–exclusion",
+              "symbol": "|A∪B|",
+              "definition": "Counting union by alternating sum of cardinalities of intersections.",
+              "ref": "40B-01"
+            },
+            {
+              "term": "Stars and bars",
+              "symbol": "C(n+k−1,k−1)",
+              "definition": "Bijection between ordered nonnegative integer compositions and placements of separators.",
+              "ref": "40B-02"
+            },
+            {
+              "term": "Tree",
+              "symbol": "|E|=|V|−1",
+              "definition": "Connected undirected graph with no cycles.",
+              "ref": "40B-03"
+            },
+            {
+              "term": "Adjacency matrix",
+              "symbol": "A",
+              "definition": "Matrix recording edge incidence between vertex pairs.",
+              "ref": "40B-04"
+            },
+            {
+              "term": "Modular inverse",
+              "symbol": "a⁻¹ mod m",
+              "definition": "Residue x satisfying ax≡1 mod m, existing precisely when a and m are coprime.",
+              "ref": "40B-05"
+            },
+            {
+              "term": "Chinese remainder theorem",
+              "symbol": "M",
+              "definition": "Existence and uniqueness modulo product for simultaneous congruences with coprime moduli.",
+              "ref": "40B-06"
+            },
+            {
+              "term": "Prefix code",
+              "symbol": "lᵢ",
+              "definition": "Code in which no codeword is a proper prefix of another, enabling immediate decoding.",
+              "ref": "40B-07"
+            },
+            {
+              "term": "Channel capacity",
+              "symbol": "C",
+              "definition": "Supremum of reliably achievable information transmission rate under stated channel model.",
+              "ref": "40B-08"
+            }
+          ],
+          "sources": [
+            "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/",
+            "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/"
+          ],
+          "page_start": 72,
+          "page_count": 2
         },
         {
           "number": 41,
           "title": "Measurement, uncertainty & experimental design",
-          "status": "planned",
-          "pages": []
+          "status": "draft",
+          "pages": [
+            "src/chapters/41-measurement/overview.typ",
+            "src/chapters/41-measurement/supplement.typ",
+            "src/chapters/41-measurement/supplement-01.typ",
+            "src/chapters/41-measurement/supplement-02.typ"
+          ],
+          "terms": [
+            {
+              "term": "Bias",
+              "symbol": "",
+              "definition": "Systematic difference between expected indication and reference value.",
+              "ref": "41.01"
+            },
+            {
+              "term": "Repeatability",
+              "symbol": "",
+              "definition": "Precision under specified unchanged measurement conditions.",
+              "ref": "41.02"
+            },
+            {
+              "term": "Combined standard uncertainty",
+              "symbol": "",
+              "definition": "Standard uncertainty of a calculated result after propagating input uncertainties.",
+              "ref": "41.03"
+            },
+            {
+              "term": "Expanded uncertainty",
+              "symbol": "",
+              "definition": "Combined uncertainty multiplied by a stated coverage factor.",
+              "ref": "41.04"
+            },
+            {
+              "term": "Residual",
+              "symbol": "",
+              "definition": "Observed minus model-predicted response.",
+              "ref": "41.05"
+            },
+            {
+              "term": "Factorial design",
+              "symbol": "",
+              "definition": "Experiment covering combinations of controlled factor levels.",
+              "ref": "41.06"
+            },
+            {
+              "term": "Calibration",
+              "symbol": "",
+              "definition": "Establishing the relation between reference standards and instrument indications.",
+              "ref": "41.07"
+            },
+            {
+              "term": "Signal-to-noise ratio",
+              "symbol": "",
+              "definition": "Signal power divided by noise power over a specified bandwidth.",
+              "ref": "41.08"
+            },
+            {
+              "term": "Response time",
+              "symbol": "t90",
+              "definition": "Elapsed time for sensor response to reach 90% of a step change.",
+              "ref": "41D-01"
+            },
+            {
+              "term": "Resolution uncertainty",
+              "symbol": "u_q",
+              "definition": "Standard uncertainty from a quantizer step modeled as uniformly distributed rounding error.",
+              "ref": "41D-02"
+            },
+            {
+              "term": "Hysteresis error",
+              "symbol": "e_H",
+              "definition": "Maximum indication difference for increasing and decreasing input at same reference.",
+              "ref": "41D-03"
+            },
+            {
+              "term": "Paired comparison",
+              "symbol": "d_i",
+              "definition": "Within-pair difference between matched observations.",
+              "ref": "41D-04"
+            },
+            {
+              "term": "Limits of agreement",
+              "symbol": "LoA",
+              "definition": "Estimated bounds of individual paired-method differences under stated distribution assumptions.",
+              "ref": "41D-05"
+            },
+            {
+              "term": "Measurement drift",
+              "symbol": "b(t)",
+              "definition": "Change in indication over time due to changing instrument metrological properties.",
+              "ref": "41D-06"
+            },
+            {
+              "term": "Linearity error",
+              "symbol": "e_L",
+              "definition": "Maximum deviation of measured response from a specified straight-line reference.",
+              "ref": "41D-07"
+            },
+            {
+              "term": "Guard band",
+              "symbol": "g",
+              "definition": "Difference between tolerance limit and acceptance limit in conformity decision rule.",
+              "ref": "41D-08"
+            },
+            {
+              "term": "Type A / Type B evaluation",
+              "symbol": "uᵢ",
+              "definition": "Type A estimates a standard uncertainty statistically from observations; Type B evaluates it from other information.",
+              "ref": "41.02.01"
+            },
+            {
+              "term": "Type B uncertainty model",
+              "symbol": "a, q",
+              "definition": "Distribution inferred from non-statistical evidence; bounds and distribution shape determine standard deviation.",
+              "ref": "41.02.02"
+            },
+            {
+              "term": "Correlation of uncertainty components",
+              "symbol": "ρ",
+              "definition": "Normalized covariance between input estimates; sign determines whether combined effects reinforce or cancel.",
+              "ref": "41.02.03"
+            },
+            {
+              "term": "Sensitivity coefficient",
+              "symbol": "cᵢ",
+              "definition": "Derivative of the measurand model with respect to the input quantity, converting its variation to output units.",
+              "ref": "41.02.04"
+            },
+            {
+              "term": "Effective degrees of freedom",
+              "symbol": "νeff",
+              "definition": "Approximate degrees of freedom for combined standard uncertainty used in coverage-factor selection.",
+              "ref": "41.02.05"
+            },
+            {
+              "term": "Coverage probability",
+              "symbol": "p",
+              "definition": "Probability mass assigned to a measurand coverage interval; not automatically a frequentist confidence statement.",
+              "ref": "41.02.06"
+            },
+            {
+              "term": "Reproducibility",
+              "symbol": "sR",
+              "definition": "Precision under specified changed measurement conditions, including variability beyond repeatability.",
+              "ref": "41.02.07"
+            },
+            {
+              "term": "Metrological traceability",
+              "symbol": "u(xcorr)",
+              "definition": "Property of a measurement result linking it to a reference through documented unbroken calibration relationships, each contributing uncertainty.",
+              "ref": "41.02.08"
+            },
+            {
+              "term": "Randomized complete block",
+              "symbol": "RCBD",
+              "definition": "Design assigning each treatment once per block in random order to control a known nuisance source.",
+              "ref": "41.03.01"
+            },
+            {
+              "term": "Interaction effect",
+              "symbol": "EAB",
+              "definition": "Difference of factor effects across levels of another factor, represented by a product term in coded models.",
+              "ref": "41.03.02"
+            },
+            {
+              "term": "Analysis of variance",
+              "symbol": "ANOVA",
+              "definition": "Method decomposing variation into terms attributable to factors, interactions and residuals under a statistical model.",
+              "ref": "41.03.03"
+            },
+            {
+              "term": "F statistic",
+              "symbol": "F",
+              "definition": "Ratio of factor mean square to relevant error mean square under specified ANOVA model.",
+              "ref": "41.03.04"
+            },
+            {
+              "term": "Response surface",
+              "symbol": "ŷ(x)",
+              "definition": "Local multivariable empirical model relating controllable factors to an expected response, often a quadratic.",
+              "ref": "41.03.05"
+            },
+            {
+              "term": "Pure error",
+              "symbol": "SSPE",
+              "definition": "Variation of replicated responses around their cell mean, independent of fitted response surface.",
+              "ref": "41.03.06"
+            },
+            {
+              "term": "Studentized residual",
+              "symbol": "rᵢ",
+              "definition": "Residual scaled by estimated error standard deviation and leverage to help diagnose observations.",
+              "ref": "41.03.07"
+            },
+            {
+              "term": "Weighted least squares",
+              "symbol": "WLS",
+              "definition": "Least-squares estimator minimizing weighted squared residuals, with inverse-variance weights under independent heteroscedastic errors.",
+              "ref": "41.03.08"
+            }
+          ],
+          "sources": [
+            "https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-5-combined-standard-uncertainty",
+            "https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-law-propagation-uncertainty",
+            "https://www.bipm.org/en/committees/jc/jcgm/publications",
+            "https://www.itl.nist.gov/div898/handbook/",
+            "https://www.bipm.org/documents/20126/2071204/JCGM_106_2012_E.pdf",
+            "https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-2-classification-components-uncertainty",
+            "https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-3-type-evaluation-standard-uncertainty",
+            "https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-4-type-b-evaluation-standard-uncertainty",
+            "https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-b-coverage-factors",
+            "https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-6-expanded-uncertainty",
+            "https://jcgm.bipm.org/vim/en/2.20.html",
+            "https://jcgm.bipm.org/vim/en/2.24.html",
+            "https://jcgm.bipm.org/vim/en/2.39.html",
+            "https://jcgm.bipm.org/vim/en/2.41.html",
+            "https://itl.nist.gov/div898/handbook/prc/section4/prc427.htm",
+            "https://itl.nist.gov/div898/handbook/pri/section4/pri43.htm",
+            "https://www.itl.nist.gov/div898/handbook/pri/section3/pri3364.htm"
+          ],
+          "page_start": 74,
+          "page_count": 4
         },
         {
           "number": 42,
           "title": "Finite element analysis & computational fluid dynamics",
-          "status": "planned",
-          "pages": []
+          "status": "draft",
+          "pages": [
+            "src/chapters/42-fem-cfd/overview.typ",
+            "src/chapters/42-fem-cfd/supplement.typ"
+          ],
+          "terms": [
+            {
+              "term": "Finite element mesh",
+              "symbol": "",
+              "definition": "Partition of a domain into elements on which fields are approximated.",
+              "ref": "42.01"
+            },
+            {
+              "term": "Shape function",
+              "symbol": "",
+              "definition": "Local interpolation function multiplying a nodal degree of freedom.",
+              "ref": "42.02"
+            },
+            {
+              "term": "Element stiffness matrix",
+              "symbol": "",
+              "definition": "Relation between elemental nodal forces and displacements in a linear model.",
+              "ref": "42.03"
+            },
+            {
+              "term": "Assembly",
+              "symbol": "",
+              "definition": "Accumulating element matrices and vectors into the global system.",
+              "ref": "42.04"
+            },
+            {
+              "term": "Order of convergence",
+              "symbol": "",
+              "definition": "Exponent relating numerical error to shrinking discretization size.",
+              "ref": "42.05"
+            },
+            {
+              "term": "Control volume",
+              "symbol": "",
+              "definition": "Region across whose boundary conserved quantities may flow.",
+              "ref": "42.06"
+            },
+            {
+              "term": "Courant number",
+              "symbol": "",
+              "definition": "Ratio of propagation distance in one time step to cell size.",
+              "ref": "42.07"
+            },
+            {
+              "term": "Residual norm",
+              "symbol": "",
+              "definition": "Magnitude of the mismatch between discrete equation sides.",
+              "ref": "42.08"
+            },
+            {
+              "term": "Weak form",
+              "symbol": "v",
+              "definition": "Integrated variational equation obtained by testing PDE and reducing derivative order through integration by parts.",
+              "ref": "42B-01"
+            },
+            {
+              "term": "Galerkin method",
+              "symbol": "Kᵉ",
+              "definition": "Discretization requiring residual orthogonality to the chosen finite-dimensional test space.",
+              "ref": "42B-02"
+            },
+            {
+              "term": "Gaussian quadrature",
+              "symbol": "ξ_q,w_q",
+              "definition": "Weighted sampling rule for approximating integrals; exact for specified polynomial degree.",
+              "ref": "42B-03"
+            },
+            {
+              "term": "Navier–Stokes equations",
+              "symbol": "u,p",
+              "definition": "Momentum and continuity equations for a Newtonian fluid under specified constitutive assumptions.",
+              "ref": "42B-04"
+            },
+            {
+              "term": "Convection–diffusion",
+              "symbol": "Γ",
+              "definition": "Transport equation combining advective and diffusive fluxes with sources.",
+              "ref": "42B-05"
+            },
+            {
+              "term": "Upwind flux",
+              "symbol": "F_e",
+              "definition": "Convective face flux evaluated from the upstream cell state.",
+              "ref": "42B-06"
+            },
+            {
+              "term": "Diffusion number",
+              "symbol": "r",
+              "definition": "Ratio of diffusive transport scale over one step to squared cell dimension.",
+              "ref": "42B-07"
+            },
+            {
+              "term": "Richardson extrapolation",
+              "symbol": "Q₀",
+              "definition": "Estimate of continuum quantity by eliminating leading discretization-error term.",
+              "ref": "42B-08"
+            }
+          ],
+          "sources": [
+            "https://ocw.mit.edu/courses/2-092-finite-element-analysis-of-solids-and-fluids-i-fall-2009/",
+            "https://www.fenicsproject.org/",
+            "https://jsdokken.com/dolfinx-tutorial/chapter1/fundamentals.html",
+            "https://www.openfoam.com/documentation/guides/latest/doc/guide-schemes.html",
+            "https://www.grc.nasa.gov/www/wind/valid/tutorial/spatconv.html"
+          ],
+          "page_start": 78,
+          "page_count": 2
         }
       ]
     },
@@ -308,14 +4501,235 @@
         {
           "number": 43,
           "title": "Physical constants & conversion tables",
-          "status": "planned",
-          "pages": []
+          "status": "draft",
+          "pages": [
+            "src/chapters/43-constants-conversions/constants.typ",
+            "src/chapters/43-constants-conversions/conversions.typ"
+          ],
+          "terms": [
+            {
+              "term": "SI defining constants",
+              "symbol": "ΔνCs, c, h, e, kB, NA, Kcd",
+              "definition": "Seven quantities assigned fixed numerical values in corresponding SI units to define the modern SI.",
+              "ref": "43.01"
+            },
+            {
+              "term": "Planck constant",
+              "symbol": "h",
+              "definition": "Exact constant relating photon energy to frequency E=hν.",
+              "ref": "43.01"
+            },
+            {
+              "term": "Boltzmann constant",
+              "symbol": "kB",
+              "definition": "Exact constant converting thermodynamic temperature to an energy scale per particle.",
+              "ref": "43.01"
+            },
+            {
+              "term": "Avogadro constant",
+              "symbol": "NA",
+              "definition": "Exact number of specified entities per mole.",
+              "ref": "43.01"
+            },
+            {
+              "term": "Faraday constant",
+              "symbol": "F",
+              "definition": "Exact elementary charge multiplied by Avogadro constant; charge per mole of elementary charges.",
+              "ref": "43.02"
+            },
+            {
+              "term": "Molar gas constant",
+              "symbol": "R",
+              "definition": "Exact product of Boltzmann and Avogadro constants; gas constant per mole.",
+              "ref": "43.02"
+            },
+            {
+              "term": "Stefan–Boltzmann constant",
+              "symbol": "σ",
+              "definition": "Exact coefficient relating total blackbody radiant exitance to absolute temperature to fourth power.",
+              "ref": "43.02"
+            },
+            {
+              "term": "Newtonian gravitational constant",
+              "symbol": "G",
+              "definition": "Experimentally determined proportionality constant in Newtonian gravitation.",
+              "ref": "43.03"
+            },
+            {
+              "term": "Vacuum permeability",
+              "symbol": "μ0",
+              "definition": "Experimentally determined magnetic permeability of vacuum in modern SI.",
+              "ref": "43.03"
+            },
+            {
+              "term": "Vacuum permittivity",
+              "symbol": "ε0",
+              "definition": "Experimentally determined electric permittivity of vacuum, related to μ0 and c by ε0μ0c²=1.",
+              "ref": "43.03"
+            },
+            {
+              "term": "Fine-structure constant",
+              "symbol": "α",
+              "definition": "Dimensionless electromagnetic coupling constant.",
+              "ref": "43.03"
+            },
+            {
+              "term": "Standard gravity",
+              "symbol": "gn",
+              "definition": "Defined reference acceleration of 9.80665 m/s², not the actual local acceleration.",
+              "ref": "43.04"
+            },
+            {
+              "term": "Standard atmosphere",
+              "symbol": "patm",
+              "definition": "Exact conventional pressure of 101325 Pa.",
+              "ref": "43.04"
+            },
+            {
+              "term": "Gauge pressure",
+              "symbol": "pg",
+              "definition": "Absolute pressure minus local ambient reference pressure.",
+              "ref": "43.08"
+            },
+            {
+              "term": "Metric horsepower",
+              "symbol": "PS",
+              "definition": "Unit of power equal to exactly 735.49875 W.",
+              "ref": "43.10"
+            },
+            {
+              "term": "Temperature interval",
+              "symbol": "ΔT",
+              "definition": "Difference of thermodynamic temperatures; no additive scale offset is used when converting differences.",
+              "ref": "43.12"
+            }
+          ],
+          "sources": [
+            "https://www.bipm.org/en/measurement-units/si-defining-constants/",
+            "https://physics.nist.gov/cuu/pdf/all.pdf",
+            "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9"
+          ],
+          "page_start": 80,
+          "page_count": 2
         },
         {
           "number": 44,
           "title": "Mathematical identities & special functions",
-          "status": "planned",
-          "pages": []
+          "status": "draft",
+          "pages": [
+            "src/chapters/44-special-functions/overview.typ",
+            "src/chapters/44-special-functions/supplement.typ"
+          ],
+          "terms": [
+            {
+              "term": "Hyperbolic sine",
+              "symbol": "",
+              "definition": "Odd exponential combination sinh(x).",
+              "ref": "44.01"
+            },
+            {
+              "term": "Gamma function",
+              "symbol": "",
+              "definition": "Analytic extension of factorial via Γ(n+1)=n!.",
+              "ref": "44.02"
+            },
+            {
+              "term": "Error function",
+              "symbol": "",
+              "definition": "Normalized integral of the Gaussian kernel.",
+              "ref": "44.03"
+            },
+            {
+              "term": "Sinc function",
+              "symbol": "",
+              "definition": "Normalized sine divided by its argument, extended at zero.",
+              "ref": "44.04"
+            },
+            {
+              "term": "Legendre polynomial",
+              "symbol": "",
+              "definition": "Orthogonal polynomial family on [−1,1] with unit weight.",
+              "ref": "44.05"
+            },
+            {
+              "term": "Chebyshev polynomial",
+              "symbol": "",
+              "definition": "Polynomial defined by the cosine multiple-angle relation.",
+              "ref": "44.06"
+            },
+            {
+              "term": "Gaussian kernel",
+              "symbol": "",
+              "definition": "Bell-shaped exponential of a negative quadratic.",
+              "ref": "44.07"
+            },
+            {
+              "term": "Logistic function",
+              "symbol": "",
+              "definition": "Monotonic S-shaped function bounded between zero and one.",
+              "ref": "44.08"
+            },
+            {
+              "term": "Bessel function",
+              "symbol": "Jν,Yν",
+              "definition": "Independent solutions of the ordinary Bessel differential equation, relevant to radial wave equations.",
+              "ref": "44.09"
+            },
+            {
+              "term": "Modified Bessel function",
+              "symbol": "Iν,Kν",
+              "definition": "Independent solutions of the modified Bessel differential equation, relevant to cylindrical diffusion.",
+              "ref": "44.10"
+            },
+            {
+              "term": "Airy function",
+              "symbol": "Ai,Bi",
+              "definition": "Independent solutions of y″−xy=0, important near wave turning points.",
+              "ref": "44.11"
+            },
+            {
+              "term": "Beta function",
+              "symbol": "B(a,b)",
+              "definition": "Integral of t^(a−1)(1−t)^(b−1) over 0<t<1 for positive real parts of a,b; equals Γ(a)Γ(b)/Γ(a+b).",
+              "ref": "44.12"
+            },
+            {
+              "term": "Hypergeometric function",
+              "symbol": "₂F₁(a,b;c;x)",
+              "definition": "Function defined by a series of rising factorials on |x|<1, with analytic continuation beyond that disk.",
+              "ref": "44.13"
+            },
+            {
+              "term": "Complete elliptic integral",
+              "symbol": "K(k),E(k)",
+              "definition": "Integrals over a quarter-period from 0 to π/2 of reciprocal square root and square root of 1−k²sin²θ.",
+              "ref": "44.14"
+            },
+            {
+              "term": "Lambert W function",
+              "symbol": "W(x)",
+              "definition": "Multivalued inverse of w exp(w), with two real branches on [−1/e,0).",
+              "ref": "44.15"
+            },
+            {
+              "term": "Hermite polynomial",
+              "symbol": "Hn",
+              "definition": "Orthogonal polynomial under Gaussian weight e^(−x²), here physicists' convention.",
+              "ref": "44.16"
+            }
+          ],
+          "sources": [
+            "https://dlmf.nist.gov/",
+            "https://dlmf.nist.gov/4.13",
+            "https://dlmf.nist.gov/5.12",
+            "https://dlmf.nist.gov/9",
+            "https://dlmf.nist.gov/10.2",
+            "https://dlmf.nist.gov/15.10",
+            "https://dlmf.nist.gov/18",
+            "https://dlmf.nist.gov/19"
+          ],
+          "page_start": 82,
+          "page_count": 2
         },
         {
           "number": 45,
@@ -323,7 +4737,11 @@
           "status": "draft",
           "pages": [
             "src/appendices/terminology.typ"
-          ]
+          ],
+          "terms": [],
+          "sources": [],
+          "page_start": 84,
+          "page_count": 14
         }
       ]
     }

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="135" viewBox="0 0 360 135"><defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto-start-reverse"><path d="M0 0L6 3L0 6Z" fill="#222"/></marker></defs><rect width="360" height="135" fill="white"/>
+<path d="M25.00 70.00L335.00 70.00" fill="none" stroke="#222" stroke-width="1.5"/>
+<path d="M180.00 9.00L180.00 131.00" fill="none" stroke="#222" stroke-width="1.5" stroke-dasharray="5 4"/>
+<path d="M59.00 18.00L180.00 70.00" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M180.00 70.00L235.00 125.00" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="128" y="42" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#111">θ₁</text>
+<text x="203" y="102" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#111">θ₂</text>
+<text x="292" y="26" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#111">n₁</text>
+<text x="292" y="106" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#111">n₂</text>
+</svg>

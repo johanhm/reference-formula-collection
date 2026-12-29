@@ -6,8 +6,10 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 .typst/
-# Local/intermediate build outputs (release/reference.pdf is intentionally tracked)
+# Local/intermediate build outputs and PDFs (build artifact only)
 build/
+release/
+*.pdf
 output/
 *.tmp
 .DS_Store

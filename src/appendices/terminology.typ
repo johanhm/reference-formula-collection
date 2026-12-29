@@ -1,67 +1,22 @@
 #import "../style/page.typ": page-header, page-footer
-#page-header("REFERENCE", "Terminology & Symbols", "45", "Alphabetical lookup · initial coverage")
-#let term(name, symbol, meaning, ref) = block(width:100%, below: 2mm, breakable:false)[
- #grid(columns: (1fr, auto), align:(left, right),
- [#text(size: 10.1pt, weight:"bold", name) #text(size: 8.5pt)[#symbol]], 
- text(size: 7pt, weight: "bold", ref))
- #v(1.0mm)
- #text(size: 9.1pt, meaning)
- #v(0.9mm)
- #line(length: 100%, stroke: .25pt + luma(120))
- #v(0.8mm)
+#let index = json("index.json")
+#let entry(t) = block(width:100%, breakable:false, below:0.6mm)[
+  #text(size:10pt,weight:"bold",t.term)
+  #if t.symbol != "" [ #text(size:8.5pt, fill:luma(60),t.symbol)]
+  #v(0.7mm)
+  #text(size:8.7pt,t.definition)
+  #v(0.6mm)
+  #text(size:7pt, fill:luma(50))[Ref. #link((page:t.page_start,x:0pt,y:0pt),t.refs.join(" · "))]
+  #v(0.8mm)
+  #line(length:100%,stroke:.25pt+luma(125))
 ]
-#v(1.5mm)
-#grid(columns:(1fr,1fr),gutter:5mm,
- [
- #term("Absolute value", [$abs(x)$], "Non-negative distance of a real number from zero.", "04.06")
- #term("Amplitude", [$abs(A)$], "Maximum magnitude of the oscillatory part relative to its mean.", "04.09")
- #term("Associativity", [], "Regrouping operands does not affect the result of the specified operation.", "01")
- #term("Asymptote", [], "Line a curve approaches in an appropriate limit; need not be a barrier.", "04.05")
- #term("Axiom", [], "A premise assumed within a formal mathematical system.", "01")
- #term("Bijection", [], "A function which is both injective and surjective.", "01")
- #term("Coefficient", [], "Constant factor multiplying a term or variable.", "04")
- #term("Commutativity", [], "Interchanging two operands does not affect the operation result.", "01")
- #term("Conjunction", [$and$], "Logical AND; true only when both constituent propositions are true.", "01")
- #term("Continuity", [], "At a point, the function value equals its limit there.", "04.10")
- #term("Counterexample", [], "An instance refuting a universally quantified statement.", "01")
- #term("Couple", [], "Two equal, opposite, parallel forces with separated lines of action.", "16.04")
- #term("Definition", [], "A precise specification of a concept or symbol.", "01")
- #term("Derivative", [$f'(x)$], "Instantaneous rate of change; slope of the tangent when finite.", "04.11")
- #term("Discriminant", [$b^2-4 a c$], "Expression classifying the real roots of a quadratic.", "04.02")
- #term("Disjunction", [$or$], "Logical OR; true when at least one constituent proposition is true.", "01")
- #term("Distributivity", [], "Property allowing multiplication across addition.", "01")
- #term("Domain", [], "Set of allowable inputs of a function.", "04")
- #term("Equilibrium", [], "State with zero net force and zero net moment in statics.", "16")
- #term("Exponential", [$a^x$], "Function of a variable exponent and a fixed positive base.", "04.07")
- #term("Field", [], "Set with addition and multiplication satisfying field axioms.", "01")
- #term("Force", [$bold(F)$], "Vector interaction measured in newtons (N), producing acceleration or deformation.", "16")
- #term("Free-body diagram", [], "Isolated body with relevant external forces and moments shown.", "16")
- #term("Friction", [$F_f$], "Contact force opposing relative or impending sliding.", "16.08")
- ],[
- #term("Function", [$f: A -> B$], "Rule assigning each input in A exactly one output in B.", "04")
- #term("Identity", [], "Equality valid for all allowed variable values; also an operation-neutral element.", "01")
- #term("Implication", [$=>$], "Logical conditional: false only for a true premise and false conclusion.", "01")
- #term("Induction", [], "Proof method using a base case and inductive implication.", "01")
- #term("Integral", [$integral f(x) dif x$], "Antiderivative (indefinite); accumulation or signed area (definite).", "04.12")
- #term("Intercept", [$b$], "Coordinate at which the graph intersects a specified axis.", "04.01")
- #term("Intersection", [$∩$], "Set of elements common to the specified sets.", "01")
- #term("Limit", [$lim_(x -> a) f(x)$], "Value approached as the input approaches a point, regardless of the value at that point.", "04.10")
- #term("Logarithm", [$log_a x$], "Exponent to which a positive base a must be raised to obtain x.", "04.08")
- #term("Moment", [$bold(M)$], "Rotational effect of a force about a point or axis; units N·m.", "16")
- #term("Negation", [$not$], "Logical NOT; reverses the proposition's truth value.", "01")
- #term("Period", [$T$], "Smallest positive repeat interval of a nonconstant periodic function.", "04.09")
- #term("Polynomial", [], "Finite sum of nonnegative integer powers with constant coefficients.", "04.03")
- #term("Proposition", [], "Declarative statement possessing a truth value.", "01")
- #term("Quantifier", [], "Logical operator expressing universal or existential scope.", "01")
- #term("Range", [], "Set of actual output values attained by the function.", "04")
- #term("Reaction", [], "Force or moment exerted by a support or constraint.", "16")
- #term("Resultant", [], "Single force equal to the vector sum of a system of forces.", "16")
- #term("Root", [], "Input at which a function equals zero; also used for inverse powers.", "04.02")
- #term("Set", [], "Collection of distinct objects.", "01")
- #term("Slope", [$m$], "Change in dependent variable per unit change in independent variable.", "04.01")
- #term("Theorem", [], "Statement established by a valid proof.", "01")
- #term("Union", [$∪$], "Set of elements belonging to at least one specified set.", "01")
- #term("Vertex", [], "Turning point of a real quadratic graph.", "04.02")
- ])
-#v(1fr)
-#page-footer([Lookup key: chapter.panel, where applicable. Glossary grows with each authored chapter.])
+#for (i,p) in index.pages.enumerate() {
+  if i>0 {pagebreak()}
+  page-header("REFERENCE","Terminology & Symbols","45", "Alphabetical lookup · " + str(i+1) + "/" + str(index.pages.len()))
+  v(1.5mm)
+  grid(columns:(1fr,1fr),gutter:5mm,
+    { for t in p.left {entry(t)} },
+    { for t in p.right {entry(t)} })
+  v(1fr)
+  page-footer([#index.term_count canonical entries. References show chapter, sheet and panel; links open the relevant chapter.])
+}
