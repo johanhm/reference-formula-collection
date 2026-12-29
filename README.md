@@ -25,6 +25,10 @@ python scripts/generate_statics_diagrams.py
 python scripts/check_catalog.py
 ```
 
+## Continuous integration
+
+The [Build reference PDF](../../actions/workflows/build-pdf.yml) GitHub Actions workflow runs on pushes and pull requests to `master`, and can be dispatched manually. It verifies the chapter catalog and compiles the book with Typst 0.15.2; the resulting PDF is available in the run's **Artifacts** as `reference-pdf`. CI does not deploy a website or write to the repository.
+
 ## Layout
 
 ```text
