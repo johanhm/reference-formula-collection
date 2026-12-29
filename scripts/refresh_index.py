@@ -29,6 +29,7 @@ def canonical(candidates):
     return {
         "term":t["term"],"symbol": t.get("symbol","") if t.get("symbol") not in ("—","-","–") else "",
         "definition":t["definition"],"refs":list(dict.fromkeys(t["ref"] for t in candidates)),
+        "locations":sorted(set(x["page"] for x in candidates)),
         "chapters":list(dict.fromkeys(t["chapter"] for t in candidates)),
     }
 
@@ -36,15 +37,58 @@ def height(t):
     # Conservative mm estimate: title + one line reference + wrapped body + rule/gaps.
     title_lines=max(1,math.ceil((len(t["term"])+len(t["symbol"])+2)/48))
     body_lines=max(1,math.ceil(len(t["definition"])/64))
-    ref_lines=max(1,math.ceil((len(" · ".join(t["refs"]))+9)/82))
+    ref_lines=max(1,math.ceil((len(" · ".join(str(p) for p in t["locations"]))+9)/82))
     return 3.8*title_lines+3.45*body_lines+2.7*ref_lines+2.05
+
+def reference_page(chapter, ref):
+    """Resolve source identifiers to their actual printed sheet, not chapter start.
+
+    Historic catalogue identifiers may be chapter.panel, sheet.panel,
+    sheet-panel, or chapter/filename/panel. The PDF deliberately displays
+    only a uniform page-number link, so these internal conventions stay internal.
+    """
+    pages = [(ROOT / path).read_text(encoding="utf-8") for path in chapter["pages"]]
+    if len(pages) == 1:
+        return chapter["page_start"]
+    candidates = []
+    for i, (path, body) in enumerate(zip(chapter["pages"], pages)):
+        stem = Path(path).stem
+        header = re.search(r'#page-header\(\s*"[^"]*"\s*,\s*"[^"]*"\s*,\s*"([^"]+)"', body)
+        code = header.group(1) if header else ""
+        if f'"{ref}"' in body or (code and (ref == code or ref.startswith(code + "-") or ref.startswith(code + ".")) and code != f"{chapter['number']:02d}"):
+            candidates.append(i)
+        elif "/" in ref and ref.split("/")[1] == stem:
+            candidates.append(i)
+    candidates = sorted(set(candidates))
+    if len(candidates) == 1:
+        return chapter["page_start"] + candidates[0]
+    # Some original sheets display only local panel numbers; their catalogue
+    # references retain the chapter prefix. Constants 43.01–04 are one table.
+    m = re.fullmatch(r"(\d{2})\.(\d{2})", ref)
+    if m:
+        n = int(m[2])
+        if chapter["number"] == 43 and 1 <= n <= 4:
+            return chapter["page_start"]
+        if 34 <= chapter["number"] <= 44 and 1 <= n <= 8:
+            return chapter["page_start"]
+    raise ValueError(f"Unresolved glossary location {ref!r} in chapter {chapter['number']}; candidates={candidates}")
+
 
 def build_index(catalog):
     chapters = [c for p in catalog["parts"] for c in p["chapters"]]
+    start = 2  # Contents is one opening page; all authored sheets are one page.
+    for c in chapters:
+        if c["status"] == "planned":
+            c["page_start"] = None
+            c["page_count"] = 0
+        else:
+            c["page_start"] = start
+            c["page_count"] = len(c["pages"])
+            start += c["page_count"]
     groups=defaultdict(list)
     for c in chapters:
         for term in c.get("terms",[]):
-            t={**term,"chapter":c["number"]}
+            t={**term,"chapter":c["number"],"page":reference_page(c, term["ref"])}
             t["term"]=disambiguate(t,c["number"])
             groups[key(t["term"])].append(t)
     entries=[canonical(v) for _,v in sorted(groups.items())]
@@ -56,18 +100,10 @@ def build_index(catalog):
         col.append(t);used+=h
     if col:cols.append(col)
     pages=[{"left":cols[i],"right":cols[i+1] if i+1<len(cols) else []} for i in range(0,len(cols),2)]
-    start=2 # Contents & coverage is one opening page.
-    for c in chapters:
-        if c["status"]=="planned":
-            c["page_start"]=None;c["page_count"]=0
-        else:
-            c["page_start"]=start
-            count=len(c["pages"]) if c["number"]!=45 else len(pages)
-            c["page_count"]=count
-            start+=count
-    lookup={c["number"]:c["page_start"] for c in chapters if c["page_start"] is not None}
+    glossary = next(c for c in chapters if c["number"] == 45)
+    glossary["page_count"] = len(pages)
     for t in entries:
-        t["page_start"]=lookup[t["chapters"][0]]
+        t["page_start"] = t["locations"][0]
     return {"schema_version":1,"term_count":len(entries),"pages":pages}
 
 def main():

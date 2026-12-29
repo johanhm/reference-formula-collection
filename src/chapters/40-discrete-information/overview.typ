@@ -8,7 +8,7 @@
  fcard("04", "Boolean algebra", [$ A and (B or C)=(A and B) or (A and C) $], [For Boolean values 0 and 1, AND is multiplication, OR is max, NOT flips bits. De Morgan identities in chapter 01.], "boolean", [Two-input AND gate flow]),
  fcard("05", "Shannon entropy", [$ H(X)=-sum_i p_i log_2 p_i $], [Discrete distribution, $sum p_i=1$ and $0 log 0=0$ by limit. Entropy ≥0; for m equiprobable outcomes H=log₂m.], "entropy", [Binary entropy, maximum at p=½]),
  fcard("06", "Mutual information", [$ I(X;Y)=H(X)+H(Y)-H(X,Y) $], [Discrete jointly distributed variables; nonnegative, zero iff independent. Conditional entropy $H(X ∣ Y)=H(X,Y)-H(Y)$.], "information", [Information diagram: overlapping uncertainty]),
- fcard("07", "Hamming distance", [$ d_H(x,y)=sum_(i=1)^n 1_(x_i!=y_i) $], [Equal-length strings over same alphabet. Code with minimum distance d detects up to d−1 errors and corrects up to floor((d−1)/2).], "hamming", [Each unequal coordinate contributes one]),
+ fcard("07", "Hamming distance", [$ d_H (x,y)=sum_(i=1)^n 1_(x_i!=y_i) $], [Equal-length strings over same alphabet. Code with minimum distance d detects up to d−1 errors and corrects up to floor((d−1)/2).], "hamming", [Each unequal coordinate contributes one]),
  fcard("08", "Modular arithmetic", [$ a equiv b "mod" m <=> m divides a-b $], [Positive integer modulus m. Residues can be represented by 0 to m−1; preserve congruence under addition and multiplication.], "modulo", [Residue classes modulo 8]),
 )
 #page-footer([See chapter conditions and reference index; plotted examples are explanatory, not engineering design data.])

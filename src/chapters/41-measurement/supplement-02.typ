@@ -11,12 +11,12 @@
   In regression with ±1 coding, $beta_A=E_A/2$. \
   Interaction: effect of A changes with B; nonparallel lines.
   ], image("../../../assets/chapters/41/supplement-41.03.02.svg", width: 100%, height: 33.6mm, fit: "contain"), [Nonparallel lines reveal A × B interaction]),
-  card("03", "Balanced two-way ANOVA", [$ SS_T=SS_A+SS_B+SS_(A B)+SS_E $], [
+  card("03", "Balanced two-way ANOVA", [$ op("SS")_T=op("SS")_A+op("SS")_B+op("SS")_(A B)+op("SS")_E $], [
   Fixed factors A, B with $a,b$ levels; $r$ independent replicates/cell. \
   Corrected total df $a b r-1$; A: $a-1$; B: $b-1$. \
   AB: $(a-1)(b-1)$; error: $a b(r-1)$.
   ], image("../../../assets/chapters/41/supplement-41.03.03.svg", width: 100%, height: 33.6mm, fit: "contain"), [Illustrative partition of observed variation]),
-  card("04", "ANOVA F test", [$ F_A=(SS_A/(a-1))/(SS_E/(a b(r-1))) $], [
+  card("04", "ANOVA F test", [$ F_A=(op("SS")_A/(a-1))/(op("SS")_E/(a b(r-1))) $], [
   Null: all A effects equal zero; use appropriate numerator and denominator df. \
   Fixed balanced design, independent normal equal-variance errors. \
   Inspect interaction first; significance does not imply practical importance.
@@ -26,7 +26,7 @@
   Axial + factorial + center runs estimate quadratic model. \
   Stationary point: gradient zero; Hessian classifies optimum.
   ], image("../../../assets/chapters/41/supplement-41.03.05.svg", width: 100%, height: 33.6mm, fit: "contain"), [Central composite design: corners, axial and center points]),
-  card("06", "Lack of fit vs pure error", [$ SS_E=SS_"LOF"+SS_"PE", quad F=(SS_"LOF"/op("df")_"LOF")/(SS_"PE"/op("df")_"PE") $], [
+  card("06", "Lack of fit vs pure error", [$ op("SS")_E=op("SS")_"LOF"+op("SS")_"PE", quad F=(op("SS")_"LOF"/op("df")_"LOF")/(op("SS")_"PE"/op("df")_"PE") $], [
   With $m$ distinct settings, $N$ observations, $p$ fitted parameters: \
   df PE=$N-m$, df LOF=$m-p$; require both positive. \
   Independent homoscedastic normal errors for usual F inference.

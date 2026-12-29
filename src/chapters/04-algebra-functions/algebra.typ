@@ -30,12 +30,12 @@ Polynomial/rational inequalities: identify real roots and poles, test signs on r
 c("04.18","Function inverse and transformation",[$ y=a f(b(x-h))+k $],
 [$a,b!=0$. Scaling: vertical by $abs(a)$, horizontal by $1/abs(b)$; negatives reflect axes. Shift: right $h$, up $k$.],
 [Inverse $f^(-1)$ exists on bijective restrictions.\
-Example: $f(x)=x^2$ for $x>=0$ gives $f^(-1)(y)=sqrt(y)$ for $y>=0$.\
+Example: $f(x)=x^2$ for $x>=0$ gives $f^(-1) (y)=sqrt(y)$ for $y>=0$.\
 Solve $y=f(x)$ for $x$ then verify both domains. Inverse function is not reciprocal $1/f$.]),
-c("04.19","Exponentials and logarithmic scales",[$ log_b(x/y)=log_b x-log_b y $],
+c("04.19","Exponentials and logarithmic scales",[$ log_b (x/y)=log_b x-log_b y $],
 [$x,y>0$, $b>0$, $b!=1$. $log_b x=(ln x)/(ln b)$.],
 [Equation $A e^(k x)=B$ gives $x=ln(B/A)/k$ if $B/A>0,k!=0$.\
-Power ratios in decibels: $10 log_10(P_2/P_1)$. Equal-impedance amplitude ratios: $20 log_10(abs(V_2/V_1))$.]),
+Power ratios in decibels: $10 log_10 (P_2/P_1)$. Equal-impedance amplitude ratios: $20 log_10 (abs(V_2/V_1))$.]),
 c("04.20","Equations and systems",[$ mat(a,b;c,d) vec(x,y)=vec(e,f) $],
 [For $D=a d-b c!=0$, the 2×2 system has one solution.],
 [$x=(e d-b f)/D$; $y=(a f-e c)/D$.\

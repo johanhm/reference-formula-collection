@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="144" viewBox="0 0 420 144" font-family="DejaVu Serif, serif">
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#181818"/></marker></defs>
+<rect x="18" y="24" width="174" height="96" rx="2" fill="#f7f7f7" stroke="#181818" stroke-width="1.5"/>
+<text x="105" y="15" text-anchor="middle" font-size="13" font-weight="bold" fill="#181818">Lower T</text>
+<circle cx="53" cy="48" r="5" fill="#dddddd" stroke="#181818" stroke-width="1.5"/>
+<path d="M53,48 L66,48" stroke="#181818" stroke-width="1.4" fill="none" marker-end="url(#arrow)"/>
+<circle cx="116" cy="45" r="5" fill="#dddddd" stroke="#181818" stroke-width="1.5"/>
+<path d="M116,45 L104.95,49.55" stroke="#181818" stroke-width="1.4" fill="none" marker-end="url(#arrow)"/>
+<circle cx="159" cy="72" r="5" fill="#dddddd" stroke="#181818" stroke-width="1.5"/>
+<path d="M159,72 L153.8,60.3" stroke="#181818" stroke-width="1.4" fill="none" marker-end="url(#arrow)"/>
+<circle cx="64" cy="94" r="5" fill="#dddddd" stroke="#181818" stroke-width="1.5"/>
+<path d="M64,94 L71.8,83.6" stroke="#181818" stroke-width="1.4" fill="none" marker-end="url(#arrow)"/>
+<circle cx="127" cy="91" r="5" fill="#dddddd" stroke="#181818" stroke-width="1.5"/>
+<path d="M127,91 L136.1,97.5" stroke="#181818" stroke-width="1.4" fill="none" marker-end="url(#arrow)"/>
+<rect x="228" y="24" width="174" height="96" rx="2" fill="#f7f7f7" stroke="#181818" stroke-width="1.5"/>
+<text x="315" y="15" text-anchor="middle" font-size="13" font-weight="bold" fill="#181818">Higher T</text>
+<circle cx="263" cy="48" r="5" fill="#dddddd" stroke="#181818" stroke-width="1.5"/>
+<path d="M263,48 L293,48" stroke="#181818" stroke-width="1.4" fill="none" marker-end="url(#arrow)"/>
+<circle cx="326" cy="45" r="5" fill="#dddddd" stroke="#181818" stroke-width="1.5"/>
+<path d="M326,45 L300.5,55.5" stroke="#181818" stroke-width="1.4" fill="none" marker-end="url(#arrow)"/>
+<circle cx="369" cy="72" r="5" fill="#dddddd" stroke="#181818" stroke-width="1.5"/>
+<path d="M369,72 L357.0,45.0" stroke="#181818" stroke-width="1.4" fill="none" marker-end="url(#arrow)"/>
+<circle cx="274" cy="94" r="5" fill="#dddddd" stroke="#181818" stroke-width="1.5"/>
+<path d="M274,94 L292.0,70.0" stroke="#181818" stroke-width="1.4" fill="none" marker-end="url(#arrow)"/>
+<circle cx="337" cy="91" r="5" fill="#dddddd" stroke="#181818" stroke-width="1.5"/>
+<path d="M337,91 L358.0,106.0" stroke="#181818" stroke-width="1.4" fill="none" marker-end="url(#arrow)"/>
+<text x="210" y="139" text-anchor="middle" font-size="12" font-weight="normal" fill="#181818">Ideal monatomic gas: mean translational energy = 3kT/2</text>
+</svg>

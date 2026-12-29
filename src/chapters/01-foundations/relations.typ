@@ -23,7 +23,7 @@ Example: integers modulo $m>0$: $a tilde b$ iff $m$ divides $a-b$.\
 A partial order is reflexive, antisymmetric and transitive; unlike a total order, comparability is not required.]),
 c("01.05","Function composition and inverse",[$ (g compose f)(x)=g(f(x)) $],
 [If $f:A->B$ and $g:B->C$, composition maps $A$ to $C$.],
-[Identity $id_A(x)=x$. A bijection $f$ admits inverse $f^(-1)$ such that $f^(-1) compose f=id_A$, $f compose f^(-1)=id_B$.\
+[Identity $id_A (x)=x$. A bijection $f$ admits inverse $f^(-1)$ such that $f^(-1) compose f=id_A$, $f compose f^(-1)=id_B$.\
 A function can be one-to-one without being onto. Restrict its codomain to its image to obtain an onto map.]),
 c("01.06","Bounds and extrema",[$ sup A = "least upper bound" $],
 [If nonempty $A subset.eq RR$ is bounded above, $sup A$ exists; analogously $inf A$ for a lower bound.],

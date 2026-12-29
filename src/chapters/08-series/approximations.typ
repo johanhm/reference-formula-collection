@@ -3,10 +3,10 @@
 #let c(n,t,f,d,s) = card(n,t,f,d,block(width:100%,height:32mm,inset:1mm)[#set text(size:9pt); #s],[])
 #let g(n,t,f,d,p,caption) = card(n,t,f,d,image("../../../assets/chapters/08/"+p+".svg",width:100%,height:33mm,fit:"contain"),caption)
 #grid(columns:(1fr,1fr),gutter:2mm,row-gutter:0mm,
-c("08.09","Taylor polynomial",[$ T_n(x)=sum_(k=0)^n (f^((k))(a))/(k!)(x-a)^k $],
+c("08.09","Taylor polynomial",[$ T_n (x)=sum_(k=0)^n (f^((k))(a))/(k!)(x-a)^k $],
 [When derivatives through order $n$ exist at center $a$. Maclaurin polynomial has $a=0$.],
 [If $f$ is $n+1$ times continuously differentiable between $a$ and $x$, Lagrange remainder\
-$R_n(x)=(f^((n+1))(xi))/((n+1)!)(x-a)^(n+1)$ for some $xi$ between $a,x$.\
+$R_n (x)=(f^((n+1))(xi))/((n+1)!)(x-a)^(n+1)$ for some $xi$ between $a,x$.\
 Infinite Taylor series represents $f$ only where remainder tends to zero.]),
 g("08.10","Exponential expansion",[$ e^x=sum_(n=0)^infinity x^n/n! $],
 [Absolutely convergent for all real or complex $x$. Local truncation: $1+x+x^2/2+O(x^3)$.],"exp",[Exact and Taylor degrees 1, 2, 4.]),

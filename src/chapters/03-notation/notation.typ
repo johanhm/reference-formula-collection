@@ -5,7 +5,7 @@
 c("03.01","Mathematical constants",[$ pi=3.14159265 dots, quad e=2.71828183 dots $],
 [$pi$ is the Euclidean circle circumference-to-diameter ratio. $e$ is the natural exponential base.],
 [$phi=(1+sqrt(5))/2 approx 1.618034$ (golden ratio).\
-$gamma = lim_(n->infinity)(sum_(k=1)^n 1/k-ln n) approx 0.577216$ (Euler–Mascheroni constant).\
+$gamma = lim_(n->infinity) (sum_(k=1)^n 1/k-ln n) approx 0.577216$ (Euler–Mascheroni constant).\
 These are dimensionless mathematical constants, not measured physical parameters.]),
 c("03.02","Equality, approximation and asymptotics",[$ a equiv b, quad a approx b, quad f tilde g $],
 [Equality is exact; identity holds over the stated domain. Approximate equality requires an error context.],

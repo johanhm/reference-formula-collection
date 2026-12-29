@@ -67,7 +67,7 @@ AGENTS.md                   # Editorial and engineering rules for contributors
 
 ## Editorial principles
 
-One concept, one canonical definition, one lookup location. Every formula has its conditions and a visual example when meaningful. Distinguish axioms, definitions, theorems, empirical laws and approximations. All terminology is indexed. Use SI units and print-safe monochrome plots with scales, dimensions and captions.
+One concept, one canonical definition, one lookup location. Every formula has its conditions and a visual example when meaningful. Distinguish axioms, definitions, theorems, empirical laws and approximations. All indexed terminology links to the relevant printed page(s), with a single page-number convention. Use SI units and print-safe monochrome plots with scales, dimensions and captions.
 
 The former website and original starter PDF remain recoverable through Git history; GitHub Pages is disabled. The repository tracks only sources and vector assets. No generated PDF is committed; CI publishes build artifacts and permanent versioned GitHub Releases.
 

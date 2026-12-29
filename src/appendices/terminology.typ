@@ -6,7 +6,7 @@
   #v(0.7mm)
   #text(size:8.7pt,t.definition)
   #v(0.6mm)
-  #text(size:7pt, fill:luma(50))[Ref. #link((page:t.page_start,x:0pt,y:0pt),t.refs.join(" · "))]
+  #text(size:7pt, fill:luma(50))[See #for (i,p) in t.locations.enumerate() { if i > 0 [ · ]; link((page:p,x:0pt,y:0pt),[p. #str(p)]) }]
   #v(0.8mm)
   #line(length:100%,stroke:.25pt+luma(125))
 ]
@@ -18,5 +18,5 @@
     { for t in p.left {entry(t)} },
     { for t in p.right {entry(t)} })
   v(1fr)
-  page-footer([#index.term_count canonical entries. References show chapter, sheet and panel; links open the relevant chapter.])
+  page-footer([#index.term_count canonical entries. Page numbers refer to printed sheets; each link opens the relevant page.])
 }

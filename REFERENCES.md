@@ -12,11 +12,12 @@ Sources used to orient the chapter content. Equations and figures are authored a
 - <https://www.bipm.org/en/measurement-units/si-base-units>
 - <https://www.bipm.org/en/measurement-units/si-prefixes>
 - <https://www.bipm.org/en/publications/si-brochure>
-
 - <https://www.bipm.org/en/history-si>
 - <https://www.bipm.org/en/measurement-units/si-defining-constants/>
 - <https://www.bipm.org/en/physical-metrology-department/kilogram-realization>
 - <https://www.bipm.org/en/cgpm-2022/resolution-3>
+- <https://www.bipm.org/en/measurement-units/si-defining-constants>
+- <https://www.nist.gov/si-redefinition/definitions-si-base-units>
 
 ## 03. Constants, symbols & mathematical notation
 
@@ -156,11 +157,61 @@ Sources used to orient the chapter content. Equations and figures are authored a
 - <https://openstax.org/details/books/university-physics-volume-2>
 - <https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/>
 
-## 30. Electronics & semiconductors
+## 30. Electronics & component engineering
 
 - <https://openstax.org/details/books/university-physics-volume-2>
 - <https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/>
 - <https://www.analog.com/en/resources/technical-articles/mt-001-taking-the-mystery-out-of-the-infamous-formula-snr-6-02n-1-76db-and-why-you-should-care.html>
+- <https://www.ti.com/lit/an/scaa045a/scaa045a.pdf>
+- <https://www.ti.com/lit/an/snoa746/snoa746.pdf>
+- <https://www.analog.com/en/resources/app-notes/an-940.html>
+- <https://www.analog.com/en/resources/analog-dialogue/articles/ask-the-applications-engineer-25.html>
+- <https://www.ti.com/lit/ds/symlink/sn74lvc1g74.pdf>
+- <https://www.st.com/resource/en/application_note/an5887-tvs-devices-for-power-line-communication-applications-stmicroelectronics.pdf>
+- <https://www.infineon.com/product-information/gate-driver-requirements-mosfet-igbt-sic-gan>
+- <https://product.tdk.com/en/techlibrary/solutionguide/mlcc_replace-guide.html>
+- <https://product.tdk.com/en/techlibrary/applicationnote/aluminum-electrolytic-for-dc-link-in-on-board-charger.html>
+- <https://www.coilcraft.com/en-us/resources/application-notes/selecting-the-best-inductor-for-your-dc-dc-convert/>
+- <https://www.coilcraft.com/en-us/resources/application-notes/choosing-inductors-for-energy-efficient-power-appl/>
+- <https://www.vishay.com/docs/28771/basics.pdf>
+- <https://www.analog.com/en/resources/analog-dialogue/articles/what-are-the-basic-guidelines-for-layout-design-of-mixed-signal-pcbs.html>
+- <https://www.analog.com/en/resources/app-notes/an-2020.html>
+- <https://www.itl.nist.gov/div898/handbook/apr/section1/apr151.htm>
+- <https://www.itl.nist.gov/div898/handbook/apr/section1/apr162.htm>
+- <https://itl.nist.gov/div898/handbook/apr/section1/apr15.htm>
+- <https://www.itl.nist.gov/div898/handbook/apr/section1/apr153.htm>
+- <https://itl.nist.gov/div898/handbook/apr/section1/apr14.htm>
+- <https://www.ti.com/en-us/quality-reliability/reliability/terminology>
+- <https://www.infineon.com/product-information/mosfet-voltage-ratings-how-to-read-and-apply-breakdown-voltage-specs>
+- <https://www.infineon.com/assets/row/public/documents/24/42/infineon-applicationnote-some-key-facts-about-avalanche-applicationnotes-en.pdf>
+- <https://www.ti.com/lit/eb/slyy169/slyy169.pdf>
+- <https://www.ti.com/document-viewer/lit/html/SSZT810>
+- <https://www.itl.nist.gov/div898/handbook/pmc/section1/pmc16.htm>
+- <https://www.itl.nist.gov/div898/handbook/pmc/section2/pmc243.htm>
+- <https://www.itl.nist.gov/div898/handbook/pmc/section2/pmc21.htm>
+- <https://www.bipm.org/en/committees/jc/jcgm/publications>
+- <https://www.aiag.org/expertise-areas/quality/quality-core-tools/>
+- <https://www.aiag.org/training-and-resources/manuals/details/PPAP-4>
+- <https://www.iso.org/standard/76119.html>
+- <https://committee.iso.org/standard/50925.html>
+- <https://webstore.iec.ch/en/publication/64645>
+- <https://nepp.nasa.gov/files/24999/NEPPETW2013_Sampson_Automotive.pdf>
+- <https://www.ti.com/en-us/quality-reliability/faqs>
+- <https://industrial.panasonic.com/ww/ds/ss/technical/b17>
+- <https://www.infineon.com/product-information/optimos-infineons-power-mosfet-family-architecture-explained>
+- <https://www.ti.com/lit/an/spraby1b/spraby1b.pdf>
+- <https://www.ti.com/jp/lit/an/snoa550h/snoa550h.pdf>
+- <https://nepp.nasa.gov/WHISKER/background/>
+- <https://www.esda.org/esd-overview/esd-fundamentals/part-5-device-sensitivity-and-testing/>
+- <https://webstore.iec.ch/en/publication/107319>
+- <https://webstore.iec.ch/en/publication/79781>
+- <https://eur-lex.europa.eu/eli/dir/2011/65/oj/eng>
+- <https://echa.europa.eu/en-GB/regulations/reach/candidate-list-substances-in-articles/communication-in-the-supply-chain>
+- <https://echa.europa.eu/regulations/reach/candidate-list-substances-in-articles/notification-of-substances-in-articles>
+- <https://edgeworker.ti.com/en-us/quality-reliability/quality/product-change-notification>
+- <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32026R1738>
+- <https://environment.ec.europa.eu/topics/waste-and-recycling/end-life-vehicles_en>
+- <https://public.mdsystem.com/en>
 
 ## 31. Electrical machines & power systems
 

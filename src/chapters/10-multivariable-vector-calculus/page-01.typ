@@ -1,7 +1,7 @@
 #import "../../style/page.typ": page-header, page-footer, card
 #page-header("MATHEMATICS", "Multivariable & vector calculus", "10.01", "Partial derivatives, geometry and integrals")
 #grid(columns: (1fr, 1fr), gutter: 1mm, row-gutter: 0mm,
-  card("01", "Partial derivatives", [$ f_x=lim_(h->0)(f(x+h,y)-f(x,y))/h $], [
+  card("01", "Partial derivatives", [$ f_x=lim_(h->0) ((f(x+h,y)-f(x,y))/h) $], [
   Hold other coordinates fixed. \
   If second partials continuous near point: $f_(x y)=f_(y x)$. \
   E.g. $f=x^2+y^2$: $f_x=2x$.

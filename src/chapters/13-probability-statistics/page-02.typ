@@ -6,7 +6,7 @@
   Population variance uses divisor $n$ if full population. \
   Standard deviation $s$ has original units.
   ], image("../../../assets/chapters/13/13.02.01.svg", width: 100%, height: 33.6mm, fit: "contain"), [Illustrative samples about mean 3]),
-  card("02", "Covariance & correlation", [$ op("Cov")(X,Y)=E[(X-mu_X)(Y-mu_Y)], quad rho=(op("Cov")(X,Y))/(sigma_X sigma_Y) $], [
+  card("02", "Covariance & correlation", [#text(size: 10.5pt)[$ op("Cov")(X,Y)=E[(X-mu_X)(Y-mu_Y)], quad rho=(op("Cov")(X,Y))/(sigma_X sigma_Y) $]], [
   $-1<=rho<=1$ if variances positive and finite. \
   Zero correlation need not imply independence. \
   Variance of sum adds twice covariance.

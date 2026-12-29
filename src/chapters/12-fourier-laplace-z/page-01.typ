@@ -36,7 +36,7 @@
   Choose integer $m$ placing alias in $[0,f_s/2]$. \
   Anti-alias filter before sampling.
   ], image("../../../assets/chapters/12/12.01.07.svg", width: 100%, height: 33.6mm, fit: "contain"), [3 Hz and 5 Hz coincide at 8 Hz sample rate]),
-  card("08", "Windowing & leakage", [$ x_w[n]=x[n]w[n], quad w_H[n]=(1-cos(2pi n/(N-1)))/2 $], [
+  card("08", "Windowing & leakage", [$ x_w [n]=x[n]w[n], quad w_H [n]=(1-cos(2pi n/(N-1)))/2 $], [
   Hann window tapers endpoints (N>1). \
   Multiplication in time spreads convolution in frequency. \
   Trade narrower main lobe for lower sidelobes.

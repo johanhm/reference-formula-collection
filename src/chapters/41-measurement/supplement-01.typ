@@ -16,7 +16,7 @@
   Shared calibration may cancel in a difference. \
   $rho$ must belong to a valid covariance matrix.
   ], image("../../../assets/chapters/41/supplement-41.02.03.svg", width: 100%, height: 33.6mm, fit: "contain"), [Equal unit uncertainties: positive or negative correlation]),
-  card("04", "Sensitivity and budget ranking", [$ c_i=(partial f)/(partial x_i), quad w_i=(c_i u_i)^2/u_c^2 $], [
+  card("04", "Sensitivity and budget ranking", [$ c_i=frac(partial f, partial x_i), quad w_i=(c_i u_i)^2/u_c^2 $], [
   $c_i$ in output units / input units; $c_i u_i$ in output units. \
   $w_i$ is fractional variance share only if uncorrelated. \
   Largest share identifies useful improvements, not necessarily largest raw $u_i$.

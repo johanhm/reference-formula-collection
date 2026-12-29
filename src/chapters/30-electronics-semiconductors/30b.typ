@@ -2,7 +2,7 @@
 #let ec(n, title, formula, facts, plot, caption) = card(n, title, formula, facts, image("../../../assets/chapters/30/" + plot + ".svg", width: 100%, height: 33.6mm, fit: "contain"), caption)
 #page-header("ELECTRICAL & SYSTEMS ENGINEERING", "Analog & power electronics", "30B", "Idealized amplifiers · conversion · logic")
 #grid(columns: (1fr, 1fr), gutter: 2mm, row-gutter: 0mm,
-  ec("30B-01", "Ideal operational amplifier", [$ v_o=A_("OL")(v_+-v_-), quad v_+ approx v_- $], [Negative feedback, unsaturated, high open-loop gain; input current ≈0. Finite bandwidth, slew and output voltage limits.], "30B-01", "Differential input and single output."),
+  ec("30B-01", "Ideal operational amplifier", [$ v_o=A_("OL") dot (v_+-v_-), quad v_+ approx v_- $], [Negative feedback, unsaturated, high open-loop gain; input current ≈0. Finite bandwidth, slew and output voltage limits.], "30B-01", "Differential input and single output."),
   ec("30B-02", "Inverting / noninverting gain", [$ A_("inv")=-R_f/R_i, quad A_("non")=1+R_f/R_g $], [Ideal negative feedback, output not clipped. Input impedance for inverting stage $approx R_i$; noninverting ideally infinite.], "30B-02", "Example gains −2 and +2."),
   ec("30B-03", "Rectifiers and smoothing", [$ V_("DC") approx V_p-2 V_D, quad Delta V approx I_L/(2 f C) $], [Full-wave bridge with reservoir capacitor, light ripple and near-constant load current; $f$ line frequency, ripple peak-to-peak.], "30B-03", "Idealized rectification with capacitor droop."),
   ec("30B-04", "PWM buck converter", [$ V_o=D V_i, quad Delta I_L=(V_i-V_o)D/(L f_s) $], [Ideal steady continuous-conduction mode (CCM). $D=t_("on")/T_s$; ripple peak-to-peak; $0<D<1$.], "30B-04", "Duty D=0.4; ideal average = 0.4 Vi."),

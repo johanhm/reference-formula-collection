@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="144" viewBox="0 0 420 144" font-family="DejaVu Serif, serif">
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#181818"/></marker></defs>
+<text x="210" y="14" text-anchor="middle" font-size="13" font-weight="bold" fill="#181818">Luminous intensity in a stated direction</text>
+<circle cx="56" cy="76" r="15" fill="#eeeeee" stroke="#181818" stroke-width="1.5"/>
+<path d="M55,76 L286,27 Q375,76 286,125 Z" fill="#eeeeee" stroke="#181818" stroke-width="1.5"/>
+<ellipse cx="286" cy="76" rx="33" ry="49" fill="#ffffff" stroke="#181818" stroke-width="1.5"/>
+<path d="M56,76 L355,76" stroke="#181818" stroke-width="1.7" fill="none" marker-end="url(#arrow)"/>
+<text x="352" y="65" text-anchor="middle" font-size="11" font-weight="normal" fill="#181818">direction</text>
+<path d="M62,86 L280,86" stroke="#181818" stroke-width="0.9" fill="none" stroke-dasharray="4,3"/>
+<text x="182" y="102" text-anchor="middle" font-size="12" font-weight="normal" fill="#181818">Ω = 1 sr</text>
+<text x="286" y="95" text-anchor="middle" font-size="10" font-weight="normal" fill="#181818">spherical area</text>
+<text x="286" y="109" text-anchor="middle" font-size="12" font-weight="normal" fill="#181818">r²</text>
+<text x="210" y="142" text-anchor="middle" font-size="12" font-weight="normal" fill="#181818">At 540 THz: 1 cd ↔ radiant intensity 1/683 W/sr</text>
+</svg>

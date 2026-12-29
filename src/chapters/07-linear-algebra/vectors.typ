@@ -29,7 +29,7 @@ c("07.07","Inner products and inequalities",[$ abs(⟨ u,v ⟩)<=norm(u)norm(v) 
 $norm(u)_1=sum_i abs(u_i)$; $norm(u)_infinity=max_i abs(u_i)$.\
 $norm(u)_2=sqrt(u^dagger u)$.\
 Equality in Cauchy–Schwarz iff linearly dependent.]),
-c("07.08","Gram–Schmidt orthonormalization",[$ w_k=v_k-sum_(j<k)(q_j^dagger v_k)q_j $],
+c("07.08","Gram–Schmidt orthonormalization",[$ w_k=v_k-sum_(j<k) (q_j^dagger v_k)q_j $],
 [Independent input columns in an inner-product space; normalize $q_k=w_k/norm(w_k)$.],
 [Produces orthonormal $q_k$ spanning the same successive subspaces.\
 Modified Gram–Schmidt or Householder QR is preferable for numerical stability.\

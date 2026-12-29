@@ -3,7 +3,7 @@
 #page-header("REFERENCE","Special Functions: Applications","44B","Differential equations · integrals · inverse functions")
 #grid(columns:(1fr,1fr),gutter:2mm,row-gutter:0mm,
  fcard("44.09","Bessel functions",[$ x^2 y''+x y'+(x^2-nu^2)y=0 $],
- [Solutions $J_(nu)(x)$ and $Y_(nu)(x)$ for $x>0$. $J_n$ regular at zero for integer $n>=0$. $J_(nu-1)+J_(nu+1)=(2nu/x)J_nu$. Cylindrical wave and diffusion modes.],
+ [Solutions $J_(nu) (x)$ and $Y_(nu) (x)$ for $x>0$. $J_n$ regular at zero for integer $n>=0$. $J_(nu-1)+J_(nu+1)=(2nu/x)J_nu$. Cylindrical wave and diffusion modes.],
  "bessel",[Bessel functions $J_0$, $J_1$, $Y_0$ (singular at zero).]),
  fcard("44.10","Modified Bessel functions",[$ x^2 y''+x y'-(x^2+nu^2)y=0 $],
  [Solutions $I_nu$, $K_nu$. For real $x>0$ and fixed order: $I_nu$ grows, $K_nu$ decays exponentially as $x->infinity$. Used in cylindrical diffusion and heat transfer.],
@@ -11,7 +11,7 @@
  fcard("44.11","Airy functions",[$ y''-x y=0 $],
  [Independent solutions $"Ai"(x)$ and $"Bi"(x)$; $"Ai"$ decays, $"Bi"$ grows for large positive $x$. Both oscillate for negative $x$. Wave turning points, diffraction.],
  "airy",[Airy Ai and Bi near the turning point.]),
- fcard("44.12","Beta function",[$ B(a,b)=integral_0^1 t^(a-1)(1-t)^(b-1) dif t $],
+ fcard("44.12","Beta function",[$ B(a,b)=integral_0^1 t^(a-1) dot (1-t)^(b-1) dif t $],
  [$Re(a),Re(b)>0$ for integral. $B(a,b)=Gamma(a)Gamma(b)/Gamma(a+b)$; $B(a,b)=B(b,a)$. Normalizes beta probability density.],
  "beta",[Integrands $a=2,b=5$ (solid), $a=3,b=3$ (dashed), scaled by $1/B(a,b)$.]),
  fcard("44.13","Gauss hypergeometric function",[$ F(a,b;c;x)=sum_(n=0)^infinity ((a)_n (b)_n)/((c)_n n!) x^n $],

@@ -14,7 +14,7 @@
   #v(1mm)
   #grid(columns: (1fr, auto), align: (left,right),
     text(size: 7.2pt, note),
-    context text(size: 7.2pt, weight: "bold")[#counter(page).display("01")])
+    context text(size: 7.2pt, weight: "bold")[#counter(page).display("1")])
 ]
 #let page-style(body) = {
   set page(paper: "a4", margin: (x: 8mm, top: 8mm, bottom: 8mm), numbering: none)
@@ -22,6 +22,15 @@
   set par(leading: 0.3em, spacing: 0pt)
   body
 }
+
+// Fit display mathematics to the column without truncating fractions or
+// relying on automatic line wrapping. Keep the approved 12 pt size normally.
+#let fitted-formula(formula) = layout(size => {
+  let nominal = text(size: 12pt, formula)
+  let natural = measure(nominal)
+  let ratio = calc.min(1.0, size.width / calc.max(natural.width, 1pt))
+  align(center + horizon, text(size: 12pt * ratio, formula))
+})
 
 #let gray-rule = luma(125)
 #let card(n, title, formula, facts, figure, caption) = block(width: 100%, height: 65.8mm, breakable: false, inset: (x: 1.8mm, top: 1.6mm, bottom: 0mm))[
@@ -31,7 +40,7 @@
   #v(0.65mm)
   #line(length: 100%, stroke: 0.5pt + black)
   #v(0.8mm)
-  #block(width: 100%, height: 12.5mm, inset: 0pt)[#align(center + horizon, text(size: 12pt, formula))]
+  #block(width: 100%, height: 12.5mm, inset: 0pt)[#fitted-formula(formula)]
   #block(width: 100%, height: 11.0mm, inset: 0pt)[#set text(size: 8.15pt); #facts]
   #align(center)[#figure]
   #align(center)[#text(size: 7.2pt, style: "italic", caption)]

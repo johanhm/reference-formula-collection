@@ -7,7 +7,7 @@
  fcard("03", "Error function", [$ "erf"(x)=2/sqrt(pi) integral_0^x e^(-t^2) dif t $], [Odd function; complementary error function erfc(x)=1−erf(x). Appears in Gaussian probabilities and diffusion.], "erf", [Error function approaches ±1]),
  fcard("04", "Normalized sinc", [$ "sinc"(x)=sin(pi x)/(pi x) $], [Define sinc(0)=1 by continuity. Sometimes unnormalized convention uses sin(x)/x; always specify convention. Appears in ideal sampling and diffraction.], "sinc", [Normalized sinc with zeros at nonzero integers]),
  fcard("05", "Legendre polynomials", [$ (n+1)P_(n+1)=(2n+1)x P_n-n P_(n-1) $], [$P_0=1$, $P_1=x$, recurrence n≥1. Orthogonal on [−1,1] with unit weight; important for spherical problems.], "legendre", [First three nonconstant Legendre polynomials]),
- fcard("06", "Chebyshev polynomials", [$ T_n(x)=cos(n arccos x) $], [For $abs(x)<=1$; $T_0=1,T_1=x$ and $T_(n+1)=2 x T_n-T_(n-1)$ for n≥1. Useful for approximation.], "chebyshev", [First-kind Chebyshev polynomials T₁ to T₃]),
+ fcard("06", "Chebyshev polynomials", [$ T_n (x)=cos(n arccos x) $], [For $abs(x)<=1$; $T_0=1,T_1=x$ and $T_(n+1)=2 x T_n-T_(n-1)$ for n≥1. Useful for approximation.], "chebyshev", [First-kind Chebyshev polynomials T₁ to T₃]),
  fcard("07", "Gaussian kernel", [$ g(x)=e^(-x^2/2)/sqrt(2pi) $], [Standard normal density; total integral over real line =1. General normal density uses $(x-mu)/sigma$ and scales by $1/sigma$, sigma>0.], "gaussian", [Normalized Gaussian density]),
  fcard("08", "Logistic function", [$ "sigmoid"(x)=1/(1+e^(-x)) $], [Real-valued x; output (0,1), midpoint ½ at x=0, derivative $s'(x)=s(x)(1-s(x))$. Used in sigmoidal models.], "logistic", [Logistic curve saturates at zero and one]),
 )

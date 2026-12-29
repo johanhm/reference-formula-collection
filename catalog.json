@@ -288,7 +288,9 @@
             "https://www.bipm.org/en/history-si",
             "https://www.bipm.org/en/measurement-units/si-defining-constants/",
             "https://www.bipm.org/en/physical-metrology-department/kilogram-realization",
-            "https://www.bipm.org/en/cgpm-2022/resolution-3"
+            "https://www.bipm.org/en/cgpm-2022/resolution-3",
+            "https://www.bipm.org/en/measurement-units/si-defining-constants",
+            "https://www.nist.gov/si-redefinition/definitions-si-base-units"
           ],
           "page_start": 5,
           "page_count": 4
@@ -3101,11 +3103,24 @@
         },
         {
           "number": 30,
-          "title": "Electronics & semiconductors",
+          "title": "Electronics & component engineering",
           "status": "draft",
           "pages": [
             "src/chapters/30-electronics-semiconductors/30a.typ",
-            "src/chapters/30-electronics-semiconductors/30b.typ"
+            "src/chapters/30-electronics-semiconductors/30b.typ",
+            "src/chapters/30-electronics-semiconductors/30c.typ",
+            "src/chapters/30-electronics-semiconductors/30d.typ",
+            "src/chapters/30-electronics-semiconductors/30e.typ",
+            "src/chapters/30-electronics-semiconductors/30f.typ",
+            "src/chapters/30-electronics-semiconductors/30g.typ",
+            "src/chapters/30-electronics-semiconductors/30h.typ",
+            "src/chapters/30-electronics-semiconductors/30i.typ",
+            "src/chapters/30-electronics-semiconductors/component-engineering-01.typ",
+            "src/chapters/30-electronics-semiconductors/component-engineering-02.typ",
+            "src/chapters/30-electronics-semiconductors/component-engineering-03.typ",
+            "src/chapters/30-electronics-semiconductors/component-engineering-04.typ",
+            "src/chapters/30-electronics-semiconductors/component-engineering-05.typ",
+            "src/chapters/30-electronics-semiconductors/component-engineering-06.typ"
           ],
           "terms": [
             {
@@ -3203,15 +3218,689 @@
               "symbol": "Δ",
               "definition": "Nominal voltage interval between adjacent quantizer levels.",
               "ref": "30B-08"
+            },
+            {
+              "term": "Characteristic impedance",
+              "symbol": "Z₀",
+              "definition": "Voltage-to-current ratio of a single traveling wave in a uniform transmission line, Ω.",
+              "ref": "30C-01"
+            },
+            {
+              "term": "Propagation delay",
+              "symbol": "t_d",
+              "definition": "Time for a traveling disturbance to traverse a transmission line.",
+              "ref": "30C-02"
+            },
+            {
+              "term": "Reflection coefficient",
+              "symbol": "Γ",
+              "definition": "Complex ratio of reflected to incident wave amplitude at a termination.",
+              "ref": "30C-03"
+            },
+            {
+              "term": "Input impedance",
+              "symbol": "Z_in",
+              "definition": "Impedance looking into a transmission line at its source end, Ω.",
+              "ref": "30C-04"
+            },
+            {
+              "term": "Parallel termination",
+              "symbol": "R_T",
+              "definition": "Load-end resistor matching a line impedance to absorb the incident wave.",
+              "ref": "30C-05"
+            },
+            {
+              "term": "Source termination",
+              "symbol": "R_S",
+              "definition": "Series resistance used to match the total source output impedance to the line.",
+              "ref": "30C-06"
+            },
+            {
+              "term": "Return loss",
+              "symbol": "RL",
+              "definition": "Negative decibel ratio of reflected to incident voltage-wave magnitude.",
+              "ref": "30C-07"
+            },
+            {
+              "term": "Skin depth",
+              "symbol": "δ",
+              "definition": "Distance into a good conductor where alternating current density amplitude falls to 1/e of surface value.",
+              "ref": "30C-08"
+            },
+            {
+              "term": "Thermal noise",
+              "symbol": "e_n",
+              "definition": "Random voltage/current fluctuations of dissipative elements due to thermal agitation.",
+              "ref": "30D-01"
+            },
+            {
+              "term": "Input-referred noise",
+              "symbol": "e_eq",
+              "definition": "Noise expressed as an equivalent input disturbance producing the same output noise.",
+              "ref": "30D-02"
+            },
+            {
+              "term": "Equivalent noise bandwidth",
+              "symbol": "B_n",
+              "definition": "Bandwidth of an ideal rectangular filter passing the same white-noise power as the actual filter.",
+              "ref": "30D-03"
+            },
+            {
+              "term": "Noise gain",
+              "symbol": "G_N",
+              "definition": "Closed-loop gain from input-equivalent voltage noise to output; reciprocal feedback factor.",
+              "ref": "30D-04"
+            },
+            {
+              "term": "Slew rate",
+              "symbol": "SR",
+              "definition": "Maximum rate of output voltage change under large-signal operation, V/s.",
+              "ref": "30D-05"
+            },
+            {
+              "term": "Input offset voltage",
+              "symbol": "V_os",
+              "definition": "Equivalent differential input voltage required to force an amplifier output to its nominal zero-offset condition.",
+              "ref": "30D-06"
+            },
+            {
+              "term": "Common-mode rejection ratio",
+              "symbol": "CMRR",
+              "definition": "Ratio of differential gain to common-mode gain, generally expressed in decibels.",
+              "ref": "30D-07"
+            },
+            {
+              "term": "Phase margin",
+              "symbol": "PM",
+              "definition": "Distance in phase from −180° at unity loop-gain magnitude in a negative-feedback loop.",
+              "ref": "30D-08"
+            },
+            {
+              "term": "Switching activity",
+              "symbol": "α",
+              "definition": "Mean number of charging transitions per cycle for a CMOS node under the chosen convention.",
+              "ref": "30E-01"
+            },
+            {
+              "term": "CMOS",
+              "symbol": "CMOS",
+              "definition": "Complementary MOS technology using n-channel and p-channel transistor networks.",
+              "ref": "30E-02"
+            },
+            {
+              "term": "Propagation delay",
+              "symbol": "t_pd",
+              "definition": "Elapsed time from reference threshold crossing at input to corresponding output threshold crossing.",
+              "ref": "30E-03"
+            },
+            {
+              "term": "Setup time",
+              "symbol": "t_setup",
+              "definition": "Minimum duration data must remain valid before the sampling clock edge.",
+              "ref": "30E-04"
+            },
+            {
+              "term": "Setup constraint",
+              "symbol": "T_clk",
+              "definition": "Minimum clock period required to meet late-arrival timing at the receiving register.",
+              "ref": "30E-05"
+            },
+            {
+              "term": "Hold time",
+              "symbol": "t_hold",
+              "definition": "Minimum interval after active clock edge for which input data must remain stable.",
+              "ref": "30E-06"
+            },
+            {
+              "term": "Metastability",
+              "symbol": "τ",
+              "definition": "Transient indeterminate state when a bistable samples near its decision boundary.",
+              "ref": "30E-07"
+            },
+            {
+              "term": "Hysteresis",
+              "symbol": "ΔV_H",
+              "definition": "Difference between switching thresholds for increasing and decreasing input.",
+              "ref": "30E-08"
+            },
+            {
+              "term": "Zener diode",
+              "symbol": "V_Z",
+              "definition": "Reverse-breakdown diode intended for controlled voltage reference or regulation.",
+              "ref": "30F-01"
+            },
+            {
+              "term": "Transient-voltage suppressor",
+              "symbol": "TVS",
+              "definition": "Avalanche device intended to limit short-duration overvoltage transients.",
+              "ref": "30F-02"
+            },
+            {
+              "term": "Schottky diode",
+              "symbol": "V_F",
+              "definition": "Rectifier using a metal-semiconductor barrier rather than a p-n junction.",
+              "ref": "30F-03"
+            },
+            {
+              "term": "Insulated-gate bipolar transistor",
+              "symbol": "IGBT",
+              "definition": "Power switch combining an insulated MOS gate with bipolar carrier conduction.",
+              "ref": "30F-04"
+            },
+            {
+              "term": "Silicon carbide MOSFET",
+              "symbol": "SiC",
+              "definition": "Wide-bandgap MOSFET technology often used for high-voltage, fast power switching.",
+              "ref": "30F-05"
+            },
+            {
+              "term": "Gallium nitride HEMT",
+              "symbol": "GaN",
+              "definition": "Wide-bandgap high-electron-mobility transistor used for power conversion.",
+              "ref": "30F-06"
+            },
+            {
+              "term": "Miller plateau",
+              "symbol": "Q_GD",
+              "definition": "Gate-charge interval during which drain-voltage transition dominates gate current.",
+              "ref": "30F-07"
+            },
+            {
+              "term": "Safe operating area",
+              "symbol": "SOA",
+              "definition": "Permitted combinations of device voltage, current and pulse duration under specified thermal conditions.",
+              "ref": "30F-08"
+            },
+            {
+              "term": "Equivalent series resistance",
+              "symbol": "ESR",
+              "definition": "Effective real series resistance modeling capacitor losses at specified operating conditions, Ω.",
+              "ref": "30G-01"
+            },
+            {
+              "term": "Self-resonant frequency",
+              "symbol": "SRF",
+              "definition": "Frequency where capacitive and inductive reactance cancel in the simple equivalent model.",
+              "ref": "30G-02"
+            },
+            {
+              "term": "Dissipation factor",
+              "symbol": "tanδ",
+              "definition": "Ratio of lossy to reactive behavior of a dielectric/capacitor under stated measurement conditions.",
+              "ref": "30G-03"
+            },
+            {
+              "term": "DC-bias derating",
+              "symbol": "C_eff",
+              "definition": "Reduction of effective incremental capacitance with DC electric bias, especially in high-permittivity ceramic dielectrics.",
+              "ref": "30G-04"
+            },
+            {
+              "term": "Capacitance aging",
+              "symbol": "k_a",
+              "definition": "Time-dependent change in capacitance, notably logarithmic decay in some Class 2 ceramic dielectrics.",
+              "ref": "30G-05"
+            },
+            {
+              "term": "Electrolytic useful life",
+              "symbol": "L",
+              "definition": "Expected operating time to specified end-of-life criteria under defined temperature, voltage and ripple conditions.",
+              "ref": "30G-06"
+            },
+            {
+              "term": "Leakage resistance",
+              "symbol": "R_leak",
+              "definition": "Equivalent parallel resistance representing DC current through a capacitor dielectric.",
+              "ref": "30G-07"
+            },
+            {
+              "term": "Capacitor energy",
+              "symbol": "W",
+              "definition": "Stored electric-field energy, equal to one-half capacitance times voltage squared for linear C.",
+              "ref": "30G-08"
+            },
+            {
+              "term": "Differential inductance",
+              "symbol": "L_diff",
+              "definition": "Local slope of flux linkage versus current, H.",
+              "ref": "30H-01"
+            },
+            {
+              "term": "Saturation current",
+              "symbol": "I_sat",
+              "definition": "Current at which inductance decreases by a specified percentage under defined test conditions.",
+              "ref": "30H-02"
+            },
+            {
+              "term": "Direct current resistance",
+              "symbol": "DCR",
+              "definition": "Measured winding resistance under DC conditions at specified temperature, Ω.",
+              "ref": "30H-03"
+            },
+            {
+              "term": "Core loss",
+              "symbol": "P_core",
+              "definition": "Magnetic material energy dissipation per time, including hysteretic and dynamic losses.",
+              "ref": "30H-04"
+            },
+            {
+              "term": "Inductor self-resonance",
+              "symbol": "f_SRF",
+              "definition": "Frequency where an inductor's winding inductance and parasitic capacitance resonate.",
+              "ref": "30H-05"
+            },
+            {
+              "term": "Temperature coefficient of resistance",
+              "symbol": "TCR",
+              "definition": "Fractional resistance change per kelvin, often expressed in ppm/K.",
+              "ref": "30H-06"
+            },
+            {
+              "term": "Power derating",
+              "symbol": "P_allow",
+              "definition": "Reduction in permissible load from rated value due to temperature, mounting or other conditions.",
+              "ref": "30H-07"
+            },
+            {
+              "term": "Pulse energy",
+              "symbol": "E_p",
+              "definition": "Energy dissipated in a component during one finite-duration loading event.",
+              "ref": "30H-08"
+            },
+            {
+              "term": "Common-mode current",
+              "symbol": "i_cm",
+              "definition": "Sum of longitudinal currents on a conductor pair, returning by an external path.",
+              "ref": "30I-01"
+            },
+            {
+              "term": "Mutual inductance",
+              "symbol": "M",
+              "definition": "Flux linkage in one circuit per current in another, producing induced voltage when current changes.",
+              "ref": "30I-02"
+            },
+            {
+              "term": "Displacement current",
+              "symbol": "i_C",
+              "definition": "Current associated with a changing electric field; capacitor current equals dQ/dt.",
+              "ref": "30I-03"
+            },
+            {
+              "term": "Target impedance",
+              "symbol": "Z_target",
+              "definition": "Approximate maximum required PDN impedance derived from allowable voltage variation divided by current demand.",
+              "ref": "30I-04"
+            },
+            {
+              "term": "Decoupling capacitor",
+              "symbol": "C",
+              "definition": "Local energy store and low-impedance AC return that limits supply voltage disturbance.",
+              "ref": "30I-05"
+            },
+            {
+              "term": "Filter resonance",
+              "symbol": "f₀",
+              "definition": "Natural undamped frequency of an LC energy-storage network.",
+              "ref": "30I-06"
+            },
+            {
+              "term": "Common-mode choke",
+              "symbol": "CMC",
+              "definition": "Coupled inductor pair providing high common-mode impedance and ideally low differential-mode impedance.",
+              "ref": "30I-07"
+            },
+            {
+              "term": "Electromagnetic compatibility",
+              "symbol": "EMC",
+              "definition": "Ability of equipment to operate satisfactorily in its electromagnetic environment without intolerable disturbance to others.",
+              "ref": "30I-08"
+            },
+            {
+              "term": "Failure in time",
+              "symbol": "FIT",
+              "definition": "Failure-rate unit equal to one expected failure per billion device-hours.",
+              "ref": "30R1-01"
+            },
+            {
+              "term": "Weibull shape",
+              "symbol": "β",
+              "definition": "Dimensionless life-distribution parameter governing how hazard changes with time.",
+              "ref": "30R1-02"
+            },
+            {
+              "term": "Mission profile",
+              "symbol": "λᵢtᵢ",
+              "definition": "Time-history of operating conditions and loads used to evaluate life or reliability.",
+              "ref": "30R1-03"
+            },
+            {
+              "term": "Zero-failure bound",
+              "symbol": "λ_U",
+              "definition": "Upper confidence bound on a constant hazard given no observed failures.",
+              "ref": "30R1-04"
+            },
+            {
+              "term": "Arrhenius acceleration",
+              "symbol": "AF",
+              "definition": "Life ratio for a temperature-activated failure process between use and stress temperatures.",
+              "ref": "30R1-05"
+            },
+            {
+              "term": "Coffin–Manson model",
+              "symbol": "N_f",
+              "definition": "Empirical relation of plastic strain amplitude to fatigue life in cyclic loading.",
+              "ref": "30R1-06"
+            },
+            {
+              "term": "Peck acceleration model",
+              "symbol": "n",
+              "definition": "Empirical combined humidity-temperature life acceleration model.",
+              "ref": "30R1-07"
+            },
+            {
+              "term": "Miner damage",
+              "symbol": "D",
+              "definition": "Linear accumulated fraction of fatigue life consumed across loading bins.",
+              "ref": "30R1-08"
+            },
+            {
+              "term": "Absolute maximum rating",
+              "symbol": "Vrating",
+              "definition": "Manufacturer-stated limit beyond which damage or degradation may occur; not a normal operating target.",
+              "ref": "30R2-01"
+            },
+            {
+              "term": "Safe operating area",
+              "symbol": "SOA",
+              "definition": "Permitted combination of device voltage, current, pulse duration and thermal conditions.",
+              "ref": "30R2-02"
+            },
+            {
+              "term": "Avalanche energy",
+              "symbol": "E_AV",
+              "definition": "Energy dissipated during avalanche, integral of device voltage times current.",
+              "ref": "30R2-03"
+            },
+            {
+              "term": "Gate charge",
+              "symbol": "Q_g",
+              "definition": "Charge needed to drive gate through specified voltage swing under stated operating conditions.",
+              "ref": "30R2-04"
+            },
+            {
+              "term": "Reverse recovery charge",
+              "symbol": "Qrr",
+              "definition": "Charge displaced during diode reverse-recovery transient within defined test interval.",
+              "ref": "30R2-05"
+            },
+            {
+              "term": "Transient thermal impedance",
+              "symbol": "ZθJC",
+              "definition": "Time-dependent junction-to-case temperature rise per unit step power.",
+              "ref": "30R2-06"
+            },
+            {
+              "term": "Thermal derating",
+              "symbol": "Pmax",
+              "definition": "Reduction of permitted device dissipation as cooling temperature rises.",
+              "ref": "30R2-07"
+            },
+            {
+              "term": "Switching energy",
+              "symbol": "Eon,Eoff",
+              "definition": "Energy dissipated during turn-on or turn-off under specified test conditions.",
+              "ref": "30R2-08"
+            },
+            {
+              "term": "Worst-case tolerance",
+              "symbol": "Δy_WC",
+              "definition": "Maximum linear-output deviation assuming inputs may independently reach all specified extremes.",
+              "ref": "30R3-01"
+            },
+            {
+              "term": "Root sum of squares",
+              "symbol": "RSS",
+              "definition": "Combination of independent variances for a linear response.",
+              "ref": "30R3-02"
+            },
+            {
+              "term": "Process capability index",
+              "symbol": "Cpk",
+              "definition": "Distance from process mean to nearest specification limit in units of three within-process standard deviations.",
+              "ref": "30R3-03"
+            },
+            {
+              "term": "Process performance index",
+              "symbol": "Ppk",
+              "definition": "Nearest specification separation divided by triple overall standard deviation.",
+              "ref": "30R3-04"
+            },
+            {
+              "term": "Operating characteristic",
+              "symbol": "OC",
+              "definition": "Probability of accepting a lot as function of underlying defect fraction.",
+              "ref": "30R3-05"
+            },
+            {
+              "term": "Defect fraction upper bound",
+              "symbol": "p_U",
+              "definition": "One-sided upper confidence limit on independent Bernoulli defect probability after zero defects.",
+              "ref": "30R3-06"
+            },
+            {
+              "term": "Statistical process control",
+              "symbol": "SPC",
+              "definition": "Monitoring operation over time to detect special-cause variation.",
+              "ref": "30R3-07"
+            },
+            {
+              "term": "Decision rule",
+              "symbol": "g",
+              "definition": "Agreed rule accounting for uncertainty when accepting or rejecting based on measurement.",
+              "ref": "30R3-08"
+            },
+            {
+              "term": "AEC-Q qualification",
+              "symbol": "AEC-Q",
+              "definition": "Industry component stress-qualification frameworks selected by part category and agreed requirements.",
+              "ref": "30R4-01"
+            },
+            {
+              "term": "Qualification by similarity",
+              "symbol": "QBS",
+              "definition": "Use of justified evidence from qualified representative parts under defined change/family rules.",
+              "ref": "30R4-02"
+            },
+            {
+              "term": "Production Part Approval Process",
+              "symbol": "PPAP",
+              "definition": "Customer/supplier production-part approval process based on agreed engineering and production evidence.",
+              "ref": "30R4-03"
+            },
+            {
+              "term": "Failure mode and effects analysis",
+              "symbol": "FMEA",
+              "definition": "Structured identification and mitigation of possible failure modes, effects and causes.",
+              "ref": "30R4-04"
+            },
+            {
+              "term": "ISO 16750-2",
+              "symbol": "electrical loads",
+              "definition": "Road-vehicle electrical-load environmental testing framework.",
+              "ref": "30R4-05"
+            },
+            {
+              "term": "Conducted electrical transient",
+              "symbol": "ISO 7637-2",
+              "definition": "Supply-line electrical disturbances and bench-test framework under specified vehicle system scope.",
+              "ref": "30R4-06"
+            },
+            {
+              "term": "CISPR 25",
+              "symbol": "RF emission",
+              "definition": "Radio disturbance limits and measurement methods for protection of on-board receivers.",
+              "ref": "30R4-07"
+            },
+            {
+              "term": "Validation matrix",
+              "symbol": "DVP&R",
+              "definition": "Traceability between intended requirements, verification methods, results and dispositions.",
+              "ref": "30R4-08"
+            },
+            {
+              "term": "Moisture sensitivity level",
+              "symbol": "MSL",
+              "definition": "Package classification defining moisture/reflow sensitivity under specified test and handling rules.",
+              "ref": "30R5-01"
+            },
+            {
+              "term": "Popcorning",
+              "symbol": "MSL",
+              "definition": "Reflow-induced cracking or delamination associated with absorbed moisture and internal vapor pressure.",
+              "ref": "30R5-02"
+            },
+            {
+              "term": "CTE mismatch",
+              "symbol": "Δα",
+              "definition": "Difference in thermal expansion coefficient between joined materials, producing differential strain during cycling.",
+              "ref": "30R5-03"
+            },
+            {
+              "term": "Tin whisker",
+              "symbol": "Sn",
+              "definition": "Spontaneous electrically conductive filament growing from a tin-containing surface.",
+              "ref": "30R5-04"
+            },
+            {
+              "term": "Electrochemical migration",
+              "symbol": "ECM",
+              "definition": "Ion transport and metal deposition forming conductive paths under moisture and electrical bias.",
+              "ref": "30R5-05"
+            },
+            {
+              "term": "Electrostatic discharge",
+              "symbol": "ESD",
+              "definition": "Rapid transfer of accumulated charge between bodies at different potential.",
+              "ref": "30R5-06"
+            },
+            {
+              "term": "Clearance / creepage",
+              "symbol": "d",
+              "definition": "Shortest distance through air / along insulating surface between conductive parts.",
+              "ref": "30R5-07"
+            },
+            {
+              "term": "Failure analysis",
+              "symbol": "FA",
+              "definition": "Investigation to identify physical failure mechanism and contributing causes.",
+              "ref": "30R5-08"
+            },
+            {
+              "term": "RoHS",
+              "symbol": "w",
+              "definition": "EU restriction framework for hazardous substances in in-scope electrical/electronic equipment.",
+              "ref": "30R6-01"
+            },
+            {
+              "term": "REACH Candidate List",
+              "symbol": "SVHC",
+              "definition": "EU list of substances of very high concern that triggers defined legal duties.",
+              "ref": "30R6-02"
+            },
+            {
+              "term": "Material declaration",
+              "symbol": "IMDS",
+              "definition": "Structured data on component constituent materials used to support product-level assessment.",
+              "ref": "30R6-03"
+            },
+            {
+              "term": "Product change notification",
+              "symbol": "PCN",
+              "definition": "Supplier notification of changes affecting a product or manufacturing process under agreed rules.",
+              "ref": "30R6-04"
+            },
+            {
+              "term": "Last-time buy",
+              "symbol": "LTB",
+              "definition": "Final purchasing opportunity before supplier discontinues a product.",
+              "ref": "30R6-05"
+            },
+            {
+              "term": "Form, fit and function",
+              "symbol": "FFF",
+              "definition": "Physical form, interface compatibility and functional performance of a part.",
+              "ref": "30R6-06"
+            },
+            {
+              "term": "Component traceability",
+              "symbol": "lot",
+              "definition": "Ability to link a physical part to source, manufacturing lot and subsequent assembly.",
+              "ref": "30R6-07"
+            },
+            {
+              "term": "Obsolescence risk",
+              "symbol": "EOL",
+              "definition": "Risk of losing access to a suitable part during the required service horizon.",
+              "ref": "30R6-08"
             }
           ],
           "sources": [
             "https://openstax.org/details/books/university-physics-volume-2",
             "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/",
-            "https://www.analog.com/en/resources/technical-articles/mt-001-taking-the-mystery-out-of-the-infamous-formula-snr-6-02n-1-76db-and-why-you-should-care.html"
+            "https://www.analog.com/en/resources/technical-articles/mt-001-taking-the-mystery-out-of-the-infamous-formula-snr-6-02n-1-76db-and-why-you-should-care.html",
+            "https://www.ti.com/lit/an/scaa045a/scaa045a.pdf",
+            "https://www.ti.com/lit/an/snoa746/snoa746.pdf",
+            "https://www.analog.com/en/resources/app-notes/an-940.html",
+            "https://www.analog.com/en/resources/analog-dialogue/articles/ask-the-applications-engineer-25.html",
+            "https://www.ti.com/lit/ds/symlink/sn74lvc1g74.pdf",
+            "https://www.st.com/resource/en/application_note/an5887-tvs-devices-for-power-line-communication-applications-stmicroelectronics.pdf",
+            "https://www.infineon.com/product-information/gate-driver-requirements-mosfet-igbt-sic-gan",
+            "https://product.tdk.com/en/techlibrary/solutionguide/mlcc_replace-guide.html",
+            "https://product.tdk.com/en/techlibrary/applicationnote/aluminum-electrolytic-for-dc-link-in-on-board-charger.html",
+            "https://www.coilcraft.com/en-us/resources/application-notes/selecting-the-best-inductor-for-your-dc-dc-convert/",
+            "https://www.coilcraft.com/en-us/resources/application-notes/choosing-inductors-for-energy-efficient-power-appl/",
+            "https://www.vishay.com/docs/28771/basics.pdf",
+            "https://www.analog.com/en/resources/analog-dialogue/articles/what-are-the-basic-guidelines-for-layout-design-of-mixed-signal-pcbs.html",
+            "https://www.analog.com/en/resources/app-notes/an-2020.html",
+            "https://www.itl.nist.gov/div898/handbook/apr/section1/apr151.htm",
+            "https://www.itl.nist.gov/div898/handbook/apr/section1/apr162.htm",
+            "https://itl.nist.gov/div898/handbook/apr/section1/apr15.htm",
+            "https://www.itl.nist.gov/div898/handbook/apr/section1/apr153.htm",
+            "https://itl.nist.gov/div898/handbook/apr/section1/apr14.htm",
+            "https://www.ti.com/en-us/quality-reliability/reliability/terminology",
+            "https://www.infineon.com/product-information/mosfet-voltage-ratings-how-to-read-and-apply-breakdown-voltage-specs",
+            "https://www.infineon.com/assets/row/public/documents/24/42/infineon-applicationnote-some-key-facts-about-avalanche-applicationnotes-en.pdf",
+            "https://www.ti.com/lit/eb/slyy169/slyy169.pdf",
+            "https://www.ti.com/document-viewer/lit/html/SSZT810",
+            "https://www.itl.nist.gov/div898/handbook/pmc/section1/pmc16.htm",
+            "https://www.itl.nist.gov/div898/handbook/pmc/section2/pmc243.htm",
+            "https://www.itl.nist.gov/div898/handbook/pmc/section2/pmc21.htm",
+            "https://www.bipm.org/en/committees/jc/jcgm/publications",
+            "https://www.aiag.org/expertise-areas/quality/quality-core-tools/",
+            "https://www.aiag.org/training-and-resources/manuals/details/PPAP-4",
+            "https://www.iso.org/standard/76119.html",
+            "https://committee.iso.org/standard/50925.html",
+            "https://webstore.iec.ch/en/publication/64645",
+            "https://nepp.nasa.gov/files/24999/NEPPETW2013_Sampson_Automotive.pdf",
+            "https://www.ti.com/en-us/quality-reliability/faqs",
+            "https://industrial.panasonic.com/ww/ds/ss/technical/b17",
+            "https://www.infineon.com/product-information/optimos-infineons-power-mosfet-family-architecture-explained",
+            "https://www.ti.com/lit/an/spraby1b/spraby1b.pdf",
+            "https://www.ti.com/jp/lit/an/snoa550h/snoa550h.pdf",
+            "https://nepp.nasa.gov/WHISKER/background/",
+            "https://www.esda.org/esd-overview/esd-fundamentals/part-5-device-sensitivity-and-testing/",
+            "https://webstore.iec.ch/en/publication/107319",
+            "https://webstore.iec.ch/en/publication/79781",
+            "https://eur-lex.europa.eu/eli/dir/2011/65/oj/eng",
+            "https://echa.europa.eu/en-GB/regulations/reach/candidate-list-substances-in-articles/communication-in-the-supply-chain",
+            "https://echa.europa.eu/regulations/reach/candidate-list-substances-in-articles/notification-of-substances-in-articles",
+            "https://edgeworker.ti.com/en-us/quality-reliability/quality/product-change-notification",
+            "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32026R1738",
+            "https://environment.ec.europa.eu/topics/waste-and-recycling/end-life-vehicles_en",
+            "https://public.mdsystem.com/en"
           ],
           "page_start": 61,
-          "page_count": 2
+          "page_count": 15
         },
         {
           "number": 31,
@@ -3323,7 +4012,7 @@
             "https://ocw.mit.edu/courses/6-685-electric-machines-fall-2013/",
             "https://ocw.mit.edu/courses/6-061-introduction-to-electric-power-systems-spring-2011/"
           ],
-          "page_start": 63,
+          "page_start": 76,
           "page_count": 2
         },
         {
@@ -3436,7 +4125,7 @@
             "https://www.dspguide.com/",
             "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/"
           ],
-          "page_start": 65,
+          "page_start": 78,
           "page_count": 2
         },
         {
@@ -3550,7 +4239,7 @@
             "https://ocw.mit.edu/courses/6-241j-dynamic-systems-and-control-spring-2011/",
             "https://ocw.mit.edu/courses/6-435-system-identification-spring-2005/"
           ],
-          "page_start": 67,
+          "page_start": 80,
           "page_count": 2
         }
       ]
@@ -3671,7 +4360,7 @@
             "https://openstax.org/books/chemistry/pages/14-6-buffers",
             "https://openstax.org/books/chemistry-2e/pages/14-summary"
           ],
-          "page_start": 69,
+          "page_start": 82,
           "page_count": 2
         },
         {
@@ -3785,7 +4474,7 @@
             "https://ocw.mit.edu/courses/3-185-transport-phenomena-in-materials-engineering-fall-2003/resources/lectures/",
             "https://ocw.mit.edu/courses/3-020-thermodynamics-of-materials-spring-2021/resources/lecture-notes/"
           ],
-          "page_start": 71,
+          "page_start": 84,
           "page_count": 2
         },
         {
@@ -3900,7 +4589,7 @@
             "https://openstax.org/books/university-physics-volume-3/pages/5-8-relativistic-momentum",
             "https://openstax.org/books/university-physics-volume-3/pages/5-introduction"
           ],
-          "page_start": 73,
+          "page_start": 86,
           "page_count": 2
         },
         {
@@ -4014,7 +4703,7 @@
             "https://openstax.org/books/university-physics-volume-3/pages/8-introduction",
             "https://ocw.mit.edu/courses/22-51-quantum-theory-of-radiation-interactions-fall-2012/9cdcc3c1e36da2ae3e2f925d5b435ab6_MIT22_51F12_Ch3.pdf"
           ],
-          "page_start": 75,
+          "page_start": 88,
           "page_count": 2
         },
         {
@@ -4132,7 +4821,7 @@
             "https://www.epa.gov/radiation/radiation-terms-and-units",
             "https://openstax.org/books/college-physics-2e/pages/31-section-summary"
           ],
-          "page_start": 77,
+          "page_start": 90,
           "page_count": 2
         }
       ]
@@ -4251,7 +4940,7 @@
             "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/syllabus/",
             "https://www.ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/lecture-8-binary-heaps/"
           ],
-          "page_start": 79,
+          "page_start": 92,
           "page_count": 2
         },
         {
@@ -4364,7 +5053,7 @@
             "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/",
             "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/"
           ],
-          "page_start": 81,
+          "page_start": 94,
           "page_count": 2
         },
         {
@@ -4590,7 +5279,7 @@
             "https://itl.nist.gov/div898/handbook/pri/section4/pri43.htm",
             "https://www.itl.nist.gov/div898/handbook/pri/section3/pri3364.htm"
           ],
-          "page_start": 83,
+          "page_start": 96,
           "page_count": 4
         },
         {
@@ -4706,7 +5395,7 @@
             "https://www.openfoam.com/documentation/guides/latest/doc/guide-schemes.html",
             "https://www.grc.nasa.gov/www/wind/valid/tutorial/spatconv.html"
           ],
-          "page_start": 87,
+          "page_start": 100,
           "page_count": 2
         }
       ]
@@ -4826,7 +5515,7 @@
             "https://physics.nist.gov/cuu/pdf/all.pdf",
             "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9"
           ],
-          "page_start": 89,
+          "page_start": 102,
           "page_count": 2
         },
         {
@@ -4945,7 +5634,7 @@
             "https://dlmf.nist.gov/18",
             "https://dlmf.nist.gov/19"
           ],
-          "page_start": 91,
+          "page_start": 104,
           "page_count": 2
         },
         {
@@ -4957,8 +5646,8 @@
           ],
           "terms": [],
           "sources": [],
-          "page_start": 93,
-          "page_count": 15
+          "page_start": 106,
+          "page_count": 17
         }
       ]
     }

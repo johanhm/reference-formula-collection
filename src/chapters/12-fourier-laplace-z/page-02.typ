@@ -11,7 +11,7 @@
   $sin(omega t) -> omega/(s^2+omega^2)$. \
   $cos(omega t) -> s/(s^2+omega^2)$.
   ], image("../../../assets/chapters/12/12.02.02.svg", width: 100%, height: 33.6mm, fit: "contain"), [Step and exponential-decay transforms along real s]),
-  card("03", "Laplace derivative rules", [$ cal(L){f'}=s F-f(0^+), quad cal(L){f''}=s^2 F-s f(0^+)-f'(0^+) $], [
+  card("03", "Laplace derivative rules", [#text(size: 10.5pt)[$ cal(L){f'}=s F-f(0^+), quad cal(L){f''}=s^2 F-s f(0^+)-f'(0^+) $]], [
   For ordinary causal functions with suitable smoothness. \
   Integral from zero: $cal(L){integral_0^t f}=F/s$. \
   Thus differential equations become algebraic.

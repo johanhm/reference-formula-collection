@@ -33,7 +33,7 @@ c("07.22","Tensor invariants",[$ I_1=tr(T), quad I_3=det(T) $],
 [$I_2=(tr(T)^2-tr(T^2))/2$.\
 Characteristic polynomial: $det(lambda I-T)=lambda^3-I_1 lambda^2+I_2 lambda-I_3$.\
 For symmetric tensor, the principal invariants are elementary symmetric polynomials in its three eigenvalues.]),
-g("07.23","Condition number",[$ kappa_2(A)=sigma_"max"/sigma_"min" $],
+g("07.23","Condition number",[$ kappa_2 (A)=sigma_"max"/sigma_"min" $],
 [For nonsingular square $A$; singular matrix has infinite condition number. Measures worst-case amplification of relative input error.],"condition",[Unit circle deformed by a poorly conditioned map.]),
 c("07.24","Pseudoinverse and rank deficiency",[$ A^+=V Sigma^+ U^dagger $],
 [For SVD, reciprocate nonzero singular values and transpose the diagonal shape. In finite precision select a tolerance.],

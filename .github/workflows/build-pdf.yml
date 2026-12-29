@@ -34,8 +34,10 @@ jobs:
         run: echo "SOURCE_DATE_EPOCH=$(git log -1 --format=%ct)" >> "$GITHUB_ENV"
       - name: Test CalVer and release-note validation
         run: python scripts/test_calver.py
-      - name: Validate chapter catalog
-        run: python scripts/check_catalog.py
+      - name: Validate chapter catalog and exact glossary references
+        run: |
+          python scripts/check_catalog.py
+          python scripts/test_reference_index.py
       - name: Compile reference PDF
         run: python scripts/build_pdf.py --output build/reference.pdf
       - name: Package PDF, release notes, SBOM and checksums

@@ -6,7 +6,7 @@
   Floating-point rounding: $op("fl")(x)=x(1+delta)$, $abs(delta)<=u$. \
   Normal range and round-to-nearest; $u=2^(-53)$ in binary64.
   ], image("../../../assets/chapters/14/14.01.01.svg", width: 100%, height: 33.6mm, fit: "contain"), [Illustrative rounding to nearest quarter]),
-  card("02", "Conditioning", [$ kappa_f(x)=abs((x f'(x))/(f(x))) $], [
+  card("02", "Conditioning", [$ kappa_f (x)=abs((x f'(x))/(f(x))) $], [
   Scalar relative local conditioning ($x,f(x)!=0$). \
   For nonsingular matrix: $kappa(A)=norm(A) norm(A^(-1))$. \
   Large κ amplifies input perturbations; distinct from algorithmic stability.

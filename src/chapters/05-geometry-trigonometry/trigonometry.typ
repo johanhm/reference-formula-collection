@@ -11,14 +11,14 @@ g("05.03","Sine and cosine",[$ y=A sin(omega t+phi)+c $],
 [$A$ amplitude magnitude, angular frequency $omega=2pi f$, period $2pi/abs(omega)$ if $omega!=0$.],"sincos",[Solid sine; dashed cosine; radians.]),
 g("05.04","Tangent and inverse functions",[$ tan theta=(sin theta)/(cos theta) $],
 [$tan$ undefined where $cos theta=0$; period $pi$. Principal $arctan$ range $(-pi/2,pi/2)$.],"tan",[Solid tangent on principal interval; vertical asymptotes.]),
-c("05.05","Principal inverse ranges",[$ sin^(-1)(sin theta)=theta $],
+c("05.05","Principal inverse ranges",[$ sin^(-1) (sin theta)=theta $],
 [Only on the selected principal interval. Arc functions denote inverse functions, not reciprocal trigonometric ratios.],
 [$arcsin x in [-pi/2,pi/2]$, $abs(x)<=1$.\
 $arccos x in [0,pi]$, $abs(x)<=1$.\
 $arctan x in (-pi/2,pi/2)$, $x in RR$.\
 $"atan2"(y,x)$ uses both signs to select a quadrant, conventionally $(-pi,pi]$, undefined at $(0,0)$.]),
 c("05.06","Trigonometric identities",[$ sin^2 theta+cos^2 theta=1 $],
-[Identities hold wherever all expressions are defined. $sec theta=1/cos theta$, $csc theta=1/sin theta$.],
+[Identities hold wherever all expressions are defined. $sec theta=1/(cos theta)$, $csc theta=1/(sin theta)$.],
 [$1+tan^2 theta=sec^2 theta$.\
 $sin(a plus.minus b)=sin a cos b plus.minus cos a sin b$\
 $cos(a plus.minus b)=cos a cos b minus.plus sin a sin b$\

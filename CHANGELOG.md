@@ -5,6 +5,17 @@ Notable changes are recorded here. Versions use CalVer `YYYY.ww.patch` (ISO week
 ## [Unreleased]
 - No changes recorded yet.
 
+## [2026.53.2] - 2026-12-29
+### Fixed
+- Corrected the reported mathematical typesetting defects (including Shockley diode, series thermal resistance, LMTD, binomial, CDF derivative, chemical kinetics, logarithmic and trigonometric identities) and analogous subscript, quotient and product notation.
+- Corrected von Mises yield-locus orientation, positive-sequence phasors, Stokes orientation and simply-supported beam deflection diagrams.
+- Constrained display formulas to their column widths; reviewed the reported layout issues.
+- Replaced ambiguous glossary identifiers with clickable references to the exact printed pages; added index-resolution regression tests.
+
+### Added
+- Original illustrated SI base-unit definitions, physical quantities, exact relations to defining constants, historical context and a non-circular dependency map.
+- Expanded electronics and component engineering, including ideal and real circuit behavior, qualification and reliability, with sources and worked diagrams.
+
 ## [2026.53.1] - 2026-12-29
 ### Added
 - Dedicated illustrated-by-worked-example symbol guides for logic, sets, arithmetic, calculus, linear algebra, statistics, transforms and Greek notation.

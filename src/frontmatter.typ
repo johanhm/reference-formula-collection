@@ -30,6 +30,6 @@
 #v(3mm)
 #text(size: 10pt, weight: "bold")[How to use the reference]
 #v(1mm)
-Find a chapter by subject or a specific word in the final alphabetical index. A two-part reference such as 04.02 means chapter 04, formula panel 02. Notation and validity conditions accompany the canonical formula; figures illustrate the stated example or model.
+Find a chapter by subject or a specific word in the final alphabetical index. Glossary entries link to the exact printed page number. Notation and validity conditions accompany the canonical formula; figures illustrate the stated example or model.
 #v(1fr)
 #page-footer([\* = authored draft; PLAN = roadmap only. Click a chapter title to jump to its first page.])
