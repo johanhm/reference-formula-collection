@@ -22,13 +22,13 @@ An agent that writes a course reads the writing guide and its own part of one cu
 
 ## Coverage
 
-The tree covers 199 disciplines and 1,742 courses. Your JSON was the starting example (12 domains, 104 disciplines, 613 courses), and everything in it is kept. The other 95 disciplines and 1,129 courses are marked "(new)". When a whole discipline is new, only its heading is marked.
+The tree covers 199 disciplines and 1,750 courses. Your JSON was the starting example (12 domains, 104 disciplines, 613 courses), and everything in it is kept. The other 95 disciplines and 1,137 courses are marked "(new)". When a whole discipline is new, only its heading is marked.
 
 | Domain | Disciplines | Courses | Sheets, about |
 | --- | ---: | ---: | ---: |
-| **University** | **155** | **1,523** | **4,932** |
+| **University** | **155** | **1,531** | **4,956** |
 | [00 Foundations and Tools](curriculum/university/00-foundations-and-tools.md) | 3 | 16 | 68 |
-| [01 Natural Sciences](curriculum/university/01-natural-sciences.md) | 14 | 165 | 496 |
+| [01 Natural Sciences](curriculum/university/01-natural-sciences.md) | 14 | 173 | 520 |
 | [02 Formal Sciences](curriculum/university/02-formal-sciences.md) | 8 | 131 | 623 |
 | [03 Engineering and Technology](curriculum/university/03-engineering-and-technology.md) | 27 | 353 | 1,395 |
 | [04 Medicine and Health Sciences](curriculum/university/04-medicine-and-health-sciences.md) | 19 | 160 | 375 |
@@ -51,7 +51,7 @@ The tree covers 199 disciplines and 1,742 courses. Your JSON was the starting ex
 | [63 Hobbies and Leisure](curriculum/life/63-hobbies-and-leisure.md) | 13 | 52 | 128 |
 | **Reference** | **1** | **8** | **0** |
 | [90 Compiled Tables](curriculum/reference/90-compiled-tables.md) | 1 | 8 | 0 |
-| **Total** | **199** | **1,742** | **5,565** |
+| **Total** | **199** | **1,750** | **5,589** |
 
 - 22 of the courses are only links, because the same course is listed in two disciplines. They get no sheets of their own.
 - 129 courses already have at least one sheet today.
@@ -183,5 +183,5 @@ Finish with the checklist in the writing guide and report what you could not che
 - **Top level:** confirmed. The source comes first: university, trade school, work, life. [The rules](placement-rules.md) decide where everything goes.
 - **Symbols, standards and terms:** confirmed. They live in the subject that uses them, and [the last chapter collects them](symbols-and-standards.md).
 - **Planning:** changes to this spec go directly to `master`. Phases with code or sheets use their own branches.
-- **Size:** open. The full tree is about 5,565 sheets. Lower depth in domains 04 to 11 is the easiest way to make it smaller.
+- **Size:** open. The full tree is about 5,589 sheets. Lower depth in domains 04 to 11 is the easiest way to make it smaller.
 - **Languages:** open. The list in `LAN` is a suggestion.

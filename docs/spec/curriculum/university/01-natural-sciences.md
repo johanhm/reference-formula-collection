@@ -1,6 +1,6 @@
 # 01 Natural Sciences
 
-14 disciplines, 165 courses, about 496 sheets. See the [main spec](../../README.md) for depth levels and rules.
+14 disciplines, 173 courses, about 520 sheets. See the [main spec](../../README.md) for depth levels and rules.
 
 ## PHY Physics
 
@@ -155,6 +155,14 @@ Depth B.
 - `ATM09` **Paleoclimatology** (new): Ice cores; Proxies; Orbital cycles
 - `ATM10` **Climate Change** (new): Attribution; Carbon budget; Impacts
 - `ATM11` **Weather Map Symbols** (new): Station model; Fronts; Isobars; Cloud symbols
+- `ATM12` **Pressure, Wind and Circulation** (new): Highs and lows; Coriolis effect; Geostrophic wind; Jet streams; Global cells
+- `ATM13` **Humidity, Stability and Soundings** (new): Dew point; Lapse rates; Lifting; Sounding diagram
+- `ATM14` **Thunderstorms and Tornadoes** (new): Storm cells; Lightning; Hail; Tornado scale; Safety
+- `ATM15` **Extreme Weather** (new): Tropical cyclones; Heat waves; Cloudbursts; Snowstorms; Return period
+- `ATM16` **Weather Observation** (new): Instruments; Radar; Satellites; Station network; Errors
+- `ATM17` **Light in the Sky** (new): Rainbow; Halo; Sky color; Mirage; Northern lights
+- `ATM18` **Nordic Weather** (new): Sea breeze; Mountain effects; Baltic snow bands; Inversions; Seasons
+- `ATM19` **Making Your Own Forecast** (new): Reading the sky; Reading maps; Warning levels; Forecast limits
 
 ## OCE Oceanography
 
