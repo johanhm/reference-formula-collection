@@ -1,6 +1,6 @@
 # 03 Engineering and Technology
 
-27 disciplines, 337 courses, about 1335 sheets. See the [main spec](../../README.md) for depth levels and rules.
+27 disciplines, 353 courses, about 1395 sheets. See the [main spec](../../README.md) for depth levels and rules.
 
 ## MEC Mechanical Engineering
 
@@ -24,7 +24,7 @@ Depth A.
 - `MEC16` **Elasticity and Plasticity** (new): Plane stress; Yield criteria; Hardening
 - `MEC17` **Fatigue and Durability** (new): S-N curves; Load spectra; Damage sum; Welds
 - `MEC18` **Noise, Vibration and Harshness** (new): Transfer paths; Isolation; Sound quality
-- `MEC19` **Fluid Power** (new): Hydraulics; Pneumatics; Valves; Circuits
+- `MEC19` **Fluid Power** (new): Hydraulics; Pneumatics; Valves; Circuits; Hydraulic and pneumatic symbols
 - `MEC20` **Turbomachinery** (new): Pumps; Turbines; Compressors; Cavitation
 - `MEC21` **Combustion** (new): Flames; Stoichiometry; Emission formation
 - `MEC22` **Computational Fluid Dynamics** (new): Discretization; Turbulence models; Validation
@@ -36,6 +36,7 @@ Depth A.
 - `MEC28` **Machining and CNC Programming** (new): Cutting data; Tool paths; Clamping
 - `MEC29` **Sheet Metal Forming** (new): Bending; Deep drawing; Springback
 - `MEC30` **Precision Engineering** (new): Kinematic mounts; Thermal drift; Error budget
+- `MEC31` **Drawing Symbols and Mechanical Standards** (new): Lines and views; Welds; Surface texture; ISO and EN lists
 
 ## ELE Electrical Engineering
 
@@ -66,6 +67,7 @@ Depth A.
 - `ELE23` **Switchgear, Substations and Control Panels** (new): Breakers; Busbars; Panel layout
 - `ELE24` **Lightning and Overvoltage Protection** (new): Surge paths; Arresters; Zones
 - `ELE25` **Audio and Electroacoustics** (new): Microphones; Loudspeakers; Room response
+- `ELE26` **Electrical Symbols and Standards** (new): Circuit symbols; Reference letters; IEC and EN lists; United States variants
 
 ## COE Computer Engineering
 
@@ -107,6 +109,7 @@ Depth A.
 - `SWE17` **Open Source and Licensing** (new): License families; Obligations; Bill of materials
 - `SWE18` **Software Modeling** (new): UML; C4 model; State machines
 - `SWE19` **App Development** (new): Mobile; Desktop; Release channels
+- `SWE20` **Software Diagrams and Standards** (new): Flowcharts; UML; Life cycle standards; Quality standards
 
 ## CIV Civil Engineering
 
@@ -132,6 +135,7 @@ Depth B.
 - `CIV18` **Dams, Harbors and Flood Protection** (new): Dam types; Waves; Safety
 - `CIV19` **Building Renovation and Damage** (new): Moisture; Cracks; Strengthening
 - `CIV20` **Traffic Safety** (new): Crash models; Speed; Safe road design
+- `CIV21` **Construction Drawings and Marks** (new): Reinforcement marks; Steel profiles; Plans and sections
 
 ## CEN Chemical Engineering
 
@@ -152,6 +156,7 @@ Depth B.
 - `CEN13` **Plant Design and Economics** (new): Scale-up; Cost estimation; Flowsheet choice
 - `CEN14` **Refining and Petrochemicals** (new): Distillation; Cracking; Products
 - `CEN15` **Batch and Pharmaceutical Processes** (new): Batch control; Clean production; Validation
+- `CEN16` **Process Symbols and Standards** (new): Pipes and valves; Equipment; Instrument tags; ISO 10628 and ISA-5.1
 
 ## MTR Materials Engineering
 
@@ -179,6 +184,7 @@ Depth A.
 - `MTR20` **Engineering Alloys** (new): Steel; Aluminum; Copper; Titanium; Designations
 - `MTR21` **Polymer Processing** (new): Injection molding; Extrusion; Defects
 - `MTR22` **Failure Analysis** (new): Fracture surfaces; Method; Typical cases
+- `MTR23` **Material Data and Standards** (new): Density; Strength; Thermal data; Test standards; Steel and plastic codes
 
 ## AER Aerospace Engineering
 
@@ -202,6 +208,7 @@ Depth B.
 - `AER16` **Unmanned Aircraft** (new): Multirotors; Autonomy; Airspace rules
 - `AER17` **Launch Vehicles** (new): Staging; Gravity turn; Reuse
 - `AER18` **Guidance, Navigation and Control** (new): Inertial navigation; Star tracker; Autopilot
+- `AER19` **Aerospace Standards** (new): Quality; Software and hardware assurance; Space standards
 
 ## AUT Automotive Engineering
 
@@ -233,6 +240,7 @@ Depth A.
 - `AUT24` **Off-Road and Construction Machinery** (new): Traction on soil; Hydraulics; Stability
 - `AUT25` **Two-Wheeled Vehicles** (new): Balance; Steering; Braking
 - `AUT26` **Connected Vehicles and Fleet Data** (new): Telematics; Remote diagnostics; Fleet economy
+- `AUT27` **Vehicle Symbols and Standards** (new): Warning lamps; Harness drawings; ISO, SAE and AEC lists
 
 ## MTX Mechatronics and Robotics
 
@@ -253,6 +261,7 @@ Depth A.
 - `MTX13` **Mobile Robotics** (new): Wheel odometry; Mapping; Simultaneous localization
 - `MTX14` **Human-Robot Collaboration** (new): Safe modes; Force limits; Workspaces
 - `MTX15` **Digital Twins** (new): Synchronization; Model fidelity; Use cases
+- `MTX16` **Control and Automation Symbols** (new): Block diagrams; Ladder and function blocks; Sequence charts; Robot standards
 
 ## ENR Energy Engineering
 
@@ -312,6 +321,7 @@ Depth A.
 - `IND13` **Engineering Economics** (new): Life cycle cost; Break-even; Make or buy
 - `IND14` **Production Planning** (new): Material requirements; Lot size; Capacity
 - `IND15` **Modular Product Platforms** (new): Interfaces; Variants; Commonality
+- `IND16` **Quality and Management Standards** (new): Quality systems; Measurement; Sampling; Risk; Projects
 
 ## BME Biomedical Engineering
 
@@ -328,6 +338,7 @@ Depth B.
 - `BME09` **Neural Engineering** (new): Electrodes; Stimulation; Brain-computer interfaces
 - `BME10` **Medical Device Design and Regulation** (new): Risk classes; Clinical evaluation; ISO 13485
 - `BME11` **Medical Robotics and Rehabilitation Technology** (new): Surgical robots; Exoskeletons; Safety
+- `BME12` **Medical Device Symbols and Standards** (new): Label symbols; Electrical safety; Risk management
 
 ## TEL Telecommunications Engineering
 
@@ -344,6 +355,7 @@ Depth B.
 - `TEL09` **Radar** (new): Range equation; Doppler; FMCW
 - `TEL10` **Error-Control Coding** (new): Block codes; Convolutional codes; LDPC
 - `TEL11` **Spectrum Management** (new): Bands; Licenses; Coexistence
+- `TEL12` **Radio Bands, Symbols and Standards** (new): Band names; Block symbols; ITU, IEEE and 3GPP lists
 
 ## ENV Environmental Engineering
 
@@ -358,6 +370,7 @@ Depth B.
 - `ENV07` **Noise Control** (new): Sources; Barriers; Limits
 - `ENV08` **Environmental Impact Assessment** (new): Screening; Alternatives; Mitigation
 - `ENV09` **Climate Adaptation and Stormwater** (new): Design rain; Retention; Heat
+- `ENV10` **Environmental Labels and Standards** (new): ISO 14001; Ecolabels; Recycling codes
 
 ## MAR Marine Engineering
 
@@ -423,6 +436,7 @@ Depth B.
 - `BSE02` **Indoor Climate**: Thermal comfort; Air quality; Humidity
 - `BSE03` **Plumbing and Sanitation**: Pipe sizing; Hot water; Legionella control
 - `BSE04` **Building Automation**: Sensors; Control strategies; Energy follow-up
+- `BSE05` **Building Services Symbols and Standards**: Ventilation; Water; Heating; Electrical plans
 
 ## FPE Fire Protection Engineering (new)
 
@@ -432,6 +446,7 @@ Depth C.
 - `FPE02` **Evacuation**: Escape time; Exit width; Human behavior
 - `FPE03` **Detection and Suppression**: Detectors; Sprinklers; Extinguishing agents
 - `FPE04` **Fire Risk Analysis**: Scenarios; Fire classes; Design by calculation
+- `FPE05` **Fire Plans, Signs and Standards**: Escape plan; Equipment signs; Fire classes
 
 ## GMT Geomatics and Surveying (new)
 
@@ -449,6 +464,7 @@ Depth C.
 - `RWY01` **Track and Wheel-Rail Contact**: Geometry; Contact stress; Wear
 - `RWY02` **Rolling Stock**: Bogies; Braking; Traction
 - `RWY03` **Railway Signaling and Power**: Blocks; Train protection; Catenary
+- `RWY04` **Railway Signals and Standards**: Signal aspects; Trackside signs; EN 50126 family
 
 ## WPP Wood, Paper and Packaging Technology (new)
 

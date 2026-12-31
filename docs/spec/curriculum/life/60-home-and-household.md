@@ -35,7 +35,7 @@ Depth B.
 - `HOM03` **Renting and Buying a Home**: Rental contract; Housing association; Inspection
 - `HOM04` **Home Energy and Water**: Heating; Hot water; Electricity price; Saving
 - `HOM05` **Appliances**: Choice; Care; Simple faults
-- `HOM06` **Waste, Recycling and Reuse**: Sorting; Hazardous waste; Second-hand
+- `HOM06` **Waste, Recycling and Reuse**: Sorting; Hazardous waste; Second-hand; Recycling symbols
 - `HOM07` **Furnishing and Organizing**: Dimensions; Light; Storage; Moving
 - `HOM08` **Pets**: Needs; Cost; Law; Illness signs
 

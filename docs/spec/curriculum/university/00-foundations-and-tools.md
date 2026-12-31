@@ -1,6 +1,6 @@
 # 00 Foundations and Tools
 
-3 disciplines, 14 courses, about 58 sheets. See the [main spec](../../README.md) for depth levels and rules.
+3 disciplines, 16 courses, about 68 sheets. See the [main spec](../../README.md) for depth levels and rules.
 
 ## QTY Quantities and Measurement (new)
 
@@ -10,6 +10,8 @@ Depth A.
 - `QTY02` **Dimensional Analysis**: Dimensions; Unit checks; Buckingham pi theorem
 - `QTY03` **Orders of Magnitude**: Size, time, mass and energy scales; Fermi estimates; Logarithmic units
 - `QTY04` **Metrology and Uncertainty**: Calibration; Error types; Uncertainty budget; Traceability
+- `QTY05` **Physical Constants**: Values; Units; Uncertainty
+- `QTY06` **Unit Conversions**: Metric; Imperial and US; Energy; Pressure
 
 ## NUM Numbers and Notation (new)
 

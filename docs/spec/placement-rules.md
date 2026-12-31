@@ -16,11 +16,13 @@ The source is chosen for a whole **discipline**, never for a single course. Go f
 | Order | Question | Source |
 | ---: | --- | --- |
 | 1 | Is it a subject in a normal university degree? | **University** |
-| 2 | Is the work normally done by someone with a trade certificate or a license? | **Trade school** |
+| 2 | Do you learn it at a trade school or a driving school? | **Trade school** |
 | 3 | Do you need it only in a job, and learn it there? | **Work** |
-| 4 | Is it something most adults need, without training or permission? | **Life** |
+| 4 | Is it something most adults need, or a hobby? | **Life** |
 
-Tables that are only looked up, such as constants, drawing symbols and lists of standards, go in **Reference**.
+A hobby that needs a certificate, such as hunting or flying, is still a hobby and goes in Life. It lists the university theory it builds on in `needs`.
+
+**Reference** has no content of its own. Symbols, standards, laws and constants live in the subject that uses them, and the last chapter collects them. See [symbols and standards](symbols-and-standards.md).
 
 Because university comes first, a skill you use at home can still belong there. Training belongs to Sports Science, and handling emotions belongs to Psychology.
 
@@ -42,7 +44,7 @@ Because university comes first, a skill you use at home can still belong there. 
 | 07 Engineering, manufacturing and construction | 03. Architecture: 09. Trades: 20 |
 | 08 Agriculture, forestry, fisheries and veterinary | 10. Veterinary: 04 |
 | 09 Health and welfare | 04. Social work, child and youth: 05 |
-| 10 Services | 11. Sports: 04. Tourism: 06. Driving: 21. Home: 60 |
+| 10 Services | 11. Sports: 04. Tourism: 06. Driving: 21. Home: 60. Hobbies: 63 |
 
 A new domain needs at least two disciplines that do not fit anywhere else.
 
@@ -83,7 +85,11 @@ The same subject may be in two sources only when the practical version has its o
 | Coaching | `LOC02` Coaching and People Management | The course follows its discipline, and leadership is a university subject |
 | Cooking | `COO02` Cooking Methods | Everyone does it without training |
 | First aid | `AID01` First Aid and CPR | Most adults need it |
-| Drawing symbols | `STD02` Mechanical and Fluid Symbols | Only looked up |
+| Drawing symbols | `MEC31` Drawing Symbols and Mechanical Standards | Lives where it is used. The last chapter collects all symbols |
+| Flying a small plane | `FLY04` Takeoff, Circuit and Landing | A hobby. The theory is in `AER` and `AVI` |
+| Boating certificate | `BOT07` Boating Certificates and Radio | A hobby. Professional shipping is `NAU` |
+| Wine and beer | `DRK01` Tasting and Describing | A hobby. How they are made in industry is in `FSC` |
+| Retail | `RET01` Retail Strategy and Formats | Handelshögskolan has a full degree in it |
 
 ## Before a discipline is written
 

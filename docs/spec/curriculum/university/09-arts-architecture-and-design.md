@@ -1,6 +1,6 @@
 # 09 Arts, Architecture and Design
 
-14 disciplines, 76 courses, about 168 sheets. See the [main spec](../../README.md) for depth levels and rules.
+14 disciplines, 90 courses, about 207 sheets. See the [main spec](../../README.md) for depth levels and rules.
 
 ## ARK Architecture
 
@@ -14,6 +14,7 @@ Depth C.
 - `ARK06` **Architectural Theory** (new): Form and function; Proportion; Key ideas
 - `ARK07` **Sustainable Building and Restoration** (new): Passive design; Reuse; Preservation
 - `ARK08` **Universal Design and Building Types** (new): Accessibility; Dimensions; Housing; Public buildings
+- `ARK09` **Building Drawing Symbols** (new): Doors and windows; Sections; Materials; Scales
 
 ## LAR Landscape Architecture (new)
 
@@ -51,6 +52,9 @@ Depth B.
 - `IDE05` **Design Methodology**: Research; Concept generation; Evaluation
 - `IDE06` **Design History** (new): Movements; Icons; Scandinavian design
 - `IDE07` **Service Design** (new): Journey map; Touchpoints; Prototypes
+- `IDE08` **User Research** (new): Interviews; Observation; Needs; Personas and their limits
+- `IDE09` **Form, Color and Surface** (new): Proportion; Curves; Texture; Finish
+- `IDE10` **Sustainable and Circular Design** (new): Repair; Disassembly; Material choice; Life span
 
 ## FAR Fine Arts
 
@@ -101,6 +105,8 @@ Depth C.
 - `MUS09` **Music Technology** (new): Synthesis; Recording; MIDI
 - `MUS10` **Jazz, Popular and World Music** (new): Forms; Rhythm; Improvisation
 - `MUS11` **Conducting and Music Teaching** (new): Beat patterns; Rehearsal; Progression
+- `MUS12` **Chord Charts for Guitar and Piano** (new): Basic chords; Common progressions; Strumming; Transposing
+- `MUS13` **Music Notation and Symbols** (new): Clefs; Notes and rests; Dynamics; Repeats
 
 ## FLM Film and Media Production
 
@@ -147,3 +153,11 @@ Depth B.
 - `GID07` **Wayfinding, Web and Packaging Graphics** (new): Signs; Responsive layout; Print
 - `GID08` **Scientific and Medical Illustration** (new): Accuracy; Simplification; Labels
 - `GID09` **Print Production** (new): Paper; Color separation; Binding; Printing methods
+- `GID10` **Type Classification and Font Choice** (new): Serif and sans serif groups; Pairing; Reading size; Font licenses
+- `GID11` **Page Layout and Grids** (new): Page formats; Columns; Baseline grid; White space
+- `GID12` **Typographic Detail** (new): Quotes and dashes; Kerning; Line length and spacing; Swedish and English rules
+- `GID13` **Design Principles** (new): Contrast; Alignment; Proximity; Repetition; Gestalt laws
+- `GID14` **Logo and Brand Identity** (new): Mark types; Color; Rules of use; Small sizes
+- `GID15` **Color for Screen and Print** (new): Color spaces; Contrast ratio; Color blindness; Profiles
+- `GID16` **History of Graphic Design** (new): Printing press; Bauhaus; Swiss style; Digital type
+- `GID17` **Proofreading Marks and Paper Sizes** (new): Correction marks; A and B series; Folding

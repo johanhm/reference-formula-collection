@@ -1,6 +1,6 @@
 # 06 Business and Management
 
-15 disciplines, 92 courses, about 340 sheets. See the [main spec](../../README.md) for depth levels and rules.
+16 disciplines, 114 courses, about 408 sheets. See the [main spec](../../README.md) for depth levels and rules.
 
 ## BUS Business Administration
 
@@ -12,11 +12,14 @@ Depth A.
 - `BUS04` **Corporate Governance**: Boards; Accountability; Agency; Owners; Organizational power
 - `BUS05` **Entrepreneurship**: Opportunity assessment; Business models; Validation
 - `BUS06` **International Business** (new): Entry modes; Currency risk; Culture
-- `BUS07` **Business Ethics and Sustainability** (new): Stakeholders; Due diligence; Reporting
+- `BUS07` **Business Ethics and Sustainability** (new): Stakeholders; Due diligence; Reporting; Global challenges
 - `BUS08` **Quality and Process Improvement** (new): Process maps; Bottlenecks; Continuous improvement
 - `BUS09` **Business Analytics** (new): Key figures; Forecasting; Dashboards
 - `BUS10` **Small Business Management** (new): Company forms; Cash flow; Growth
 - `BUS11` **Foresight and Scenario Planning** (new): Drivers; Scenarios; Weak signals
+- `BUS12` **Management Consulting and Case Method** (new): Problem structure; Hypotheses; Recommendation
+- `BUS13` **Business Model Innovation** (new): Business model canvas; Revenue logic; Scaling
+- `BUS14` **Family, Nonprofit and Hybrid Organizations** (new): Ownership; Mission; Funding
 
 ## LOC Leadership and Organizational Change (new)
 
@@ -66,6 +69,14 @@ Depth B.
 - `FIN10` **Behavioral Finance** (new): Biases; Bubbles; Limits to arbitrage
 - `FIN11` **Mergers and Acquisitions** (new): Synergy; Due diligence; Integration
 - `FIN12` **Insurance** (new): Risk pooling; Deductible; Moral hazard
+- `FIN13` **Company Valuation** (new): Discounted cash flow; Multiples; Residual income
+- `FIN14` **Empirical Finance** (new): Event studies; Factor regressions; Backtest errors
+- `FIN15` **Private Equity and Venture Capital** (new): Fund structure; Funding rounds; Dilution; Exit
+- `FIN16` **International Financial Management** (new): Currency exposure; Treasury; Group funding
+- `FIN17` **Sustainable and Climate Finance** (new): Climate risk; Green bonds; Measurement limits
+- `FIN18` **Equity Analysis and Asset Management** (new): Fundamental analysis; Fund types; Performance measures
+- `FIN19` **Financial Technology** (new): Payments; Digital assets; Machine learning in finance
+- `FIN20` **Household Finance** (new): Saving over life; Housing; Common mistakes
 
 ## ACC Accounting
 
@@ -79,6 +90,9 @@ Depth B.
 - `ACC06` **Financial Statement Analysis** (new): Ratios; Cash conversion; Warning signs
 - `ACC07` **Group Accounting** (new): Consolidation; Goodwill; Currency translation
 - `ACC08` **Sustainability Reporting** (new): Materiality; Emission scopes; Assurance
+- `ACC09` **Management Control** (new): Responsibility centers; Balanced scorecard; Targets; Side effects
+- `ACC10` **Investor Relations and Financial Communication** (new): Guidance; Reports; Market rules
+- `ACC11` **Accounting Fraud and Judgment** (new): Earnings management; Warning signs; Known cases
 
 ## MKT Marketing
 
@@ -92,6 +106,7 @@ Depth B.
 - `MKT06` **Business-to-Business Marketing** (new): Buying center; Lead process; Value selling
 - `MKT07` **Digital Marketing** (new): Search; Experiments; Measurement limits
 - `MKT08` **Advertising** (new): Reach; Message; Rules
+- `MKT09` **Marketing Communications** (new): Channels; Message; Media mix; Effect
 
 ## LGS Logistics
 
@@ -103,6 +118,7 @@ Depth A.
 - `LGS04` **Transportation Management**: Routing; Modal choice; Freight planning
 - `LGS05` **Warehousing and Material Handling** (new): Layout; Picking; Automation
 - `LGS06` **Production Logistics** (new): Just in time; Pull systems; Sequencing
+- `LGS07` **Handling Marks and Trade Terms** (new): Package symbols; Barcodes; Incoterms
 
 ## HRM Human Resource Management
 
@@ -168,3 +184,14 @@ Depth C.
 
 - `ACM01` **Cultural Policy and Funding**: Goals; Grants; Swedish system
 - `ACM02` **Managing Cultural Organizations**: Audience; Program; Rights
+
+## RET Retail Management (new)
+
+Depth C.
+
+- `RET01` **Retail Strategy and Formats**: Store types; Positioning; Current shifts
+- `RET02` **Category and Brand Management**: Assortment; Shelf space; Private labels
+- `RET03` **Retail Operations**: Staffing; Replenishment; Shrinkage
+- `RET04` **Customer Experience**: Journey; Service; Loyalty; Complaints
+- `RET05` **Store Location and Design**: Catchment area; Layout; Sales per area
+- `RET06` **E-commerce**: Conversion; Delivery; Returns

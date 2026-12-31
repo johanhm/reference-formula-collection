@@ -23,7 +23,7 @@ Text, figures and figure scripts use the same path: source / domain / discipline
 src/
   catalog.json                       # sources, domains and disciplines: code, name, order
   style/page.typ
-  university/                        # also trade/, work/, life/ and reference/
+  university/                        # also trade/, work/ and life/
     03-engineering-and-technology/
       aut-automotive-engineering/
         09-tire-mechanics/
@@ -63,18 +63,19 @@ Today one `catalog.json` of 427 kB holds everything. Agents working in parallel 
 - `terms` has the same fields as today: term, symbol, definition, card. The current study fields stay as they are.
 - `checked` is the date when facts that can change (law, medicine, standards, prices) were last checked.
 - Page numbers are no longer stored. They differ between editions, so Typst finds them when it compiles.
+- `lists` holds the symbols, standards, laws and constants of the course. The last chapter is built from them. See [symbols and standards](symbols-and-standards.md).
 - A course that is only a link has `"see": "MEC06"` and no sheets.
 - `scripts/refresh_index.py` joins all course files into one temporary catalog under `build/`. That file is not committed.
 
 ## Flexible build
 
 ```text
-python scripts/build_pdf.py --select AUT              # one discipline
-python scripts/build_pdf.py --select AUT09,PHY,07     # course, discipline, domain
-python scripts/build_pdf.py --select life             # a whole source
-python scripts/build_pdf.py --edition vehicle         # a saved selection
-python scripts/build_pdf.py --all                     # everything in one PDF
-python scripts/build_pdf.py --volumes                 # everything, one PDF per volume
+uv run scripts/build_pdf.py --select AUT              # one discipline
+uv run scripts/build_pdf.py --select AUT09,PHY,07     # course, discipline, domain
+uv run scripts/build_pdf.py --select life             # a whole source
+uv run scripts/build_pdf.py --edition vehicle         # a saved selection
+uv run scripts/build_pdf.py --all                     # everything in one PDF
+uv run scripts/build_pdf.py --volumes                 # everything, one PDF per volume
 ```
 
 An edition is a small file:
@@ -100,7 +101,7 @@ Both parts were tried with the compiler version used here: the selection as an i
 | 797 | 15 s | 4.5 GB | 46 MB |
 | 1,565 | 26 s | 7.2 GB | 90 MB |
 
-Memory grows evenly, about 0.35 GB per 100 pages. The whole tree with index is about 5,900 pages, so expect around 22 GB of memory, a minute or two, and a PDF of about 340 MB. That is calculated from the table, not tested. It fits in this PC's 32 GB, but WSL gets only 15 GB today and would need a higher limit.
+Memory grows evenly, about 0.35 GB per 100 pages. The whole tree with index is about 6,300 pages, so expect around 24 GB of memory, a minute or two, and a PDF of about 360 MB. That is calculated from the table, not tested. It fits in this PC's 32 GB, but WSL gets only 15 GB today and would need a higher limit.
 
 Volumes are still useful for printing, for small computers and for CI:
 
@@ -112,7 +113,7 @@ Volumes are still useful for printing, for small computers and for CI:
 
 ### Index
 
-Today there are about 8 terms per sheet and 54 terms per index page. With 5,087 sheets that would be around 40,000 terms and 740 index pages. So there are three levels:
+Today there are about 8 terms per sheet and 54 terms per index page. With 5,416 sheets that would be around 43,000 terms and 790 index pages. So there are three levels:
 
 1. **Course:** a short term list on the last sheet of the course.
 2. **Volume:** a full alphabetical index with definitions, as today.
@@ -123,13 +124,13 @@ One concept has one definition in one course. Words with different meanings get 
 ## Figure scripts
 
 ```text
-python scripts/figures.py AUT09       # one course
-python scripts/figures.py AUT         # one discipline
-python scripts/figures.py --changed   # only scripts changed since the last commit
+uv run scripts/figures.py AUT09       # one course
+uv run scripts/figures.py AUT         # one discipline
+uv run scripts/figures.py --changed   # only scripts changed since the last commit
 ```
 
 - One script per sheet. It writes only that sheet's figures and never Typst text.
-- The same script must give the same file on every computer. Round coordinates and write no dates. Today `08B-08`, `20B-03` and `38B-03` have uncommitted changes in the last decimals, probably from a rerun on another setup.
+- The same script must give the same file on every computer. Round coordinates and write no dates. Today seven figures change in the last decimals when they are redrawn on another setup: `06B-01`, `06B-04`, `06B-05`, `08B-08`, `14A-06`, `20B-03` and `38B-03`.
 - Shared drawing code goes in `figkit.py`. Course scripts do not import each other.
 - Aim for less than 30 kB per figure. The complete book will have more than 20,000 figures.
 
@@ -141,6 +142,7 @@ python scripts/figures.py --changed   # only scripts changed since the last comm
 - `src`, `assets` and `scripts/figures` have the same course folders
 - every sheet, figure, term and reference exists
 - `needs` has no circles
+- a symbol, standard or law is listed in only one course
 - a course marked as reviewed has sources, a term list and, when required, a "why and where" card (moved sheets lack these at first and stay as draft)
 
 It must no longer expect exactly 63 chapters.

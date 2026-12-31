@@ -1,6 +1,6 @@
 # 01 Natural Sciences
 
-14 disciplines, 160 courses, about 481 sheets. See the [main spec](../../README.md) for depth levels and rules.
+14 disciplines, 165 courses, about 496 sheets. See the [main spec](../../README.md) for depth levels and rules.
 
 ## PHY Physics
 
@@ -57,6 +57,8 @@ Depth B.
 - `CHE18` **Laboratory Practice and Chemical Safety** (new): Dilution; GHS labels; Storage and waste
 - `CHE19` **Bioinorganic Chemistry** (new): Metal ions in proteins; Oxygen transport; Metal toxicity
 - `CHE20` **Chemometrics** (new): Calibration models; Multivariate data; Validation
+- `CHE21` **Periodic Table and Element Data** (new): Periods and groups; Masses; Electronegativity; Densities
+- `CHE22` **Chemical Notation and Laboratory Symbols** (new): Structural formulas; Hazard pictograms; Glassware; Naming rules
 
 ## BIO Biology
 
@@ -87,6 +89,7 @@ Depth B.
 - `BIO23` **Molecular Evolution and Phylogenetics** (new): Sequence change; Molecular clock; Trees
 - `BIO24` **Chronobiology** (new): Daily rhythm; Seasons; Sleep
 - `BIO25` **Field Methods and Species Identification** (new): Keys; Sampling; Counts
+- `BIO26` **Biological Diagrams and Names** (new): Pedigrees; Evolutionary trees; Gene maps; Species names
 
 ## BCH Biochemistry
 
@@ -125,6 +128,7 @@ Depth B.
 - `EAR16` **Natural Hazards** (new): Earthquakes; Landslides; Floods; Tsunamis
 - `EAR17` **Geodynamics** (new): Mantle convection; Plate forces; Heat flow
 - `EAR18` **Geobiology** (new): Life and rock; Oxygen history; Microbial mats
+- `EAR19` **Geological Map Symbols** (new): Strike and dip; Rock patterns; Faults; Profiles
 
 ## GEO Physical Geography (new)
 
@@ -150,6 +154,7 @@ Depth B.
 - `ATM08` **Climate Modeling** (new): Energy balance models; Circulation models; Scenarios
 - `ATM09` **Paleoclimatology** (new): Ice cores; Proxies; Orbital cycles
 - `ATM10` **Climate Change** (new): Attribution; Carbon budget; Impacts
+- `ATM11` **Weather Map Symbols** (new): Station model; Fronts; Isobars; Cloud symbols
 
 ## OCE Oceanography
 

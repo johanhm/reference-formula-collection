@@ -1,6 +1,6 @@
 # 02 Formal Sciences
 
-8 disciplines, 129 courses, about 613 sheets. See the [main spec](../../README.md) for depth levels and rules.
+8 disciplines, 131 courses, about 623 sheets. See the [main spec](../../README.md) for depth levels and rules.
 
 ## MAT Mathematics
 
@@ -45,6 +45,7 @@ Depth A.
 - `MAT37` **Galois Theory** (new): Field extensions; Symmetry of roots; Solvability
 - `MAT38` **Mathematical Biology** (new): Population models; Epidemic models; Patterns
 - `MAT39` **History of Mathematics** (new): Main steps; Key problems; Notation
+- `MAT40` **Special Functions** (new): Gamma; Bessel; Legendre; Error function; Identities
 
 ## STA Statistics
 
@@ -120,6 +121,7 @@ Depth A.
 - `CYB07` **Security Operations**: Detection; Incident response; Recovery
 - `CYB08` **Security Management**: Risk treatment; ISO/IEC 27001; Audits
 - `CYB09` **Privacy Engineering**: Data minimization; Pseudonymization; Differential privacy
+- `CYB10` **Security Standards and Frameworks**: ISO/IEC 27001; IEC 62443; NIST framework; Common Criteria
 
 ## LGC Logic
 

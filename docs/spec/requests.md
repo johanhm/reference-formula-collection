@@ -37,6 +37,12 @@
 | House work | Life | All of `HOM` |
 | Garden, flowers and fruit | Life | All of `GAR` |
 | Health and first aid | Life | All of `AID` |
+| Wine, beer and other drinks | Life | All of `DRK` |
+| Hunting | Life | All of `HUN` |
+| Fishing | Life | All of `FSH` |
+| Boating and sailing | Life | All of `BOT` |
+| Flying a plane | Life | All of `FLY` |
+| Other hobbies that need training | Life | `DIV`, `DRM`, `HAM`, `MTS`, `HRS`, `SPL`, `NHB`, `MKR` |
 | Planning at work | Work | `WPC04` Planning and Focus at Work |
 | Clear communication | Work | `WPC01` Clear Writing and Listening. `52B` today |
 | Electrical work | Trade school | All of `ELI` |
@@ -64,6 +70,16 @@ Added after the search: personal finance (`PFI`), digital life (`DIG`), prepared
 | Corporate governance and organizational power | Missing as its own subject | `BUS04` Corporate Governance, `LOC05` Organizational Power and Politics |
 | Innovation, roadmaps and R&D portfolios | `56A` covers innovation | All of `ITM` |
 | Personal effectiveness and decisions under uncertainty | `55B` covers decisions | `WPC04` Planning and Focus at Work, `LOC06` Decision-Making under Uncertainty |
+
+## Business school, design, history and symbols
+
+| Wish | Today | Where it goes |
+| --- | --- | --- |
+| What Handelshögskolan teaches | `49` to `56` have parts | `BUS`, `FIN`, `ACC`, `MKT`, `RET`, `ECO`, compared with its course lists |
+| Typography | Missing | `GID01` Typography, `GID10` Type Classification and Font Choice, `GID11` Page Layout and Grids, `GID12` Typographic Detail |
+| Design | Only human factors, in `54C` | All of `GID` and `IDE` |
+| History | Missing | All of `HIS` |
+| Symbols and standards in their own subjects | `61A` to `62E` | [Symbols and standards](symbols-and-standards.md) |
 
 ## Priority 1: engineering work
 

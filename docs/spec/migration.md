@@ -1,6 +1,6 @@
 # Where today's sheets go
 
-All 193 sheets move without changes in content. They land in 128 courses. The letter in the new code follows today's order.
+All 193 sheets move without changes in content. They land in 129 courses. The letter in the new code follows today's order.
 
 This is the main home for each sheet. Some sheets contain cards that fit two courses. Move whole sheets in phase 1, and move single cards later when the other course is written.
 
@@ -184,18 +184,18 @@ This is the main home for each sheet. Some sheets contain cards that fit two cou
 | 58A | Safety of Machines & Electricity | `OHS05A` | Machine and Electrical Safety (Occupational Health and Safety) |
 | 58B | Explosion & Fire Protection | `OHS06A` | Explosion Protection (Occupational Health and Safety) |
 | 58C | Dangerous Goods & Exposure | `OHS07A` | Dangerous Goods (Occupational Health and Safety) |
-| 59A | Physical Constants | `TAB01A` | Physical Constants (Tables and Index) |
-| 59B | Unit Conversions | `TAB02A` | Unit Conversions (Tables and Index) |
-| 60A | Special Functions | `TAB03A` | Mathematical Identities and Special Functions (Tables and Index) |
-| 60B | Special Functions in Physics | `TAB03B` | Mathematical Identities and Special Functions (Tables and Index) |
-| 61A | Electrical & Electronic Symbols | `STD01A` | Electrical and Logic Symbols (Standards and Drawing Symbols) |
-| 61B | Logic, Control & Software Symbols | `STD01B` | Electrical and Logic Symbols (Standards and Drawing Symbols) |
-| 61C | Mechanical Drawing Symbols | `STD02A` | Mechanical and Fluid Symbols (Standards and Drawing Symbols) |
-| 61D | Hydraulic & Pneumatic Symbols | `STD02B` | Mechanical and Fluid Symbols (Standards and Drawing Symbols) |
-| 61E | Process Plant & Safety Symbols | `STD03A` | Process and Safety Symbols (Standards and Drawing Symbols) |
-| 62A | Standards: Drawings, Units & Mechanics | `STD04A` | Lists of Standards (Standards and Drawing Symbols) |
-| 62B | Standards: Electrical & Vehicles | `STD04B` | Lists of Standards (Standards and Drawing Symbols) |
-| 62C | Standards: Software & Management | `STD04C` | Lists of Standards (Standards and Drawing Symbols) |
-| 62D | Standards: Safety, Transport & Labels | `STD04D` | Lists of Standards (Standards and Drawing Symbols) |
-| 62E | Laws & Regulations | `STD05A` | List of Laws and Regulations (Standards and Drawing Symbols) |
-| 63 | Terminology & Symbols | `TAB05A` | Master Terminology Index (Tables and Index) |
+| 59A | Physical Constants | `QTY05A` | Physical Constants (Quantities and Measurement) |
+| 59B | Unit Conversions | `QTY06A` | Unit Conversions (Quantities and Measurement) |
+| 60A | Special Functions | `MAT40A` | Special Functions (Mathematics) |
+| 60B | Special Functions in Physics | `MAT40B` | Special Functions (Mathematics) |
+| 61A | Electrical & Electronic Symbols | `ELE26A` | Electrical Symbols and Standards (Electrical Engineering) |
+| 61B | Logic, Control & Software Symbols | `SWE20A` | Software Diagrams and Standards (Software Engineering) |
+| 61C | Mechanical Drawing Symbols | `MEC31A` | Drawing Symbols and Mechanical Standards (Mechanical Engineering) |
+| 61D | Hydraulic & Pneumatic Symbols | `MEC19A` | Fluid Power (Mechanical Engineering) |
+| 61E | Process Plant & Safety Symbols | `CEN16A` | Process Symbols and Standards (Chemical Engineering) |
+| 62A | Standards: Drawings, Units & Mechanics | `MEC31B` | Drawing Symbols and Mechanical Standards (Mechanical Engineering) |
+| 62B | Standards: Electrical & Vehicles | `ELE26B` | Electrical Symbols and Standards (Electrical Engineering) |
+| 62C | Standards: Software & Management | `SWE20B` | Software Diagrams and Standards (Software Engineering) |
+| 62D | Standards: Safety, Transport & Labels | `OHS08A` | Safety Signs and Standards (Occupational Health and Safety) |
+| 62E | Laws & Regulations | `LEU07B` | Product and Technology Regulation (European Union) |
+| 63 | Terminology & Symbols | `TAB08A` | Index of Terms (Compiled Tables) |

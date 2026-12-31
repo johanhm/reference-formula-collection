@@ -1,6 +1,6 @@
 # 10 Agriculture and Environmental Sciences
 
-9 disciplines, 55 courses, about 113 sheets. See the [main spec](../../README.md) for depth levels and rules.
+9 disciplines, 56 courses, about 115 sheets. See the [main spec](../../README.md) for depth levels and rules.
 
 ## AGR Agricultural Science
 
@@ -58,6 +58,7 @@ Depth C.
 - `FSC05` **Food Engineering and Physics** (new): Heat treatment; Water activity; Rheology
 - `FSC06` **Sensory Science** (new): Taste; Panels; Statistics
 - `FSC07` **Fermented Foods and Beverages** (new): Beer; Wine; Cheese; Bread
+- `FSC08` **Food Labels and Standards** (new): Date marks; Allergens; ISO 22000; Codex
 
 ## ENS Environmental Science
 

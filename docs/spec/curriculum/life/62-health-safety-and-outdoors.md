@@ -1,6 +1,6 @@
 # 62 Health, Safety and Outdoors
 
-3 disciplines, 15 courses, about 35 sheets. See the [main spec](../../README.md) for depth levels and rules.
+3 disciplines, 14 courses, about 33 sheets. See the [main spec](../../README.md) for depth levels and rules.
 
 ## AID Health and First Aid (new)
 
@@ -28,6 +28,5 @@ Depth C.
 - `OUT01` **Right of Public Access**: What is allowed; Fire bans; Consideration
 - `OUT02` **Map, Compass and Weather**: Bearings; Contours; Weather signs
 - `OUT03` **Camping, Fire and Knots**: Shelter; Stove; Useful knots
-- `OUT04` **Foraging and Fishing**: Safe species; Look-alikes; Rules
-- `OUT05` **Winter and Mountain**: Clothing; Avalanche; Frostbite
-- `OUT06` **Boating**: Right of way; Sea marks; Equipment
+- `OUT04` **Winter and Mountain**: Clothing; Avalanche; Frostbite
+- `OUT05` **Foraging**: Safe species; Look-alikes; Berries and mushrooms; Rules

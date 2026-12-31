@@ -1,6 +1,6 @@
 # 08 Humanities
 
-12 disciplines, 117 courses, about 268 sheets. See the [main spec](../../README.md) for depth levels and rules.
+12 disciplines, 125 courses, about 291 sheets. See the [main spec](../../README.md) for depth levels and rules.
 
 ## HIS History
 
@@ -26,6 +26,13 @@ Depth B.
 - `HIS18` **History of the Middle East** (new): Early empires; Caliphates; Ottoman Empire; Modern states
 - `HIS19` **World Wars and Cold War** (new): Causes; Turning points; Results
 - `HIS20` **Auxiliary Sciences of History** (new): Genealogy; Heraldry; Coins; Old handwriting
+- `HIS21` **Modern Swedish History** (new): 1809 onward; Popular movements; Welfare state; Neutrality to NATO
+- `HIS22` **Russia and Eastern Europe** (new): Byzantium; Tsars; Soviet Union; After 1991
+- `HIS23` **Revolutions and Nation States** (new): American; French; 1848; Russian
+- `HIS24` **Colonialism and Slavery** (new): Empires; Atlantic slave trade; Abolition; Legacy
+- `HIS25` **Holocaust and Genocides** (new): Stages; Evidence; Trials; Memory
+- `HIS26` **The World since 1991** (new): Globalization; Wars; Internet; Climate
+- `HIS27` **Oceania and the Pacific** (new): Settlement; Colonies; Independence
 
 ## ARC Archaeology
 
@@ -86,6 +93,7 @@ Depth C.
 - `LNG13` **Sign Languages** (new): Handshape; Space; Swedish Sign Language
 - `LNG14` **Discourse and Conversation Analysis** (new): Turn taking; Repair; Text structure
 - `LNG15` **Corpus Linguistics** (new): Frequency; Collocation; Tools
+- `LNG16` **Phonetic Alphabet and Notation** (new): Vowel chart; Consonant chart; Sentence trees
 
 ## LAN Languages
 

@@ -1,6 +1,6 @@
 # 05 Social Sciences, Education and Media
 
-19 disciplines, 157 courses, about 376 sheets. See the [main spec](../../README.md) for depth levels and rules.
+19 disciplines, 158 courses, about 379 sheets. See the [main spec](../../README.md) for depth levels and rules.
 
 ## SNE Society: Sweden, Nordic and EU (new)
 
@@ -44,6 +44,7 @@ Depth B.
 - `PSY21` **Habits and Behavior Change** (new): Cue; Small steps; Relapse
 - `PSY22` **Self-Knowledge and Values** (new): Strengths; Values; Self-criticism
 - `PSY23` **Grief, Crisis and Seeking Help** (new): Reactions; Support; Where to get help
+- `PSY24` **Well-Being and Happiness Research** (new): Life satisfaction; What helps; Limits of the evidence
 
 ## SOC Sociology
 

@@ -1,6 +1,6 @@
 # 11 Services, Safety and Defense
 
-8 disciplines, 53 courses, about 137 sheets. See the [main spec](../../README.md) for depth levels and rules.
+8 disciplines, 57 courses, about 149 sheets. See the [main spec](../../README.md) for depth levels and rules.
 
 ## MIL Military Science
 
@@ -20,6 +20,7 @@ Depth B.
 - `MIL12` **Domains of War** (new): Land; Sea; Air; Space; Cyber; Joint operations
 - `MIL13` **Irregular and Hybrid Warfare** (new): Guerrilla war; Counterinsurgency; Influence operations; Gray zone
 - `MIL14` **Nuclear Strategy** (new): Deterrence theory; Escalation; Arms race; Arms control
+- `MIL15` **Military Symbols and Ranks** (new): Unit symbols; Map graphics; Swedish and NATO ranks
 
 ## SEC Security Studies
 
@@ -60,6 +61,7 @@ Depth A.
 - `OHS05` **Machine and Electrical Safety**: Risk reduction; Guards; Lockout; Work on live parts
 - `OHS06` **Explosion Protection**: Zones; Equipment marking; Ignition sources
 - `OHS07` **Dangerous Goods**: Classes; Labels; Lithium batteries
+- `OHS08` **Safety Signs and Standards**: Prohibition, warning and mandatory signs; Machine marks; Explosion marking; ISO and EN lists
 
 ## AVI Aviation
 
@@ -72,6 +74,7 @@ Depth C.
 - `AVI05` **Air Traffic Management** (new): Separation; Airspace; Communication
 - `AVI06` **Aircraft Maintenance and Operations** (new): Inspections; Weight and balance; Limits
 - `AVI07` **Airports and Ground Operations** (new): Runways; Capacity; Turnaround
+- `AVI08` **Aviation Charts, Signs and Codes** (new): Chart symbols; Runway markings; Weather codes; Light signals
 
 ## NAU Maritime Studies
 
@@ -83,6 +86,7 @@ Depth C.
 - `NAU04` **Maritime Law**: Carriage; Liability; International conventions
 - `NAU05` **Ship Engine Operation** (new): Engine room; Fuel; Monitoring
 - `NAU06` **Ports and Marine Communication** (new): Terminals; Distress system; Pilotage
+- `NAU07` **Nautical Symbols and Signals** (new): Chart symbols; Lights and shapes; Buoys; Flags
 
 ## FOS Forensic Science
 

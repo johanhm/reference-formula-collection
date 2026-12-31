@@ -1,6 +1,6 @@
 # 40 Working Life
 
-4 disciplines, 17 courses, about 85 sheets. See the [main spec](../../README.md) for depth levels and rules.
+4 disciplines, 16 courses, about 80 sheets. See the [main spec](../../README.md) for depth levels and rules.
 
 ## PDM Product Management (new)
 
@@ -19,7 +19,6 @@ Depth A.
 - `CMM02` **Negotiation**: Best alternative; Bargaining zone; Concessions; Preparation
 - `CMM03` **Tenders and Commercial Contracts**: Requirements; Price models; Risk sharing; Change terms
 - `CMM04` **Key Account and Supplier Relations**: Dependency; Reviews; Cooperation
-- `CMM05` **Retail and E-commerce**: Assortment; Conversion; Returns
 
 ## PDT Product Data and Approval (new)
 

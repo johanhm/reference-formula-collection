@@ -11,6 +11,7 @@ One reference that covers the established knowledge taught in university degrees
 | File | Use it for |
 | --- | --- |
 | [placement-rules.md](placement-rules.md) | Where a course, discipline or domain belongs, and why |
+| [symbols-and-standards.md](symbols-and-standards.md) | Where each symbol, standard and table lives, and how the last chapter is built |
 | [structure.md](structure.md) | Folders, codes, catalog, figures, flexible build |
 | [writing-guide.md](writing-guide.md) | How to write a sheet, also for subjects without formulas |
 | [curriculum/](curriculum/) | All disciplines, courses and topics. One folder per source, one file per domain |
@@ -21,38 +22,39 @@ An agent that writes a course reads the writing guide and its own part of one cu
 
 ## Coverage
 
-The tree covers 181 disciplines and 1,575 courses. Your JSON was the starting example (12 domains, 104 disciplines, 613 courses), and everything in it is kept. The other 77 disciplines and 962 courses are marked "(new)". When a whole discipline is new, only its heading is marked.
+The tree covers 194 disciplines and 1,700 courses. Your JSON was the starting example (12 domains, 104 disciplines, 613 courses), and everything in it is kept. The other 90 disciplines and 1,087 courses are marked "(new)". When a whole discipline is new, only its heading is marked.
 
 | Domain | Disciplines | Courses | Sheets, about |
 | --- | ---: | ---: | ---: |
-| **University** | **153** | **1,437** | **4,657** |
-| [00 Foundations and Tools](curriculum/university/00-foundations-and-tools.md) | 3 | 14 | 58 |
-| [01 Natural Sciences](curriculum/university/01-natural-sciences.md) | 14 | 160 | 481 |
-| [02 Formal Sciences](curriculum/university/02-formal-sciences.md) | 8 | 129 | 613 |
-| [03 Engineering and Technology](curriculum/university/03-engineering-and-technology.md) | 27 | 337 | 1,335 |
+| **University** | **154** | **1,512** | **4,899** |
+| [00 Foundations and Tools](curriculum/university/00-foundations-and-tools.md) | 3 | 16 | 68 |
+| [01 Natural Sciences](curriculum/university/01-natural-sciences.md) | 14 | 165 | 496 |
+| [02 Formal Sciences](curriculum/university/02-formal-sciences.md) | 8 | 131 | 623 |
+| [03 Engineering and Technology](curriculum/university/03-engineering-and-technology.md) | 27 | 353 | 1,395 |
 | [04 Medicine and Health Sciences](curriculum/university/04-medicine-and-health-sciences.md) | 19 | 160 | 375 |
-| [05 Social Sciences, Education and Media](curriculum/university/05-social-sciences-education-and-media.md) | 19 | 157 | 376 |
-| [06 Business and Management](curriculum/university/06-business-and-management.md) | 15 | 92 | 340 |
+| [05 Social Sciences, Education and Media](curriculum/university/05-social-sciences-education-and-media.md) | 19 | 158 | 379 |
+| [06 Business and Management](curriculum/university/06-business-and-management.md) | 16 | 114 | 408 |
 | [07 Law](curriculum/university/07-law.md) | 5 | 87 | 393 |
-| [08 Humanities](curriculum/university/08-humanities.md) | 12 | 117 | 268 |
-| [09 Arts, Architecture and Design](curriculum/university/09-arts-architecture-and-design.md) | 14 | 76 | 168 |
-| [10 Agriculture and Environmental Sciences](curriculum/university/10-agriculture-and-environmental-sciences.md) | 9 | 55 | 113 |
-| [11 Services, Safety and Defense](curriculum/university/11-services-safety-and-defense.md) | 8 | 53 | 137 |
-| **Trade school** | **8** | **31** | **93** |
-| [20 Building and Workshop Trades](curriculum/trade/20-building-and-workshop-trades.md) | 6 | 23 | 69 |
-| [21 Driving and Vehicle Trades](curriculum/trade/21-driving-and-vehicle-trades.md) | 2 | 8 | 24 |
-| **Work** | **4** | **17** | **85** |
-| [40 Working Life](curriculum/work/40-working-life.md) | 4 | 17 | 85 |
-| **Life** | **14** | **80** | **212** |
+| [08 Humanities](curriculum/university/08-humanities.md) | 12 | 125 | 291 |
+| [09 Arts, Architecture and Design](curriculum/university/09-arts-architecture-and-design.md) | 14 | 90 | 207 |
+| [10 Agriculture and Environmental Sciences](curriculum/university/10-agriculture-and-environmental-sciences.md) | 9 | 56 | 115 |
+| [11 Services, Safety and Defense](curriculum/university/11-services-safety-and-defense.md) | 8 | 57 | 149 |
+| **Trade school** | **8** | **33** | **99** |
+| [20 Building and Workshop Trades](curriculum/trade/20-building-and-workshop-trades.md) | 6 | 24 | 72 |
+| [21 Driving and Vehicle Trades](curriculum/trade/21-driving-and-vehicle-trades.md) | 2 | 9 | 27 |
+| **Work** | **4** | **16** | **80** |
+| [40 Working Life](curriculum/work/40-working-life.md) | 4 | 16 | 80 |
+| **Life** | **27** | **131** | **338** |
 | [60 Home and Household](curriculum/life/60-home-and-household.md) | 5 | 32 | 89 |
 | [61 Personal and Social Life](curriculum/life/61-personal-and-social-life.md) | 6 | 33 | 88 |
-| [62 Health, Safety and Outdoors](curriculum/life/62-health-safety-and-outdoors.md) | 3 | 15 | 35 |
-| **Reference** | **2** | **10** | **40** |
-| [90 Reference Tables](curriculum/reference/90-reference-tables.md) | 2 | 10 | 40 |
-| **Total** | **181** | **1,575** | **5,087** |
+| [62 Health, Safety and Outdoors](curriculum/life/62-health-safety-and-outdoors.md) | 3 | 14 | 33 |
+| [63 Hobbies and Leisure](curriculum/life/63-hobbies-and-leisure.md) | 13 | 52 | 128 |
+| **Reference** | **1** | **8** | **0** |
+| [90 Compiled Tables](curriculum/reference/90-compiled-tables.md) | 1 | 8 | 0 |
+| **Total** | **194** | **1,700** | **5,416** |
 
 - 22 of the courses are only links, because the same course is listed in two disciplines. They get no sheets of their own.
-- 128 courses already have at least one sheet today.
+- 129 courses already have at least one sheet today.
 - Topics are the minimum for a course. The writer may add what a normal textbook for the course treats as basic.
 
 ### Is anything missing?
@@ -65,12 +67,13 @@ The tree was compared with these lists:
 | [Swedish Higher Education Ordinance](https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/hogskoleforordning-1993100_sfs-1993-100/), 39 professional degrees | All have a home |
 | Degrees at [the agricultural university (SLU)](https://lagen.nu/1993:221) and [the Swedish Defence University](https://lagen.nu/2007:1164) | All have a home |
 | [CIP 2020](https://nces.ed.gov/ipeds/cipcode/browse.aspx?y=56), the US list of study programs | Used to find gaps. Some parts could not be read, mainly business and some health subjects |
+| Course lists of [Handelshögskolan](https://www.hhs.se/education/bachelor/business-economics/program-structure/), two bachelor and five master programs, read 2026-12-31 | The core was there. 21 courses were missing, mainly in retail, finance and accounting, and are added. Its language courses are in `LAN` |
 
-This makes the list of fields close to complete. The list of courses can never be: universities create new ones every year, and the added courses come from general knowledge and not from course catalogs. A missing course can be added at any time without changing other codes. A missing topic is added by the person who writes the course.
+This makes the list of fields close to complete. The list of courses can never be: universities create new ones every year, and most of the added courses come from general knowledge and not from course catalogs. A missing course can be added at any time without changing other codes. A missing topic is added by the person who writes the course.
 
 ### Outside university
 
-Trade school, work and life have 26 disciplines and 128 courses. They cover your own list, what the book already had about working life, and what these sources point to as essential:
+Trade school, work and life have 39 disciplines and 180 courses. They cover your own list, what the book already had about working life, and what these sources point to as essential:
 
 | Source | What it adds |
 | --- | --- |
@@ -78,6 +81,8 @@ Trade school, work and life have 26 disciplines and 128 courses. They cover your
 | [DigComp](https://joint-research-centre.ec.europa.eu/digcomp/digital-competence-framework_en), the EU framework for digital skills | Finding information, sharing, creating, safety, solving problems |
 | Surveys of what people wish school had taught ([UK](https://www.highspeedtraining.co.uk/hub/wishful-skills-in-schools/), [US](https://www.fox10phoenix.com/news/us-students-want-financial-planning-life-skills-education-survey)) | Budget first, then mental health, insurance, taxes, home repair, cooking, cleaning. These are small surveys ordered by companies |
 | [Swedish advice on home preparedness](https://www.krisinformation.se/en/hazards-and-risks/home-preparedness/) | Water, food, heat and information for about a week |
+
+Hobbies have their own domain, 63. Several of them need a certificate, and the course follows what the test asks for: [hunting](https://www.naturvardsverket.se/om-oss/aktuellt/nyheter-och-pressmeddelanden/2025/februari/sa-gar-det-till-att-ta-jagarexamen/), [boating](https://www.transportstyrelsen.se/sv/sjofart/fritidsbatar/kunskap-och-kompetens/utbildning-for-fritidsbat/) and [flying](https://www.easa.europa.eu/en/node/16636). They are short overviews and do not replace the training.
 
 Some practical skills belong to a university subject and are placed there: training, emotions, stress, learning, everyday nutrition, project management and presentations.
 
@@ -108,6 +113,7 @@ The visual table of contents works like a software architecture. Lower layers do
 
 ```text
  LIFE         60 Home and household   61 Personal and social   62 Health, safety, outdoors
+              63 Hobbies and leisure
  WORK         40 Working life
  TRADE        20 Building and workshop       21 Driving and vehicles
  =========================================================================
@@ -119,7 +125,7 @@ The visual table of contents works like a software architecture. Lower layers do
    Core       01 Natural sciences           02 Formal sciences
    Base       00 Foundations: numbers, units, notation, method
  =========================================================================
- REFERENCE    90 Tables, symbols, standards, index
+ REFERENCE    90 Symbols, standards, laws, tables, index: collected from all of the above
 ```
 
 There are three zoom levels, all generated from the catalog:
@@ -132,12 +138,12 @@ There are three zoom levels, all generated from the catalog:
 
 | Phase | Work | Done when |
 | --- | --- | --- |
-| 1. Refactor | New folders, codes, split catalog, figure runner, editions, CI. No new content. | All 193 sheets look the same as before, except codes and page numbers. All checks pass. |
+| 1. Refactor | New folders, codes, split catalog, figure runner, editions, CI. No new content. Then split the few sheets that mix subjects, and build the last chapter from the lists. | All 193 sheets look the same as before, except codes and page numbers. All checks pass. |
 | 2. Pilot | Five courses of different kinds (below). | You approve the look on paper. |
 | 3. Your work | Priority 1 in [requests.md](requests.md), then leadership and change. | Each course meets the checklist in the writing guide. |
 | 4. Engineering | Priority 2, then the rest of domains 00 to 03. | Same |
 | 5. Other university domains | One domain at a time. | Same |
-| 6. Trade school, work and life | Domains 20 to 62. Can move earlier if you want. | Same |
+| 6. Trade school, work and life | Domains 20 to 63. Can move earlier if you want. | Same |
 
 Pilot courses, one of each kind:
 
@@ -175,5 +181,6 @@ Finish with the checklist in the writing guide and report what you could not che
 
 - **Codes:** confirmed. Sheets get course codes such as `AUT09A` instead of `33A`.
 - **Top level:** confirmed. The source comes first: university, trade school, work, life. [The rules](placement-rules.md) decide where everything goes.
-- **Size:** open. The full tree is about 5,087 sheets. Lower depth in domains 04 to 11 is the easiest way to make it smaller.
+- **Symbols and standards:** confirmed. They live in the subject that uses them, and [the last chapter collects them](symbols-and-standards.md).
+- **Size:** open. The full tree is about 5,416 sheets. Lower depth in domains 04 to 11 is the easiest way to make it smaller.
 - **Languages:** open. The list in `LAN` is a suggestion.

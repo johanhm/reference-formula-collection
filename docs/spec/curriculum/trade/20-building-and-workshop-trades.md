@@ -1,6 +1,6 @@
 # 20 Building and Workshop Trades
 
-6 disciplines, 23 courses, about 69 sheets. See the [main spec](../../README.md) for depth levels and rules.
+6 disciplines, 24 courses, about 72 sheets. See the [main spec](../../README.md) for depth levels and rules.
 
 ## ELI Electrical Installation (new)
 
@@ -10,6 +10,7 @@ Depth B.
 - `ELI02` **Electrical Work at Home**: What you may do yourself; Safe isolation; When to call an electrician
 - `ELI03` **Lamps, Sockets and Switches**: Conductor colors; Boxes; Connections
 - `ELI04` **Electrical Fault Finding**: Multimeter; Method; Common faults
+- `ELI05` **Installation Symbols and Rules**: Plan symbols; Cable marking; SS 436 40 00; Inspection
 
 ## PLB Plumbing and Heating (new)
 
