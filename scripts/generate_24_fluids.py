@@ -1,6 +1,11 @@
 """Draw the fluid mechanics figures 24A and 24B."""
-from math import cos, exp, log10, pi, sin, sqrt, tan
+
+from __future__ import annotations
+
 import random
+from collections.abc import Callable
+from math import cos, log10, pi, sin, sqrt, tan
+
 from figkit import WIDE, Fig, span
 
 rng = random.Random(7)
@@ -10,12 +15,12 @@ f = Fig()
 y0, yb = 28, 74
 f.poly([(14, y0), (30, y0), (30, 64), (48, 64), (38, y0), (84, y0), (74, 64), (92, 64), (92, y0), (102, y0), (102, yb), (14, yb)], 0, 0, "g", True)
 f.poly([(14, 16), (14, yb), (102, yb), (102, 16)], 1.3); f.poly([(30, 16), (30, 64), (48, 64), (36, 16)], 1.3); f.poly([(86, 16), (74, 64), (92, 64), (92, 16)], 1.3)
-for x, X in ((14, 30), (39, 83), (92, 102)):
-    f.line(x, y0, X, y0, .9)
+for x, paper_x in ((14, 30), (39, 83), (92, 102)):
+    f.line(x, y0, paper_x, y0, .9)
 f.arrow(114, y0, 114, 69, .8, both=True, s=4); f.line(102, y0, 118, y0, .4, 1); f.line(14, 69, 118, 69, .6, 1); f.text(119, 50, "*h*", 9, "s"); f.text(58, 88, "*p* equal along the dashed line", 7.2); f.text(61, 11, "*p*_0", 8.5)
 f.poly([(188, 14), (188, 70)] + [(203 - 15 * cos(t), 70 + 12 * sin(t)) for t in span(0, pi, 20)] + [(218, 70), (218, 14)], 10.4)
-f.b.append(f'<path d="M188 13V70' + "".join(f"L{203 - 15 * cos(t):.2f} {70 + 12 * sin(t):.2f}" for t in span(0, pi, 20)) + 'V13" fill="none" stroke="white" stroke-width="8.4"/>')
-f.b.append(f'<path d="M188 56V70' + "".join(f"L{203 - 15 * cos(t):.2f} {70 + 12 * sin(t):.2f}" for t in span(0, pi, 20)) + 'V34" fill="none" stroke="#bbb" stroke-width="8.4"/>')
+f.b.append('<path d="M188 13V70' + "".join(f"L{203 - 15 * cos(t):.2f} {70 + 12 * sin(t):.2f}" for t in span(0, pi, 20)) + 'V13" fill="none" stroke="white" stroke-width="8.4"/>')
+f.b.append('<path d="M188 56V70' + "".join(f"L{203 - 15 * cos(t):.2f} {70 + 12 * sin(t):.2f}" for t in span(0, pi, 20)) + 'V34" fill="none" stroke="#bbb" stroke-width="8.4"/>')
 f.line(183.8, 56, 192.2, 56, .9); f.line(213.8, 34, 222.2, 34, .9); f.line(192, 56, 238, 56, .4, 1); f.line(222, 34, 238, 34, .4, 1); f.arrow(234, 34, 234, 56, .8, both=True, s=4); f.text(239, 48, "Δ*h*", 8.5, "s"); f.text(188, 9, "*p*_1", 8.5); f.text(218, 9, "*p*_2", 8.5); f.text(203, 66, "ρ_m", 8.5)
 f.save("24A-01")
 
@@ -33,7 +38,8 @@ assert dr / 2 + BM > zG
 for cx, th, lab in ((66, 0, "upright"), (190, 18, "tilted by 18°")):
     f.rect(cx - 56, wl, 112, 30, "l", 0)
     a = th * pi / 180
-    P = lambda x, z: (cx + x * cos(a) + (z - dr) * sin(a), wl + x * sin(a) - (z - dr) * cos(a))
+    def P(x: float, z: float, *, a: float = a, cx: float = cx):
+        return (cx + x * cos(a) + (z - dr) * sin(a), wl + x * sin(a) - (z - dr) * cos(a))
     f.poly([P(-b_ / 2, hh), P(-b_ / 2, 0), P(b_ / 2, 0), P(b_ / 2, hh)], 0, 0, "w", True)
     f.poly([P(-b_ / 2, dr - b_ / 2 * tan(a)), P(-b_ / 2, 0), P(b_ / 2, 0), P(b_ / 2, dr + b_ / 2 * tan(a))], 0, 0, "g", True)
     f.poly([P(-b_ / 2, hh), P(-b_ / 2, 0), P(b_ / 2, 0), P(b_ / 2, hh)], 1.3); f.line(cx - 56, wl, cx + 56, wl, .9)
@@ -57,7 +63,8 @@ f.save("24A-04")
 
 f = Fig()
 D1, D2 = 13, 7.8; cy = 70; r2 = (D1 / D2) ** 4; kk = 3.2; top = 10
-R = lambda x: D1 if x < 46 or x > 116 else D2 if 66 <= x <= 78 else (D1 + (D2 - D1) * (1 - cos(pi * (x - 46) / 20)) / 2 if x < 66 else D2 + (D1 - D2) * (1 - cos(pi * (x - 78) / 38)) / 2)
+def R(x: float):
+    return D1 if x < 46 or x > 116 else D2 if 66 <= x <= 78 else (D1 + (D2 - D1) * (1 - cos(pi * (x - 46) / 20)) / 2 if x < 66 else D2 + (D1 - D2) * (1 - cos(pi * (x - 78) / 38)) / 2)
 f.poly([(x, cy - R(x)) for x in span(10, 146, 90)] + [(x, cy + R(x)) for x in span(146, 10, 90)], 0, 0, "g", True)
 f.poly([(x, cy - R(x)) for x in span(10, 146, 90)], 1.4); f.poly([(x, cy + R(x)) for x in span(10, 146, 90)], 1.4)
 f.line(10, top, 146, top, .7, 1); f.text(150, top + 2.5, "energy line", 7.2, "s", ital=True)
@@ -76,11 +83,11 @@ turn = 120 * pi / 180; cx, cy, r = 92, 38, 26
 f.rect(14, 5, 22, 18, "g", .9); f.poly([(36, 5), (46, 9), (46, 15), (36, 23)], .9, 0, "g", True)
 tail = [(cx + r * sin(t), cy - r * cos(t)) for t in span(0, turn, 40)]
 ex, ey = tail[-1]; ux, uy = cos(turn), sin(turn)
-f.poly([(46, 12)] + tail + [(ex + 34 * ux, ey + 34 * uy)], 7) ; f.b.append(f'<path d="M46 12L' + "L".join(f"{x:.2f} {y:.2f}" for x, y in tail) + f'L{ex + 34.4 * ux:.2f} {ey + 34.4 * uy:.2f}" fill="none" stroke="#ddd" stroke-width="5.4"/>')
+f.poly([(46, 12)] + tail + [(ex + 34 * ux, ey + 34 * uy)], 7) ; f.b.append('<path d="M46 12L' + "L".join(f"{x:.2f} {y:.2f}" for x, y in tail) + f'L{ex + 34.4 * ux:.2f} {ey + 34.4 * uy:.2f}" fill="none" stroke="#ddd" stroke-width="5.4"/>')
 f.poly([(cx + (r + 5) * sin(t), cy - (r + 5) * cos(t)) for t in span(-.25, turn + .1, 40)], 2.6)
 f.arrow(54, 12, 78, 12, 1.2); f.text(62, 26, "*c*_1", 8.5); f.arrow(ex + 8 * ux, ey + 8 * uy, ex + 30 * ux, ey + 30 * uy, 1.2); f.text(ex + 32 * ux - 10, ey + 24 * uy, "*c*_2", 8.5, "e"); f.text(126, 24, "vane", 7.5, "s", ital=True)
-X, Y, L = 176, 26, 46
-f.arrow(X + 10, Y, X + 10 + L, Y, 1.3); f.text(X + 30, Y - 5, "*c*_1", 8.5); f.arrow(X + 10, Y, X + 10 + L * ux, Y + L * uy, 1.3); f.text(X - 9, Y + 24, "*c*_2", 8.5, "e"); f.arrow(X + 10 + L, Y, X + 10 + L * ux, Y + L * uy, 1.6, 1); f.text(X + 32, Y + 32, "*c*_2 − *c*_1:", 8, "s"); f.text(X + 32, Y + 42, "force on fluid", 7.5, "s", ital=True)
+paper_x, Y, L = 176, 26, 46
+f.arrow(paper_x + 10, Y, paper_x + 10 + L, Y, 1.3); f.text(paper_x + 30, Y - 5, "*c*_1", 8.5); f.arrow(paper_x + 10, Y, paper_x + 10 + L * ux, Y + L * uy, 1.3); f.text(paper_x - 9, Y + 24, "*c*_2", 8.5, "e"); f.arrow(paper_x + 10 + L, Y, paper_x + 10 + L * ux, Y + L * uy, 1.6, 1); f.text(paper_x + 32, Y + 32, "*c*_2 − *c*_1:", 8, "s"); f.text(paper_x + 32, Y + 42, "force on fluid", 7.5, "s", ital=True)
 f.save("24A-06")
 
 f = Fig(WIDE)
@@ -120,14 +127,16 @@ for y, lam in ((22, 1), (64, 0)):
             w = [rng.uniform(-1, 1) for _ in range(8)]
             f.poly([(x, y + (min(1, (x - 34) / 40) if x > 34 else 0) * 8 * sum(w[j] * sin((x - 34) / (4.0 + 1.8 * j) + j * w[j] * 3) for j in range(8)) / 2.8) for x in span(22, 126, 90) if 1], .5)
 f.text(72, 8, "Re < 2300: dye stays a thread", 7.5); f.text(72, 49, "Re > 4000: eddies mix it", 7.5) ; f.text(72, 87, "dye in a glass pipe", 7.5, ital=True)
-yy = lambda r: 40 - 28 * r
+def yy_24b_02(r: float):
+    return 40 - 28 * r
+yy = yy_24b_02
 f.line(158, 12, 250, 12, 1.3); f.line(158, 68, 250, 68, 1.3); f.line(166, 12, 166, 68, .6); f.line(158, 40, 250, 40, .4, 3)
 mean = 34; f.poly([(166 + mean * 2 * (1 - r * r), yy(r)) for r in span(-1, 1, 60)], 1.4); f.poly([(166 + mean * 1.2245 * (1 - abs(r)) ** (1 / 7), yy(r)) for r in span(-1, 1, 400)], 1.2, 1); f.line(166 + mean, 12, 166 + mean, 68, .6, 2)
 f.text(236, 25, "laminar", 7.5, "m"); f.text(238, 56, "dashed:\nturbulent", 7.2); f.text(200, 78, "mean velocity", 7.5)
 f.save("24B-02")
 
 
-def colebrook(re, k):
+def colebrook(re: float, k: float):
     x = 6.0
     for _ in range(40):
         x = -2 * log10(k / 3.7 + 2.51 * x / re)
@@ -140,7 +149,7 @@ a = f.axes(40, 4, 420, 82, (600, 1e8), (.0058, .1), "Reynolds number Re", "", [(
 f.text(12, 45, "friction factor *f*_D", 7.5, rot=-90); f.rect(a.X(2300), a.y, a.X(4000) - a.X(2300), a.h, "g", 0)
 a.curve(lambda r: 64 / r, 640, 2300, 1.6); a.text(660, .0165, "laminar:\n64/Re"); a.text(3050, .0068, "transition", "m", 7.2, ital=True)
 for k, s in ((.05, "0.05"), (.02, "0.02"), (.005, "0.005"), (.001, "0.001"), (1e-4, "0.0001"), (1e-5, "0.00001"), (0, "smooth")):
-    a.curve(lambda r: colebrook(r, k), 4000, 1e8, 1.6 if k == 0 else 1.1); y = a.Y(colebrook(1e8, k)); f.text(464, y + 2.4, s, 7.2, "s")
+    a.curve(lambda r, *, k = k: colebrook(r, k), 4000, 1e8, 1.6 if k == 0 else 1.1); y = a.Y(colebrook(1e8, k)); f.text(464, y + 2.4, s, 7.2, "s")
 f.text(533, 45, "relative roughness *k*_s/*D*", 7.5, rot=-90)
 a.data([(200 / (k * sqrt(colebrook(1e12, k))), colebrook(1e12, k)) for k in [10 ** e for e in span(-5, log10(.05), 60)] if 200 / (k * sqrt(colebrook(1e12, k))) < 1e8], .9, 1); a.text(1.3e6, .083, "right of the dashed line: fully rough, *f*_D constant", "s", 7.2, ital=True)
 f.save("24B-03")
@@ -163,18 +172,29 @@ for q in (-1, 1):
     f.arc(88, 44 + 20 * q, 6, 20 if q < 0 else 340, 320 if q < 0 else 40, .7, arrow=True)
 f.text(28, 88, "*p*_1", 8.5); f.text(118, 88, "*p*_2", 8.5); f.text(61, 10, "*A*", 8.5); f.arrow(108, 34.6, 108, 53.4, .6, both=True, s=3); f.text(113, 47, "0.6 *A*", 8, "s", bg=True)
 a = f.axes(184, 9, 68, 63, (0, 200), (0, 25), "Δp [bar]", "Q [L/min]", (0, 100, 200), (0, 10, 20))
-q = lambda dp, d: .6 * pi / 4 * (d / 1000) ** 2 * sqrt(2 * dp * 1e5 / 870) * 6e4
-a.curve(lambda x: q(x, 2)); a.curve(lambda x: q(x, 1), dash=1); a.text(95, 20.6, "⌀ 2 mm", "e"); a.text(130, 7.4, "⌀ 1 mm", "m"); print("orifice 2 mm at 100 bar:", round(q(100, 2), 1), "L/min")
+def q_24b_05(dp: float, d: float):
+    return .6 * pi / 4 * (d / 1000) ** 2 * sqrt(2 * dp * 1e5 / 870) * 6e4
+orifice_flow = q_24b_05
+a.curve(lambda x: orifice_flow(x, 2)); a.curve(lambda x: orifice_flow(x, 1), dash=1); a.text(95, 20.6, "⌀ 2 mm", "e"); a.text(130, 7.4, "⌀ 1 mm", "m"); print("orifice 2 mm at 100 bar:", round(orifice_flow(100, 2), 1), "L/min")
 f.save("24B-05")
 
 f = Fig()
 a = f.graph((0, 2.5), (0, 50), "distance x from the leading edge [m]", "height [mm]", (0, .5, 1, 1.5, 2, 2.5), (0, 20, 40))
-nu, U = 1.5e-5, 5; dl = lambda x: 5000 * sqrt(nu * x / U); dt = lambda x: 370 * x ** .8 * (nu / U) ** .2; x0 = 1.5 - (dl(1.5) / (370 * (nu / U) ** .2)) ** 1.25
+nu, U = 1.5e-5, 5
+def dl(x: float):
+    return 5000 * sqrt(nu * x / U)
+def dt(x: float):
+    return 370 * x ** .8 * (nu / U) ** .2
+x0 = 1.5 - (dl(1.5) / (370 * (nu / U) ** .2)) ** 1.25
 a.curve(dl, 0, 1.5); a.curve(lambda x: dt(x - x0), 1.5, 2.5); f.line(a.X(0), a.Y(0), a.X(2.5), a.Y(0), 2)
-for x, g, d in ((.8, lambda e: 2 * e - 2 * e ** 3 + e ** 4, dl(.8)), (2.05, lambda e: e ** (1 / 7), dt(2.05 - x0))):
-    X = a.X(x); top = d + 9; f.line(X, a.Y(0), X, a.Y(top), .5); f.poly([(X + 22 * (g(min(1, y / d)) if y > 0 else 0), a.Y(y)) for y in span(0, top, 60)], 1)
+velocity_profiles: tuple[tuple[float, Callable[[float], float], float], ...] = (
+    (.8, lambda e: 2 * e - 2 * e ** 3 + e ** 4, dl(.8)),
+    (2.05, lambda e: e ** (1 / 7), dt(2.05 - x0)),
+)
+for x, g, d in velocity_profiles:
+    paper_x = a.X(x); top = d + 9; f.line(paper_x, a.Y(0), paper_x, a.Y(top), .5); f.poly([(paper_x + 22 * (g(min(1, y / d)) if y > 0 else 0), a.Y(y)) for y in span(0, top, 60)], 1)
     for y in span(d * .25, top - 1, 3):
-        f.arrow(X, a.Y(y), X + 22 * g(min(1, y / d)), a.Y(y), .7, s=3)
+        f.arrow(paper_x, a.Y(y), paper_x + 22 * g(min(1, y / d)), a.Y(y), .7, s=3)
 a.arrow(.05, 26, .3, 26, w=1.1); a.arrow(.05, 38, .3, 38, w=1.1); a.text(.36, 30, "*U*", size=9); a.vline(1.5, 2, .5); a.text(.65, 40, "laminar", "m"); a.text(1.95, 44, "turbulent", "m"); a.text(1.47, 32, "Re_x = 5·10^5", "e")
 f.save("24B-06"); assert abs(dl(1.5) - 10.6) < .1
 

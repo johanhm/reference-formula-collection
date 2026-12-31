@@ -1,21 +1,26 @@
 """Draw reaction, equilibrium, acid-base and electrochemistry figures (34A, 34B)."""
-from math import cos, exp, log, log10, pi, sin, sqrt
+
+from __future__ import annotations
+
 import random
-from figkit import WIDE, Fig, span
+from collections.abc import Iterable
+from math import exp, log, log10, pi, sqrt
+
+from figkit import WIDE, Fig, Fill, Point, span
 
 R, F_, T0 = 8.314462618, 96485.33212, 298.15
 rnd = random.Random(4)
 
 
-def atom(f, x, y, s, r, fill="w", size=7):
+def atom(f: Fig, x: float, y: float, s: str, r: float, fill: Fill ="w", size: float =7):
     f.node(x, y, r, s, fill, size, .8)
 
 
 # ---- 34A-01 Stoichiometry with a limiting reactant.
 f = Fig()
-def h2(x, y): atom(f, x - 5.5, y, "H", 5.5); atom(f, x + 5.5, y, "H", 5.5)
-def o2(x, y): atom(f, x - 7.5, y, "O", 7.5, "gg", 7.5); atom(f, x + 7.5, y, "O", 7.5, "gg", 7.5)
-def h2o(x, y): atom(f, x - 9, y + 6.5, "H", 5.5); atom(f, x + 9, y + 6.5, "H", 5.5); atom(f, x, y, "O", 7.5, "gg", 7.5)
+def h2(x: float, y: float): atom(f, x - 5.5, y, "H", 5.5); atom(f, x + 5.5, y, "H", 5.5)
+def o2(x: float, y: float): atom(f, x - 7.5, y, "O", 7.5, "gg", 7.5); atom(f, x + 7.5, y, "O", 7.5, "gg", 7.5)
+def h2o(x: float, y: float): atom(f, x - 9, y + 6.5, "H", 5.5); atom(f, x + 9, y + 6.5, "H", 5.5); atom(f, x, y, "O", 7.5, "gg", 7.5)
 h2(26, 22); h2(26, 42); f.text(26, 63, "2 H_2", 8); f.text(46, 36, "+", 10); o2(66, 32); f.text(66, 63, "O_2", 8)
 f.arrow(86, 32, 104, 32, 1); h2o(120, 16); h2o(120, 41); f.text(120, 63, "2 H_2O", 8)
 f.text(73, 80, "atoms are only rearranged:\n4 H and 2 O on both sides", 7.5, ital=True)
@@ -32,10 +37,10 @@ f.save("34A-01")
 
 # ---- 34A-02 Dilution.
 f = Fig()
-def flask(x, w, h, base=80):
+def flask(x: float, w: float, h: float, base: float =80):
     f.path(f"M{x} {base - h - 8}V{base - 4}Q{x} {base} {x + 4} {base}H{x + w - 4}Q{x + w} {base} {x + w} {base - 4}V{base - h - 8}", 1.1)
     f.rect(x + .6, base - h, w - 1.2, h - 1, "l", 0); f.line(x, base - h, x + w, base - h, .7)
-def scatter(x, y, w, h, count):
+def scatter(x: float, y: float, w: float, h: float, count: int):
     """Mitchell's best-candidate points: random but evenly spread."""
     pts = [(x + w / 2, y + h / 2)]
     while len(pts) < count:
@@ -52,7 +57,8 @@ f.text(178, 56, "*c*_1 = 2.0 mol/L", 7.5, "s"); f.text(178, 68, "*c*_2 = 0.5 mol
 
 # ---- 34A-03 Gibbs energy of two reactions; enthalpy and entropy taken as constant.
 NH3, CAL = (-91.8e3, -198.1), (178.3e3, 160.6)
-dG = lambda r, T: (r[0] - T * r[1]) / 1e3
+def dG(r: Point, T: float):
+    return (r[0] - T * r[1]) / 1e3
 Ta, Tc = NH3[0] / NH3[1], CAL[0] / CAL[1]; assert abs(Ta - 463) < 1 and abs(Tc - 1110) < 1
 f = Fig()
 a = f.graph((250, 1350), (-120, 180), "temperature [K]", "ΔG [kJ/mol]", (300, 500, 700, 900, 1100, 1300), (-100, 0, 100))
@@ -64,18 +70,23 @@ a.text(1335, -98, "Δ*G* < 0: runs by itself", "e", 7.5, ital=True); f.save("34A
 
 # ---- 34A-04 Gibbs energy along the reaction A <-> B in an ideal mixture.
 K = 3
-g = lambda x: (x * log(x) if x > 0 else 0) + ((1 - x) * log(1 - x) if x < 1 else 0) - x * log(K)
+def g(x: float):
+    return (x * log(x) if x > 0 else 0) + ((1 - x) * log(1 - x) if x < 1 else 0) - x * log(K)
 xe = K / (1 + K); assert abs(min(span(0, 1, 1000), key=g) - xe) < .002
 f = Fig()
 a = f.graph((0, 1), (-1.6, .25), "share of B in the mixture", "*G*/(*RT*)", ((0, "all A"), (.25, "0.25"), (.5, "0.5"), (.75, "0.75"), (1, "all B")), (-1.5, -1, -.5, 0))
-a.curve(g); a.dots([(xe, g(xe))], 2.4); a.vline(xe, 1, .6, -1.6, g(xe)); s = lambda x: log(x / (1 - x)) - log(K)
+a.curve(g); a.dots([(xe, g(xe))], 2.4); a.vline(xe, 1, .6, -1.6, g(xe))
+def s_34a_04(x: float):
+    return log(x / (1 - x)) - log(K)
+s = s_34a_04
 for x, d in ((.2, .13), (.965, -.05)):
     y0 = g(x) + .14; f.arrow(a.X(x), a.Y(y0) , a.X(x + d), a.Y(y0 + s(x) * d * .92), 1.3)
 a.text(.38, -.42, "*Q* < *K*: forward", "s", 7.5); a.text(.955, -.34, "*Q* > *K*:\nback", "e", 7.5); a.text(.73, -1.14, "equilibrium: *Q* = *K*", "m", 7.5); f.save("34A-04")
 
 # ---- 34A-05 Equilibrium constant against temperature.
 N2O4 = (57.2e3, 175.8)
-KT = lambda r, T: exp(-(r[0] - T * r[1]) / (R * T))
+def KT(r: Point, T: float):
+    return exp(-(r[0] - T * r[1]) / (R * T))
 assert abs(KT(N2O4, 298.15) - .145) < .01
 f = Fig()
 a = f.graph((300, 700), (1e-4, 1e6), "temperature [K]", "constant K", (300, 400, 500, 600, 700), [(10.0 ** k, f"10^{{{k}}}".replace("-", "−") if k else "1") for k in (-4, -2, 0, 2, 4, 6)], logy=True)
@@ -85,7 +96,8 @@ a.text(308, 1.2e-2, "N_2 + 3 H_2 → 2 NH_3", "s", 7.5); a.text(308, 5e-4, "rele
 
 # ---- 34A-06 Common-ion effect.
 Ksp = 1.8e-10
-sol = lambda c: (-c + sqrt(c * c + 4 * Ksp)) / 2 if c < 1e-3 else Ksp / c
+def sol(c: float):
+    return (-c + sqrt(c * c + 4 * Ksp)) / 2 if c < 1e-3 else Ksp / c
 f = Fig()
 a = f.graph((1e-7, 1), (1e-10, 1e-3), "chloride already in the water [mol/L]", "AgCl [mol/L]", [(10.0 ** k, f"10^{{−{-k}}}" if k else "1") for k in (-7, -5, -3, -1)], [(10.0 ** k, f"10^{{−{-k}}}") for k in (-10, -8, -6, -4)], logx=True, logy=True)
 f.poly([(a.X(c), a.Y(sol(c))) for c in [10 ** t for t in span(-7, 0, 80)]] + [(a.X(1), a.y), (a.X(1e-7), a.y)], 0, 0, "l", True)
@@ -106,26 +118,30 @@ a.text(4.9, .87, "zero order (dotted): straight line, then empty", "e", 7.5); a.
 f = Fig()
 a = f.axes(18, 9, 104, 63, (0, 10), (-.6, 1.5), "reaction path", "energy", (), (), grid=False)
 a.f.b = [b for b in a.f.b if "energy</text>" not in b]; f.text(10, 40, "energy", 7.3, rot=-90)
-prof = lambda x: 1.15 * exp(-((x - 4.6) / 1.35) ** 2) - .33 / (1 + exp(-(x - 5.6) * 2.4))
+def prof(x: float):
+    return 1.15 * exp(-((x - 4.6) / 1.35) ** 2) - .33 / (1 + exp(-(x - 5.6) * 2.4))
 a.curve(prof, .3, 9.7); a.hline(0, 2, .6, 0, 6.6); a.text(.2, -.22, "reactants", "s", 7.5); a.text(9.9, -.24, "products", "e", 7.5)
 pk = max(prof(x) for x in span(3, 6, 300)); f.arrow(a.X(4.45), a.Y(0), a.X(4.45), a.Y(pk), .8, both=True, s=4); a.text(4.75, .42, "*E*_a", "s", 8.5)
 f.arrow(a.X(6.45), a.Y(0), a.X(6.45), a.Y(-.33), .8, s=3.4); a.text(6.8, .05, "Δ*H*", "s", 8)
-Ea, dens = 22.0, lambda e, T: 2 * sqrt(e / pi) * (R * T / 1e3) ** -1.5 * exp(-e / (R * T / 1e3))
+def dens_34a_08(e: float, T: float):
+    return 2 * sqrt(e / pi) * (R * T / 1e3) ** -1.5 * exp(-e / (R * T / 1e3))
+Ea, dens = 22.0, dens_34a_08
 a = f.axes(150, 9, 102, 63, (0, 40), (0, .21), "energy of a molecule", "", (), (), grid=False)
 for T, d in ((300, 0), (600, 1)):
     if d:
         a.fill([(e, dens(e, T)) for e in span(Ea, 40, 60)], 0, "gg")
-    a.curve(lambda e: dens(e, T), .001, dash=d)
+    a.curve(lambda e, *, T = T: dens(e, T), .001, dash=d)
 a.vline(Ea, 0, .8, 0, .072); a.text(Ea, .08, "*E*_a", "m", 8.5); a.text(6.6, .155, "cold", "s", 7.5); a.text(8.4, .115, "hot (dashed)", "s", 7.5); f.line(a.X(10.5), a.Y(.11), a.X(7.5), a.Y(dens(7.5, 600) + .002), .5); f.line(a.X(29), a.Y(.042), a.X(26), a.Y(.009), .5); a.text(26, .048, "can react", "s", 7.5); f.text(139, 42, "share", 7.3, rot=-90)
 f.save("34A-08")
 
 # ==== 34B-01 pH scale.
 f = Fig()
-X = lambda p: 17 + p * 16.3
+def X(p: float):
+    return 17 + p * 16.3
 for p in range(14):
     f.rect(X(p), 40, 16.3, 14, f"#{int(150 + 105 * (1 - abs(p + .5 - 7) / 7)):02x}" * 1 + f"{int(150 + 105 * (1 - abs(p + .5 - 7) / 7)):02x}" * 2, 0)
 f.rect(X(0), 40, 14 * 16.3, 14, None, .9)
-for p in range(0, 15):
+for p in range(15):
     f.line(X(p), 50, X(p), 54, .6); f.text(X(p), 62.5, p, 7)
 for p, s, row in ((0, "battery\nacid", 0), (2.4, "lemon\njuice", 0), (5, "coffee", 0), (7.4, "blood", 0), (10, "soap", 0), (12.6, "bleach", 0)):
     y = 17 if "\n" in s else 25.6
@@ -137,7 +153,8 @@ f.text(17, 90, "acidic: more H^+", 7.5, "s", ital=True); f.text(X(7), 90, "neutr
 
 # ---- 34B-02 Weak acid and buffer.
 pKa = 4.76
-frac = lambda p: 1 / (1 + 10 ** (pKa - p))
+def frac(p: float):
+    return 1 / (1 + 10 ** (pKa - p))
 f = Fig()
 a = f.graph((1, 9), (0, 1), "pH", "share", (1, 3, 5, 7, 9), (0, .5, 1))
 f.rect(a.X(pKa - 1), a.y, a.X(pKa + 1) - a.X(pKa - 1), a.h, "l", 0); a.vline(pKa, 1, .6)
@@ -145,13 +162,15 @@ a.curve(frac); a.curve(lambda p: 1 - frac(p), dash=1); a.dots([(pKa, .5)], 2.2)
 a.text(1.25, .84, "acid HA (dashed)", "s", 7.5); a.text(8.8, .84, "ion A^−", "e", 7.5); a.text(pKa, .05, "pH = p*K*_a", "m", 7.5, bg=True); a.text(pKa + 1.15, .46, "gray: useful buffer range", "s", 7.5); f.save("34B-02")
 
 # ---- 34B-03 Titration curves from the charge balance.
-def ph(vb, Ka=None, ca=.1, va=25, cb=.1):
+def ph(vb: float, Ka: float | None =None, ca: float =.1, va: float =25, cb: float =.1):
     A, B = ca * va / (va + vb), cb * vb / (va + vb)
     lo, hi = 0, 14
+    m = None
     for _ in range(60):
         m = (lo + hi) / 2; h = 10 ** -m
         q = h + B - 1e-14 / h - (A if Ka is None else A * Ka / (Ka + h))
         lo, hi = (m, hi) if q > 0 else (lo, m)
+    assert m is not None
     return m
 assert abs(ph(25) - 7) < .01 and abs(ph(25, 10 ** -pKa) - 8.73) < .02 and abs(ph(12.5, 10 ** -pKa) - pKa) < .02
 f = Fig()
@@ -165,13 +184,13 @@ f = Fig()
 a = f.graph((1e-4, 1e4), (-280, 280), "reaction quotient Q", "E − E° [mV]", [(10.0 ** k, f"10^{{{k}}}".replace("-", "−") if k else "1") for k in (-4, -2, 0, 2, 4)], (-200, 0, 200), logx=True)
 a.hline(0, 0, .6); a.vline(1, 0, .6)
 for z, d in ((1, 0), (2, 1)):
-    a.curve(lambda q: -s10 * 1e3 / z * log10(q), dash=d)
+    a.curve(lambda q, *, z = z: -s10 * 1e3 / z * log10(q), dash=d)
 f.poly([(a.X(1e-3), a.Y(177.5)), (a.X(1e-2), a.Y(177.5)), (a.X(1e-2), a.Y(118.3))], .7); a.text(1.3e-2, 158, "59 mV per factor of ten", "s", 7.5)
 a.text(1.3e-4, 12, "*z* = 2 (dashed)", "s", 7.5); a.text(4e2, -230, "*z* = 1", "e", 7.5); a.text(8e3, 30, "products build up: voltage falls", "e", 7.5, ital=True); f.save("34B-04")
 
 # ---- 34B-05 Daniell cell and the potential ladder.
 f = Fig(WIDE)
-def beaker(x, w, top, base=100):
+def beaker(x: float, w: float, top: float, base: float =100):
     f.path(f"M{x} {top}V{base - 4}Q{x} {base} {x + 4} {base}H{x + w - 4}Q{x + w} {base} {x + w} {base - 4}V{top}", 1.1)
 for x in (26, 178):
     f.rect(x + .6, 56, 98.8, 43.4, "l", 0); f.line(x, 56, x + 100, 56, .6); beaker(x, 100, 46)
@@ -186,7 +205,8 @@ f.arrow(100, 84, 84, 84, .7, s=3.5); f.arrow(204, 84, 220, 84, .7, s=3.5)
 f.text(76, 109, "anode (−): Zn → Zn^{2+} + 2 e^−", 7.8); f.text(228, 109, "cathode (+): Cu^{2+} + 2 e^− → Cu", 7.8)
 f.line(300, 4, 300, 108, .5)
 f.text(420, 9, "standard potentials *E*° at 25 °C [V]", 8, bold=True)
-XP = lambda v: 326 + (v + 3.2) / 6.2 * 200
+def XP(v: float):
+    return 326 + (v + 3.2) / 6.2 * 200
 f.arrow(XP(-3.2), 58, XP(3.05), 58, 1)
 for v, s, up, dy in ((-3.04, "Li", 1, 0), (-1.66, "Al", 1, 0), (-.76, "Zn", 1, 0), (0, "H_2", 1, 0), (.80, "Ag", 1, 0), (1.5, "Au", 1, 0), (2.87, "F_2", 1, 0), (-.44, "Fe", 0, 0), (.34, "Cu", 0, 0), (1.23, "O_2", 0, 0)):
     x = XP(v); f.dot(x, 58, 2.1)
@@ -215,15 +235,20 @@ k, lg = .05916, -6
 E1 = -.440 + k / 2 * lg                             # Fe2+ + 2e = Fe
 E2 = .771                                           # Fe3+ + e = Fe2+
 p3 = (-lg - .72) / 3                                # Fe3+ hydrolysis to Fe2O3
-E23 = lambda p: .728 - 3 * k * p - k * lg           # Fe2O3 / Fe2+
-E24 = lambda p: .980 - 4 * k * p - 1.5 * k * lg     # Fe3O4 / Fe2+
-E04 = lambda p: -.085 - k * p                       # Fe3O4 / Fe
-E43 = lambda p: .221 - k * p                        # Fe2O3 / Fe3O4
+def E23(p: float):
+    return .728 - 3 * k * p - k * lg           # Fe2O3 / Fe2+
+def E24(p: float):
+    return .980 - 4 * k * p - 1.5 * k * lg     # Fe3O4 / Fe2+
+def E04(p: float):
+    return -.085 - k * p                       # Fe3O4 / Fe
+def E43(p: float):
+    return .221 - k * p                        # Fe2O3 / Fe3O4
 pa, pb = (E24(0) - E23(0)) / k, (-.085 - E1) / k
 assert abs(E23(p3) - E2) < .01 and abs(E43(pa) - E23(pa)) < .01 and abs(E24(pb) - E1) < .01
 f = Fig()
 a = f.graph((0, 14), (-1.2, 1.5), "pH", "potential E [V]", (0, 2, 4, 6, 8, 10, 12, 14), (-1, 0, 1), grid=False)
-P = lambda q: [(a.X(x), a.Y(y)) for x, y in q]
+def P(q: Iterable[Point]):
+    return [(a.X(x), a.Y(y)) for x, y in q]
 f.poly(P([(0, E1), (pb, E1), (14, E04(14)), (14, -1.2), (0, -1.2)]), 0, 0, "g", True)
 f.poly(P([(pb, E1), (pa, E23(pa)), (p3, E2), (p3, 1.5), (14, 1.5), (14, E04(14))]), 0, 0, "h1", True)
 f.poly(P([(0, E1), (pb, E1), (14, E04(14))]), 1.1); f.poly(P([(pb, E1), (pa, E23(pa)), (p3, E2), (p3, 1.5)]), 1.1); f.poly(P([(0, E2), (p3, E2)]), .8); f.poly(P([(pa, E43(pa)), (14, E43(14))]), .8)

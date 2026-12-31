@@ -1,12 +1,17 @@
 """Draw the thermodynamics figures 22A and 22B; also provides saturated-water data for sheet 27B."""
-from math import exp, log, log10
+
+from __future__ import annotations
+
+import itertools
+from math import exp, log
+
 from figkit import WIDE, Fig, span
 
 R_W, TC, PC, RHOC = 461.526, 647.096, 22.064e6, 322.0
 CP, CV, R = 1005.0, 718.0, 287.0
 
 
-def water(T):
+def water(T: float):
     """Saturated water at T [K]: p [Pa], v_f, v_g [m³/kg], h_f, h_g [J/kg], s_f, s_g [J/(kg K)] (IAPWS supplementary equations)."""
     q, t = 1 - T / TC, T / TC
     a = ((-7.85951783, 1), (1.84408259, 1.5), (-11.7866497, 3), (22.6807411, 3.5), (-15.9618719, 4), (1.80122502, 7.5))
@@ -22,26 +27,26 @@ def water(T):
 
 
 def main():
-    p, vf, vg, hf, hg, sf, sg = water(373.1243)
+    p, vf, vg, hf, hg, _sf, sg = water(373.1243)
     assert abs(p - 101325) < 60 and abs(vg - 1.673) < .002 and abs(hf - 419.1e3) < 300 and abs(hg - 2675.6e3) < 500 and abs(sg - 7354) < 3
 
     # ---- 22A
     f = Fig()
     a = f.graph((0, 3200), (-20, 130), "heat added to 1 kg of ice at −20 °C [kJ]", "temperature [°C]", (0, 1000, 2000, 3000), (0, 50, 100))
-    q = [0]
+    q: list[float] = [0]
     for dq in (2.1 * 20, 334, 419, 2257, 2.04 * 20):
         q.append(q[-1] + dq)
-    T = (-20, 0, 0, 100, 100, 120)
-    a.data(list(zip(q, T)), 1.4); a.text(700, 42, "water warms: 419 kJ"); a.text(1900, 110, "boiling at 1 atm: 2257 kJ", "m"); a.text(420, -14, "ice melts: 334 kJ"); a.arrow(405, -10, 260, -2, w=.5, s=3); a.text(3120, 78, "steam", "m"); a.arrow(3130, 88, 3080, 104, w=.5, s=3)
+    period = (-20, 0, 0, 100, 100, 120)
+    a.data(list(zip(q, period)), 1.4); a.text(700, 42, "water warms: 419 kJ"); a.text(1900, 110, "boiling at 1 atm: 2257 kJ", "m"); a.text(420, -14, "ice melts: 334 kJ"); a.arrow(405, -10, 260, -2, w=.5, s=3); a.text(3120, 78, "steam", "m"); a.arrow(3130, 88, 3080, 104, w=.5, s=3)
     f.save("22A-01")
 
     f = Fig()
     a = f.graph((0, 2), (0, 400), "specific volume v [m³/kg]", "pressure p [kPa]", (0, .5, 1, 1.5, 2), (0, 100, 200, 300, 400))
-    for i, T in enumerate((900, 600, 300)):
-        a.curve(lambda v: R * T / v / 1000, .1, 2, dash=(2, 1, 0)[i])
+    for i, period in enumerate((900, 600, 300)):
+        a.curve(lambda v, *, period = period: R * period / v / 1000, .1, 2, dash=(2, 1, 0)[i])
     a.dots([(R * 300 / 101325, 101.325)], 2); a.text(.8, 9, "300 K, 1 atm: 1.18 kg/m³", "s")
-    for T in (600, 900):
-        a.text(1.05, R * T / 1050 - 10, f"{T} K", "m", bg=True)
+    for period in (600, 900):
+        a.text(1.05, R * period / 1050 - 10, f"{period} K", "m", bg=True)
     f.save("22A-02")
     assert abs(101325 / (R * 300) - 1.177) < .001
 
@@ -49,7 +54,8 @@ def main():
     f.rect(14, 22, 78, 44, "l", 0); f.path("M118 20H14V68H118", 2); f.rect(92, 22.5, 9, 43, "gg", .9); f.line(101, 44, 128, 44, 2.4); f.arrow(108, 34, 132, 34, .9); f.text(136, 47, "*W*", 9, "s")
     f.text(53, 41, "gas", 7.5); f.text(53, 52, "*p*, *V*, *T*, *U*", 7.5); f.arrow(36, 88, 36, 70, 1.4); f.arrow(64, 88, 64, 70, 1.4); f.text(50, 84, "*Q*", 9)
     a = f.axes(172, 10, 80, 60, (0, 4), (0, 4.4), "", "", (), (), False); f.text(212, 81, "volume *V*", 7.5); f.text(164, 40, "pressure *p*", 7.5, rot=-90)
-    pv = lambda v: 3.6 * v ** -.9
+    def pv(v: float):
+        return 3.6 * v ** -.9
     a.fill([(v, pv(v)) for v in span(1, 3.4, 40)]); a.curve(pv, 1, 3.4); a.vline(1, 1, .5, 0, pv(1)); a.vline(3.4, 1, .5, 0, pv(3.4)); a.dots([(1, pv(1)), (3.4, pv(3.4))]); a.text(1.1, 3.75, "1", size=8); a.text(3.5, 1.4, "2", size=8); a.text(2.1, .7, "*W*", "m", 9)
     f.save("22A-03")
 
@@ -106,7 +112,8 @@ def main():
     f = Fig()
     a = f.graph((-.5, .7), (200, 650), "entropy change Δs [kJ/(kg K)]", "temperature [K]", (-.5, -.25, 0, .25, .5), (200, 300, 400, 500, 600))
     for pr, d in ((1, 0), (4, 1), (16, 2)):
-        iso = lambda s: 300 * exp((s * 1000 + R * log(pr)) / CP)
+        def iso(s: float, *, pr: float = pr):
+            return 300 * exp((s * 1000 + R * log(pr)) / CP)
         a.curve(iso, dash=d)
     T2 = 300 * 4 ** (2 / 7); T2a = 300 + (T2 - 300) / .8; ds = CP * log(T2a / T2) / 1000
     a.arrow(0, 300, 0, T2, w=1.6); a.arrow(0, 300, ds, T2a, w=.9); a.dots([(0, 300)], 2); a.text(.03, 262, "300 K"); a.text(-.02, 335, "ideal", "e"); a.text(.075, 385, "real"); a.text(.5, 300 * exp(500 / CP) - 14, "1 bar", "m", bg=True); a.text(.24, 300 * exp((240 + R * log(4)) / CP) - 12, "4 bar", "m", bg=True); a.text(-.22, 300 * exp((-220 + R * log(16)) / CP) - 14, "16 bar", "m", bg=True)
@@ -114,7 +121,8 @@ def main():
 
     f = Fig()
     a = f.graph((0, 1500), (0, 1), "temperature of the heat source [°C]", "useful share 1 − T_0/T", (0, 500, 1000, 1500), (0, .5, 1))
-    sh = lambda c: 1 - 293.15 / (c + 273.15)
+    def sh(c: float):
+        return 1 - 293.15 / (c + 273.15)
     a.fill([(c, sh(c)) for c in span(20, 1500, 80)]); a.curve(sh, 20, 1500)
     for c, s, dx, dy in ((60, "hot water, 60 °C: 12%", 60, -.02), (200, "steam, 200 °C: 38%", 50, -.04), (1000, "flame gas, 1000 °C: 77%", 0, .1)):
         a.dots([(c, sh(c))], 2); a.text(c + dx, sh(c) + dy, s, "s" if dx else "e")
@@ -122,8 +130,10 @@ def main():
 
     f = Fig()
     a = f.graph((-60, 450), (1, 1e9), "temperature [°C]", "pressure [Pa]", (0, 100, 200, 300, 400), ((1, "1"), (1e3, "10^3"), (1e6, "10^6"), (1e9, "10^9")), logy=True)
-    sub = lambda T: 611.657 * exp(273.16 / T * sum(c * (T / 273.16) ** e for c, e in ((-21.2144006, .00333333333), (27.3203819, 1.20666667), (-6.1059813, 1.70333333))))
-    melt = lambda T: 611.657 * (1 + sum(c * (1 - (T / 273.16) ** e) for c, e in ((.119539337e7, 3), (.808183159e5, 25.75), (.33382686e4, 103.75))))
+    def sub(T: float):
+        return 611.657 * exp(273.16 / T * sum(c * (T / 273.16) ** e for c, e in ((-21.2144006, .00333333333), (27.3203819, 1.20666667), (-6.1059813, 1.70333333))))
+    def melt(T: float):
+        return 611.657 * (1 + sum(c * (1 - (T / 273.16) ** e) for c, e in ((.119539337e7, 3), (.808183159e5, 25.75), (.33382686e4, 103.75))))
     a.data([(T - 273.15, sub(T)) for T in span(213.15, 273.16, 40)]); a.data([(T - 273.15, water(T)[0]) for T in span(273.16, TC, 120)], 1.5); a.data([(T - 273.15, melt(T)) for T in span(251.165, 273.16, 200)])
     a.dots([(.01, 611.7), (TC - 273.15, PC)], 2); a.dots([(100, 101325)], 2, "w"); a.text(12, 90, "triple point: 0.01 °C, 612 Pa"); a.text(TC - 273.15 - 6, 1.1e8, "critical point: 374 °C, 22.1 MPa", "e"); a.text(112, 3.2e4, "100 °C, 1 atm"); a.text(-22, 1.5e5, "ice", "m"); a.text(110, 6e6, "liquid", "m", ital=True); a.text(300, 3e3, "vapor", "m", ital=True)
     f.save("22B-05"); assert abs(sub(253.15) - 103.2) < .5 and abs(water(363.15)[0] - 70.18e3) < 60
@@ -140,13 +150,15 @@ def main():
 
     f = Fig()
     a = f.graph((.4, 4), (0, 2), "reduced volume v/v_c", "reduced pressure p/p_c", (.5, 1, 2, 3, 4), (0, .5, 1, 1.5, 2))
-    vdw = lambda v, t: 8 * t / (3 * v - 1) - 3 / v ** 2
+    def vdw(v: float, t: float):
+        return 8 * t / (3 * v - 1) - 3 / v ** 2
     t = .9; lo, hi = .3, .72
+    v1 = pm = v3 = None
     for _ in range(60):  # Maxwell equal-area construction by bisection on pressure
         pm = (lo + hi) / 2 if _ else .647
-        rts = []
+        rts = list[float]()
         g = span(.45, 6, 6000)
-        for u, w in zip(g, g[1:]):
+        for u, w in itertools.pairwise(g):
             if (vdw(u, t) - pm) * (vdw(w, t) - pm) <= 0:
                 rts.append((u + w) / 2)
         v1, v3 = rts[0], rts[-1]
@@ -154,19 +166,21 @@ def main():
         lo, hi = (pm, hi) if area > 0 else (lo, pm)
         if hi - lo < 1e-5:
             break
+    assert v1 is not None and pm is not None and v3 is not None
     a.curve(lambda v: vdw(v, 1.2), .5, 4); a.curve(lambda v: vdw(v, 1.0), .5, 4); a.curve(lambda v: vdw(v, t), .5, v1); a.data([(v1, pm), (v3, pm)]); a.curve(lambda v: vdw(v, t), v3, 4); a.curve(lambda v: vdw(v, t), v1, v3, .8, 1)
     a.dots([(1, 1)], 2.2); a.text(1.05, 1.08, "critical point"); a.text(2.0, 1.32, "T = 1.2 T_c"); a.text(3.95, .87 - .06, "T = T_c", "e"); a.text(1.5, .12, "0.9 T_c: flat part is liquid + vapor"); a.arrow(1.45, .3, 1.32, .6, w=.5, s=3)
     f.save("22B-07"); print(f"van der Waals saturation at 0.9 Tc: p = {pm:.3f} pc, v = {v1:.2f} and {v3:.2f} vc"); assert abs(pm - .647) < .002
 
     f = Fig()
     a = f.axes(18, 9, 208, 63, (0, 40), (0, 30), "air temperature [°C]", "", (0, 10, 20, 30, 40), ())
-    om = lambda T, r: 622 * r * water(T + 273.16)[0] / (101325 - r * water(T + 273.16)[0])
+    def om(T: float, r: float):
+        return 622 * r * water(T + 273.16)[0] / (101325 - r * water(T + 273.16)[0])
     f.line(226, 9, 226, 72, .8)
     for v in (0, 10, 20, 30):
         f.text(229, a.Y(v) + 2.4, v, 7, "s"); a.hline(v, 0, .3)
     f.text(251, 40, "ω [g/kg]", 7.5, rot=-90)
-    for r, tx in ((1, 0), (.8, 0), (.6, 0), (.4, 0), (.2, 0)):
-        a.curve(lambda T: om(T, r), w=1.4 if r == 1 else .7)
+    for r in (1, .8, .6, .4, .2):
+        a.curve(lambda T, *, r = r: om(T, r), w=1.4 if r == 1 else .7)
     a.text(26.6, 27.4, "100%", "e"); a.text(33.4, 28, "80%", "m", bg=True); a.text(37.7, 25.2, "60%", "m", bg=True); a.text(38, 16.8, "40%", "m", bg=True); a.text(38, 8.2, "20%", "m", bg=True)
     w0 = om(25, .6); lo, hi = 10., 25.
     for _ in range(50):

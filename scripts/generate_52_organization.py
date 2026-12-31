@@ -1,12 +1,19 @@
 """Draw organization, planning and structure figures (52D)."""
-from math import ceil, log, log2, pi, cos, sin
-from figkit import *
+
+from __future__ import annotations
+
+from collections.abc import Iterable
+from math import log, log2
+
+from figkit import Fig
 
 f = Fig(); a = f.graph((1, 1000), (1, 1000), "number of items *N*", "looks needed", [1, 10, 100, 1000], [1, 10, 100, 1000], logx=True, logy=True)
 a.curve(lambda n_: max((n_ + 1) / 2, 1), w=1.4, dash=1); a.curve(lambda n_: max(log2(n_), 1), w=1.6)
 a.dots([(1000, 500), (1000, 10)], 2); a.text(60, 130, "unsorted: *N*/2", "e"); a.text(800, 17, "sorted: log_2 *N*", "e", bg=True); f.save("52D-01")
 
-f = Fig(); T = lambda w: log(1000) / log(w) * (1 + .125 * w)
+f = Fig()
+def T(w: float):
+    return log(1000) / log(w) * (1 + .125 * w)
 a = f.graph((2, 40), (0, 16), "entries per folder *w*", "time to find [s]", [2, 8, 16, 24, 32, 40], [0, 4, 8, 12, 16]); a.curve(T, 2, 40, 1.5)
 best = min(range(2, 41), key=T); assert best in (7, 8); a.dots([(best, T(best))], 2.4)
 a.text(8.5, 3.0, f"best near {best} entries,\n{log(1000)/log(best):.0f} to 4 levels deep"); a.text(3.6, 13.6, "too deep:\nmany clicks", ital=True); a.text(39, 14.6, "too wide: long lists", "e", ital=True); f.save("52D-02")
@@ -44,7 +51,7 @@ for x, y, s in ((158, 14, "report"), (238, 14, "drawing"), (158, 70, "order"), (
 f.text(198, 88, "1 source: 4 links, always right", 7.4, bold=True); f.save("52D-06")
 
 f = Fig()
-def bar(y, seq, unit):
+def bar(y: float, seq: Iterable[tuple[str, float]], unit: float):
     t = 0
     for k, d in seq:
         f.rect(38 + t * unit, y, d * unit, 13, {"A": "w", "B": "g", "C": "gg", "-": "k"}[k], .7)
@@ -53,7 +60,7 @@ def bar(y, seq, unit):
     return t
 u = 15.5
 f.text(6, 18, "one at", 7.2, "s"); f.text(6, 27, "a time", 7.2, "s"); end1 = bar(12, (("A", 4), ("B", 4), ("C", 4)), u)
-for i, s in enumerate(("A done", "B done", "C done")): f.text(38 + 4 * (i + 1) * u, 35, s, 7, "e" if i < 2 else "e")
+for i, s in enumerate(("A done", "B done", "C done")): f.text(38 + 4 * (i + 1) * u, 35, s, 7, "e")
 mix = [(k, 1) if j == 0 else (k, .2 if k == "-" else 1) for _ in range(4) for k0_ in "ABC" for j, k in enumerate((k0_, "-"))][:-1]
 f.text(6, 56, "all at", 7.2, "s"); f.text(6, 65, "once", 7.2, "s")
 end2 = bar(50, mix, u)

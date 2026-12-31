@@ -1,8 +1,14 @@
 """Draw innovation (56A) and entrepreneurship (56B) figures."""
-from math import exp, pi, sin
-from figkit import *
 
-def table(f, cols, rows, y=9, step=13, size=7.2, width=None, bold0=True, italic=()):
+from __future__ import annotations
+
+from collections.abc import Iterable, Sequence
+from math import exp, pi, sin
+
+from figkit import WIDE, Fig, span
+
+
+def table(f: Fig, cols: Sequence[tuple[float, str]], rows: Iterable[Sequence[object]], y: float =9, step: float =13, size: float =7.2, width: float | None =None, bold0: bool =True, italic: Iterable[int] =()):
     for x, h in cols: f.text(x, y, h, size, "s", bold=True)
     w = width or f.w - 2; x0 = cols[0][0] - 4; f.line(x0, y + 3.5, w, y + 3.5, .8)
     for i, r in enumerate(rows):
@@ -12,8 +18,10 @@ def table(f, cols, rows, y=9, step=13, size=7.2, width=None, bold0=True, italic=
 
 # ---- 56A innovation
 f = Fig(WIDE); a = f.axes(30, 6, 262, 80, (0, 10), (0, 10.6), "effort, years", "performance", [], [], grid=False)
-S = lambda t, t0, top, k, base=0: base + top / (1 + exp(-k * (t - t0)))
-a.curve(lambda t: S(t, 2.2, 4.6, 1.9), 0, 6.8, 1.5); a.curve(lambda t: S(t, 6.4, 8.6, 1.25, .4), 3.0, 10, 1.5); a.hline(4.7, 1, .6, 3.6, 10)
+def s_56a_01(t: float, t0: float, top: float, k: float, base: float = 0):
+    return base + top / (1 + exp(-k * (t - t0)))
+growth_curve = s_56a_01
+a.curve(lambda t: growth_curve(t, 2.2, 4.6, 1.9), 0, 6.8, 1.5); a.curve(lambda t: growth_curve(t, 6.4, 8.6, 1.25, .4), 3.0, 10, 1.5); a.hline(4.7, 1, .6, 3.6, 10)
 a.text(.1, 2.3, "start", "s", ital=True); a.text(1.15, 3.6, "growth", "s", ital=True); a.text(4.3, 5.1, "limit of the old technology", "m"); a.text(4.6, .55, "new one: worse at first", "s"); a.text(9.9, 9.6, "new technology", "e")
 table(f, ((312, "kind of innovation"), (410, "example")), (("small improvement", "motor 1% more efficient"), ("new combination", "electric motor and bicycle"), ("new technology", "LED instead of filament lamp"), ("new business model", "pay per flight hour, not per engine"), ("new process", "assembly line, 3D printing")), y=14, step=15, size=7.6, width=536); f.save("56A-01")
 
@@ -48,7 +56,7 @@ table(f, ((138, "principle"), (196, "example")), (("divide", "sections, modules"
 
 # ---- 56B entrepreneurship
 f = Fig(WIDE); W = (4, 110, 216, 322, 428); h = 72
-def cell(x, y, w, h_, s, t, fl="w"): f.rect(x, y, w, h_, fl, .9); f.text(x + 5, y + 11, s, 7.6, "s", bold=True); f.text(x + 5, y + 21.5, t, 7, "s", ital=True)
+def cell(x: float, y: float, w: float, h_: float, s: str, t: str, fl: str ="w"): f.rect(x, y, w, h_, fl, .9); f.text(x + 5, y + 11, s, 7.6, "s", bold=True); f.text(x + 5, y + 21.5, t, 7, "s", ital=True)
 cell(4, 4, 106, h, "partners", "sensor maker, test\nlaboratory, installer"); cell(110, 4, 106, h / 2, "activities", "software, support"); cell(110, 40, 106, h / 2, "resources", "algorithm, people, patent"); cell(216, 4, 106, h, "value", "find bearing damage\nthree weeks early:\nno unplanned stop", "g")
 cell(322, 4, 106, h / 2, "relationship", "monthly report"); cell(322, 40, 106, h / 2, "channels", "service companies"); cell(428, 4, 107, h, "customers", "paper mills, food\nfactories with 50 to\n500 motors"); cell(4, 76, 265, 30, "costs", "people 80%, cloud, sensors, travel"); cell(269, 76, 266, 30, "income", "20 € per motor and month"); f.save("56B-01")
 
@@ -60,7 +68,9 @@ f.save("56B-02")
 
 f = Fig(); a = f.graph((0, 12), (0, 100), "months after the first use", "still active [%]", [0, 3, 6, 9, 12], [0, 50, 100]); a.curve(lambda t: 38 + 62 * exp(-t / 1.6), w=1.5); a.curve(lambda t: 100 * exp(-t / 3.0), w=1.3, dash=1); a.text(7, 45, "levels off: they need it"); a.text(.25, 13, "to zero: not needed", "s"); f.save("56B-03")
 
-f = Fig(); a = f.graph((0, 36), (-3.8, 4), "month", "money in total [100 k€]", [0, 12, 24, 36], [-2, 0, 2, 4]); c = lambda t: -2.4 * sin(pi * min(t, 20) / 26) ** 1.2 if t < 13 else -2.4 + .0098 * (t - 13) ** 2 * 1.15
+f = Fig(); a = f.graph((0, 36), (-3.8, 4), "month", "money in total [100 k€]", [0, 12, 24, 36], [-2, 0, 2, 4])
+def c(t: float):
+    return -2.4 * sin(pi * min(t, 20) / 26) ** 1.2 if t < 13 else -2.4 + .0098 * (t - 13) ** 2 * 1.15
 a.hline(0, 0, .7); a.curve(c, w=1.6); a.dots([(13, -2.4)], 2.2); a.text(13, -3.5, "deepest point: money needed", "m"); a.text(6.4, -.7, "valley of death", "s", ital=True); a.text(26, .6, "back to zero", "e"); f.save("56B-04")
 
 f = Fig(); D = (("start", 100, 0, 0), ("angel", 80, 20, 0), ("round A", 64, 16, 20)); assert abs(.8 * .8 - .64) < 1e-9
@@ -74,8 +84,8 @@ f.save("56B-05")
 
 f = Fig(); table(f, ((6, "money from"), (76, "fits when"), (182, "what it costs")), (("customers", "they pay before delivery", "nothing: the best money"), ("own savings", "small start, first tests", "your risk: set a limit"), ("public grants", "research, new technology", "paperwork, waiting"), ("business angel", "team and first prototype", "10 to 25% of shares"), ("venture capital", "very fast growth possible", "control, pressure to sell"), ("bank loan", "steady income, machines", "interest, guarantee")), y=9, step=13, size=7.3); f.save("56B-06")
 
-f = Fig(); S = ("talk to 20\npossible users", "sell before\nyou build", "simplest\nversion", "first 10\nhappy customers", "repeatable\nsales", "grow the\nteam")
-for i, s in enumerate(S):
+f = Fig(); scale = ("talk to 20\npossible users", "sell before\nyou build", "simplest\nversion", "first 10\nhappy customers", "repeatable\nsales", "grow the\nteam")
+for i, s in enumerate(scale):
     x, y = 4 + 88 * (i % 3), 6 + 36 * (i // 3); f.box(x, y, 78, 24, f"{s}", ("w", "g")[i == 1], 7.4, r=2)
     if i % 3 < 2: f.arrow(x + 78, y + 12, x + 88, y + 12, .9)
 f.flow([(219, 30), (219, 36), (43, 36), (43, 42)], .9)

@@ -1,14 +1,19 @@
 """Draw logic, set, relation and proof figures (01A, 01B)."""
-from math import acos, cos, pi, sin, sqrt
-from figkit import WIDE, Fig, span
+
+from __future__ import annotations
+
+from collections.abc import Iterable, Sequence
+from math import acos, cos, pi, sin
+
+from figkit import WIDE, Fig, Fill, span
 
 
-def ring(cx, cy, r, a, b):
+def ring(cx: float, cy: float, r: float, a: float, b: float):
     """Points on a circle from angle a to b [rad], counterclockwise on paper."""
     return [(cx + r * cos(t), cy - r * sin(t)) for t in span(a, b, 40)]
 
 
-def venn(f, cx, cy, r, d, part, fill="gg"):
+def venn(f: Fig, cx: float, cy: float, r: float, d: float, part: str, fill: Fill ="gg"):
     """Two circles with centers cx ± d; shade the named region."""
     q = acos(d / r)
     left, right = (cx - d, cy), (cx + d, cy)
@@ -26,7 +31,7 @@ def venn(f, cx, cy, r, d, part, fill="gg"):
     f.circle(*left, r); f.circle(*right, r)
 
 
-def gate(f, x, y, kind, out=False, inv=False, h=20):
+def gate(f: Fig, x: float, y: float, kind: str, out: bool =False, inv: bool =False, h: float =20):
     """Distinctive-shape AND or OR gate, 26 wide, with optional bubbles."""
     t, b = y - h / 2, y + h / 2
     if kind == "and":
@@ -55,7 +60,21 @@ f.arrow(88, 77, 69, 77, dash=1); f.box(3, 66, 66, 22, "false: one\ncounterexampl
 
 f = Fig()
 cols = ("*P*", "*Q*", "*P* ∧ *Q*", "*P* ∨ *Q*", "*P* ⊕ *Q*", "*P* ⇒ *Q*", "*P* ⇔ *Q*")
-fn = (lambda p, q: p, lambda p, q: q, lambda p, q: p and q, lambda p, q: p or q, lambda p, q: p != q, lambda p, q: (not p) or q, lambda p, q: p == q)
+def evaluate_01a_02(p: float, q: float):
+    return p
+def evaluate_01a_02_2(p: float, q: float):
+    return q
+def evaluate_01a_02_3(p: float, q: float):
+    return p and q
+def evaluate_01a_02_4(p: float, q: float):
+    return p or q
+def evaluate_01a_02_5(p: float, q: float):
+    return p != q
+def evaluate_01a_02_6(p: float, q: float):
+    return (not p) or q
+def evaluate_01a_02_7(p: float, q: float):
+    return p == q
+fn = (evaluate_01a_02, evaluate_01a_02_2, evaluate_01a_02_3, evaluate_01a_02_4, evaluate_01a_02_5, evaluate_01a_02_6, evaluate_01a_02_7)
 names = ("", "", "and", "or", "exclusive or", "implies", "if and only if")
 x = 10
 for k, (c, g, nm) in enumerate(zip(cols, fn, names)):
@@ -94,27 +113,32 @@ for k, (on, s, w) in enumerate(((range(8), "∀*x* : *P*(*x*)", "true for all"),
 f.save("01A-06")
 
 f = Fig()
-for x, y, w, h, s, ex, X, fl in ((2, 3, 257, 87, "ℂ", "2 + 3*i*\n*i*", 234, "w"), (8, 9, 202, 75, "ℝ", "√2\nπ, *e*", 186, "l"), (14, 15, 148, 63, "ℚ", "½\n−0.75", 137, "w"), (20, 21, 92, 51, "ℤ", "−1\n−20", 91, "l"), (26, 27, 44, 39, "ℕ", "0, 1\n2, 3, …", 48, "w")):
-    f.rect(x, y, w, h, fl, .9, r=8); f.text(X, 40, s, 11); f.text(X, 53, ex, 7.5)
+for x, y, w, h, s, ex, paper_x, fl in ((2, 3, 257, 87, "ℂ", "2 + 3*i*\n*i*", 234, "w"), (8, 9, 202, 75, "ℝ", "√2\nπ, *e*", 186, "l"), (14, 15, 148, 63, "ℚ", "½\n−0.75", 137, "w"), (20, 21, 92, 51, "ℤ", "−1\n−20", 91, "l"), (26, 27, 44, 39, "ℕ", "0, 1\n2, 3, …", 48, "w")):
+    f.rect(x, y, w, h, fl, .9, r=8); f.text(paper_x, 40, s, 11); f.text(paper_x, 53, ex, 7.5)
 f.save("01A-07")
 
 f = Fig()
 f.rect(24, 18, 58, 44, "g", 1); f.rect(82, 18, 36, 44, "h1", 1); f.text(53, 43, "*ab*", 9); f.text(100, 43, "*ac*", 9, bg=True); f.text(16, 43, "*a*", 9); f.text(53, 73, "*b*", 9); f.text(100, 73, "*c*", 9)
 f.arrow(24, 10, 118, 10, .7, both=True, s=3.5); f.text(71, 13, "*b* + *c*", 8, bg=True); f.text(71, 88, "area counted two ways", 7.2, ital=True)
-f.arrow(140, 56, 258, 56, .8); X = lambda v: 146 + 17 * v
+f.arrow(140, 56, 258, 56, .8)
+def x_01a_08(v: float):
+    return 146 + 17 * v
+paper_x = x_01a_08
 for v, s in ((1, "*a*"), (2.2, "*b*"), (4.2, "*a* + *c*"), (5.4, "")):
-    f.dot(X(v), 56, 2.2); f.text(X(v), 69, s, 8)
+    f.dot(paper_x(v), 56, 2.2); f.text(paper_x(v), 69, s, 8)
 for v in (1, 2.2):
-    f.bend(X(v), 52, X(v + 1.6), 22, X(v + 3.2), 52, .8)
-f.text(X(5.75), 44, "*b* + *c*", 8, "m"); f.text(X(3.2), 24, "+ *c*", 8); f.text(199, 88, "a shift keeps the order", 7.2, ital=True); f.save("01A-08")
+    f.bend(paper_x(v), 52, paper_x(v + 1.6), 22, paper_x(v + 3.2), 52, .8)
+f.text(paper_x(5.75), 44, "*b* + *c*", 8, "m"); f.text(paper_x(3.2), 24, "+ *c*", 8); f.text(199, 88, "a shift keeps the order", 7.2, ital=True); f.save("01A-08")
 
 # ---- 01B
 f = Fig()
-X = lambda v: 62 + 34 * v
+def x_01b_01(v: float):
+    return 62 + 34 * v
+paper_x = x_01b_01
 for y, lo, s, w in ((26, 2, "*P*", "*x* > 2"), (56, 0, "*Q*", "*x* > 0")):
-    f.line(X(-.8), y, X(4.8), y, .6); f.arrow(X(lo), y, X(5), y, 3, s=8); f.circle(X(lo), y, 3, "w", 1); f.text(6, y + 3, s + ":  " + w, 8, "s"); f.text(X(lo) - 6, y - 5, str(lo), 7.5)
-f.rect(X(2), 12, X(4.8) - X(2), 56, None, .6, 1); f.text(X(3.4), 45, "*P* true: *Q* must be true", 7.5) ; f.line(X(1), 26, X(1), 70, .6, 1); f.circle(X(1), 26, 2.4, "w", .9); f.dot(X(1), 56, 2.6)
-f.text(X(1), 80, "*x* = 1: *Q* is true but *P* is false", 7.5, "m"); f.text(X(1), 90, "so the converse *Q* ⇒ *P* fails", 7.5, "m", ital=True); f.save("01B-01")
+    f.line(paper_x(-.8), y, paper_x(4.8), y, .6); f.arrow(paper_x(lo), y, paper_x(5), y, 3, s=8); f.circle(paper_x(lo), y, 3, "w", 1); f.text(6, y + 3, s + ":  " + w, 8, "s"); f.text(paper_x(lo) - 6, y - 5, str(lo), 7.5)
+f.rect(paper_x(2), 12, paper_x(4.8) - paper_x(2), 56, None, .6, 1); f.text(paper_x(3.4), 45, "*P* true: *Q* must be true", 7.5) ; f.line(paper_x(1), 26, paper_x(1), 70, .6, 1); f.circle(paper_x(1), 26, 2.4, "w", .9); f.dot(paper_x(1), 56, 2.6)
+f.text(paper_x(1), 80, "*x* = 1: *Q* is true but *P* is false", 7.5, "m"); f.text(paper_x(1), 90, "so the converse *Q* ⇒ *P* fails", 7.5, "m", ital=True); f.save("01B-01")
 
 f = Fig()
 for k, (own, s, w) in enumerate((((3, 1, 4, 0, 2), "∀*x* ∃*y* : *P*(*x*, *y*)", "every *x* has its own *y*"), ((3,) * 5, "∃*y* ∀*x* : *P*(*x*, *y*)", "one *y* serves every *x*"))):
@@ -149,10 +173,10 @@ for r in range(3):
         f.text(x + 16, 30 + 12 * k, str(r + 3 * k), 8)
 f.text(68, 86, "equal remainder after division by 3", 7.2, ital=True)
 D = {1: (188, 78), 2: (170, 57), 3: (210, 57), 4: (156, 34), 6: (194, 34), 12: (176, 11)}
-for a in D:
-    for b in D:
+for a, a_point in D.items():
+    for b, b_point in D.items():
         if b > a and b % a == 0 and not any(a < c < b and c % a == 0 and b % c == 0 for c in D):
-            f.line(*D[a], *D[b], .8)
+            f.line(*a_point, *b_point, .8)
 for v, (x, y) in D.items():
     f.node(x, y, 7, str(v), "w", 7.5, .8)
 f.text(258, 14, "order by\n“divides”", 7.2, "e", ital=True); f.text(258, 86, "4 and 6: no order", 7.2, "e", ital=True); f.save("01B-04")
@@ -160,9 +184,9 @@ f.text(258, 14, "order by\n“divides”", 7.2, "e", ital=True); f.text(258, 86,
 f = Fig(WIDE)
 
 
-def mapping(x, sets, maps, title, note, gap=48, ys=None):
+def mapping(x: float, sets: Sequence[int], maps: Iterable[Iterable[tuple[int, int]]], title: str, note: str, gap: float =48, ys: Sequence[float] | None =None):
     """Sets are point counts; maps join them from left to right."""
-    pos = []
+    pos = list[tuple[float, list[float]]]()
     for k, m in enumerate(sets):
         cx = x + gap * k; yy = [50 + 15 * (i - (m - 1) / 2) for i in range(m)]; pos.append((cx, yy)); f.ellipse(cx, 50, 11, 30, ("l", "w", "l")[k % 3], .9)
         f.text(cx, 16, "*" + "ABC"[k] + "*", 8.5)
@@ -184,14 +208,16 @@ f.text(456, 28, "*f*", 8.5); f.text(500, 28, "*g*", 8.5)
 f.save("01B-05")
 
 f = Fig()
-X = lambda v: 66 + 92 * v
+def x_01b_06(v: float):
+    return 66 + 92 * v
+paper_x = x_01b_06
 for y, cl, s in ((28, False, "*A* = (0, 1)"), (66, True, "*B* = [0, 1]")):
-    f.line(8, y, 254, y, .6); f.line(X(0), y, X(1), y, 3.4); f.rect(8, y - 4, X(0) - 8, 8, "h1", 0); f.rect(X(1), y - 4, 254 - X(1), 8, "h1", 0)
+    f.line(8, y, 254, y, .6); f.line(paper_x(0), y, paper_x(1), y, 3.4); f.rect(8, y - 4, paper_x(0) - 8, 8, "h1", 0); f.rect(paper_x(1), y - 4, 254 - paper_x(1), 8, "h1", 0)
     for v in (0, 1):
-        f.circle(X(v), y, 3.2, "k" if cl else "w", 1.1)
-    f.text(X(.5), y - 8, s, 8)
-f.text(35, 13, "lower bounds", 7.5); f.text(208, 13, "upper bounds", 7.5); f.text(X(0), 44, "inf *A* = 0", 7.8); f.text(X(1), 44, "sup *A* = 1", 7.8); f.text(X(.5), 44, "neither is in *A*", 7.2, ital=True)
-f.text(X(0), 82, "min *B* = 0", 7.8); f.text(X(1), 82, "max *B* = 1", 7.8); f.text(X(.5), 82, "both are in *B*", 7.2, ital=True); f.save("01B-06")
+        f.circle(paper_x(v), y, 3.2, "k" if cl else "w", 1.1)
+    f.text(paper_x(.5), y - 8, s, 8)
+f.text(35, 13, "lower bounds", 7.5); f.text(208, 13, "upper bounds", 7.5); f.text(paper_x(0), 44, "inf *A* = 0", 7.8); f.text(paper_x(1), 44, "sup *A* = 1", 7.8); f.text(paper_x(.5), 44, "neither is in *A*", 7.2, ital=True)
+f.text(paper_x(0), 82, "min *B* = 0", 7.8); f.text(paper_x(1), 82, "max *B* = 1", 7.8); f.text(paper_x(.5), 82, "both are in *B*", 7.2, ital=True); f.save("01B-06")
 
 f = Fig()
 f.line(6, 66, 132, 66, 1)

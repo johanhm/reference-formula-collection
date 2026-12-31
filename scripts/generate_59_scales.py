@@ -1,22 +1,28 @@
 """Draw the rulers of magnitude 59A-05 (length, time, mass, energy, temperature) and 59B-11 (pressure, power, energy per mass, speed, current)."""
+
+from __future__ import annotations
+
+from collections.abc import Iterable, Mapping, Sequence
 from math import log10
 from random import Random
-from figkit import Fig
+
+from figkit import Fig, Point
 
 W = 539
 C, H, E, KB, NA = 299792458.0, 6.62607015e-34, 1.602176634e-19, 1.380649e-23, 6.02214076e23
 
 
-def width(s, size):
+def width(s: str, size: float):
     """Printed width estimate of a label."""
     s = s.replace("*", "").replace("^{", "").replace("_{", "").replace("}", "")
     return sum(.27 if c in " .,;:'il|jft()" else .72 if c in "mwMWGNOQ" else .62 if c.isupper() else .47 for c in s) * size
 
 
-def ruler(f, y, title, unit, lo, hi, names, items, step=3, size=7.4, levels=2):
+def ruler(f: Fig, y: float, title: str, unit: str, lo: int, hi: int, names: Mapping[float, str], items: Sequence[tuple[float, str]], step: int =3, size: float =7.4, levels: int =2):
     """Logarithmic ruler from 10^lo to 10^hi with its band at height y; labels are placed in free space above and below."""
     x0, x1, hb, dy = 5, W - 5, 10, 10
-    X = lambda v: x0 + (log10(v) - lo) / (hi - lo) * (x1 - x0)
+    def X(v: float):
+        return x0 + (log10(v) - lo) / (hi - lo) * (x1 - x0)
     for k in range(lo - lo % step, hi, step):
         a, b = max(x0, X(10.0 ** k)), min(x1, X(10.0 ** (k + step)))
         f.rect(a, y, b - a, hb, "#e4e4e4" if (k // step) % 2 else "w", .6)
@@ -25,9 +31,11 @@ def ruler(f, y, title, unit, lo, hi, names, items, step=3, size=7.4, levels=2):
     row = {q: (y - 7 - dy * (q - 1) if q > 0 else y + hb + 12.5 + dy * (-q - 1)) for i in range(1, levels + 1) for q in (i, -i)}
     title_w = x0 + width(f"{title} [{unit}]", 8.6) + 12; f.text(x0 - 3, row[levels] - .5, f"{title} [{unit}]", 8.6, "s", bold=True)
 
-    def arrange(order):
+    def arrange(order: Iterable[tuple[float, str]]) -> dict[str, tuple[int, float]] | None:
         """Greedy placement in the given order; returns {label: (row, left edge)} or None."""
-        used, leads, out = {q: [] for q in row}, {q: [] for q in row}, {}
+        used: dict[int, list[Point]] = {q: [] for q in row}
+        leads: dict[int, list[float]] = {q: [] for q in row}
+        out: dict[str, tuple[int, float]] = {}
         used[levels].append((0, title_w))
         for v, s in order:
             x, w = X(v), width(s, size)
@@ -41,11 +49,14 @@ def ruler(f, y, title, unit, lo, hi, names, items, step=3, size=7.4, levels=2):
             else:
                 return None
         return out
-    rnd, best = Random(1), None
+    rnd = Random(1)
+    best: tuple[int, dict[str, tuple[int, float]]] | None = None
     for _ in range(600):
         got = arrange(rnd.sample(items, len(items)))
-        cost = got and sum(abs(q) ** 2 for q, _ in got.values())
-        if got and (best is None or cost < best[0]):
+        if not got:
+            continue
+        cost = sum(abs(q) ** 2 for q, _ in got.values())
+        if best is None or cost < best[0]:
             best = (cost, got)
     assert best, title
     for v, s in items:

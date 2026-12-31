@@ -1,5 +1,6 @@
 """Draw the economics figures (48A micro, 48B macro) from small stated models."""
-from math import exp, log, sin, pi, sqrt
+from math import pi, sin, sqrt
+
 from figkit import Fig, span
 
 f = Fig()  # demand P = 100 - Q, supply P = 20 + Q
@@ -10,7 +11,14 @@ a.curve(lambda q: 100 - q, 0, 80); a.curve(lambda q: 20 + q, 0, 80); a.dots([(40
 f = Fig()
 a = f.graph((0, 100), (0, 110), "quantity Q", "price, revenue", (0, 50, 100), (0, 50, 100)); a.curve(lambda q: 100 - q); a.curve(lambda q: q * (100 - q) / 25, dash=1); a.vline(50, 2, .6); a.dots([(50, 50), (50, 100)], 2); a.text(2, 70, "elastic: a lower price\nraises revenue", bg=True); a.text(98, 70, "inelastic: a lower price\ncuts revenue", "e", bg=True); a.text(53, 55, "|E| = 1"); a.text(66, 20, "demand", "e"); a.text(62, 100, "revenue (dashed)", "s"); f.save("48A-02")
 
-C = lambda q: 50 + 12 * q - 1.6 * q * q + .1 * q ** 3; MC = lambda q: 12 - 3.2 * q + .3 * q * q; AC = lambda q: C(q) / q; AVC = lambda q: 12 - 1.6 * q + .1 * q * q
+def C(q: float):
+    return 50 + 12 * q - 1.6 * q * q + .1 * q ** 3
+def MC(q: float):
+    return 12 - 3.2 * q + .3 * q * q
+def AC(q: float):
+    return C(q) / q
+def AVC(q: float):
+    return 12 - 1.6 * q + .1 * q * q
 qm = min(span(1, 14, 5000), key=AC); f = Fig()
 a = f.graph((0, 14), (0, 30), "quantity Q", "cost per unit", (0, 5, 10), (0, 10, 20, 30)); a.curve(MC, .1, 13); a.curve(AC, 1.75, 14, dash=1); a.curve(AVC, .1, 14, dash=2); a.dots([(qm, AC(qm)), (8, AVC(8))], 2.2); a.text(11.4, 26, "marginal cost", "e"); a.text(3.6, 23, "average cost (dashed)"); a.text(9.2, 3.4, "average variable (dotted)"); f.save("48A-03")
 
@@ -53,7 +61,7 @@ f.flow([(43, 34), (43, 12), (219, 12), (219, 34)]); f.text(131, 9, "spending on 
 f = Fig()
 a = f.graph((0, 40), (0, 105), "years", "buying power of 100", (0, 10, 20, 30, 40), (0, 50, 100))
 for i, r in enumerate((.02, .05, .10)):
-    a.curve(lambda t: 100 / (1 + r) ** t, dash=i)
+    a.curve(lambda t, *, r = r: 100 / (1 + r) ** t, dash=i)
 a.text(24, 68, f"2%: {100 / 1.02 ** 40:.0f} left after 40 years"); a.text(24, 40, f"5% (dashed): {100 / 1.05 ** 40:.0f}"); a.text(3, 12, f"10% (dotted): {100 / 1.1 ** 40:.0f}"); f.save("48B-02")
 
 f = Fig()
@@ -62,15 +70,18 @@ a = f.graph((0, 10), (-6, 6), "inflation [%]", "real rate [%]", yt=(-5, 0, 5)); 
 f = Fig()
 a = f.graph((0, 8), (0, 13), "inflation π [%]", "policy rate [%]", (0, 2, 4, 6, 8), (0, 4, 8, 12))
 for y_, d in ((0, 0), (2, 1), (-2, 2)):
-    a.curve(lambda p: max(0, 1 + p + .5 * (p - 2) + .5 * y_), dash=d)
+    a.curve(lambda p, *, y_ = y_: max(0, 1 + p + .5 * (p - 2) + .5 * y_), dash=d)
 a.dots([(2, 3)], 2.2); a.text(2.2, 1.6, "target: 2% inflation, 3% rate"); a.text(.3, 11, "dashed: overheated, output 2% above normal"); a.text(.3, 9, "dotted: weak, output 2% below normal"); f.save("48B-04")
 
 al, s_, dl = .33, .25, .08; ks = (s_ / dl) ** (1 / (1 - al)); f = Fig()
 a = f.graph((0, 12), (0, 2.5), "capital per worker k", "per worker", ((0, "0"), (ks, "k∗"), (12, "12")), (0, 1, 2)); a.curve(lambda k: k ** al); a.curve(lambda k: s_ * k ** al, dash=1); a.curve(lambda k: dl * k, dash=2); a.dots([(ks, dl * ks)], 2.4); a.text(7.6, 1.68, "output"); a.text(5.4, .12, "saving (dashed)"); a.text(11.8, 1.2, "wear and growth (dotted)", "e"); f.save("48B-05"); print("Solow k*", round(ks, 2))
 
 f = Fig()
-g = lambda t: 1.4 * sin(2 * pi * t / 8 - .6)
-a = f.graph((0, 20), (96, 116), "years", "output (index)", (0, 5, 10, 15, 20), (100, 110)); tr = lambda t: 98 + .8 * t
+def g(t: float):
+    return 1.4 * sin(2 * pi * t / 8 - .6)
+a = f.graph((0, 20), (96, 116), "years", "output (index)", (0, 5, 10, 15, 20), (100, 110))
+def tr(t: float):
+    return 98 + .8 * t
 a.curve(lambda t: tr(t) + 1.7 * g(t)); a.curve(tr, dash=1); a.text(4.2, 107, "boom: prices rise,\njobs easy to find", "m"); a.text(10, 98.5, "recession: low orders, unemployment", "s"); a.text(.3, 113, "long-run trend (dashed)"); f.save("48B-06")
 
 f = Fig()

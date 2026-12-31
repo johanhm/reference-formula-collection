@@ -1,14 +1,20 @@
 """Draw the probability and statistics figures of sheets 13A and 13B from their formulas."""
+
+from __future__ import annotations
+
 import random
 from math import comb, erf, exp, factorial, pi, sqrt
-from figkit import Fig, span
+
+from figkit import Fig, Point, span
 
 rng = random.Random(4)
-norm = lambda x, m=0., s=1.: exp(-((x - m) / s) ** 2 / 2) / (s * sqrt(2 * pi))
-cdf = lambda x: .5 * (1 + erf(x / sqrt(2)))
+def norm(x: float, m: float = 0., s: float = 1.):
+    return exp(-((x - m) / s) ** 2 / 2) / (s * sqrt(2 * pi))
+def cdf(x: float):
+    return .5 * (1 + erf(x / sqrt(2)))
 
 
-def circle_overlap(f, x1, x2, y, r):
+def circle_overlap(f: Fig, x1: float, x2: float, y: float, r: float):
     """Lens shared by two equal circles."""
     from math import acos, cos, sin
     h = acos((x2 - x1) / 2 / r)
@@ -19,7 +25,9 @@ def circle_overlap(f, x1, x2, y, r):
 f = Fig()
 f.rect(8, 8, 106, 74, None); f.text(13, 78, "Ω", 9, "s"); circle_overlap(f, 46, 76, 45, 25); f.circle(46, 45, 25); f.circle(76, 45, 25); f.text(35, 48, "*A*", 9); f.text(87, 48, "*B*", 9); f.text(61, 48, "both", 7.5); f.bend(66, 14, 64, 20, 62, 36, .7); f.text(68, 15, "counted twice", 7, "s", bg=False)
 a = f.axes(156, 9, 96, 63, (0, 300), (0, 1.05), "tries *n*", "at least once", (0, 100, 200, 300), ((0, "0"), (.5, "50%"), (1, "100%")))
-g = lambda k: 1 - .99 ** k
+def g_13a_01(k: float):
+    return 1 - .99 ** k
+g = g_13a_01
 a.curve(g); a.dots([(100, g(100))], 2.3); a.text(112, .53, "63% at *n* = 100", size=7.5); assert abs(g(100) - .634) < .001
 f.save("13A-01")
 
@@ -48,30 +56,32 @@ f.save("13A-03")
 f = Fig()
 P = {1: .1, 2: .3, 3: .25, 4: .15, 5: .1, 8: .1}
 mu = sum(k * v for k, v in P.items()); sd = sqrt(sum((k - mu) ** 2 * v for k, v in P.items())); assert abs(sum(P.values()) - 1) < 1e-12
-X = lambda v: 26 + 24 * v
-f.line(X(.2), 60, X(8.8), 60, 1.6)
+def x_13a_04(v: float):
+    return 26 + 24 * v
+paper_x = x_13a_04
+f.line(paper_x(.2), 60, paper_x(8.8), 60, 1.6)
 for k, v in P.items():
-    s = 43 * sqrt(v); f.rect(X(k) - s / 2, 60 - s, s, s, "g"); f.text(X(k), 57, "%.2f" % v if s > 13 else "", 7); f.text(X(k), 70, str(k), 7.5)
-f.poly([(X(mu), 61), (X(mu) - 6, 72), (X(mu) + 6, 72)], .9, 0, "k", True); f.text(X(mu), 82, "*μ* = %.2f" % mu, 7.5, bold=True); f.arrow(X(mu), 20, X(mu + sd), 20, .9, both=True, s=4); f.line(X(mu), 15, X(mu), 60, .6, 2); f.line(X(mu + sd), 15, X(mu + sd), 44, .6, 2); f.text(X(mu + sd / 2), 14, "*σ* = %.2f" % sd, 7.5)
-f.text(X(8.8), 82, "value *x*", 7.3, "e")
+    s = 43 * sqrt(v); f.rect(paper_x(k) - s / 2, 60 - s, s, s, "g"); f.text(paper_x(k), 57, f"{v:.2f}" if s > 13 else "", 7); f.text(paper_x(k), 70, str(k), 7.5)
+f.poly([(paper_x(mu), 61), (paper_x(mu) - 6, 72), (paper_x(mu) + 6, 72)], .9, 0, "k", True); f.text(paper_x(mu), 82, f"*μ* = {mu:.2f}", 7.5, bold=True); f.arrow(paper_x(mu), 20, paper_x(mu + sd), 20, .9, both=True, s=4); f.line(paper_x(mu), 15, paper_x(mu), 60, .6, 2); f.line(paper_x(mu + sd), 15, paper_x(mu + sd), 44, .6, 2); f.text(paper_x(mu + sd / 2), 14, f"*σ* = {sd:.2f}", 7.5)
+f.text(paper_x(8.8), 82, "value *x*", 7.3, "e")
 f.save("13A-04")
 
 f = Fig()
 for i, p in enumerate((.1, .5)):
     a = f.axes(32 + 122 * i, 12, 102, 60, (-.7, 16.7), (0, .32), "successes *k*", "probability" if i == 0 else "", (0, 5, 10, 15), (0, .1, .2, .3))
-    a.bars([(k, comb(20, k) * p ** k * (1 - p) ** (20 - k)) for k in range(17)], .8, "g"); a.curve(lambda x: norm(x, 20 * p, sqrt(20 * p * (1 - p))), w=.9, dash=1)
-    a.text(16, .27, "*p* = %g\nmean %g" % (p, 20 * p), "e", 7.5)
+    a.bars([(k, comb(20, k) * p ** k * (1 - p) ** (20 - k)) for k in range(17)], .8, "g"); a.curve(lambda x, *, p = p: norm(x, 20 * p, sqrt(20 * p * (1 - p))), w=.9, dash=1)
+    a.text(16, .27, f"*p* = {p:g}\nmean {20 * p:g}", "e", 7.5)
 assert abs(sum(comb(20, k) * .1 ** k * .9 ** (20 - k) for k in range(21)) - 1) < 1e-12
 f.save("13A-05")
 
 f = Fig()
 for i, L in enumerate((1, 4, 10)):
     a = f.axes(32 + 78 * i, 12, 66, 60, (-.8, 18.8), (0, .4), "count *k*", "probability" if i == 0 else "", (0, 5, 10, 15), (0, .2, .4) if i == 0 else ())
-    a.bars([(k, L ** k * exp(-L) / factorial(k)) for k in range(19)], .85, "g", .7); a.text(18.5, .34, "*λ* = %d" % L, "e", 8)
+    a.bars([(k, L ** k * exp(-L) / factorial(k)) for k in range(19)], .85, "g", .7); a.text(18.5, .34, f"*λ* = {L:d}", "e", 8)
 f.save("13A-06")
 
 f = Fig()
-a = f.axes(14, 8, 236, 66, (-3.6, 3.6), (0, .43), "", "", tuple((k, "*μ*" if k == 0 else ("*μ* %s %d*σ*" % ("+" if k > 0 else "−", abs(k)))) for k in range(-3, 4)), (), grid=False)
+a = f.axes(14, 8, 236, 66, (-3.6, 3.6), (0, .43), "", "", tuple((k, "*μ*" if k == 0 else f"*μ* {'+' if k > 0 else '−'} {abs(k):d}*σ*") for k in range(-3, 4)), (), grid=False)
 for lo, hi, fl in ((-1, 1, "gg"), (1, 2, "g"), (-2, -1, "g"), (2, 3, "l"), (-3, -2, "l")):
     a.fill([(x, norm(x)) for x in span(lo, hi, 40)], fill=fl)
 for k in range(-3, 4):
@@ -92,21 +102,24 @@ f.save("13A-08")
 f = Fig()
 data = [9.4, 9.6, 9.7, 9.8, 9.9, 9.9, 10.0, 10.1, 10.2, 10.3, 10.5, 12.0]
 m = sum(data) / 12; s = sqrt(sum((v - m) ** 2 for v in data) / 11); srt = sorted(data)
-q = lambda p: srt[int(p * 11)] + (p * 11 - int(p * 11)) * (srt[min(11, int(p * 11) + 1)] - srt[int(p * 11)])
-X = lambda v: 22 + (v - 9) * 71
+def q(p: float):
+    return srt[int(p * 11)] + (p * 11 - int(p * 11)) * (srt[min(11, int(p * 11) + 1)] - srt[int(p * 11)])
+def x_13b_01(v: float):
+    return 22 + (v - 9) * 71
+paper_x = x_13b_01
 f.arrow(14, 72, 254, 72, .8)
 for v in (9, 10, 11, 12):
-    f.line(X(v), 70, X(v), 74, .7); f.text(X(v), 83, str(v), 7)
-seen = {}
+    f.line(paper_x(v), 70, paper_x(v), 74, .7); f.text(paper_x(v), 83, str(v), 7)
+seen: dict[float, int] = {}
 for v in data:
-    k = seen[v] = seen.get(v, 0) + 1; f.dot(X(v), 72 - 6 * k, 2.4)
-f.rect(X(q(.25)), 38, X(q(.75)) - X(q(.25)), 14, "g"); f.line(X(q(.5)), 38, X(q(.5)), 52, 1.6); f.line(X(9.4), 45, X(q(.25)), 45); f.line(X(q(.75)), 45, X(10.5), 45); f.circle(X(12), 45, 2.2)
-f.text(X(q(.5)), 34, "median %.2f" % q(.5), 7.5); f.arrow(X(m - s), 17, X(m + s), 17, .9, both=True, s=4); f.line(X(m), 13, X(m), 21, 1.4); f.text(X(m), 10, "mean %.2f ± %.2f (*s*)" % (m, s), 7.5); f.text(X(12), 58, "outlier", 7.5); f.text(252, 91, "length [mm]", 7.3, "e")
+    k = seen[v] = seen.get(v, 0) + 1; f.dot(paper_x(v), 72 - 6 * k, 2.4)
+f.rect(paper_x(q(.25)), 38, paper_x(q(.75)) - paper_x(q(.25)), 14, "g"); f.line(paper_x(q(.5)), 38, paper_x(q(.5)), 52, 1.6); f.line(paper_x(9.4), 45, paper_x(q(.25)), 45); f.line(paper_x(q(.75)), 45, paper_x(10.5), 45); f.circle(paper_x(12), 45, 2.2)
+f.text(paper_x(q(.5)), 34, f"median {q(.5):.2f}", 7.5); f.arrow(paper_x(m - s), 17, paper_x(m + s), 17, .9, both=True, s=4); f.line(paper_x(m), 13, paper_x(m), 21, 1.4); f.text(paper_x(m), 10, f"mean {m:.2f} ± {s:.2f} (*s*)", 7.5); f.text(paper_x(12), 58, "outlier", 7.5); f.text(252, 91, "length [mm]", 7.3, "e")
 f.save("13B-01")
 
 f = Fig()
 for i, r in enumerate((.95, .5, -.8, None)):
-    x0 = 6 + 65 * i; f.rect(x0, 14, 56, 56, None, .7); pts = []
+    x0 = 6 + 65 * i; f.rect(x0, 14, 56, 56, None, .7); pts = list[Point]()
     for _ in range(45):
         u, v = max(-2.3, min(2.3, rng.gauss(0, 1))), rng.gauss(0, 1)
         if r is None:
@@ -123,27 +136,30 @@ one = {k: 1 / 6 for k in range(1, 7)}
 dist, last = {0: 1.0}, 0
 for i, k in enumerate((1, 2, 4, 16)):
     while last < k:
-        new = {}
+        new: dict[int, float] = {}
         for u, pu in dist.items():
             for v, pv in one.items():
                 new[u + v] = new.get(u + v, 0) + pu * pv
         dist, last = new, last + 1
     a = f.axes(10 + 63 * i, 12, 54, 60, (.6, 6.4), (0, 1.08), "", "", (1, 3.5, 6), (), grid=False)
     top = max(dist.values()); a.bars([(u / k, pu / top * .9) for u, pu in dist.items() if pu / top > .002], 1 / k, "g", .6 if k < 16 else .3)
-    sd = sqrt(35 / 12 / k); a.curve(lambda x: .9 * norm(x, 3.5, sd) / norm(3.5, 3.5, sd), w=.9, dash=1) if k > 1 else None
-    a.text(6.4, .93, "*n* = %d" % k, "e", 7.5)
+    sd = sqrt(35 / 12 / k); a.curve(lambda x, *, sd = sd: .9 * norm(x, 3.5, sd) / norm(3.5, 3.5, sd), w=.9, dash=1) if k > 1 else None
+    a.text(6.4, .93, f"*n* = {k:d}", "e", 7.5)
 f.text(131, 91, "average of *n* dice; dashed: normal curve with *σ*/√*n*", 7.3)
 f.save("13B-03")
 
 f = Fig()
 t975 = 2.776
-rr = random.Random(20); X = lambda v: 131 + 44 * v; rows = []
+rr = random.Random(20)
+def x_13b_04(v: float):
+    return 131 + 44 * v
+paper_x = x_13b_04; rows = list[Point]()
 for k in range(20):
     d = [rr.gauss(0, 1) for _ in range(5)]; m = sum(d) / 5; s = sqrt(sum((v - m) ** 2 for v in d) / 4); rows.append((m, t975 * s / sqrt(5)))
 miss = [abs(m) > h for m, h in rows]; assert sum(miss) == 1, sum(miss)
 f.line(131, 4, 131, 82, 1)
 for k, ((m, h), z) in enumerate(zip(rows, miss)):
-    y = 6 + 3.8 * k; f.line(X(m - h), y, X(m + h), y, 1.4 if z else .9, 1 if z else 0); f.dot(X(m), y, 1.5)
+    y = 6 + 3.8 * k; f.line(paper_x(m - h), y, paper_x(m + h), y, 1.4 if z else .9, 1 if z else 0); f.dot(paper_x(m), y, 1.5)
 f.text(131, 91, "true mean *μ*", 7.5)
 f.save("13B-04")
 
@@ -162,13 +178,13 @@ assert abs(sum(y - aa - bb * x for x, y in zip(xs, ys))) < 1e-9 and abs(sum(x * 
 a = f.graph((0, 11), (0, 8), "*x*", "*y*", (0, 2, 4, 6, 8, 10), (0, 2, 4, 6, 8), grid=False)
 for x, y in zip(xs, ys):
     p, r = a.Y(y), a.Y(aa + bb * x); d = abs(p - r); f.rect(a.X(x) - (d if y > aa + bb * x else 0), min(p, r), d, d, "g", .6); f.line(a.X(x), p, a.X(x), r, 1.1)
-a.curve(lambda x: aa + bb * x); a.dots(list(zip(xs, ys)), 2.2); a.dots([(xb, yb)], 2.6, "w"); a.text(10.9, 1.4, "circle: center of gravity (*x̄*, *ȳ*),\nalways on the line", "e", 7.5); a.text(.3, 7.0, "*ŷ* = %.2f + %.2f *x*" % (aa, bb), "s", 7.5)
+a.curve(lambda x: aa + bb * x); a.dots(list(zip(xs, ys)), 2.2); a.dots([(xb, yb)], 2.6, "w"); a.text(10.9, 1.4, "circle: center of gravity (*x̄*, *ȳ*),\nalways on the line", "e", 7.5); a.text(.3, 7.0, f"*ŷ* = {aa:.2f} + {bb:.2f} *x*", "s", 7.5)
 f.save("13B-06")
 
 f = Fig()
 for i, name in enumerate(("random: good", "curved: wrong model", "funnel: unequal spread")):
     a = f.axes(12 + 84 * i, 14, 74, 56, (0, 10), (-3, 3), "fitted value *ŷ*", "", (), (), grid=False); a.hline(0, 1, .7)
-    pts = []
+    pts = list[Point]()
     for k in range(34):
         x = .4 + 9.3 * k / 33; e = rng.gauss(0, 1)
         pts.append((x, max(-2.8, min(2.8, .85 * e if i == 0 else (.42 * e + .15 * (x - 5) ** 2 - 1.35 if i == 1 else e * .22 * x)))))
@@ -177,7 +193,9 @@ f.text(7, 42, "residual *e*", 7.3, rot=-90)
 f.save("13B-07")
 
 f = Fig()
-g = lambda x: .22 * x * x + .4
+def g_13b_08(x: float):
+    return .22 * x * x + .4
+g = g_13b_08
 a = f.axes(66, 6, 180, 66, (0, 5.4), (0, 6.4), "input *x*", "", (), (), grid=False)
 a.curve(g, 0, 5.2)
 for x0, d in ((1.4, 1), (4.2, 0)):

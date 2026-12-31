@@ -1,10 +1,19 @@
 """Draw the pump, turbine, compressor and hydraulics figures 26A and 26B."""
-from math import cos, exp, log, pi, radians, sin, sqrt, tan
-from figkit import WIDE, Fig, span
 
-HP = lambda q: 50 - .012 * q * q
-SY = lambda q: 10 + .02 * q * q
-ETA = lambda q: .8 * (1 - ((q - 34) / 34) ** 2)
+from __future__ import annotations
+
+from collections.abc import Callable, Iterable
+from math import cos, exp, log, pi, radians, sin, sqrt, tan
+
+from figkit import WIDE, Fig, Fill, Point, span
+
+
+def HP(q: float):
+    return 50 - .012 * q * q
+def SY(q: float):
+    return 10 + .02 * q * q
+def ETA(q: float):
+    return .8 * (1 - ((q - 34) / 34) ** 2)
 Q0 = sqrt(40 / .032)
 assert abs(HP(Q0) - SY(Q0)) < 1e-9 and abs(HP(Q0) - 35) < 1e-9
 
@@ -45,9 +54,10 @@ f.save("26A-03"); print("throttled point", round(qt, 1), round(HP(qt), 1), "hydr
 f = Fig()
 a = f.axes(34, 9, 92, 63, (0, 50), (0, 55), "flow [L/s]", "head [m]", (0, 25, 50), (0, 25, 50)); a.curve(lambda q: .028 * q * q, w=.9, dash=1)
 for s in (1, .8, .6):
-    a.curve(lambda q: 50 * s * s - .012 * q * q, w=1.3); q = s * Q0; a.dots([(q, .028 * q * q)], 2); a.text(1.5, 50 * s * s - 8.4, f"{100 * s:.0f}% speed", size=6.8)
+    a.curve(lambda q, *, s = s: 50 * s * s - .012 * q * q, w=1.3); q = s * Q0; a.dots([(q, .028 * q * q)], 2); a.text(1.5, 50 * s * s - 8.4, f"{100 * s:.0f}% speed", size=6.8)
 a = f.axes(168, 9, 84, 63, (0, 100), (0, 1), "flow [%]", "shaft power / full", (0, 50, 80, 100), (0, .5, 1))
-P = lambda q: q * HP(q) / ETA(q) if q > .01 else 50 / (1.6 / 34)
+def P(q: float):
+    return q * HP(q) / ETA(q) if q > .01 else 50 / (1.6 / 34)
 a.curve(lambda x: P(x / 100 * Q0) / P(Q0), dash=1); a.curve(lambda x: (x / 100) ** 3, w=1.5); a.dots([(80, .512)], 2); a.text(50, .69, "throttle valve", "m"); a.text(40, .4, "speed control", "m")
 f.save("26A-04"); assert abs(.8 ** 3 - .512) < 1e-9
 
@@ -60,10 +70,13 @@ f.save("26A-05")
 f = Fig()
 for cx, kind, s, t in ((36, 0, "radial", "10–30"), (98, 1, "radial, wide", "30–70"), (162, 2, "mixed flow", "70–160"), (226, 3, "axial", "160–400")):
     for sg in (-1, 1):
-        X = lambda r: cx + sg * r
+        def X(r: float, *, cx: float = cx, sg: int = sg):
+            return cx + sg * r
         if kind < 3:
             ri, rh, ro, ys, yh, ye = ((8, 2.6, 28, 34, 29, 0), (12, 3.4, 26, 36, 26, 0), (16, 4, 25, 40, 17, 11))[kind]
-            q = lambda A, B, C: [((1 - t) ** 2 * A[0] + 2 * t * (1 - t) * B[0] + t * t * C[0], (1 - t) ** 2 * A[1] + 2 * t * (1 - t) * B[1] + t * t * C[1]) for t in span(0, 1, 20)]
+            def q_26a_06(A: Point, B: Point, C: Point):
+                return [((1 - t) ** 2 * A[0] + 2 * t * (1 - t) * B[0] + t * t * C[0], (1 - t) ** 2 * A[1] + 2 * t * (1 - t) * B[1] + t * t * C[1]) for t in span(0, 1, 20)]
+            q = q_26a_06
             sh = q((ri, 58), (ri, ys + (4 if kind == 2 else 0)), (ro, ys - (6 if kind == 2 else 0))); hb = q((rh, 50 if kind else 44), (rh, yh + (8 if kind == 2 else 0)), (ro - (7 if kind == 2 else 0), yh))
             f.poly([(X(a), b) for a, b in sh] + [(X(a), b) for a, b in hb[::-1]], .9, 0, "g", True)
         else:
@@ -74,16 +87,21 @@ for cx, kind, s, t in ((36, 0, "radial", "10–30"), (98, 1, "radial, wide", "30
 f.save("26A-06")
 
 f = Fig()
-for i, (t, fn, k2) in enumerate((("parallel", lambda q: 50 - .012 * (q / 2) ** 2, 40 / .023), ("series", lambda q: 2 * HP(q), 90 / .044))):
+pump_arrangements: tuple[tuple[str, Callable[[float], float], float], ...] = (
+    ("parallel", lambda q: 50 - .012 * (q / 2) ** 2, 40 / .023),
+    ("series", lambda q: 2 * HP(q), 90 / .044),
+)
+for i, (t, fn, k2) in enumerate(pump_arrangements):
     a = f.axes(34 + 120 * i, 14, 94, 58, (0, 80), (0, 105), "flow Q [L/s]", "head [m]" if i == 0 else "", (0, 20, 40, 60, 80), (0, 50, 100)); f.text(81 + 120 * i, 9, t, 7.5, bold=True)
     a.curve(HP, 0, 64, w=1, dash=1); a.curve(fn, 0, 80, w=1.5); a.curve(SY, w=1); q = sqrt(k2); a.dots([(Q0, 35)], 2, "w"); a.dots([(q, SY(q))], 2.2); print(t, round(q, 1), f"+{100 * (q / Q0 - 1):.0f}%")
-    a.text(41 if i == 0 else q + 4, 58 if i == 0 else SY(q) - 3, f"+{100 * (q / Q0 - 1):.0f}% flow", "e" if i == 0 else "s"); a.text(65, 97, "system", "e"); a.text(2, 38 if i == 0 else 38, "one", size=6.8); a.text(2, 55 if i == 0 else 84, "two", size=6.8)
+    a.text(41 if i == 0 else q + 4, 58 if i == 0 else SY(q) - 3, f"+{100 * (q / Q0 - 1):.0f}% flow", "e" if i == 0 else "s"); a.text(65, 97, "system", "e"); a.text(2, 38, "one", size=6.8); a.text(2, 55 if i == 0 else 84, "two", size=6.8)
 f.save("26A-07")
 
 # ---- 26B
 f = Fig()
 a = f.graph((.1, 1000), (1, 2000), "flow Q [m³/s]", "net head H [m]", ((.1, "0.1"), (1, "1"), (10, "10"), (100, "100"), (1000, "1000")), ((1, "1"), (10, "10"), (100, "100"), (1000, "1000")), logx=True, logy=True)
-PG = lambda p: [(a.X(q), a.Y(h)) for q, h in p]
+def PG(p: Iterable[Point]):
+    return [(a.X(q), a.Y(h)) for q, h in p]
 f.poly(PG([(1, 2), (1, 14), (12, 50), (300, 70), (1000, 24), (1000, 5), (100, 2)]), 1, 0, "h2", True); f.poly(PG([(.5, 20), (.5, 160), (3, 500), (50, 700), (250, 400), (800, 100), (800, 40), (60, 20)]), 1, 0, "g", True); f.poly(PG([(.1, 120), (.1, 900), (1, 1800), (20, 1800), (50, 900), (50, 420), (2, 120)]), 1.1, 0, None, True)
 for p, x in ((1e5, .1), (1e6, 1), (1e7, 10), (1e8, 100), (1e9, 1000)):
     q0, q1 = max(.1, p / (.9 * 9810 * 2000)), min(1000, p / (.9 * 9810)); a.data([(q0, p / (.9 * 9810 * q0)), (q1, p / (.9 * 9810 * q1))], .5, 2)
@@ -94,8 +112,10 @@ f.save("26B-01")
 
 f = Fig()
 cx, cy, ra = 76, 42, 20
-bl = lambda x, a_, b_: a_ + (b_ - a_) / (1 + exp(-x / 13))
-R = lambda x: ra * sqrt(1 / (1 - (1 / 3) * (1 + 2 / (1 + exp(-(x) / 14)) - 1)))   # radius from continuity: c = c1 (1 - 2a s), a = 1/3
+def bl(x: float, a_: float, b_: float):
+    return a_ + (b_ - a_) / (1 + exp(-x / 13))
+def R(x: float):
+    return ra * sqrt(1 / (1 - (1 / 3) * (1 + 2 / (1 + exp(-(x) / 14)) - 1)))   # radius from continuity: c = c1 (1 - 2a s), a = 1/3
 up = [(cx + x, cy - R(x)) for x in span(-66, 58, 80)]; dn = [(cx + x, cy + R(x)) for x in span(58, -66, 80)]
 k = ra / R(0); up = [(x, cy - (cy - y) * k) for x, y in up]; dn = [(x, cy + (y - cy) * k) for x, y in dn]
 f.poly(up + dn, 0, 0, "l", True); f.poly(up, 1.1, 1); f.poly(dn, 1.1, 1); f.ellipse(cx, cy, 2.6, ra, "gg", .9); f.rect(cx - 5, cy - 2.4, 12, 4.8, "k", 0); f.line(cx + 3, cy + 2, cx + 3, 84, 2)
@@ -104,12 +124,15 @@ for x, l in ((14, 36), (cx - 24, 0), (100, 12)):
         for dy in (-9, 9):
             f.arrow(x, cy + dy, x + l, cy + dy, 1.2)
 f.text(30, 45, "*c*_1", 9); f.text(110, 45, "*c*_2 = *c*_1/3", 8.5); f.text(cx, 13, "rotor area *A*", 7.5)
-a = f.axes(182, 9, 70, 63, (0, 1), (0, .7), "slowing c_2/c_1", "power coefficient", ((0, "0"), (1 / 3, "1/3"), (1, "1")), (0, .2, .4, .6)); cp = lambda x: .5 * (1 + x) * (1 - x * x); a.curve(cp, w=1.4); a.dots([(1 / 3, cp(1 / 3))], 2); a.text(.42, .63, "0.593")
+a = f.axes(182, 9, 70, 63, (0, 1), (0, .7), "slowing c_2/c_1", "power coefficient", ((0, "0"), (1 / 3, "1/3"), (1, "1")), (0, .2, .4, .6))
+def cp(x: float):
+    return .5 * (1 + x) * (1 - x * x)
+a.curve(cp, w=1.4); a.dots([(1 / 3, cp(1 / 3))], 2); a.text(.42, .63, "0.593")
 f.save("26B-02"); assert abs(cp(1 / 3) - 16 / 27) < 1e-9
 
 
-def gear(f, cx, cy, z, m, rot=0.0, fill="gg"):
-    r, p, pts = z * m / 2, 2 * pi / z, []
+def gear(f: Fig, cx: float, cy: float, z: int, m: float, rot: float =0.0, fill: Fill ="gg"):
+    r, p, pts = z * m / 2, 2 * pi / z, list[Point]()
     for k in range(z):
         c = rot + k * p
         for da, rr in ((-.33, -1.1), (-.24, 0), (-.13, .95), (.13, .95), (.24, 0), (.33, -1.1)):
@@ -122,7 +145,7 @@ m, z = 3.3, 11; r = m * z / 2; cx, cy = 74, 45; ro = r + m + .8
 al = .52
 f.poly([(cx + ro * cos(t), cy - r + ro * sin(t)) for t in span(pi - al + pi * 0, 2 * pi + al, 60)][0:] + [(cx + ro * cos(t), cy + r + ro * sin(t)) for t in span(-al, pi + al, 60)], 0, 0, "l", True)
 f.rect(cx - ro - 12, cy - 9, 2 * ro + 24, 18, "l", 0); f.poly([(cx - 42, cy - 9)] + [(cx + ro * cos(t), cy - r + ro * sin(t)) for t in span(pi - .42, 2 * pi + .42, 60)] + [(cx + 42, cy - 9)], 1.4); f.poly([(cx - 42, cy + 9)] + [(cx + ro * cos(t), cy + r + ro * sin(t)) for t in span(pi + .42, -.42, 60)] + [(cx + 42, cy + 9)], 1.4)
-gear(f, cx, cy - r, z, m, pi / 2); gear(f, cx, cy + r, z, m, pi / 2 + pi / z * 1 + (0 if z % 2 == 0 else 0))
+gear(f, cx, cy - r, z, m, pi / 2); gear(f, cx, cy + r, z, m, pi / 2 + pi / z * 1 + (0))
 f.arrow(cx - 50, cy, cx - 27, cy, 1.4); f.arrow(cx + 27, cy, cx + 50, cy, 1.4); f.text(cx - 40, cy - 13, "in", 7.5, "e"); f.text(cx + 42, cy - 13, "out", 7.5, "s"); f.arc(cx, cy - r, 9, 150, 30, .9, arrow=True); f.arc(cx, cy + r, 9, 210, 330, .9, arrow=True)
 a = f.axes(172, 9, 80, 63, (0, 250), (0, 20), "pressure [bar]", "flow Q [L/min]", (0, 100, 200), (0, 5, 10, 15, 20)); a.hline(15, 1, .9, 0, 250); a.data([(0, 15), (200, 14.25), (250, 14.0)], 1.5); a.text(8, 16.8, "ideal *V*_d *n*"); a.text(8, 10.6, "real"); a.arrow(45, 12, 60, 14.4, w=.5, s=3); a.text(242, 5.2, "10 mL/rev,\n1500 rev/min", "e")
 f.save("26B-03"); assert .010 * 1500 == 15
@@ -153,11 +176,12 @@ f.save("26B-05")
 CP, RG = 1005.0, 287.0
 
 
-def hs(name, T1, T2s, T2, pr, comp):
+def hs(name: str, T1: float, T2s: float, T2: float, pr: float, comp: bool):
     f = Fig(); s2 = CP * log(T2 / T2s) / 1000
     lo, hi = (250, 700) if comp else (600, 1450)
     a = f.axes(34, 9, 138, 63, (-.12, .3), (lo * CP / 1000, hi * CP / 1000), "entropy s", "enthalpy h [kJ/kg]", (), (300, 500, 700) if comp else (800, 1100, 1400))
-    iso = lambda s, T: T * exp(s * 1000 / CP) * CP / 1000
+    def iso(s: float, T: float):
+        return T * exp(s * 1000 / CP) * CP / 1000
     a.curve(lambda s: iso(s, T1), w=.8); a.curve(lambda s: iso(s, T2s), w=.8)
     h1, h2s, h2 = (T * CP / 1000 for T in (T1, T2s, T2))
     a.arrow(0, h1, 0, h2s, w=1.2, dash=1); a.arrow(0, h1, s2, h2, w=1.8); a.dots([(0, h1), (0, h2s), (s2, h2)], 2)
@@ -178,7 +202,9 @@ T2s = 300 * 8 ** (2 / 7); T2 = 300 + (T2s - 300) / .8; hs("26B-06", 300, T2s, T2
 
 f = Fig()
 a = f.graph((0, .9), (0, 10), "specific volume v [m³/kg]", "pressure p [bar]", (0, .2, .4, .6, .8), (0, 1, 3, 5, 7, 9))
-v = lambda p, p1, v1: v1 * (p1 / p) ** (1 / 1.4); V1 = RG * 300 / 1e5; Vi = RG * 300 / 3e5
+def v_26b_08(p: float, p1: float, v1: float):
+    return v1 * (p1 / p) ** (1 / 1.4)
+v = v_26b_08; V1 = RG * 300 / 1e5; Vi = RG * 300 / 3e5
 sv = [(v(p, 1, V1), p) for p in span(3, 9, 30)] + [(v(p, 3, Vi), p) for p in span(9, 3, 30)]
 f.poly([(a.X(x), a.Y(y)) for x, y in sv], 0, 0, "h1", True)
 a.data([(v(p, 1, V1), p) for p in span(1, 9, 60)], 1.4); a.data([(v(p, 3, Vi), p) for p in span(3, 9, 40)], 1.4); a.data([(RG * 300 / (p * 1e5), p) for p in span(1, 9, 60)], 1, 1); a.data([(v(3, 1, V1), 3), (Vi, 3)], 1.4); f.head(a.X(.36), a.Y(3), a.X(.31), a.Y(3))

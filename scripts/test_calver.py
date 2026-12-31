@@ -1,6 +1,8 @@
 """Regression tests for ISO-week calendar versioning."""
 import unittest
-from calver import validate_calver, release_notes
+
+from calver import release_notes, validate_calver
+
 
 class CalVerTests(unittest.TestCase):
     def test_valid(self):

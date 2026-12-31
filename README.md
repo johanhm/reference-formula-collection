@@ -27,6 +27,23 @@ python scripts/refresh_index.py
 python scripts/check_catalog.py
 ```
 
+## Lint locally
+
+Use Python 3.12, Node.js 24, GNAT, GPRbuild, ShellCheck and actionlint. On Ubuntu or WSL, install the Ada and shell tools with `sudo apt-get install gnat gprbuild shellcheck`. Put the actionlint 1.7.12 binary on your PATH. [actionlint release](https://github.com/rhysd/actionlint/releases/tag/v1.7.12)
+
+```sh
+python3.12 -m venv .venv
+. .venv/bin/activate
+python -m pip install --require-hashes -r requirements-build-linux-x64.txt
+python -m pip install -r requirements-lint.txt
+npm ci --prefix tools/lint --ignore-scripts --no-audit --no-fund
+python scripts/lint.py
+```
+
+The lint workflow runs the same command. Ruff and Pyright strict check Python. Markdown and YAML have dedicated linters. Actionlint and ShellCheck check GitHub Actions and shell scripts. GPRbuild validates Ada projects and runs GNAT style checks with warnings treated as errors. The suite also checks Typst compiler warnings, JSON and TOML syntax, duplicate JSON keys, and SVG document syntax. [Ruff](https://docs.astral.sh/ruff/linter/) · [Pyright configuration](https://github.com/microsoft/pyright/blob/main/docs/configuration.md)
+
+Run `python scripts/lint.py --python-only` to run Ruff and Pyright strict across the Python tree. Both checks require a clean result.
+
 ## Continuous integration
 
 The [Build reference PDF](../../actions/workflows/build-pdf.yml) GitHub Actions workflow runs on pushes and pull requests to `master`, and can be dispatched manually. It verifies the chapter catalog and compiles the book with Typst 0.15.1 via the pinned 0.15.2 Python binding; the resulting PDF is available in the run's **Artifacts** as `reference-pdf`. CI packages the compiled PDF, CHANGELOG, versioned release notes, SHA-256 checksums, build metadata, build-dependency CycloneDX SBOM, and license/third-party notices. Artifacts expire after 90 days. A separate publishing job runs only for successful pushes to `master` or manual runs on `master`: it creates a permanent GitHub Release and matching tag for an unpublished version, with the PDF and a complete integrity/notice bundle. It never replaces an existing release. Pull requests and tag builds only build and validate. No website is deployed.

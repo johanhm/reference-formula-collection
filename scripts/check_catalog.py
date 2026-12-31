@@ -1,16 +1,14 @@
 """Validate the ordered chapter index, assets and canonical terminology data."""
-import json
-from pathlib import Path
 import subprocess
 import sys
 
-from refresh_index import sheet_code
+from catalog_data import load_catalog
+from refresh_index import CATALOG, ROOT, sheet_code
 
-ROOT=Path(__file__).resolve().parents[1]
-catalog=json.loads((ROOT/"catalog.json").read_text(encoding="utf-8"))
+catalog=load_catalog(CATALOG)
 chapters=[chapter for part in catalog["parts"] for chapter in part["chapters"]]
 assert [c["number"] for c in chapters]==list(range(1,64)),"Expected 63 ordered chapters"
-seen=set()
+seen: set[str] = set()
 for c in chapters:
     assert c["status"] in {"planned","draft","reviewed"}
     assert bool(c["pages"])==(c["status"]!="planned"),c["title"]

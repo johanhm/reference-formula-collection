@@ -1,13 +1,21 @@
 """Draw the black-hole and cosmology figures of chapter 44 from the stated models."""
+
+from __future__ import annotations
+
 import random
-from math import atan, cos, exp, hypot, log10, pi, sin, sqrt
+from collections.abc import Callable
+from math import atan, cos, exp, hypot, pi, sin, sqrt
+
+from figkit import TALL, WIDE, Fig, Fill, Point, span
+from scipy.constants import G, c, h, hbar
+from scipy.constants import k as boltzmann
 from scipy.integrate import quad
-from scipy.constants import G, c, h, hbar, k
-from figkit import TALL, WIDE, Fig, span
 
 SUN, YEAR = 1.98841e30, 3.15576e7
-rs = lambda m: 2 * G * m / c ** 2
-T_H = lambda m: hbar * c ** 3 / (8 * pi * G * m * k)
+def rs(m: float):
+    return 2 * G * m / c ** 2
+def T_H(m: float):
+    return hbar * c ** 3 / (8 * pi * G * m * boltzmann)
 
 # 44A-01 Anatomy (left) and evaporation history (right).
 f = Fig(TALL)
@@ -28,8 +36,14 @@ f.bend(18, 268, 96, 252, 117, 187, 1); f.text(14, 280, "infalling matter adds ma
 f.text(232, 268, "Popular picture: a field-fluctuation pair\nis split at the horizon and one partner\nescapes. It is a sketch, not the derivation.", 7.5)
 f.line(334, 4, 334, 294, .5)
 f.text(438, 10, "Evaporation over time (isolated hole)", 9, bold=True)
-fr = lambda t: max(1 - t, 1e-9) ** (1 / 3)
-for i, (name, fn, hi, ticks) in enumerate((("mass M/M_0", fr, 1.05, (0, .5, 1)), ("temperature T/T_0", lambda t: 1 / fr(t), 6, (1, 3, 5)), ("power P/P_0", lambda t: fr(t) ** -2, 12, (1, 5, 10)))):
+def fr(t: float):
+    return max(1 - t, 1e-9) ** (1 / 3)
+evaporation_curves: tuple[tuple[str, Callable[[float], float], float, tuple[float, ...]], ...] = (
+    ("mass M/M_0", fr, 1.05, (0, .5, 1)),
+    ("temperature T/T_0", lambda t: 1 / fr(t), 6, (1, 3, 5)),
+    ("power P/P_0", lambda t: fr(t) ** -2, 12, (1, 5, 10)),
+)
+for i, (name, fn, hi, ticks) in enumerate(evaporation_curves):
     a = f.axes(378, 26 + 88 * i, 150, 56, (0, 1), (0, hi), "time / lifetime" if i == 2 else "", name, (0, .25, .5, .75, 1), ticks)
     a.curve(fn, 0, .99999, count=900)
 f.text(446, 62, "87.5% of the time has passed\nwhen half of the mass is left", 7.5)
@@ -69,7 +83,7 @@ f.save("44A-04")
 f = Fig()
 
 
-def sheet_xy(x, y):
+def sheet_xy(x: float, y: float):
     z = 26 / sqrt((x / 13) ** 2 + (y / 13) ** 2 + 1)
     return 104 + x + .45 * y, 26 + .42 * y + z
 
@@ -78,30 +92,32 @@ for y in range(-48, 49, 12):
     f.poly([sheet_xy(x, y) for x in span(-78, 78, 60)], .55)
 for x in range(-78, 79, 13):
     f.poly([sheet_xy(x, y) for y in span(-48, 48, 40)], .55)
-X, Y = sheet_xy(0, 0); f.circle(X, Y - 6, 7, "gg")
-f.bend(X - 46, Y - 14, X + 4, Y + 34, X + 44, Y - 12, 1.3)
+paper_x, Y = sheet_xy(0, 0); f.circle(paper_x, Y - 6, 7, "gg")
+f.bend(paper_x - 46, Y - 14, paper_x + 4, Y + 34, paper_x + 44, Y - 12, 1.3)
 f.text(222, 20, "mass–energy tells\nspacetime how to curve", 7.5); f.text(222, 72, "spacetime tells\nmatter how to move", 7.5)
 f.save("44A-05")
 
 # 44B-01 Timeline of the universe.
 f = Fig(WIDE)
-X = lambda e: 20 + (e + 12) / 30 * 500
+def x_44b_01(e: float):
+    return 20 + (e + 12) / 30 * 500
+paper_x = x_44b_01
 f.arrow(12, 58, 530, 58, 1.2)
 for e in range(-12, 19, 3):
-    f.line(X(e), 55.5, X(e), 60.5, .7); f.text(X(e), 69, f"10^{{{e}}}".replace("-", "−"), 7)
+    f.line(paper_x(e), 55.5, paper_x(e), 60.5, .7); f.text(paper_x(e), 69, f"10^{{{e}}}".replace("-", "−"), 7)
 f.text(20, 80, "seconds after the hot start (logarithmic)", 7, "s", ital=True)
 ev = ((-12, "particles gain mass", "electroweak era", 1e15), (-5, "quarks bind into", "protons, neutrons", 1.7e12), (0, "neutrinos", "travel freely", 1e10), (2.3, "first nuclei: 75% H,", "25% He by mass", 1e9), (12.2, "matter outweighs", "radiation: 51 kyr", 9e3), (13.08, "", "", 3e3), (15.8, "first stars:", "≈ 200 Myr", 50), (17.64, "today:", "13.8 Gyr", 2.725))
-for i, (e, a1, a2, T) in enumerate(ev):
-    x = X(e); up = 30 if i % 2 == 0 else 8
+for i, (e, a1, a2, period) in enumerate(ev):
+    x = paper_x(e); up = 30 if i % 2 == 0 else 8
     if e == 13.08:
         continue
     xt = {0: 46, 7: 508}.get(i, x)
     f.line(x, 58, x, up + 13, .5); f.dot(x, 58, 1.9)
     f.text(xt, up, a1, 7.5, bold=True); f.text(xt, up + 9.5, a2, 7.5, bold=True)
-x = X(13.08); f.dot(x, 58, 1.9); f.line(x, 58, x, 82, .5); f.text(x + 2, 90, "atoms form at 380 kyr: light travels freely (CMB)", 7.5, bold=True)
+x = paper_x(13.08); f.dot(x, 58, 1.9); f.line(x, 58, x, 82, .5); f.text(x + 2, 90, "atoms form at 380 kyr: light travels freely (CMB)", 7.5, bold=True)
 for e, s in ((-12, "10^{15} K"), (-5, "2 × 10^{12} K"), (0, "10^{10} K"), (2.3, "10^9 K"), (13.08, "3000 K"), (17.64, "2.725 K")):
-    f.text({-12: 34, 13.08: X(13.08)}.get(e, X(e)), 106, s, 7.5)
-f.text(X(6.8), 106, "temperature falls as 1/a", 7.5, ital=True)
+    f.text({-12: 34, 13.08: paper_x(13.08)}.get(e, paper_x(e)), 106, s, 7.5)
+f.text(paper_x(6.8), 106, "temperature falls as 1/a", 7.5, ital=True)
 f.save("44B-01")
 
 # 44B-02 Hubble law.
@@ -116,13 +132,17 @@ H0 = 67.4e3 / 3.0857e22; GYR = 1e9 * YEAR
 f = Fig()
 a = f.graph((0, 30), (0, 2.5), "time since the start [Gyr]", "scale factor a", yt=(0, 1, 2))
 for Om, Ol, d in ((.315, .685, 0), (1, 0, 1)):
-    pts = [(0, 0)]
+    pts: list[Point] = [(0, 0)]
     for s in span(.03, 2.5, 90):
-        t = quad(lambda u: 1 / (u * sqrt(Om / u ** 3 + Ol)), 1e-6, s)[0] / H0 / GYR
+        def evaluate_44b_03(u: float, *, Ol: float = Ol, Om: float = Om):
+            return 1 / (u * sqrt(Om / u ** 3 + Ol))
+        t = quad(evaluate_44b_03, 1e-6, s)[0] / H0 / GYR
         if t <= 30:
             pts.append((t, s))
     a.data(pts, dash=d)
-now = quad(lambda u: 1 / (u * sqrt(.315 / u ** 3 + .685)), 1e-6, 1)[0] / H0 / GYR
+def evaluate_44b_03_2(u: float):
+    return 1 / (u * sqrt(.315 / u ** 3 + .685))
+now = quad(evaluate_44b_03_2, 1e-6, 1)[0] / H0 / GYR
 a.dots([(now, 1)]); a.text(now + 1, .86, f"today, {now:.1f} Gyr", bg=False)
 a.text(1, 1.6, "matter only (dashed)"); a.text(20, .55, "with dark energy (solid)", "m")
 f.save("44B-03")
@@ -137,7 +157,8 @@ f.arrow(112, 28, 150, 28); f.text(156, 31, "space expands on the way", 7.5, "s")
 f.save("44B-04")
 
 # 44B-05 CMB spectrum.
-B = lambda nu, T: 2 * h * nu ** 3 / c ** 2 / (exp(h * nu / (k * T)) - 1) * 1e26 / 1e6
+def B(nu: float, T: float):
+    return 2 * h * nu ** 3 / c ** 2 / (exp(h * nu / (boltzmann * T)) - 1) * 1e26 / 1e6
 f = Fig()
 a = f.graph((0, 600), (0, 420), "frequency [GHz]", "MJy per sr", yt=(0, 200, 400))
 a.curve(lambda v: B(max(v, .5) * 1e9, 2.725)); a.vline(160.2)
@@ -148,9 +169,12 @@ f.save("44B-05")
 f = Fig()
 a = f.graph((0, 30), (0, 260), "distance from center [kpc]", "orbital speed [km/s]", yt=(0, 100, 200))
 Gk = 4.30091e-6
-disc = lambda r: 6e10 * (1 - exp(-r / 3) * (1 + r / 3))
-vd = lambda r: sqrt(Gk * disc(r) / r)
-vh = lambda r: 190 * sqrt(max(1 - (4 / r) * atan(r / 4), 0))
+def disc(r: float):
+    return 6e10 * (1 - exp(-r / 3) * (1 + r / 3))
+def vd(r: float):
+    return sqrt(Gk * disc(r) / r)
+def vh(r: float):
+    return 190 * sqrt(max(1 - (4 / r) * atan(r / 4), 0))
 a.curve(lambda r: sqrt(vd(r) ** 2 + vh(r) ** 2), .3); a.curve(vd, .3, dash=1); a.curve(vh, .3, dash=2)
 a.text(29.5, 228, "observed type: flat", "e", bg=False); a.text(29.5, 62, "visible matter only", "e", bg=False); a.text(5.2, 62, "dark halo (dotted)")
 f.save("44B-06")
@@ -171,13 +195,20 @@ f.save("44B-07")
 # ---- 44C: distances from the same flat model, H0 = 67.4 km/s/Mpc.
 OM, OR = .315, 9.2e-5
 OL = 1 - OM - OR
-Hz = lambda z: sqrt(OM * (1 + z) ** 3 + OR * (1 + z) ** 4 + OL)
+def Hz(z: float):
+    return sqrt(OM * (1 + z) ** 3 + OR * (1 + z) ** 4 + OL)
 GLY = c / H0 / (1e9 * 9.4607e15)
-comoving = lambda z: GLY * quad(lambda q: 1 / Hz(q), 0, z, limit=400)[0]
-lookback = lambda z: 1 / H0 / GYR * quad(lambda q: 1 / ((1 + q) * Hz(q)), 0, z, limit=400)[0]
+def comoving(z: float):
+    return GLY * quad(lambda q: 1 / Hz(q), 0, z, limit=400)[0]
+def lookback(z: float):
+    return 1 / H0 / GYR * quad(lambda q: 1 / ((1 + q) * Hz(q)), 0, z, limit=400)[0]
 CMB, FIRST = comoving(1090), comoving(20)
-PARTICLE = GLY * quad(lambda a: 1 / sqrt(OR + OM * a + OL * a ** 4), 0, 1, limit=400)[0]
-EVENT = GLY * quad(lambda a: 1 / sqrt(OR + OM * a + OL * a ** 4), 1, float("inf"), limit=400)[0]
+def evaluate_44c_01(a: float):
+    return 1 / sqrt(OR + OM * a + OL * a ** 4)
+PARTICLE = GLY * quad(evaluate_44c_01, 0, 1, limit=400)[0]
+def evaluate_44c_01_2(a: float):
+    return 1 / sqrt(OR + OM * a + OL * a ** 4)
+EVENT = GLY * quad(evaluate_44c_01_2, 1, float("inf"), limit=400)[0]
 print(f"comoving distance [Gly]: CMB {CMB:.1f}, z=20 {FIRST:.1f}, particle horizon {PARTICLE:.1f}, event horizon {EVENT:.1f}")
 
 # 44C-01 Our observable sphere and a Big Bang that happened everywhere.
@@ -186,7 +217,7 @@ random.seed(11)
 cx, cy, S = 146, 152, 104 / CMB
 f.rect(4, 14, 312, 276, "#ececec", 0)
 f.circle(cx, cy, CMB * S, "w", 2.6)
-run = []
+run: list[Point] = []
 for t in span(0, 2 * pi, 240):
     p = (cx + 118 + CMB * S * cos(t + .9), cy - 66 + CMB * S * sin(t + .9))
     if p[0] < 316 and p[1] > 14:
@@ -194,11 +225,11 @@ for t in span(0, 2 * pi, 240):
 f.poly(run, .8, 1)
 
 
-def galaxy(x, y, r, rot, fill="k"):
+def galaxy(x: float, y: float, r: float, rot: float, fill: Fill ="k"):
     f.ellipse(x, y, r, r * .38, fill, 0 if fill == "k" else .5, 0, rot)
 
 
-placed = []
+placed: list[Point] = []
 while len(placed) < 150:
     x, y = random.uniform(10, 310), random.uniform(20, 284)
     if min((abs(x - p) + abs(y - q) for p, q in placed), default=99) < 13 or abs(hypot(x - cx, y - cy) - CMB * S) < 6 or hypot(x - cx, y - cy) < 14:
@@ -257,7 +288,7 @@ f.poly([(250, 66), (326, 66), (292, 32)], 1.5, 0, None, True)
 f.text(287, 104, "flat: infinite in the simplest case", 8, bold=True); f.text(287, 90, "angles add to 180°, Ω_{total} = 1", 7.5); f.text(287, 14, "measured: flat within 0.2%", 8, ital=True)
 
 
-def saddle(x, y):
+def saddle(x: float, y: float):
     return 440 + x + .25 * y, 50 + .62 * y - .010 * (x * x - 1.3 * y * y)
 
 
@@ -280,6 +311,9 @@ f.save("44C-03")
 # 44C-04 From braking to accelerating.
 f = Fig()
 a = f.graph((0, 25), (.8, 2), "time since the start [Gyr]", "stretch speed", (0, 7.7, 13.8, 20), (1, 1.5, 2))
-T = [(quad(lambda u: 1 / sqrt(OR / u ** 2 + OM / u + OL * u * u), 1e-9, s)[0] / H0 / GYR, sqrt(OR / s ** 2 + OM / s + OL * s * s)) for s in span(.02, 2.2, 160)]
-a.data([p for p in T if p[0] < 25]); a.vline(13.8, 1, .5); a.text(2.2, 1.6, "matter and radiation\nslow it down"); a.text(13.4, 1.8, "today", "e"); a.text(24.6, 1.02, "dark energy\nspeeds it up", "e"); a.dots([(min(T, key=lambda p: p[1]))])
+period = [(quad(lambda u: 1 / sqrt(OR / u ** 2 + OM / u + OL * u * u), 1e-9, s)[0] / H0 / GYR, sqrt(OR / s ** 2 + OM / s + OL * s * s)) for s in span(.02, 2.2, 160)]
+a.data([p for p in period if p[0] < 25]); a.vline(13.8, 1, .5); a.text(2.2, 1.6, "matter and radiation\nslow it down"); a.text(13.4, 1.8, "today", "e"); a.text(24.6, 1.02, "dark energy\nspeeds it up", "e")
+def evaluate_44c_04(p: Point):
+    return p[1]
+a.dots([(min(period, key=evaluate_44c_04))])
 f.save("44C-04")

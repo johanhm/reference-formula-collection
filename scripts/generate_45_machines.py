@@ -1,11 +1,15 @@
 """Draw machine-element (45A) and manufacturing (45B) figures."""
-from math import atan2, cos, exp, log, pi, sin, sqrt, tan
-from figkit import Fig, span
+
+from __future__ import annotations
+
+from math import cos, exp, log, pi, sin, sqrt
+
+from figkit import Fig, Fill, Point, span
 
 
-def gear(f, cx, cy, z, m, rot=0.0, fill="g"):
+def gear(f: Fig, cx: float, cy: float, z: int, m: float, rot: float =0.0, fill: Fill ="g"):
     """Simplified trapezoid-flank gear outline: correct pitch, addendum m and dedendum 1.25 m."""
-    r, p, pts = z * m / 2, 2 * pi / z, []
+    r, p, pts = z * m / 2, 2 * pi / z, list[Point]()
     for k in range(z):
         c = rot + k * p
         for da, rr in ((-.36, -1.25), (-.25, 0), (-.13, 1), (.13, 1), (.25, 0), (.36, -1.25)):
@@ -27,7 +31,11 @@ a = f.graph((.04, 1), (1, 1e4), "load ratio P/C", "life [10^6 rev]", ((.05, "0.0
 a.curve(lambda x: x ** -3); a.curve(lambda x: x ** (-10 / 3), dash=1); a.dots([(.1, 1000)], 2); a.text(.115, 1500, "P = 0.1 C: 10^9 revolutions"); a.text(.09, 45, "ball (solid)", "e"); a.text(.42, 45, "roller (dashed)"); f.save("45A-03")
 
 f = Fig()
-X, Y = lambda v: 24 + 1.9 * v, lambda v: 84 - .75 * v
+def x_45a_04(v: float):
+    return 24 + 1.9 * v
+def y_45a_04(v: float):
+    return 84 - .75 * v
+X, Y = x_45a_04, y_45a_04
 f.arrow(24, 84, 24, 4, .8); f.arrow(24, 84, 190, 84, .8); f.text(190, 79, "length change", 7.5, "e"); f.text(28, 9, "force", 7.5, "s")
 f.line(X(0), Y(0), X(48), Y(84), 1.4); f.line(X(36), Y(63), X(56), Y(0), 1.4); f.line(X(0), Y(63), X(36), Y(63), .5, 1); f.dot(X(36), Y(63), 2.2)
 xb = 41; Fb = xb * 63 / 36; Fm = 63 * (1 - (xb - 36) / 20); f.arrow(X(xb), Y(Fm), X(xb), Y(Fb), 1.2, both=True); f.text(X(xb) + 7, Y((Fb + Fm) / 2) + 3, "*F*_A", 8.5, "s"); f.text(20, Y(63) + 3, "*F*_i", 8.5, "e"); f.text(X(18), Y(47), "bolt", 7.5, "e"); f.text(X(50), Y(26), "clamped parts", 7.5, "s")
@@ -55,7 +63,8 @@ f.dot(48, 46); f.dot(150, 46); f.text(98, 18, "loose side *F*_2", 7.5) ; f.text(
 a = f.axes(196, 12, 58, 58, (0, 270), (0, 5), "θ [°]", "", (0, 180), (1, 3, 5)); a.curve(lambda q: exp(.3 * q * pi / 180)); f.text(225, 8, "*F*_1/*F*_2, μ = 0.3", 7.5); f.save("45A-07")
 
 f = Fig()
-Yz = lambda v: 48 - 1.02 * v
+def Yz(v: float):
+    return 48 - 1.02 * v
 f.line(26, Yz(0), 250, Yz(0), .9); f.text(22, Yz(0) + 2.5, "0", 7.5, "e"); f.line(26, 8, 26, 80, .5); f.text(10, 48, "deviation [µm]", 7.5, rot=-90)
 for x, lo, hi, s, fl, lab in ((40, 0, 21, "hole H7", "h1", ""), (94, -20, -7, "g6", "g", "clearance:\nturns freely"), (148, 2, 15, "k6", "g", "transition:\nlocated"), (202, 22, 35, "p6", "g", "interference:\npressed in")):
     f.rect(x, Yz(hi), 40, Yz(lo) - Yz(hi), fl, .9); f.text(x + 20, 80 if x > 40 else 60, lab, 7.2); f.text(x + 20, Yz(hi) - 3, f"{s}: {hi:+d}/{lo:+d}".replace("-", "−").replace("+0", "0"), 7.5, bold=True, bg=True)
@@ -87,8 +96,9 @@ f.text(60, 65, "part", 8, bg=False); f.text(107, 30, "riser", 8); f.rect(40, 14,
 f.text(154, 24, "the thickest section\nfreezes last and\nfeeds the shrinkage", 7.5, "s"); f.text(154, 64, "choose the riser:\n*V*/*A* about 1.2 times\nthat of the part", 7.5, "s"); f.save("45B-04")
 
 f = Fig()
-R, t, cx, cy = 26, 18, 128, 16; an = [pi / 2 + q * pi / 180 for q in range(0, 91, 3)]
-A_ = lambda rr: [(cx + 70, cy + rr)] + [(cx + rr * cos(q), cy + rr * sin(q)) for q in an] + [(cx - rr, cy - 12)]
+R, t, cx, cy = 26, 18, 128, 16; section_angles = [pi / 2 + q * pi / 180 for q in range(0, 91, 3)]
+def A_(rr: float):
+    return [(cx + 70, cy + rr)] + [(cx + rr * cos(q), cy + rr * sin(q)) for q in section_angles] + [(cx - rr, cy - 12)]
 f.poly(A_(R) + A_(R + t)[::-1], 1, 0, "g", True); f.poly(A_(R + .42 * t), .8, 1); f.arrow(cx, cy, cx - R * cos(pi / 4), cy + R * sin(pi / 4), .8, s=3); f.text(cx - 5, cy + 16, "*R*", 8.5, "s"); f.dot(cx, cy, 1.5)
 f.arrow(cx + 56, cy + R, cx + 56, cy + R + t, .7, both=True, s=2.5); f.text(cx + 60, cy + R + t / 2 + 3, "*t*", 8.5, "s"); f.text(78, 78, "stretched", 7.5, "e", ital=True); f.text(cx + 6, 32, "compressed", 7.5, "s", ital=True); f.text(cx + 40, 72, "dashed: neutral line\nkeeps its length", 7.5, "s"); f.save("45B-05")
 
@@ -98,7 +108,9 @@ f.poly([(120, 8), (142, 8), (133, 22), (129, 22)], .8, 0, "w", True); f.line(131
 f.arrow(80, 82, 116, 58, .6, s=3); f.text(76, 86, "molten zone", 7.5, "e"); f.arrow(180, 82, 154, 54, .6, s=3); f.text(184, 86, "heat-affected zone", 7.5, "s"); f.save("45B-06")
 
 f = Fig()
-a = f.graph((0, 5), (0, 50), "wall thickness [mm]", "cooling time [s]", yt=(0, 10, 20, 30, 40, 50)); ct = lambda s: s * s / (pi ** 2 * .1) * log(4 / pi * (230 - 50) / (90 - 50))
+a = f.graph((0, 5), (0, 50), "wall thickness [mm]", "cooling time [s]", yt=(0, 10, 20, 30, 40, 50))
+def ct(s: float):
+    return s * s / (pi ** 2 * .1) * log(4 / pi * (230 - 50) / (90 - 50))
 a.curve(ct); a.dots([(2, ct(2)), (4, ct(4))], 2); a.text(2.1, ct(2) - 5, f"2 mm: {ct(2):.0f} s"); a.text(3.85, ct(4) + 1, f"4 mm: {ct(4):.0f} s", "e"); a.text(.2, 41, "melt 230 °C, mold 50 °C,\nremoval 90 °C, α = 0.1 mm²/s"); f.save("45B-07")
 
 f = Fig()

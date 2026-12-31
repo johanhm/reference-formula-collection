@@ -1,7 +1,12 @@
 """Draw robotics, drive (46A) and embedded-system (46B) figures; schedules, CRC and kinematics are computed."""
-from math import atan2, cos, exp, log, pi, sin, sqrt
+
+from __future__ import annotations
+
+from math import atan2, cos, exp, pi, sin, sqrt
+
 import numpy as np
-from figkit import WIDE, Fig, span
+from figkit import WIDE, Fig, Point, span
+from numpy.typing import NDArray
 
 f = Fig(WIDE)
 y1, y2 = 30, 66
@@ -15,12 +20,13 @@ f.dot(410, 48, 1.4); f.dot(420, 55, 1.4); f.flow([(410, 48), (410, 96), (334, 96
 f.flow([(501, 59), (501, 109), (293, 109), (293, 106)], .7, 1); f.text(478, 105, "angle θ", 7.5); f.flow([(501, 37), (501, 6), (48, 6), (48, 25)]); f.text(275, 9, "speed *n*", 7.5, bg=True); f.save("46A-01")
 
 f = Fig()
-def frame(x, y, a, s, n):
+def frame(x: float, y: float, a: float, s: str, n: str):
     f.arrow(x, y, x + 30 * cos(a), y - 30 * sin(a), 1.2); f.arrow(x, y, x - 30 * sin(a), y - 30 * cos(a), 1.2); f.text(x + 36 * cos(a), y - 36 * sin(a) + 3, "*x*_" + n, 8.5); f.text(x - 36 * sin(a), y - 36 * cos(a) + 3, "*y*_" + n, 8.5); f.dot(x, y)
 frame(30, 78, 0, "", "A"); frame(116, 62, .5, "", "B"); f.arrow(30, 78, 113, 62.6, .8, 1); f.text(66, 62, "shift *p*", 7.5); f.arc(116, 62, 20, -28, 0, .7); f.line(116, 62, 146, 62, .5, 1); f.text(150, 58, "θ", 8.5, "s"); f.text(176, 26, "a point known in frame B\nis converted to frame A", 7.5, "s"); f.text(176, 58, "a chain of joints is a\nproduct of matrices", 7.5, "s"); f.save("46A-02")
 
 L1, L2 = 40, 32
-fk = lambda a, b: ((L1 * cos(a), L1 * sin(a)), (L1 * cos(a) + L2 * cos(a + b), L1 * sin(a) + L2 * sin(a + b)))
+def fk(a: float, b: float):
+    return ((L1 * cos(a), L1 * sin(a)), (L1 * cos(a) + L2 * cos(a + b), L1 * sin(a) + L2 * sin(a + b)))
 f = Fig(); x0, y0 = 34, 82; px, py = 52, 30; c2 = (px ** 2 + py ** 2 - L1 ** 2 - L2 ** 2) / (2 * L1 * L2)
 f.arc(x0, y0, L1 + L2, -1, 90, .5, 1)
 for sg, d in ((1, 0), (-1, 1)):
@@ -39,7 +45,10 @@ for a_, b in ((1.25, -1.75), (.98, -1.2), (.52, -.35)):
 f.circle(x0, y0, 3.5, "g"); f.text(160, 24, "ellipse: hand speeds for\nunit joint speeds", 7.5, "s"); f.text(160, 52, "flat ellipse: near a singular\npose, one direction needs\nvery fast joints", 7.5, "s"); f.save("46A-04")
 
 f = Fig()
-tt = np.linspace(0, 4, 801); acc = np.where(tt < 1, 1, np.where(tt > 3, -1, 0.0)); vel = np.where(tt < 1, tt, np.where(tt > 3, 4 - tt, 1)); smooth = lambda u: .5 - .5 * np.cos(pi * np.clip(u, 0, 1)); vs = np.where(tt < 1, smooth(tt), np.where(tt > 3, smooth(4 - tt), 1)); acs = np.gradient(vs, tt)
+tt = np.linspace(0, 4, 801); acc = np.where(tt < 1, 1, np.where(tt > 3, -1, 0.0)); vel = np.where(tt < 1, tt, np.where(tt > 3, 4 - tt, 1))
+def smooth(u: NDArray[np.float64]):
+    return .5 - .5 * np.cos(pi * np.clip(u, 0, 1))
+vs = np.where(tt < 1, smooth(tt), np.where(tt > 3, smooth(4 - tt), 1)); acs = np.gradient(vs, tt)
 a = f.axes(40, 4, 116, 26, (0, 4), (0, 1.25), "", "speed", (0, 1, 2, 3, 4), ((1, "*v*"),)); a.data(list(zip(tt, vel))); a.data(list(zip(tt, vs)), 1, 1)
 a = f.axes(40, 41, 116, 30, (0, 4), (-1.9, 1.9), "time [s]", "accel.", (0, 1, 2, 3, 4), ((-1, "−*a*"), (1, "*a*"))); a.data(list(zip(tt, acc))); a.data(list(zip(tt, acs)), 1, 1); a.hline(0, 0, .4)
 f.text(168, 18, "solid: trapezoid, sudden\nforce at the corners", 7.5, "s"); f.text(168, 48, "dashed: smooth start and\nstop, needs 57% more\npeak acceleration", 7.5, "s"); f.save("46A-05")
@@ -47,12 +56,13 @@ f.text(168, 18, "solid: trapezoid, sudden\nforce at the corners", 7.5, "s"); f.t
 f = Fig()
 cyc = ((0, .2, 6), (.2, .7, 1.5), (.7, .9, -3), (.9, 1.2, 0)); rms = sqrt(sum((b - a_) * T * T for a_, b, T in cyc) / 1.2)
 a = f.graph((0, 1.2), (-4, 7), "time in cycle [s]", "torque [N·m]", (0, .2, .7, .9, 1.2), (-3, 0, 1.5, 6))
-for s_, e_, T in cyc:
-    a.fill([(s_, T), (e_, T)], 0, "g")
+for s_, e_, period in cyc:
+    a.fill([(s_, period), (e_, period)], 0, "g")
 a.data([q for s_, e_, T in cyc for q in ((s_, T), (e_, T))], 1.3); a.hline(0, 0, .5); a.hline(rms, 1, .9); a.text(1.18, rms + .45, f"rms {rms:.1f} N·m: heating limit", "e"); a.text(.22, 5.9, "peak 6 N·m: magnetic and current limit"); f.save("46A-06")
 
 f = Fig()
-sq = lambda t, ph: 1 if (t - ph) % 1 < .5 else 0
+def sq(t: float, ph: float):
+    return 1 if (t - ph) % 1 < .5 else 0
 for j, (n, ph) in enumerate((("A", 0), ("B", .25))):
     y0 = 28 + 26 * j; f.text(20, y0 - 4, n, 9, "e", bold=True); f.poly([(28 + 34 * t, y0 - 14 * sq(t, ph)) for t in np.linspace(0, 3.99, 800)], 1.2)
 for k in range(16):
@@ -75,7 +85,7 @@ for i, (p, q) in enumerate(zip(A, B)):
 assert bus == B and lost == 2
 f = Fig()
 for j, (n, s) in enumerate((("node A", A), ("node B", B), ("bus", bus))):
-    y0 = 26 + 27 * j; f.text(44, y0 - 3, n, 7.5, "e", bold=(j == 2)); pts = []
+    y0 = 26 + 27 * j; f.text(44, y0 - 3, n, 7.5, "e", bold=(j == 2)); pts = list[Point]()
     for i, c in enumerate(s):
         v = int(c) if not (j == 0 and i > lost) else 1; pts += [(50 + 16 * i, y0 - 13 * v), (66 + 16 * i, y0 - 13 * v)]
     if j == 0:
@@ -103,21 +113,23 @@ f.save("46B-03")
 f = Fig()
 a = f.graph((0, 2), (0, 1.08), "time [µs]", "voltage / V_{DD}", (0, .5, 1, 1.5, 2), (0, .3, .7, 1))
 for R, d in ((2.2, 0), (10, 1)):
-    a.curve(lambda t: 1 - exp(-t / (R * .2)), dash=d)
+    a.curve(lambda t, *, R = R: 1 - exp(-t / (R * .2)), dash=d)
 a.hline(.3, 2, .5); a.hline(.7, 2, .5); a.text(.95, .8, "2.2 kΩ: rises in 0.37 µs"); a.text(.95, .2, "10 kΩ (dashed): 1.7 µs, too slow\nfor 100 kbit/s (limit 1 µs)"); f.save("46B-04"); print("rise", .8473 * 2.2 * .2, .8473 * 10 * .2, "Rmax 1us/200pF", 1e-6 / (.8473 * 200e-12))
 
-tasks = ((4, 1), (6, 1), (12, 3)); rem, run = [0] * 3, []
+tasks = ((4, 1), (6, 1), (12, 3)); rem, run = [0] * 3, list[int | None]()
 for t in range(12):
-    for i, (T, C) in enumerate(tasks):
-        if t % T == 0: rem[i] += C
+    for i, (period, c_value) in enumerate(tasks):
+        if t % period == 0: rem[i] += c_value
     k = next((i for i in range(3) if rem[i]), None)
     if k is not None: rem[k] -= 1
     run.append(k)
 assert not any(rem)
-f = Fig(); X = lambda t: 62 + 16 * t
-for i, (T, C) in enumerate(tasks):
-    y0 = 24 + 21 * i; f.text(56, y0 - 3, f"{C} ms every {T} ms", 7, "e"); f.line(X(0), y0, X(12), y0, .6)
-    for t in range(0, 13, T): f.arrow(X(t), y0 - 15, X(t), y0, .7, s=3)
+f = Fig()
+def X(t: float):
+    return 62 + 16 * t
+for i, (period, c_value) in enumerate(tasks):
+    y0 = 24 + 21 * i; f.text(56, y0 - 3, f"{c_value} ms every {period} ms", 7, "e"); f.line(X(0), y0, X(12), y0, .6)
+    for t in range(0, 13, period): f.arrow(X(t), y0 - 15, X(t), y0, .7, s=3)
     for t, k in enumerate(run):
         if k == i: f.rect(X(t), y0 - 9, 16, 9, ("g", "gg", "g")[i], .8)
 for t in range(0, 13, 2): f.text(X(t), 77, str(t), 7)
@@ -130,7 +142,7 @@ for i, c in enumerate(bits):
 f.text(42, 14, "sign", 7.5); f.text(90, 14, "integer bits", 7.5); f.text(174, 14, "fraction bits", 7.5); f.line(126, 16, 126, 44, 1.8); f.text(126, 72, f"2 + ½ + ¼ = {val:g},  stored as {int(bits, 2)} = {val:g} · 2^4", 8.5, bold=True); f.text(126, 88, "range −8 to 7.9375, step 0.0625", 7.5); f.save("46B-06")
 
 f = Fig()
-msg, g_ = "1101", "1011"; row = list(msg + "000"); steps = []
+msg, g_ = "1101", "1011"; row = list(msg + "000"); steps = list[tuple[int, str]]()
 for i in range(4):
     if row[i] == "1":
         steps.append((i, "".join(row))); row = [str(int(c) ^ int(g_[k - i])) if i <= k < i + 4 else c for k, c in enumerate(row)]

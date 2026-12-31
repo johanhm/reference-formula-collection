@@ -1,8 +1,14 @@
 """Draw language (39C), network (39D), software architecture (39E), delivery (39F) and data-center (39G) figures."""
-from math import cos, exp, log2, log10, pi, radians, sin
-from figkit import *
 
-def table(f, cols, rows, y=9, step=13, size=7.2, width=None, bold0=True, italic=()):
+from __future__ import annotations
+
+from collections.abc import Iterable, Sequence
+from math import cos, exp, log2, pi, sin
+
+from figkit import WIDE, Fig, Fill, Point, span
+
+
+def table(f: Fig, cols: Sequence[tuple[float, str]], rows: Iterable[Sequence[object]], y: float =9, step: float =13, size: float =7.2, width: float | None =None, bold0: bool =True, italic: Iterable[int] =()):
     for x, h in cols: f.text(x, y, h, size, "s", bold=True)
     w = width or f.w - 2; x0 = cols[0][0] - 4; f.line(x0, y + 3.5, w, y + 3.5, .8)
     for i, r in enumerate(rows):
@@ -12,8 +18,8 @@ def table(f, cols, rows, y=9, step=13, size=7.2, width=None, bold0=True, italic=
 
 # ---- 39D from signal to application, networks
 R = 1e4 * exp(3950 * (1 / 297.65 - 1 / 298.15)); V = 3.3 * R / (R + 1e4); code = int(V / 3.3 * 4096); print("NTC", R, V, code, hex(code))
-f = Fig(WIDE); S = (("sensor", "resistance\nfalls with heat", f"{R / 1000:.2f} kΩ", "w"), ("circuit", "divider, filter,\namplifier", f"{V:.2f} V", "w"), ("converter", "ADC writes\na register", f"{code} = 0x{code:X}", "w"), ("driver", "knows the chip,\nhides registers", "read\\_adc(3)", "l"), ("operating\nsystem", "shares processor\nand memory", "task every 1 s", "l"), ("service", "calculates,\nstores, checks", "24.5 °C", "g"), ("application", "screen, alarm,\ncloud", "“room is warm”", "g"))
-for i, (s, t, d, fl) in enumerate(S):
+f = Fig(WIDE); scale = (("sensor", "resistance\nfalls with heat", f"{R / 1000:.2f} kΩ", "w"), ("circuit", "divider, filter,\namplifier", f"{V:.2f} V", "w"), ("converter", "ADC writes\na register", f"{code} = 0x{code:X}", "w"), ("driver", "knows the chip,\nhides registers", "read\\_adc(3)", "l"), ("operating\nsystem", "shares processor\nand memory", "task every 1 s", "l"), ("service", "calculates,\nstores, checks", "24.5 °C", "g"), ("application", "screen, alarm,\ncloud", "“room is warm”", "g"))
+for i, (s, t, d, fl) in enumerate(scale):
     x = 4 + 76.5 * i; f.box(x, 22, 66, 24, s, fl, 7.6, r=2, bold=True); f.text(x + 33, 59, t, 7, ital=True); f.box(x + 2, 74, 62, 13, "", "w", lw=.5); f.text(x + 33, 83.4, d, 7.2)
     if i < 6: f.arrow(x + 66, 34, x + 76.5, 34, 1); f.arrow(x + 64, 80.5, x + 78.5, 80.5, .7)
 for a_, b_, s in ((0, 2, "hardware: physics to numbers"), (3, 4, "system software"), (5, 6, "application software")): f.line(4 + 76.5 * a_, 14, 70 + 76.5 * b_, 14, 1.2); f.text(37 + 76.5 * (a_ + b_) / 2, 9, s, 7.6, bold=True)
@@ -32,7 +38,9 @@ f.poly(p + [(x, y)], 1.1); f.text(484, 98, "bits on the wire", 7.2, "s", ital=Tr
 
 f = Fig(); x = 6
 for s, n_, w, fl in (("start", "8", 24, "w"), ("to", "6", 22, "l"), ("from", "6", 24, "l"), ("type", "2", 22, "l"), ("payload", "46 … 1500 bytes", 96, "g"), ("check", "4", 28, "l"), ("gap", "12", 30, "w")): f.box(x, 5, w, 15, s, fl, 7.2, lw=.8, dash=1 if s == "gap" else 0); f.text(x + w / 2, 29, n_, 7); x += w
-eta = lambda p_: p_ / (max(p_ + 40, 46) + 38); print("eth", eta(1460), eta(1), eta(100))
+def eta(p_: float):
+    return p_ / (max(p_ + 40, 46) + 38)
+print("eth", eta(1460), eta(1), eta(100))
 a = f.axes(34, 40, 148, 34, (0, 1460), (0, 1), "useful bytes per frame", "", [0, 500, 1000, 1460], [0, .5, 1]); a.curve(eta, 1, 1460, 1.5)
 f.text(190, 48, "1460 bytes: 95%", 7.4, "s", bold=True); f.text(190, 59, "100 bytes: 56%", 7.4, "s"); f.text(190, 70, "1 byte: 1%", 7.4, "s"); f.save("39D-03")
 
@@ -40,7 +48,7 @@ f = Fig(); f.box(20, 6, 150, 17, "192 . 168 . 10", "g", 10, bold=True); f.box(17
 table(f, ((6, "address"), (62, "like"), (150, "example")), (("MAC", "serial number of the part", "02:1A:4F:00:9C:3E"), ("IP", "postal address, can change", "192.168.10.37"), ("port", "room number in the house", "443"), ("name", "entry in the phone book", "example.com → IP by DNS")), y=45, step=11, size=7.3); f.save("39D-04")
 
 f = Fig()
-def lane(x, X, title, msgs):
+def lane(x: float, X: float, title: str, msgs: Iterable[tuple[float, int, str, int]]):
     f.text((x + X) / 2, 9, title, 7.8, bold=True); f.line(x, 14, x, 90, .9); f.line(X, 14, X, 90, .9)
     for y, d, s, lost in msgs:
         a_, b_ = (x, X) if d > 0 else (X, x)
@@ -80,7 +88,9 @@ for gx in (168, 226):
     for c in q: f.circle(*c, 5.5, "g", .9)
 f.arrow(174, 50, 220, 50, 1.2); f.text(197, 91, "strong inside, one thin link outside", 7.2, ital=True); f.save("39E-03")
 
-f = Fig(); cx, cy = 131, 45; hexa = lambda r: [(cx + r * cos(pi / 3 * k), cy + r * .92 * sin(pi / 3 * k)) for k in range(6)]
+f = Fig(); cx, cy = 131, 45
+def hexa(r: float):
+    return [(cx + r * cos(pi / 3 * k), cy + r * .92 * sin(pi / 3 * k)) for k in range(6)]
 f.poly(hexa(46), 1.1, 0, "l", True); f.poly(hexa(27), 1.1, 0, "g", True); f.text(cx, 43, "rules of", 7.4, bold=True); f.text(cx, 52, "the business", 7.4, bold=True); f.text(cx, 14, "ports", 7, ital=True)
 for x, y, s, d in ((4, 8, "screen", 1), (4, 37, "REST API", 1), (4, 66, "automatic test", 1), (206, 8, "database", -1), (206, 37, "CAN bus", -1), (206, 66, "e-mail", -1)):
     f.box(x, y, 52, 16, s, "w", 7.2); yy = y + 8; e = 46 - abs(yy - cy) * .55; f.arrow(56, yy, cx - e, yy, .9) if d > 0 else f.arrow(cx + e, yy, 206, yy, .9)
@@ -101,7 +111,7 @@ f = Fig(); table(f, ((6, "pattern"), (72, "use it when"), (180, "example")), (("
 
 # ---- 39C languages and compilers
 f = Fig(WIDE); f.line(262, 2, 262, 100, .8, 1); f.text(150, 8, "before the start", 7.8, bold=True); f.text(420, 8, "while the program runs", 7.8, bold=True)
-def chain(y, name, langs, boxes):
+def chain(y: float, name: str, langs: str, boxes: Sequence[tuple[float, float, str, Fill]]):
     f.text(4, y + 7, name, 7.8, "s", bold=True); f.text(4, y + 17, langs, 7, "s", ital=True)
     for i, (x, w, s, fl) in enumerate(boxes):
         f.box(x, y, w, 18, s, fl, 7.3, r=2)
@@ -121,11 +131,13 @@ for p, q in (("=", "y"), ("=", "+"), ("+", "∗"), ("+", "2"), ("∗", "a"), ("�
 for k, (x, y) in T.items(): f.circle(x, y, 4.6, "l", .7); f.text(x, y + 2.4, k, 7)
 f.save("39C-02")
 
-f = Fig(); a = f.graph((0, 10), (0, 10), "time after the start", "work done", [], []); jit = lambda t: .35 * t if t < 2.6 else .91 + 1.05 * (t - 2.6)
+f = Fig(); a = f.graph((0, 10), (0, 10), "time after the start", "work done", [], [])
+def jit(t: float):
+    return .35 * t if t < 2.6 else .91 + 1.05 * (t - 2.6)
 a.curve(lambda t: 1.0 * t, 0, 10, 1.5); a.data([(t, jit(t)) for t in span(0, 10, 200)], 1.3, 1); a.curve(lambda t: .09 * t, w=1.3, dash=2)
 a.text(4.2, 6.4, "compiled", "e"); a.text(5.9, 3.6, "JIT: slow start, then fast"); a.text(9.8, 1.35, "interpreted loop", "e"); f.save("39C-03")
 
-f = Fig(); a = f.axes(22, 4, 112, 60, (0, 10), (0, 11.6), "time", "", [], [], grid=False); p = []
+f = Fig(); a = f.axes(22, 4, 112, 60, (0, 10), (0, 11.6), "time", "", [], [], grid=False); p = list[Point]()
 for k in range(3): p += [(3.3 * k, 2 + .4 * k), (3.3 * k + 3.1, 8.6)]
 a.data(p + [(10, 3)], 1.4); a.text(5, 10.4, "garbage collector", "m"); a.data([(0, 1.2), (2, 3), (4, 1.6), (7, 3.4), (10, 1.6)], 1.2, 1); f.text(12, 36, "memory", 7.2, rot=-90)
 for i, (s, t) in enumerate((("manual", "C: fast, but leaks and crashes"), ("collector", "Java, Python: safe, short pauses"), ("ownership", "Rust: checked while compiling"))): f.text(142, 18 + 24 * i, s, 7.6, "s", bold=True); f.text(142, 28 + 24 * i, t, 7, "s")
@@ -138,8 +150,8 @@ f.text(141, 92, "“5” + 3 gives an error in Python and “53” in JavaScript
 f = Fig(WIDE); table(f, ((6, "language"), (98, "runs as"), (196, "strong at"), (352, "weak at")), (("C", "compiled", "microcontrollers, drivers, small and fast", "memory errors are easy to make"), ("C++", "compiled", "control, engines, games, large fast programs", "large and difficult language"), ("Rust", "compiled", "safe system software", "takes longer to learn"), ("Python", "interpreted, C libraries", "data, AI, tests, scripts, prototypes", "own loops are slow; phones, small chips"), ("Java, C#, Kotlin", "bytecode and JIT", "business systems, apps, servers", "start time, memory use"), ("JavaScript, TypeScript", "JIT in browser or server", "web pages, user interfaces, servers", "many small packages to maintain"), ("MATLAB, Simulink", "JIT; generates C", "control design, simulation, matrices", "paid licenses"), ("SQL", "database plans the steps", "questions to large tables", "not a general language"), ("VHDL, Verilog", "becomes a circuit", "FPGA, chips: all runs in parallel", "long build times, hard to test")), y=8, step=10.8, size=7.4); f.save("39C-06")
 
 # ---- 39F delivery
-f = Fig(WIDE); S = (("commit", "small change\nwith a reason"), ("build", "same result on\nevery machine"), ("unit tests", "minutes, not\nhours"), ("analysis", "style, security,\nlicenses"), ("package", "numbered,\nnever changed"), ("test system", "whole product,\nreal hardware"), ("release", "1%, 10%,\n100% of users"), ("monitor", "errors, speed,\nfeedback"))
-for i, (s, t) in enumerate(S):
+f = Fig(WIDE); scale = (("commit", "small change\nwith a reason"), ("build", "same result on\nevery machine"), ("unit tests", "minutes, not\nhours"), ("analysis", "style, security,\nlicenses"), ("package", "numbered,\nnever changed"), ("test system", "whole product,\nreal hardware"), ("release", "1%, 10%,\n100% of users"), ("monitor", "errors, speed,\nfeedback"))
+for i, (s, t) in enumerate(scale):
     x = 4 + 67.2 * i; f.box(x, 26, 57, 20, s, ("w", "l", "l", "l", "l", "g", "g", "gg")[i], 7.6, r=2, bold=True); f.text(x + 28.5, 57, t, 7, ital=True)
     if i < 7: f.arrow(x + 57, 36, x + 67.2, 36, 1)
 f.line(4, 15, 330, 15, 1.2); f.text(167, 10, "CI: continuous integration, after every change", 7.6, bold=True); f.line(340, 15, 531, 15, 1.2); f.text(436, 10, "CD: continuous delivery", 7.6, bold=True)
@@ -165,7 +177,10 @@ f = Fig(); table(f, ((6, "tool"), (78, "job"), (176, "examples")), (("editor, ID
 f = Fig()
 for x0, t, num, parts, use in ((66, "SemVer: meaning", ("2", "4", "1"), ("old users\nmust change", "new, old use\nstill works", "error\nrepaired"), "libraries, interfaces, firmware"), (197, "CalVer: date", ("2026", "53", "0"), ("year", "week or\nmonth", "count,\nrepair"), "systems, data, books, tools")):
     f.text(x0, 9, t, 7.8, bold=True)
-    for k in range(3): x = x0 + 43 * (k - 1); f.text(x, 33, num[k], 15, bold=True); f.line(x, 38, x, 45, .6); f.text(x, 54, parts[k], 7, ital=True); k < 2 and f.dot(x + (25 if x0 > 100 and k == 0 else 21.5), 32, 1.3)
+    for k in range(3):
+        x = x0 + 43 * (k - 1); f.text(x, 33, num[k], 15, bold=True); f.line(x, 38, x, 45, .6); f.text(x, 54, parts[k], 7, ital=True)
+        if k < 2:
+            f.dot(x + (25 if x0 > 100 and k == 0 else 21.5), 32, 1.3)
     f.text(x0, 78, use, 7.3)
 f.line(131, 4, 131, 82, .5); f.text(131, 92, "order: 1.9.0 < 1.10.0-beta < 1.10.0", 7.4, bold=True); f.save("39F-06")
 

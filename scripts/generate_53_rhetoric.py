@@ -1,6 +1,10 @@
 """Draw rhetoric (53A) and presenting (53B) figures."""
-from math import exp, pi, sin, tan, radians
-from figkit import *
+
+from __future__ import annotations
+
+from math import exp, radians, sin, tan
+
+from figkit import WIDE, Fig, span
 
 # ---- 53A
 f = Fig(WIDE)
@@ -55,11 +59,13 @@ f.bend(74, 38, 157, 4, 240, 52, 1, 1)
 f.text(157, 16, "usually too much at once", 7.2, ital=True); f.text(131, 90, "Start where the listeners are, not where you are.", 7.4, ital=True); f.save("53A-07")
 
 # ---- 53B
-f = Fig(WIDE); X = lambda t: 34 + t * 24.4
+f = Fig(WIDE)
+def X(t: float):
+    return 34 + t * 24.4
 f.arrow(34, 88, 530, 88, .9); f.arrow(34, 88, 34, 6, .9); f.text(22, 48, "attention", 7.5, rot=-90)
 flat = [(t, .95 - .55 * (1 - exp(-t / 3)) + .45 * exp(-((t - 20) / 1.3) ** 2)) for t in span(0, 20, 120)]
 f.poly([(X(t), 88 - 70 * v) for t, v in flat], 1, 1)
-def lifted(t):
+def lifted(t: float):
     v = .95 * exp(-t / 14)
     for s in (5.2, 9.8, 14.4): v += .42 * exp(-((t - s) / 1.0) ** 2) if t < s else .42 * exp(-((t - s) / 2.4) ** 2)
     return min(v + .5 * exp(-((t - 20) / 1.4) ** 2), 1)
@@ -101,7 +107,7 @@ f.save("53B-05")
 
 f = Fig(); f.arrow(14, 74, 256, 74, .7); f.text(8, 42, "pitch, volume", 7.2, rot=-90)
 f.poly([(16 + t, 47 - 1.2 * sin(t / 3)) for t in span(0, 74, 90)], 1); f.text(53, 85, "monotone: nobody listens", 7.2, ital=True)
-def voice(t): return 40 - 16 * sin(t / 11) * exp(-((t - 40) / 45) ** 2) - 7 * sin(t / 4.1)
+def voice(t: float): return 40 - 16 * sin(t / 11) * exp(-((t - 40) / 45) ** 2) - 7 * sin(t / 4.1)
 f.poly([(104 + t, voice(t)) for t in span(0, 60, 120)], 1.3); f.arrow(166, 58, 196, 58, .8, both=True); f.text(181, 69, "pause 1–2 s", 7.4, bold=True); f.poly([(198 + t, 30 - 12 * sin(t / 6)) for t in span(0, 50, 90)], 2)
 f.text(134, 85, "lively", 7.2, ital=True); f.text(223, 14, "key message: slower, lower", 7.2, ital=True); f.save("53B-06")
 

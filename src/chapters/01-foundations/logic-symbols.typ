@@ -30,7 +30,7 @@ A slash through a symbol negates it. A double arrow means that both directions h
   [$abs(A)$, #h(1mm) $cal(P)(A)$], [number of elements; power set], [$A = {a, b}$: $abs(A) = 2$ and $cal(P)(A) = {emptyset, {a}, {b}, {a, b}}$.],
   [$A times B$], [Cartesian product], [${1, 2} times {a} = {(1, a), (2, a)}$, the set of all ordered pairs.],
   [$therefore$, #h(1mm) $because$], [therefore; because], [$P$ and $P => Q$, $therefore$ $Q$. Marks for the steps of an argument.],
-  [$Gamma tack.r P$, #h(1mm) $Gamma tack.r.double P$], [provable from; follows from], [$tack.r$: a formal proof from $Gamma$ exists. $tack.r.double$: $P$ is true whenever $Gamma$ is.],
+  [$Gamma tack.r P$, #h(1mm) $Gamma tack.rr P$], [provable from; follows from], [$tack.r$: a formal proof from $Gamma$ exists. $tack.rr$: $P$ is true whenever $Gamma$ is.],
 )
 #v(3mm)
 #text(size: 11pt, weight: "bold")[One operation in logic, sets, hardware and code]

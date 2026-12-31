@@ -1,7 +1,10 @@
 """Draw the heat and mass transfer figures 23A and 23B."""
-from math import cosh, erf, exp, log, log10, pi, sqrt, tanh
+import itertools
 import random
-from figkit import CARD, WIDE, Fig, span
+from collections.abc import Callable
+from math import cosh, erf, exp, log, log10, pi, sqrt, tanh
+
+from figkit import WIDE, Fig, span
 
 SIG = 5.670374e-8
 rng = random.Random(4)
@@ -18,22 +21,24 @@ f = Fig()
 f.circle(50, 46, 34, "h1", .9); f.circle(50, 46, 14, "gg", .9); f.arrow(50, 46, 50 + 14 * .87, 46 - 14 * .5, .8, s=3); f.arrow(50, 46, 50 - 34 * .8, 46 + 34 * .6, .8, s=3); f.text(66, 42, "*r*_1", 8.5, "s", bg=True); f.text(34, 48, "*r*_2", 8.5, "e", bg=True); f.text(92, 16, "*h*", 9, "s"); f.arrow(76, 24, 90, 16, 1)
 a = f.axes(136, 9, 114, 63, (2, 60), (0, .4), "outer radius r_2 [mm]", "heat loss [W/(m K)]", (2, 15, 30, 45, 60), (0, .2, .4))
 k, h, r1 = .15, 10, .002
-loss = lambda r: 1 / (log(r / r1) / (2 * pi * k) + 1 / (2 * pi * r * h))
+def loss(r: float):
+    return 1 / (log(r / r1) / (2 * pi * k) + 1 / (2 * pi * r * h))
 a.curve(lambda r: loss(r / 1000)); a.vline(15, 1, .7, 0, loss(.015)); a.dots([(15, loss(.015))], 2); a.dots([(2, loss(.002))], 2, "w"); a.text(17, .06, "*r*_{crit} = *k*/*h*", size=8); a.text(4, .1, "bare", size=7)
 f.save("23A-02"); assert all(loss(.015) >= loss(r / 1000) for r in range(3, 60))
 
 f = Fig(WIDE)
-Rs = (1 / 8, .2 / .7, .1 / .04, 1 / 25); T = [20.0]; q = 25 / sum(Rs)
+Rs = (1 / 8, .2 / .7, .1 / .04, 1 / 25); period = [20.0]; q = 25 / sum(Rs)
 for r in Rs:
-    T.append(T[-1] - q * r)
-assert abs(q - 8.47) < .01 and abs(T[2] - 16.52) < .01
-Y = lambda t: 14 + (20 - t) * 54 / 25
+    period.append(period[-1] - q * r)
+assert abs(q - 8.47) < .01 and abs(period[2] - 16.52) < .01
+def Y(t: float):
+    return 14 + (20 - t) * 54 / 25
 f.rect(92, 6, 74, 68, "g", .9); f.rect(166, 6, 58, 68, "h1", .9); f.text(129, 71, "brick 20 cm", 7.5, bg=False); f.text(195, 16, "insulation 10 cm", 7.2, bg=True)
-f.poly([(40, Y(20)), (74, Y(20))] + [(74 + 18 * s, Y(20 - (20 - T[1]) * s * s)) for s in span(0, 1, 12)] + [(166, Y(T[2])), (224, Y(T[3]))] + [(224 + 14 * s, Y(-5 + (T[3] + 5) * (1 - s) ** 2)) for s in span(0, 1, 12)] + [(272, Y(-5))], 1.6)
-f.text(38, Y(20) + 2, "20 °C", 7.5, "e"); f.text(274, Y(-5) + 3, "−5 °C", 7.5, "s"); f.text(89, Y(T[1]) + 9, "18.9", 7.2, "e"); f.text(162, Y(T[2]) + 12, "16.5", 7.2, "e"); f.text(228, Y(T[3]) - 3, "−4.7", 7.2, "s", bg=True); f.text(58, 46, "inside", 7.5, ital=True); f.text(256, 46, "outside", 7.5, ital=True)
+f.poly([(40, Y(20)), (74, Y(20))] + [(74 + 18 * s, Y(20 - (20 - period[1]) * s * s)) for s in span(0, 1, 12)] + [(166, Y(period[2])), (224, Y(period[3]))] + [(224 + 14 * s, Y(-5 + (period[3] + 5) * (1 - s) ** 2)) for s in span(0, 1, 12)] + [(272, Y(-5))], 1.6)
+f.text(38, Y(20) + 2, "20 °C", 7.5, "e"); f.text(274, Y(-5) + 3, "−5 °C", 7.5, "s"); f.text(89, Y(period[1]) + 9, "18.9", 7.2, "e"); f.text(162, Y(period[2]) + 12, "16.5", 7.2, "e"); f.text(228, Y(period[3]) - 3, "−4.7", 7.2, "s", bg=True); f.text(58, 46, "inside", 7.5, ital=True); f.text(256, 46, "outside", 7.5, ital=True)
 xs = (64, 92, 166, 224, 252); f.line(48, 90, 64, 90); f.line(252, 90, 268, 90)
-for x, X in zip(xs, xs[1:]):
-    f.zigzag(x + 3, 90, X - 3, 90, 3 if X - x < 40 else 6, 3); f.line(x, 90, x + 3, 90); f.line(X - 3, 90, X, 90)
+for x, paper_x in itertools.pairwise(xs):
+    f.zigzag(x + 3, 90, paper_x - 3, 90, 3 if paper_x - x < 40 else 6, 3); f.line(x, 90, x + 3, 90); f.line(paper_x - 3, 90, paper_x, 90)
 for x in xs:
     f.dot(x, 90, 1.7)
 for x, s in zip((78, 129, 195, 238), ("0.125", "0.29", "2.5 K/W", "0.04")):
@@ -44,12 +49,12 @@ x0 = 330
 for i in range(8):
     f.rect(x0 + 12.3 * i, 14, 4, 34, "g", .7)
 f.rect(x0, 48, 90, 9, "g", .8); f.rect(x0 + 24, 57, 42, 2.4, "h1", .5); f.rect(x0 + 24, 59.4, 42, 15, "w", .9); f.rect(x0 + 34, 67, 22, 5, "k", 0); f.rect(x0 - 8, 74.4, 106, 4, "dots", .7); f.text(x0 + 45, 90, "chip with 20 W loss", 7.5); f.text(x0 + 45, 101, "on a heat sink", 7.5)
-X = 452
+paper_x = 452
 for y, y2, r, s in ((94, 70, "0.5", "junction to case"), (70, 48, "0.2", "thermal pad"), (48, 14, "2.0", "heat sink to air")):
-    f.zigzag(X, y - 3, X, y2 + 3, 4, 3); f.line(X, y, X, y - 3); f.line(X, y2, X, y2 + 3); f.text(X - 8, (y + y2) / 2 + 2.5, r, 7.5, "e"); f.text(X + 9, (y + y2) / 2 + 2.5, s, 7.2, "s", ital=True)
+    f.zigzag(paper_x, y - 3, paper_x, y2 + 3, 4, 3); f.line(paper_x, y, paper_x, y - 3); f.line(paper_x, y2, paper_x, y2 + 3); f.text(paper_x - 8, (y + y2) / 2 + 2.5, r, 7.5, "e"); f.text(paper_x + 9, (y + y2) / 2 + 2.5, s, 7.2, "s", ital=True)
 for y, s in ((94, "*T*_j = 94 °C"), (70, "84 °C"), (48, "80 °C"), (14, "air 40 °C")):
-    f.dot(X, y, 1.9); f.text(X + 7, y + 3, s, 7.5, "s", bold=y in (94, 14))
-f.arrow(X, 108, X, 97, 1.2); f.text(X - 6, 107, "20 W", 7.5, "e")
+    f.dot(paper_x, y, 1.9); f.text(paper_x + 7, y + 3, s, 7.5, "s", bold=y in (94, 14))
+f.arrow(paper_x, 108, paper_x, 97, 1.2); f.text(paper_x - 6, 107, "20 W", 7.5, "e")
 assert 40 + 20 * 2.7 == 94
 f.save("23A-03")
 
@@ -57,7 +62,7 @@ f = Fig()
 a = f.graph((0, 100), (0, 1), "depth x [mm]", "(T − T_s)/(T_i − T_s)", yt=(0, .5, 1))
 al = 1.3e-5
 for i, t in enumerate((1, 10, 100)):
-    a.curve(lambda x: erf(x / 1000 / (2 * sqrt(al * t))), dash=i); d = 2000 * sqrt(al * t); a.dots([(d, erf(1))], 2)
+    a.curve(lambda x, *, t = t: erf(x / 1000 / (2 * sqrt(al * t))), dash=i); d = 2000 * sqrt(al * t); a.dots([(d, erf(1))], 2)
 a.text(9, .62, "1 s", bg=True); a.text(26, .62, "10 s"); a.text(63, .62, "100 s"); a.text(98, .12, "dots: depth 2√(αt)", "e", ital=True)
 f.save("23A-04"); assert abs(erf(1) - .843) < .001
 
@@ -74,9 +79,9 @@ for i in range(10):
     f.rect(28 + 7 * i, 38, 7, 10, "#" + format(int(150 + 9 * i), "02x") * 3, 0)
 f.rect(28, 38, 70, 10, None, .9); f.arrow(42, 36, 42, 20, .9); f.arrow(62, 36, 62, 24, .9); f.arrow(82, 36, 82, 28, .9); f.arrow(42, 50, 42, 66, .9); f.arrow(62, 50, 62, 62, .9); f.arrow(82, 50, 82, 58, .9); f.text(21, 87, "*T*_b", 8.5); f.arrow(28, 80, 98, 80, .6, both=True, s=3); f.text(63, 90, "*L*", 8.5); f.text(66, 15, "*h*, *T*_∞", 8.5, "s"); f.text(106, 46, "*t*", 8.5)
 a = f.axes(154, 9, 96, 63, (0, 50), (0, 1), "distance from base [mm]", "(T − T_∞)/(T_b − T_∞)", (0, 25, 50), (0, .5, 1))
-eff = []
+eff = list[int]()
 for i, k in enumerate((200, 50, 15)):
-    m = sqrt(2 * 50 / (k * .002)); a.curve(lambda x: cosh(m * (.05 - x / 1000)) / cosh(m * .05), dash=i); eff.append(round(100 * tanh(m * .05) / (m * .05)))
+    m = sqrt(2 * 50 / (k * .002)); a.curve(lambda x, *, m = m: cosh(m * (.05 - x / 1000)) / cosh(m * .05), dash=i); eff.append(round(100 * tanh(m * .05) / (m * .05)))
 a.text(49, .83, "aluminum, 83%", "e"); a.text(25, .6, "steel, 58%"); a.text(3, .1, "stainless, 34%")
 f.save("23A-06"); assert eff == [83, 58, 34]
 
@@ -108,7 +113,7 @@ a = f.graph((100, 1e6), (1, 1e4), "Reynolds number Re_D", "Nusselt number", ((10
 f.rect(a.X(2300), a.y, a.X(1e4) - a.X(2300), a.h, "l", 0)
 a.data([(100, 3.66), (2300, 3.66)], 1.5)
 for i, (pr, s) in enumerate(((7, "water, Pr = 7"), (.7, "air, Pr = 0.7"))):
-    a.curve(lambda r: .023 * r ** .8 * pr ** .4, 1e4, 1e6, dash=i)
+    a.curve(lambda r, *, pr = pr: .023 * r ** .8 * pr ** .4, 1e4, 1e6, dash=i)
 a.text(480, 6, "laminar: 3.66", "m"); a.text(4800, 2, "transition", "m", 7, ital=True); a.text(1.0e5, 1100, "water, Pr = 7", "e"); a.text(1.0e6, 60, "air, Pr = 0.7 (dashed)", "e")
 f.save("23B-02")
 
@@ -118,7 +123,8 @@ for x, l in ((47, 26), (52, 44), (57, 34), (62, 16)):
     f.arrow(x, 70, x, 70 - l, .9, s=4)
 f.arrow(94, 66, 74, 66, .8); f.text(98, 69, "cool air", 7.5, "s"); f.text(66, 13, "rising layer", 7.5, "s"); f.text(28, 48, "*L*", 8.5, "e"); f.arrow(32, 16, 32, 78, .6, both=True, s=3)
 a = f.axes(166, 9, 84, 63, (0, 80), (0, 12), "T_s − T_∞ [K]", "h [W/(m² K)]", (0, 40, 80), (0, 4, 8, 12))
-hn = lambda dT, L: .59 * (9.81 / 300 * dT * L ** 3 / (15.9e-6 * 22.5e-6)) ** .25 * .0263 / L if dT > 0 else 0
+def hn(dT: float, L: float):
+    return .59 * (9.81 / 300 * dT * L ** 3 / (15.9e-6 * 22.5e-6)) ** .25 * .0263 / L if dT > 0 else 0
 for i, (L, s) in enumerate(((.03, "3 cm"), (.1, "10 cm"), (.5, "50 cm"))):
     a.data([(x, hn(x, L)) for x in span(.2, 80, 100) if hn(x, L) <= 12], 1.25, i); print(L, round(hn(20, L), 1), round(hn(60, L), 1))
 a.text(24, 9.9, "3 cm", "e"); a.text(60, 8.6, "10 cm"); a.text(60, 3.2, "50 cm")
@@ -126,38 +132,57 @@ f.save("23B-03")
 
 f = Fig()
 a = f.graph((0, 500), (0, 20), "surface temperature [°C]", "heat flux [kW/m²]", (0, 100, 200, 300, 400, 500), (0, 5, 10, 15, 20))
-rad = lambda t, e: e * SIG * ((t + 273.15) ** 4 - 293.15 ** 4) / 1000
+def rad(t: float, e: float):
+    return e * SIG * ((t + 273.15) ** 4 - 293.15 ** 4) / 1000
 a.curve(lambda t: rad(t, .9), 20); a.curve(lambda t: rad(t, .1), 20, dash=1); a.curve(lambda t: .01 * (t - 20), 20, w=.6)
 a.text(400, 13.2, "ε = 0.9: paint, oxide", "e"); a.text(410, 5.1, "convection", "m"); a.text(390, .4, "ε = 0.1: bare metal", "m", bg=True)
 f.save("23B-04")
 
 f = Fig()
 h_, c_, kB = 6.62607015e-34, 299792458, 1.380649e-23
-E = lambda lam, T: 2 * pi * h_ * c_ ** 2 / (lam * 1e-6) ** 5 / (exp(min(700, h_ * c_ / (lam * 1e-6 * kB * T))) - 1) * 1e-6
+def E(lam: float, T: float):
+    return 2 * pi * h_ * c_ ** 2 / (lam * 1e-6) ** 5 / (exp(min(700, h_ * c_ / (lam * 1e-6 * kB * T))) - 1) * 1e-6
 a = f.graph((.1, 100), (1, 1e9), "wavelength λ [µm]", "W/(m² µm)", ((.1, "0.1"), (1, "1"), (10, "10"), (100, "100")), ((1, "1"), (1e3, "10^3"), (1e6, "10^6"), (1e9, "10^9")), logx=True, logy=True)
 f.rect(a.X(.38), a.y, a.X(.75) - a.X(.38), a.h, "g", 0)
-for i, (T, s) in enumerate(((5772, "Sun 5772 K"), (1000, "glowing 1000 K"), (300, "300 K"))):
-    pk = 2898 / T; a.data([(10 ** u, E(10 ** u, T)) for u in span(-1, 2, 300) if E(10 ** u, T) >= 1], 1.25, i); a.dots([(pk, E(pk, T))], 1.9)
+for i, (period, s) in enumerate(((5772, "Sun 5772 K"), (1000, "glowing 1000 K"), (300, "300 K"))):
+    pk = 2898 / period; a.data([(10 ** u, E(10 ** u, period)) for u in span(-1, 2, 300) if E(10 ** u, period) >= 1], 1.25, i); a.dots([(pk, E(pk, period))], 1.9)
 a.text(1.1, 1.6e8, "Sun, 5772 K"); a.text(3.1, 1.2e3, "1000 K", "m"); a.text(9.7, 3, "300 K", "m")
 f.save("23B-05"); assert abs(2898 / 5772 - .502) < .001
 
 f = Fig()
 ntu, cr = 1.5, 2 / 3
+par = ep = None
 for i, s in enumerate(("parallel flow", "counterflow")):
     a = f.axes(34 + 120 * i, 14, 98, 58, (0, 1), (0, 100), "position along area", "temperature" if i == 0 else "", (), (0, 50, 100) if i == 0 else ())
     f.text(83 + 120 * i, 9, s, 7.5, bold=True)
     if i == 0:
-        g = lambda x: 1 - exp(-ntu * (1 + cr) * x); H = lambda x: 90 - 80 * g(x) / (1 + cr); C = lambda x: 10 + 80 * cr * g(x) / (1 + cr)
+        def g(x: float):
+            return 1 - exp(-ntu * (1 + cr) * x)
+        def h_23b_06(x: float):
+            return 90 - 80 * g(x) / (1 + cr)
+        h_value = h_23b_06
+        def c_23b_06(x: float):
+            return 10 + 80 * cr * g(x) / (1 + cr)
+        c_value = c_23b_06
     else:
-        ep = (1 - exp(-ntu * (1 - cr))) / (1 - cr * exp(-ntu * (1 - cr))); D0 = 90 - (10 + 80 * cr * ep); D = lambda x: D0 * exp(-ntu * (1 - cr) * x); H = lambda x: 90 - (D0 - D(x)) / (1 - cr); C = lambda x: H(x) - D(x)
-    a.curve(H, w=1.4); a.curve(C, w=1.4); f.head(a.X(.4), a.Y(H(.4)), a.X(.46), a.Y(H(.46)))
-    f.head(*((a.X(.4), a.Y(C(.4)), a.X(.46), a.Y(C(.46))) if i == 0 else (a.X(.6), a.Y(C(.6)), a.X(.54), a.Y(C(.54)))))
+        ep = (1 - exp(-ntu * (1 - cr))) / (1 - cr * exp(-ntu * (1 - cr))); D0 = 90 - (10 + 80 * cr * ep)
+        def D(x: float, *, D0: float = D0):
+            return D0 * exp(-ntu * (1 - cr) * x)
+        def h_23b_06_2(x: float, *, D0: float = D0):
+            return 90 - (D0 - D(x)) / (1 - cr)
+        h_value = h_23b_06_2
+        def c_23b_06_2(x: float, *, h_value: Callable[[float], float] = h_value):
+            return h_value(x) - D(x)
+        c_value = c_23b_06_2
+    a.curve(h_value, w=1.4); a.curve(c_value, w=1.4); f.head(a.X(.4), a.Y(h_value(.4)), a.X(.46), a.Y(h_value(.46)))
+    f.head(*((a.X(.4), a.Y(c_value(.4)), a.X(.46), a.Y(c_value(.46))) if i == 0 else (a.X(.6), a.Y(c_value(.6)), a.X(.54), a.Y(c_value(.54)))))
     for x in (.03, .97):
-        a.arrow(x, H(x) - 2, x, C(x) + 2, w=.5, both=True, s=2.5)
+        a.arrow(x, h_value(x) - 2, x, c_value(x) + 2, w=.5, both=True, s=2.5)
     a.text(.07, 48 if i == 0 else 62, "Δ*T*_1", size=8); a.text(.93, 47 if i == 0 else 22, "Δ*T*_2", "e", 8) if i else a.arrow(.8, 28, .955, 46, w=.4, s=2.5)
     if i == 0:
-        a.text(.78, 20, "Δ*T*_2", "m", 8); par = (90 - H(1)) / 80
+        a.text(.78, 20, "Δ*T*_2", "m", 8); par = (90 - h_value(1)) / 80
     a.text(.5, 73 if i == 0 else 74, "hot", "m"); a.text(.42, 14, "cold", "m")
+assert par is not None and ep is not None
 print("effectiveness parallel/counter", round(par, 3), round(ep, 3), round(ep / par, 2)); assert abs(ep / par - 1.2) < .01
 f.save("23B-06")
 
@@ -170,9 +195,11 @@ f.save("23B-07")
 f = Fig()
 a = f.graph((1, 1000), (1, 1e4), "surface superheat T_s − T_{sat} [K]", "flux [kW/m²]", ((1, "1"), (10, "10"), (100, "100"), (1000, "1000")), ((1, "1"), (10, "10"), (100, "100"), (1000, "10^3"), (1e4, "10^4")), logx=True, logy=True)
 mu, hfg, rl, rv, sg, cp, pr = 279e-6, 2257e3, 957.9, .5956, .0589, 4217, 1.76
-nuc = lambda d: mu * hfg * sqrt(9.8 * (rl - rv) / sg) * (cp * d / (.0128 * hfg * pr)) ** 3 / 1000
+def nuc(d: float):
+    return mu * hfg * sqrt(9.8 * (rl - rv) / sg) * (cp * d / (.0128 * hfg * pr)) ** 3 / 1000
 chf = .149 * hfg * sqrt(rv) * (sg * 9.8 * (rl - rv)) ** .25 / 1000; dmax = 18 * (chf / nuc(18)) ** (1 / 3); qmin = .09 * rv * hfg * (9.8 * sg * (rl - rv) / (rl + rv) ** 2) ** .25 / 1000
-film = lambda d: qmin * (d / 120) ** .75 + .8 * SIG * ((d + 373) ** 4 - 373 ** 4) / 1000
+def film(d: float):
+    return qmin * (d / 120) ** .75 + .8 * SIG * ((d + 373) ** 4 - 373 ** 4) / 1000
 q5 = nuc(5); a.data([(1, q5 * .2 ** 1.25), (5, q5)]); a.data([(d, nuc(d)) for d in span(5, dmax, 40)], 1.6); a.data([(d, 10 ** (log10(chf) + (log10(film(120)) - log10(chf)) * (log10(d / dmax) / log10(120 / dmax)))) for d in span(dmax, 120, 30)], 1, 1); a.curve(film, 120, 1000)
 a.dots([(dmax, chf)], 2.2); a.text(dmax * 1.25, 2600, "critical heat flux"); a.arrow(dmax * 1.2, chf, 940, chf, w=.7, dash=1); a.text(170, 330, "burnout jump", "m", bg=True); a.text(8.6, 280, "bubbles", "e"); a.text(3.3, 1.7, "natural convection", "m"); a.text(330, 8, "vapor film", "m")
 f.save("23B-08"); print(f"critical heat flux {chf:.0f} kW/m² at {dmax:.0f} K, minimum {qmin:.0f} kW/m²"); assert abs(chf - 1258) < 5 and abs(nuc(18) - 836) < 3

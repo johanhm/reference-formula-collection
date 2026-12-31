@@ -1,20 +1,25 @@
 """Draw the Fourier, Laplace and Z transform figures of sheets 12A, 12B and 12C from their formulas."""
+
+from __future__ import annotations
+
 from cmath import exp as cexp
+from collections.abc import Callable, Iterable
 from math import cos, exp, log10, pi, sin, sqrt
-from figkit import CARD, WIDE, Fig, span
+
+from figkit import WIDE, Axes, Fig, Point, span
 
 
-def sinc(x):
+def sinc(x: float):
     return 1.0 if abs(x) < 1e-12 else sin(pi * x) / (pi * x)
 
 
-def cross(f, x, y, r=3, w=1.3):
+def cross(f: Fig, x: float, y: float, r: float =3, w: float =1.3):
     """Pole mark."""
     f.line(x - r, y - r, x + r, y + r, w)
     return f.line(x - r, y + r, x + r, y - r, w)
 
 
-def lines(a, pts, w=1.3, r=1.4):
+def lines(a: Axes, pts: Iterable[Point], w: float =1.3, r: float =1.4):
     """Spectral lines or samples: stems with a dot at the top."""
     for x, y in pts:
         a.f.line(a.X(x), a.Y(0), a.X(x), a.Y(y), w)
@@ -26,10 +31,11 @@ def lines(a, pts, w=1.3, r=1.4):
 # ---- 12A Fourier -----------------------------------------------------------
 # 12A-01 Square wave from odd harmonics.
 f = Fig(WIDE)
-partial = lambda t, N: sum(4 / (pi * k) * sin(2 * pi * k * t) for k in range(1, N + 1, 2))
+def partial(t: float, N: int):
+    return sum(4 / (pi * k) * sin(2 * pi * k * t) for k in range(1, N + 1, 2))
 a = f.axes(34, 14, 142, 68, (0, 1), (-1.4, 1.4), "time *t*/*T*", "", (0, .5, 1), (-1, 0, 1))
 for k, d in ((1, 0), (3, 1), (5, 2)):
-    a.curve(lambda t: 4 / (pi * k) * sin(2 * pi * k * t), w=1.1, dash=d)
+    a.curve(lambda t, *, k = k: 4 / (pi * k) * sin(2 * pi * k * t), w=1.1, dash=d)
 f.text(105, 9, "the single harmonics", 7.5, bold=True); a.text(.36, 1.13, "*n* = 1"); a.text(.75, .5, "3", "m"); a.text(.855, .33, "5", "m")
 f.text(192, 51, "→", 12)
 a = f.axes(220, 14, 142, 68, (0, 1), (-1.4, 1.4), "time *t*/*T*", "", (0, .5, 1), (-1, 0, 1))
@@ -59,13 +65,14 @@ for i, w in enumerate((.5, 2.0)):
     a = f.axes(20, y, 92, 24, (-2.5, 2.5), (0, 1.15), "time *t* [ms]" if i else "", "", (-2, -1, 0, 1, 2) if i else (), (), grid=False)
     a.data([(-2.5, 0), (-w / 2, 0), (-w / 2, 1), (w / 2, 1), (w / 2, 0), (2.5, 0)], 1.2)
     b = f.axes(146, y, 106, 24, (-4, 4), (0, 1.15), "frequency ω/2π [kHz]" if i else "", "", ((-4, "−4"), (-2, "−2"), (.5, "1/τ = 0.5"), (4, "4")) if i else ((0, "0"), (2, "1/τ = 2")), (), grid=False)
-    b.curve(lambda v: abs(sinc(v * w))); f.text(66 + 13 * (1 + i), y + 10, "τ = %s ms" % (.5 if i == 0 else 2), 7.5, "s")
+    b.curve(lambda v, *, w = w: abs(sinc(v * w))); f.text(66 + 13 * (1 + i), y + 10, "τ = %s ms" % (.5 if i == 0 else 2), 7.5, "s")
 f.text(66, 8, "|*f*|", 7.5); f.text(199, 8, "|*F*| / τ", 7.5); f.text(129, 28, "↔", 10); f.text(129, 64, "↔", 10)
 f.save("12A-03")
 
 # 12A-04 Modulation shifts the spectrum.
 f = Fig()
-m = lambda t: exp(-t * t / 2)
+def m(t: float):
+    return exp(-t * t / 2)
 for i in range(2):
     y = 13 + 36 * i
     a = f.axes(20, y, 92, 26, (-4, 4), (-1.1, 1.1), "time" if i else "", "", (), (), grid=False)
@@ -79,14 +86,15 @@ f.save("12A-04")
 
 # 12A-05 Convolution as a sliding overlap: unit box with exp(-t).
 f = Fig()
-conv = lambda t: 0 if t < 0 else (1 - exp(-t) if t < 1 else exp(-(t - 1)) - exp(-t))
+def conv(t: float):
+    return 0 if t < 0 else (1 - exp(-t) if t < 1 else exp(-(t - 1)) - exp(-t))
 T = (.5, 1.0, 2.0)
 for i, t0 in enumerate(T):
     a = f.axes(12 + 84 * i, 12, 72, 25, (-1.2, 2.6), (0, 1.2), "", "", (), (), grid=False)
     lo, hi = max(0, 0), min(1, t0)
     a.fill([(q, exp(-(t0 - q))) for q in span(lo, hi, 40)], fill="gg")
     a.data([(-1.2, 0), (0, 0), (0, 1), (1, 1), (1, 0), (2.6, 0)], 1.2); a.data([(q, exp(-(t0 - q))) for q in span(-1.2, t0, 80)] + [(t0, 0)], 1, 1)
-    f.text(48 + 84 * i, 8, "*t* = %g" % t0, 7.5, bold=True)
+    f.text(48 + 84 * i, 8, f"*t* = {t0:g}", 7.5, bold=True)
     q = sum(exp(-(t0 - (lo + (hi - lo) * (k + .5) / 400))) for k in range(400)) * (hi - lo) / 400
     assert abs(q - conv(t0)) < 1e-5
 f.text(60, 22, "*f*", 7.5); f.text(19, 23, "*g*", 7.5)
@@ -101,7 +109,8 @@ a.curve(lambda t: cos(2 * pi * 7 * t), w=.7, dash=1, count=300); a.curve(lambda 
 assert all(abs(cos(2 * pi * 7 * k / 8) - cos(2 * pi * k / 8)) < 1e-12 for k in range(9))
 f.text(72, 9, "7 Hz (dashed) looks like 1 Hz", 7.5)
 a = f.axes(144, 14, 108, 58, (0, 16), (0, 1.3), "frequency [Hz]", "", ((0, "0"), (4, "½ *f_s*"), (8, "*f_s*"), (16, "2 *f_s*")), (), grid=False)
-tri = lambda v, c: max(0, 1 - abs(v - c) / 5.5)
+def tri(v: float, c: float):
+    return max(0, 1 - abs(v - c) / 5.5)
 a.fill([(v, min(tri(v, 0), tri(v, 8))) for v in span(2.5, 5.5, 40)], fill="h1"); a.fill([(v, min(tri(v, 8), tri(v, 16))) for v in span(10.5, 13.5, 40)], fill="h1")
 a.curve(lambda v: tri(v, 0), 0, 5.5); a.curve(lambda v: tri(v, 8), 2.5, 13.5, dash=1); a.curve(lambda v: tri(v, 16), 10.5, 16, dash=1); a.vline(4, 2)
 f.text(198, 9, "spectrum copies overlap (hatched)", 7.5); a.text(.6, 1.08, "signal"); a.text(8, 1.08, "copy", "m")
@@ -135,8 +144,10 @@ for x, s, name in cols:
         cross(f, x, y, 3.2, 1.4)
         a = f.axes(x + 9, y - 21 if w else y - 25, 70, 30 if w else 20, (0, 5), (-1.15, 1.15) if w else (0, 1.15), "", "", (), (), grid=False)
         cut = .13 if s > 0 and w else (.28 if s > 0 else 1)
-        g = lambda t: cut * exp(s * t) * (cos(w * t) if w else 1)
-        a.b = None; a.curve(g, w=1.1)
+        def g_12b_01(t: float, *, cut: float = cut, s: float = s, w: float = w):
+            return cut * exp(s * t) * (cos(w * t) if w else 1)
+        g = g_12b_01
+        a.curve(g, w=1.1)
 f.text(46, 14, "Im: how fast it swings", 7.5, "s", ital=True); f.text(46, 102, "Re: how fast it dies out", 7.5, "s", ital=True); f.text(520, 102, "right half-plane: unstable", 7.5, "e", bold=True); f.text(306, 102, "on the axis: marginal", 7.5, "s", ital=True)
 f.save("12B-01")
 
@@ -154,7 +165,9 @@ f = Fig()
 f.box(6, 8, 104, 24, "τ *y*′ + *y* = 1,  *y*(0) = 0.3", "w", 7.5); f.box(6, 60, 104, 24, "*Y* = (1/*s* + 0.3 τ) / (τ*s* + 1)", "g", 7.5); f.box(136, 60, 116, 24, "*Y* = 1/*s* − 0.7 / (*s* + 1/τ)", "g", 7.5)
 f.arrow(58, 32, 58, 60, 1.2); f.text(63, 44, "transform:", 7.5, "s"); f.text(63, 53, "a derivative becomes *s*", 7.5, "s"); f.arrow(110, 72, 136, 72, 1.2); f.arrow(222, 60, 222, 46, 1.2)
 a = f.axes(152, 7, 98, 34, (0, 4), (0, 1.1), "", "", (), ((.3, "0.3"), (1, "1")), grid=False)
-y = lambda t: 1 - .7 * exp(-t); a.curve(y); a.hline(1, 1, .5); a.text(1.35, .42, "*y* = 1 − 0.7 e*^{−t}*^{/τ}", size=7.5); f.text(217, 55, "back by table", 7.5, "e")
+def y_12b_03(t: float):
+    return 1 - .7 * exp(-t)
+y = y_12b_03; a.curve(y); a.hline(1, 1, .5); a.text(1.35, .42, "*y* = 1 − 0.7 e*^{−t}*^{/τ}", size=7.5); f.text(217, 55, "back by table", 7.5, "e")
 assert abs((y(1e-6) - y(0)) / 1e-6 + y(0) - 1) < 1e-5
 f.save("12B-03")
 
@@ -170,9 +183,9 @@ f.save("12B-04")
 # 12B-05 Sequence, pole and region of convergence.
 f = Fig()
 a = f.axes(24, 14, 104, 58, (-3, 12), (0, 1.15), "sample *n*", "*x*[*n*]", (0, 4, 8, 12), (0, 1))
-lines(a, [(k, .75 ** k) for k in range(0, 13)], .9, 2); a.dots([(k, 0) for k in range(-3, 0)], 1.4); a.text(3.2, .75, "0.75*^n*", size=8)
-cx, cy, R = 200, 42, 27
-f.rect(150, 6, 100, 72, "h1", 0); f.circle(cx, cy, .75 * R, "w", .9, 1); f.circle(cx, cy, R, None, 1.1); f.arrow(146, cy, 254, cy, .7); f.arrow(cx, 80, cx, 3, .7); cross(f, cx + .75 * R, cy)
+lines(a, [(k, .75 ** k) for k in range(13)], .9, 2); a.dots([(k, 0) for k in range(-3, 0)], 1.4); a.text(3.2, .75, "0.75*^n*", size=8)
+cx, cy, r_value = 200, 42, 27
+f.rect(150, 6, 100, 72, "h1", 0); f.circle(cx, cy, .75 * r_value, "w", .9, 1); f.circle(cx, cy, r_value, None, 1.1); f.arrow(146, cy, 254, cy, .7); f.arrow(cx, 80, cx, 3, .7); cross(f, cx + .75 * r_value, cy)
 f.text(cx, 89, "unit circle solid, hatched: converges", 7.3); f.text(244, 38, "Re *z*", 7, "e", bg=True); f.text(cx + 4, 9, "Im *z*", 7, "s", bg=True)
 f.save("12B-05")
 
@@ -182,7 +195,7 @@ f.text(4, 25, "*x*", 9, "s"); f.arrow(11, 22, 24, 22); f.box(24, 13, 26, 18, "*b
 f.dot(104, 22); f.box(91, 38, 26, 18, "*z*^{−1}", "g", 8.5); f.line(104, 22, 104, 38); f.flow([(104, 56), (104, 68), (82, 68)]); f.box(56, 59, 26, 18, "*a*", "w", 8.5); f.flow([(56, 68), (40, 68), (40, 44), (69, 44), (69, 27)]); f.text(121, 50, "one\nsample\nlate", 7, "s", ital=True)
 al = .8
 a = f.axes(166, 12, 86, 60, (0, 16), (0, 1.15), "sample *n*", "", (0, 8, 16), (0, 1))
-yy, pts = 0, []
+yy, pts = 0, list[Point]()
 for k in range(17):
     yy = al * yy + (1 - al); pts.append((k, yy)); assert abs(yy - (1 - al ** (k + 1))) < 1e-12
 a.curve(lambda k: 1 - al ** (k + 1), 0, 16, .8, 1); a.dots(pts, 1.9); a.text(15.6, .3, "step response\n*a* = 0.8, *b* = 0.2", "e", 7.3)
@@ -192,15 +205,15 @@ f.save("12B-06")
 f = Fig()
 ox, oy, sx, sy = 82, 42, 24, 30     # origin and scale of the s-plane: sigma T, omega T / pi
 f.rect(ox - 2.4 * sx, oy - sy, 2.4 * sx, 2 * sy, "g", 0); f.arrow(10, oy, 118, oy, .8); f.arrow(ox, 82, ox, 3, .8)
-cx, cy, R = 200, 42, 31
-f.circle(cx, cy, R, "g", 1.4)
+cx, cy, r_value = 200, 42, 31
+f.circle(cx, cy, r_value, "g", 1.4)
 for s in (-.35, -.9, -1.8):
-    f.line(ox + s * sx, oy - sy, ox + s * sx, oy + sy, .7, 1); f.circle(cx, cy, R * exp(s), None, .7, 1)
+    f.line(ox + s * sx, oy - sy, ox + s * sx, oy + sy, .7, 1); f.circle(cx, cy, r_value * exp(s), None, .7, 1)
 for q in (-1, -.75, -.5, -.25, .25, .5, .75, 1):
-    f.line(ox - 2.4 * sx, oy - q * sy, ox, oy - q * sy, .5); f.line(cx, cy, cx + R * cos(q * pi), cy - R * sin(q * pi), .5)
+    f.line(ox - 2.4 * sx, oy - q * sy, ox, oy - q * sy, .5); f.line(cx, cy, cx + r_value * cos(q * pi), cy - r_value * sin(q * pi), .5)
 f.line(ox, oy - sy, ox, oy + sy, 1.6); f.arrow(158, cy, 246, cy, .8); f.arrow(cx, 82, cx, 3, .8)
-f.dot(ox, oy, 2.4); f.dot(cx + R, cy, 2.4); f.circle(ox, oy - sy, 2.3, "w"); f.circle(cx - R, cy, 2.3, "w")
-f.text(ox + 4, oy - sy + 3, "π/*T*", 7.5, "s"); f.text(ox + 4, oy + sy + 3, "−π/*T*", 7.5, "s"); f.text(118, 38, "σ", 8, "e"); f.text(ox + 4, 9, "iω", 8, "s"); f.text(cx + R + 3, 53, "1", 7.5, "s"); f.text(cx - R - 4, 53, "−1", 7.5, "e"); f.bend(120, 26, 138, 14, 160, 24); f.text(139, 13, "*z* = e*^{sT}*", 8)
+f.dot(ox, oy, 2.4); f.dot(cx + r_value, cy, 2.4); f.circle(ox, oy - sy, 2.3, "w"); f.circle(cx - r_value, cy, 2.3, "w")
+f.text(ox + 4, oy - sy + 3, "π/*T*", 7.5, "s"); f.text(ox + 4, oy + sy + 3, "−π/*T*", 7.5, "s"); f.text(118, 38, "σ", 8, "e"); f.text(ox + 4, 9, "iω", 8, "s"); f.text(cx + r_value + 3, 53, "1", 7.5, "s"); f.text(cx - r_value - 4, 53, "−1", 7.5, "e"); f.bend(120, 26, 138, 14, 160, 24); f.text(139, 13, "*z* = e*^{sT}*", 8)
 f.text(60, 91, "*s*-plane: stable strip", 7.5); f.text(200, 91, "*z*-plane: inside the circle", 7.5)
 f.save("12B-07")
 
@@ -224,17 +237,17 @@ for i, name in enumerate(("resistor", "inductor", "capacitor")):
     else:
         f.line(x - 14, 24, x - 2, 24); f.line(x + 2, 24, x + 14, 24); f.line(x - 2, 17, x - 2, 31, 1.3); f.line(x + 2, 17, x + 2, 31, 1.3)
     f.text(x, 41, ("*R*", "*L*,  start current *i*_0", "*C*,  start voltage *v*_0")[i], 7.5); f.arrow(x, 46, x, 55, .8)
-    f.line(x - 36, 69, x + (36 if i else 36), 69)
+    f.line(x - 36, 69, x + (36), 69)
     f.box(x - (15 if i == 0 else 26), 62, 30, 14, ("*R*", "*sL*", "1/(*sC*)")[i], "g", 7.5)
     if i:
-        f.circle(x + 20, 69, 7, "w"); f.text(x + (12 if i == 1 else 12), 66, "−" if i == 1 else "+", 7, "e"); f.text(x + 29, 66, "+" if i == 1 else "−", 7, "s"); f.text(x + 20, 88, "source *L i*_0" if i == 1 else "source *v*_0/*s*", 7.5)
+        f.circle(x + 20, 69, 7, "w"); f.text(x + (12), 66, "−" if i == 1 else "+", 7, "e"); f.text(x + 29, 66, "+" if i == 1 else "−", 7, "s"); f.text(x + 20, 88, "source *L i*_0" if i == 1 else "source *v*_0/*s*", 7.5)
 f.save("12C-04")
 
 # ---- 12C Sketches for the table of pairs --------------------------------------
 S = (74, 26)
 
 
-def sketch(name, xr, yr, draw):
+def sketch(name: str, xr: Point, yr: Point, draw: Callable[[Axes], object]):
     g = Fig(S)
     b = g.axes(3, 3, 68, 20, xr, yr, "", "", (), (), grid=False)
     g.b = []
@@ -245,21 +258,62 @@ def sketch(name, xr, yr, draw):
     g.save(name)
 
 
-up = lambda *v: lambda b: [b.f.arrow(b.X(x), b.Y(0), b.X(x), b.Y(h), 1.1, s=4) for x, h in v]
-cv = lambda fn, lo=None: lambda b: b.curve(fn, lo, w=1.1)
-both = lambda *d: lambda b: [q(b) for q in d]
+def up(*v: Point) -> Callable[[Axes], object]:
+    return lambda b: [b.f.arrow(b.X(x), b.Y(0), b.X(x), b.Y(h), 1.1, s=4) for x, h in v]
+def cv(fn: Callable[[float], float], lo: float | None = None) -> Callable[[Axes], Axes]:
+    return lambda b: b.curve(fn, lo, w=1.1)
+def both(*d: Callable[[Axes], object]) -> Callable[[Axes], list[object]]:
+    return lambda b: [q(b) for q in d]
+def evaluate_function(w: float):
+    return 1
+def evaluate_function_2(b: Axes):
+    return b.data([(-1, 0), (0, 0), (0, 1), (3, 1)], 1.1)
+def evaluate_function_3(w: float):
+    return 1.3 if abs(w) < .2 else .25 / abs(w)
+def evaluate_function_4(b: Axes):
+    return b.data([(-1, 0), (0, 0), (3, 1.1)], 1.1)
+def evaluate_function_5(w: float):
+    return min(1.3, .15 / max(w * w, 1e-9))
+def evaluate_function_6(b: Axes):
+    return b.data([(-1, 0), (0, 0)] + [(t, exp(-t)) for t in span(0, 4, 60)], 1.1)
+def evaluate_function_7(w: float):
+    return 1 / sqrt(1 + 6 * w * w)
+def evaluate_function_8(b: Axes):
+    return b.data([(-1, 0)] + [(t, t * exp(-t)) for t in span(0, 6, 60)], 1.1)
+def evaluate_function_9(w: float):
+    return 1 / (1 + 6 * w * w)
+def evaluate_function_10(t: float):
+    return sin(2 * pi * t / 2)
+def evaluate_function_11(t: float):
+    return cos(2 * pi * t / 2)
+def evaluate_function_12(b: Axes):
+    return b.data([(-1, 0)] + [(t, exp(-.7 * t) * sin(6 * t)) for t in span(0, 5, 160)], 1.1)
+def evaluate_function_13(w: float):
+    return .25 * 1.5 / abs(complex(.25 ** 1 * 1, w) ** 2 + 2.25) * 1.9
+def evaluate_function_14(b: Axes):
+    return b.data([(-3, 0), (-1, 0), (-1, 1), (1, 1), (1, 0), (3, 0)], 1.1)
+def evaluate_function_15(w: float):
+    return sinc(w * 1.1)
+def evaluate_function_16(b: Axes):
+    return b.data([(-3, 0), (-1.6, 0), (0, 1), (1.6, 0), (3, 0)], 1.1)
+def evaluate_function_17(w: float):
+    return sinc(w * .9) ** 2
+def evaluate_function_18(t: float):
+    return exp(-t * t / 1.2)
+def evaluate_function_19(w: float):
+    return exp(-w * w * .7)
 PAIRS = {
-    "impulse": ((-1, 3), (0, 1.1), up((0, 1)), (0, 1.3), cv(lambda w: 1)),
-    "step": ((-1, 3), (0, 1.2), lambda b: b.data([(-1, 0), (0, 0), (0, 1), (3, 1)], 1.1), (0, 1.3), both(cv(lambda w: 1.3 if abs(w) < .2 else .25 / abs(w)), up((0, 1.3)))),
-    "ramp": ((-1, 3), (0, 1.2), lambda b: b.data([(-1, 0), (0, 0), (3, 1.1)], 1.1), (0, 1.3), cv(lambda w: min(1.3, .15 / max(w * w, 1e-9)))),
-    "decay": ((-1, 4), (0, 1.2), lambda b: b.data([(-1, 0), (0, 0)] + [(t, exp(-t)) for t in span(0, 4, 60)], 1.1), (0, 1.2), cv(lambda w: 1 / sqrt(1 + 6 * w * w))),
-    "critical": ((-1, 6), (0, .45), lambda b: b.data([(-1, 0)] + [(t, t * exp(-t)) for t in span(0, 6, 60)], 1.1), (0, 1.2), cv(lambda w: 1 / (1 + 6 * w * w))),
-    "sine": ((-3, 3), (-1.2, 1.2), cv(lambda t: sin(2 * pi * t / 2)), (0, 1.2), up((-1.5, 1), (1.5, 1))),
-    "cosine": ((-3, 3), (-1.2, 1.2), cv(lambda t: cos(2 * pi * t / 2)), (0, 1.2), up((-1.5, 1), (1.5, 1))),
-    "damped": ((-1, 5), (-1, 1), lambda b: b.data([(-1, 0)] + [(t, exp(-.7 * t) * sin(6 * t)) for t in span(0, 5, 160)], 1.1), (0, 1.25), cv(lambda w: .25 * 1.5 / abs(complex(.25 ** 1 * 1, w) ** 2 + 2.25) * 1.9)),
-    "pulse": ((-3, 3), (0, 1.2), lambda b: b.data([(-3, 0), (-1, 0), (-1, 1), (1, 1), (1, 0), (3, 0)], 1.1), (-.35, 1.2), cv(lambda w: sinc(w * 1.1))),
-    "triangle": ((-3, 3), (0, 1.2), lambda b: b.data([(-3, 0), (-1.6, 0), (0, 1), (1.6, 0), (3, 0)], 1.1), (0, 1.2), cv(lambda w: sinc(w * .9) ** 2)),
-    "gauss": ((-3, 3), (0, 1.2), cv(lambda t: exp(-t * t / 1.2)), (0, 1.2), cv(lambda w: exp(-w * w * .7))),
+    "impulse": ((-1, 3), (0, 1.1), up((0, 1)), (0, 1.3), cv(evaluate_function)),
+    "step": ((-1, 3), (0, 1.2), evaluate_function_2, (0, 1.3), both(cv(evaluate_function_3), up((0, 1.3)))),
+    "ramp": ((-1, 3), (0, 1.2), evaluate_function_4, (0, 1.3), cv(evaluate_function_5)),
+    "decay": ((-1, 4), (0, 1.2), evaluate_function_6, (0, 1.2), cv(evaluate_function_7)),
+    "critical": ((-1, 6), (0, .45), evaluate_function_8, (0, 1.2), cv(evaluate_function_9)),
+    "sine": ((-3, 3), (-1.2, 1.2), cv(evaluate_function_10), (0, 1.2), up((-1.5, 1), (1.5, 1))),
+    "cosine": ((-3, 3), (-1.2, 1.2), cv(evaluate_function_11), (0, 1.2), up((-1.5, 1), (1.5, 1))),
+    "damped": ((-1, 5), (-1, 1), evaluate_function_12, (0, 1.25), cv(evaluate_function_13)),
+    "pulse": ((-3, 3), (0, 1.2), evaluate_function_14, (-.35, 1.2), cv(evaluate_function_15)),
+    "triangle": ((-3, 3), (0, 1.2), evaluate_function_16, (0, 1.2), cv(evaluate_function_17)),
+    "gauss": ((-3, 3), (0, 1.2), cv(evaluate_function_18), (0, 1.2), cv(evaluate_function_19)),
     "comb": ((-3.5, 3.5), (0, 1.2), up(*((k, 1) for k in range(-3, 4))), (0, 1.2), up(*((k, 1) for k in (-2.4, -1.2, 0, 1.2, 2.4)))),
 }
 for name, (xr, yr, left, fr, right) in PAIRS.items():

@@ -1,6 +1,10 @@
 """Draw the particle-physics figures of chapter 43."""
+
+from __future__ import annotations
+
 from math import exp, pi, sin, sqrt
-from figkit import CARD, TALL, WIDE, Fig, span
+
+from figkit import TALL, WIDE, Fig, span
 
 BAR = "\u0304"
 
@@ -92,11 +96,11 @@ f.save("43A-03")
 f = Fig()
 for x, name, qs, total in ((46, "proton", "uud", "+⅔ +⅔ −⅓ = +1"), (131, "neutron", "udd", "+⅔ −⅓ −⅓ = 0")):
     f.circle(x, 40, 28, "l")
-    P = ((x - 12, 32), (x + 12, 32), (x, 53))
+    map_point = ((x - 12, 32), (x + 12, 32), (x, 53))
     for i in range(3):
-        a, b = P[i], P[(i + 1) % 3]
+        a, b = map_point[i], map_point[(i + 1) % 3]
         f.coil(*a, *b, 5, 2, .6)
-    for (px, py), q in zip(P, qs):
+    for (px, py), q in zip(map_point, qs):
         f.node(px, py, 7, q, "gg" if q == "d" else "w", 8.5, bold=True)
     f.text(x, 78, name, 8, bold=True); f.text(x, 89, total, 7.5)
 f.ellipse(216, 40, 30, 17, "l")
@@ -117,7 +121,7 @@ f.save("43A-05")
 f = Fig(WIDE)
 
 
-def fermion(x, y, X, Y, back=False, w=1):
+def fermion(x: float, y: float, X: float, Y: float, back: bool =False, w: float =1):
     f.line(x, y, X, Y, w)
     mx, my = (x + X) / 2, (y + Y) / 2
     d = -.06 if back else .06
@@ -180,8 +184,9 @@ f.save("43B-03")
 # 43B-04 Two-flavor oscillation.
 f = Fig()
 a = f.graph((0, 2000), (0, 1), "distance L [km] at E = 1 GeV", "probability", xt=(0, 500, 1000, 1500, 2000), yt=(0, .5, 1))
-P = lambda L: .99 * sin(1.267 * 2.5e-3 * L) ** 2
-a.curve(P); a.curve(lambda L: 1 - P(L), dash=1)
+def p_43b_04(L: float):
+    return .99 * sin(1.267 * 2.5e-3 * L) ** 2
+a.curve(p_43b_04); a.curve(lambda L: 1 - p_43b_04(L), dash=1)
 a.text(1000, .54, "ν_μ remains", "m", bg=False); a.text(500, .58, "appears\nas ν_τ", "m", bg=False)
 f.save("43B-04")
 

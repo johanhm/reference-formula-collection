@@ -1,8 +1,9 @@
 """Draw the statistical-mechanics figures of sheet 22C."""
-from math import exp, pi, sqrt, log, comb
 import random
+from math import comb, exp, pi
+
+from figkit import Fig, Point
 from scipy.constants import k, u
-from figkit import Fig, span
 
 f = Fig()
 a = f.graph((0, 5), (0, 1), "energy E / (k_B T_1)", "population ratio", yt=(0, .5, 1))
@@ -18,7 +19,7 @@ f.save("22C-02")
 
 f = Fig()
 a = f.graph((0, 100), (0, .09), "molecules in the left half (of 100)", "probability", (0, 25, 50, 75, 100), ((0, "0"), (.04, "0.04"), (.08, "0.08")))
-a.bars([(i, comb(100, i) / 2 ** 100) for i in range(0, 101)], 1, "g", .4)
+a.bars([(i, comb(100, i) / 2 ** 100) for i in range(101)], 1, "g", .4)
 a.text(4, .066, "all 100 on one side:\nprobability 10^{−30}"); a.text(63, .066, "even split: most\narrangements")
 f.save("22C-03")
 
@@ -26,7 +27,7 @@ f = Fig()
 a = f.graph((0, 1600), (0, 2.2), "speed [m/s]", "density [10^{−3} s/m]", yt=(0, 1, 2))
 for T, d in ((300, 0), (1000, 1)):
     m = 28.0134 * u
-    a.curve(lambda v: 4 * pi * (m / (2 * pi * k * T)) ** 1.5 * v * v * exp(-m * v * v / (2 * k * T)) * 1e3, dash=d)
+    a.curve(lambda v, *, T = T, m = m: 4 * pi * (m / (2 * pi * k * T)) ** 1.5 * v * v * exp(-m * v * v / (2 * k * T)) * 1e3, dash=d)
 a.text(560, 1.85, "nitrogen at 300 K, mean 476 m/s"); a.text(980, 1.05, "1000 K")
 f.save("22C-04")
 
@@ -50,7 +51,7 @@ f.save("22C-06")
 random.seed(5)
 f = Fig()
 f.rect(8, 6, 110, 82)
-x, y, pts = 62.0, 46.0, []
+x, y, pts = 62.0, 46.0, list[Point]()
 for _ in range(420):
     x = min(max(x + random.gauss(0, 3.0), 12), 114); y = min(max(y + random.gauss(0, 3.0), 10), 84); pts.append((x, y))
 f.poly(pts, .5); f.circle(*pts[0], 3, "w"); f.dot(*pts[-1], 3)

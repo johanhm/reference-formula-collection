@@ -1,13 +1,17 @@
 """Draw the combustion, engine and cycle figures 27A and 27B."""
-from math import cos, exp, log, log10, pi, radians, sin, sqrt
-from figkit import WIDE, Fig, span
+
+from __future__ import annotations
+
+from math import cos, exp, log, pi, radians, sin, sqrt
+
+from figkit import WIDE, Fig, Fill, Point, span
 from generate_22_thermo import water
 
 K = 2 / 7
 
 # ---- 27A
 f = Fig()
-def atoms(x, y, kind):
+def atoms(x: float, y: float, kind: str):
     r = {"C": 7.5, "O": 6.5, "H": 4}
     parts = {"CH4": (("H", -9, -7), ("H", 9, -7), ("H", -9, 7), ("H", 9, 7), ("C", 0, 0)), "O2": (("O", -5.5, 0), ("O", 5.5, 0)), "CO2": (("O", -11, 0), ("O", 11, 0), ("C", 0, 0)), "H2O": (("H", -7, 5), ("H", 7, 5), ("O", 0, 0))}[kind]
     for a_, dx, dy in parts:
@@ -16,7 +20,9 @@ atoms(30, 38, "CH4"); f.text(56, 41, "+", 11); atoms(80, 26, "O2"); atoms(80, 50
 for x, s, m in ((30, "CH_4", "16 g"), (80, "2 O_2", "64 g"), (158, "CO_2", "44 g"), (214, "2 H_2O", "36 g")):
     f.text(x, 74, s, 8); f.text(x, 86, m, 8, bold=True)
 f.text(117, 86, "80 g = 80 g", 7.5, ital=True); f.save("27A-01"); assert 16 + 64 == 44 + 36
-st = lambda x, y, o=0: (x + y / 4 - o / 2) * 32 / .232 / (12.01 * x + 1.008 * y + 16 * o); print("AFR methane, ethanol, hydrogen, CH1.85, CH1.8:", [round(v, 1) for v in (st(1, 4), st(2, 6, 1), st(0, 2), st(1, 1.85), st(1, 1.8))])
+def st(x: float, y: float, o: float = 0):
+    return (x + y / 4 - o / 2) * 32 / .232 / (12.01 * x + 1.008 * y + 16 * o)
+print("AFR methane, ethanol, hydrogen, CH1.85, CH1.8:", [round(v, 1) for v in (st(1, 4), st(2, 6, 1), st(0, 2), st(1, 1.85), st(1, 1.8))])
 
 f = Fig()
 a = f.graph((.75, 1.4), (0, 1.1), "air ratio λ", "relative amount", (.8, .9, 1, 1.1, 1.2, 1.3, 1.4), (0, .5, 1))
@@ -34,7 +40,7 @@ f.save("27A-03")
 f = Fig()
 
 
-def engine(f, x, head, cyc, th, r, l, bore, wall, fill="l", valves=(0, 0), skirt=16, crank=True):
+def engine(f: Fig, x: float, head: float, cyc: float, th: float, r: float, l: float, bore: float, wall: float, fill: Fill ="l", valves: tuple[int, int] =(0, 0), skirt: float =16, crank: bool =True):
     """Slider-crank engine cylinder; th is the crank angle after top dead center in degrees, clockwise."""
     t = radians(th); pin = cyc - r * cos(t) - sqrt(l * l - (r * sin(t)) ** 2); b = bore / 2
     f.rect(x - b, head, bore, pin - skirt - head, fill, 0); f.rect(x - b + .6, pin - skirt, bore - 1.2, skirt + 3, "gg", .9)
@@ -67,13 +73,17 @@ for i, (s, th, v, d) in enumerate((("1 intake", 70, (1, 0), 1), ("2 compression"
         f.poly([(x - 1, 17), (x + 2, 21), (x - 2, 22), (x + 1, 27)], 1.2)
     if i == 3:
         f.arrow(x + 13, 12, x + 26, 5, .9, s=4)
-Vd, r_, g_ = .5, 10., 1.32; Vc = Vd / (r_ - 1); V = lambda t: Vc + Vd / 2 * (1 - cos(t) + 3.2 - sqrt(3.2 ** 2 - sin(t) ** 2)); Q = 1.05; dt = pi / 1800
-burn = lambda t: 1 - exp(-5 * max(0, min(1, (t + radians(12)) / radians(48))) ** 3)
-p, t, L_, W = .95, -pi, [], 0.0
+Vd, r_, g_ = .5, 10., 1.32; Vc = Vd / (r_ - 1)
+def V(t: float):
+    return Vc + Vd / 2 * (1 - cos(t) + 3.2 - sqrt(3.2 ** 2 - sin(t) ** 2))
+Q = 1.05; dt = pi / 1800
+def burn(t: float):
+    return 1 - exp(-5 * max(0, min(1, (t + radians(12)) / radians(48))) ** 3)
+p, t, L_, w_value = .95, -pi, list[Point](), 0.0
 while t < pi:
     dV = V(t + dt) - V(t); p2 = p + ((g_ - 1) * Q * 10 * (burn(t + dt) - burn(t)) - g_ * p * dV) / V(t + dt / 2)
-    W += (p + p2) / 2 * dV; p = p2; t += dt; L_.append((V(t), p))
-imep = W / Vd; print("IMEP", round(imep, 1), "bar, peak", round(max(q for _, q in L_)), "bar, heat", Q, "kJ")
+    w_value += (p + p2) / 2 * dV; p = p2; t += dt; L_.append((V(t), p))
+imep = w_value / Vd; print("IMEP", round(imep, 1), "bar, peak", round(max(q for _, q in L_)), "bar, heat", Q, "kJ")
 a = f.axes(338, 6, 188, 76, (0, .6), (0, 60), "cylinder volume [L]", "pressure [bar]", (0, .2, .4, .6), (0, 20, 40, 60))
 f.rect(a.X(Vc), a.Y(imep), a.X(Vc + Vd) - a.X(Vc), a.Y(0) - a.Y(imep), "h1", .7); a.data(L_[::8] + [(Vc + Vd, 1.1), (Vc, 1.1), (Vc, .9), (Vc + Vd, .9)], 1.5)
 a.text(.2, 29, "3 power"); a.text(.36, 20, f"mean effective pressure: {imep:.0f} bar", "m", 7.2); a.arrow(.42, 18.5, .47, imep + .3, w=.5, s=3)
@@ -81,7 +91,11 @@ f.save("27A-05")
 
 f = Fig()
 a = f.axes(34, 9, 186, 63, (800, 1900), (0, 3), "speed [rev/min]", "torque [kN m]", (800, 1000, 1200, 1400, 1600, 1800), (0, 1, 2, 3))
-T = lambda n: 2.5 * min(1, .72 + .28 * (n - 800) / 120) if n < 920 else 2.5 if n <= 1300 else 2.5 * 1300 / n; P = lambda n: 2 * pi * n / 60 * T(n)
+def t_27a_06(n: float):
+    return 2.5 * min(1, .72 + .28 * (n - 800) / 120) if n < 920 else 2.5 if n <= 1300 else 2.5 * 1300 / n
+T = t_27a_06
+def P(n: float):
+    return 2 * pi * n / 60 * T(n)
 a.curve(T, 800, 1850, 1.5); a.curve(lambda n: P(n) / 500 * 3, 800, 1850, 1.3, 1); f.line(220, 9, 220, 72, .8)
 for v in (0, 250, 500):
     f.text(223, a.Y(v / 500 * 3) + 2.4, v, 7, "s")
@@ -89,19 +103,19 @@ f.text(250, 40, "power [kW]", 7.5, rot=-90); a.text(1000, 2.62, "torque"); a.tex
 f.save("27A-06"); assert abs(60000 / (2 * pi) - 9549.3) < .1 and round(100 * 3.6e6 / (.19 * 42.8e6)) == 44; print("truck power", round(P(1300)))
 
 f = Fig()
-T1, pr = 293, 2.5; T2 = T1 * (1 + (pr ** K - 1) / .75); T3 = 323; dens = pr * T1 / T3; print("compressor outlet", round(T2 - 273), "°C, density ratio", round(dens, 2))
+T1, pr = 293, 2.5; t2 = T1 * (1 + (pr ** K - 1) / .75); T3 = 323; dens = pr * T1 / T3; print("compressor outlet", round(t2 - 273), "°C, density ratio", round(dens, 2))
 f.poly([(52, 22), (72, 32), (72, 48), (52, 58)], 1, 0, "g", True); f.poly([(100, 32), (120, 22), (120, 58), (100, 48)], 1, 0, "gg", True); f.line(72, 40, 100, 40, 2.4); f.text(62, 43, "C", 8, bold=True); f.text(111, 43, "T", 8, bold=True)
 f.rect(152, 10, 30, 22, "w", 1); f.poly([(152, 21), (157, 21), (160, 15), (164, 27), (168, 15), (172, 27), (175, 21), (182, 21)], .9); f.text(167, 43, "cooler", 7.5)
 f.rect(204, 30, 36, 34, "l", 1.1); f.text(222, 50, "engine", 8)
 f.arrow(28, 28, 52, 28, 1.2); f.flow([(72, 32), (72, 21), (152, 21)], 1.2); f.flow([(182, 21), (222, 21), (222, 30)], 1.2); f.flow([(222, 64), (222, 72), (136, 72), (136, 28), (120, 28)], 1.4, 1); f.flow([(110, 53), (110, 68)], 1.2, 1)
-f.text(26, 18, "1 bar, 20 °C", 7.2, "m"); f.text(110, 16, f"2.5 bar, {T2 - 273:.0f} °C", 7.2); f.text(222, 15, "2.5 bar, 50 °C", 7.2); f.text(178, 81, "hot exhaust gas", 7.2, ital=True); f.text(62, 70, "compressor", 7.2); f.text(110, 78, "turbine", 7.2); f.text(60, 91, f"air density × {dens:.1f}", 7.5, bold=True)
+f.text(26, 18, "1 bar, 20 °C", 7.2, "m"); f.text(110, 16, f"2.5 bar, {t2 - 273:.0f} °C", 7.2); f.text(222, 15, "2.5 bar, 50 °C", 7.2); f.text(178, 81, "hot exhaust gas", 7.2, ital=True); f.text(62, 70, "compressor", 7.2); f.text(110, 78, "turbine", 7.2); f.text(60, 91, f"air density × {dens:.1f}", 7.5, bold=True)
 f.save("27A-07")
 
 # ---- 27B
 G = 1.4
 
 
-def loop(name, r, rc, lab):
+def loop(name: str, r: float, rc: float, lab: str):
     f = Fig(); otto = rc == 1
     a = f.axes(34, 9, 106, 63, (0, 1.08), (0, 70), "volume v/v_1", "pressure p/p_1", ((1 / r, f"1/{r:g}"), (.5, "0.5"), (1, "1")), (0, 20, 40, 60))
     p2 = r ** G; p3 = 55 if otto else p2; v3 = rc / r; v2 = 1 / r; p4 = p3 * v3 ** G
@@ -111,7 +125,8 @@ def loop(name, r, rc, lab):
     f.arrow(a.X(v2) + 34, a.Y(48), a.X((v2 + v3) / 2) + (3 if otto else 10), a.Y(48 if otto else p2 - 1.2), .9, s=4) if otto else f.arrow(a.X(v3) + 26, a.Y(40), a.X(v3) - 2, a.Y(p2) + 2, .9, s=4)
     f.text((a.X(v2) + 37) if otto else a.X(v3) + 29, a.Y(46) if otto else a.Y(38), "heat in", 7.5, "s"); f.text(a.X(.78), a.Y(13), "heat out", 7.5, "m") 
     b = f.axes(184, 9, 68, 63, (1, 24), (0, .8), "compression ratio r", "efficiency", (5, 10, 15, 20), (0, .2, .4, .6, .8))
-    eta = lambda x, c: 1 - x ** (1 - G) * (1 if c == 1 else (c ** G - 1) / (G * (c - 1)))
+    def eta(x: float, c: float):
+        return 1 - x ** (1 - G) * (1 if c == 1 else (c ** G - 1) / (G * (c - 1)))
     if otto:
         b.curve(lambda x: eta(x, 1), 1, 24, 1.4); b.dots([(r, eta(r, 1))], 2); b.text(11, .45, "60% at r = 10")
     else:
@@ -143,13 +158,13 @@ f.poly([(20, 32), (44, 42), (44, 58), (20, 68)], 1, 0, "g", True); f.poly([(88, 
 for x, y, s in ((8, 44, "1"), (38, 24, "2"), (94, 24, "3"), (118, 82, "4")):
     f.text(x, y, s, 8.5, bold=True)
 f.text(32, 82, "compressor", 7.2); f.text(88, 78, "turbine", 7.2)
-a = f.axes(170, 9, 82, 63, (0, 1.1), (200, 1400), "entropy s", "temperature [K]", (), (300, 700, 1300)); cp = 1.005; T2, T4 = 300 * 8 ** K, 1300 * 8 ** -K
-top_ = [(cp * log(T / T2), T) for T in span(T2, 1300, 40)]; bot = [(cp * log(T / 300), T) for T in span(T4, 300, 40)]
+a = f.axes(170, 9, 82, 63, (0, 1.1), (200, 1400), "entropy s", "temperature [K]", (), (300, 700, 1300)); cp = 1.005; t2, T4 = 300 * 8 ** K, 1300 * 8 ** -K
+top_ = [(cp * log(T / t2), T) for T in span(t2, 1300, 40)]; bot = [(cp * log(T / 300), T) for T in span(T4, 300, 40)]
 sh = .1; f.poly([(a.X(s + sh), a.Y(t)) for s, t in [(0, 300)] + top_ + bot], 1.4, 0, "g", True)
-a.dots([(sh, 300), (sh, T2), (top_[-1][0] + sh, 1300), (top_[-1][0] + sh, T4)], 1.8)
-for s, t, l, an in ((sh - .03, 290, "1", "e"), (sh - .03, T2, "2", "e"), (top_[-1][0] + sh + .04, 1270, "3", "s"), (top_[-1][0] + sh + .04, T4 - 60, "4", "s")):
+a.dots([(sh, 300), (sh, t2), (top_[-1][0] + sh, 1300), (top_[-1][0] + sh, T4)], 1.8)
+for s, t, l, an in ((sh - .03, 290, "1", "e"), (sh - .03, t2, "2", "e"), (top_[-1][0] + sh + .04, 1270, "3", "s"), (top_[-1][0] + sh + .04, T4 - 60, "4", "s")):
     a.text(s, t, l, an, 8)
-f.save("27B-04"); print("Brayton", round(1 - 8 ** -K, 3), "back work", round((T2 - 300) / (1300 - T4), 2))
+f.save("27B-04"); print("Brayton", round(1 - 8 ** -K, 3), "back work", round((t2 - 300) / (1300 - T4), 2))
 
 f = Fig()
 y0 = 40

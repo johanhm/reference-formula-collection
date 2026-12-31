@@ -1,20 +1,27 @@
 """Draw the measurement, quality and experiment figures (41A-41D) from the formulas on the cards."""
+
+from __future__ import annotations
+
+from collections.abc import Callable, Iterable
 from math import cos, exp, log, log10, pi, sin, sqrt
+
 import numpy as np
+from figkit import WIDE, Fig, Fill, Point, Tick, span
+from numpy.typing import NDArray
 from scipy import stats
-from figkit import WIDE, Fig, span
 
 rng = np.random.default_rng(41)
-gauss = lambda x, m=0, s=1: exp(-((x - m) / s) ** 2 / 2) / (s * sqrt(2 * pi))
+def gauss(x: float, m: float = 0, s: float = 1):
+    return exp(-((x - m) / s) ** 2 / 2) / (s * sqrt(2 * pi))
 
 
-def error_bar(f, x, y1, y2, r=1.8, fill="k", cap=2.5, w=.9):
+def error_bar(f: Fig, x: float, y1: float, y2: float, r: float =1.8, fill: Fill ="k", cap: float =2.5, w: float =.9):
     """Vertical error bar with its value in the middle (canvas coordinates)."""
     f.line(x, y1, x, y2, w); f.line(x - cap, y1, x + cap, y1, w); f.line(x - cap, y2, x + cap, y2, w)
     return f.circle(x, (y1 + y2) / 2, r, fill, 0 if fill == "k" else .8)
 
 
-def bare(f, x, y, w, h, xr, yr, xt=()):
+def bare(f: Fig, x: float, y: float, w: float, h: float, xr: Point, yr: Point, xt: Iterable[Tick] =()):
     """Axes with a base line only (no vertical axis)."""
     a = f.axes(x, y, w, h, xr, yr, "", "", xt, (), grid=False)
     f.b.pop(); f.line(x, y + h, x + w, y + h, .8)
@@ -47,7 +54,13 @@ a.text(79, 10.145, "circles: single readings with *s* = 0.04 V", "e", bg=True); 
 f = Fig()
 for i, (lab, u, sub) in enumerate((("only limits known", 1 / sqrt(3), "*a*/√3 = 0.58 *a*"), ("middle more likely", 1 / sqrt(6), "*a*/√6 = 0.41 *a*"), ("certificate, *k* = 2", .5, "*U*/2 = 0.50 *U*"))):
     cx, w, y0 = 45 + 86 * i, 32, 66
-    shape = [(lambda t: .62 if abs(t) <= 1 else 0), (lambda t: 1.24 * max(0, 1 - abs(t))), (lambda t: 1.24 * .798 * exp(-(t / .5) ** 2 / 2))][i]
+    def evaluate_41a_03(t: float):
+        return .62 if abs(t) <= 1 else 0
+    def evaluate_41a_03_2(t: float):
+        return 1.24 * max(0, 1 - abs(t))
+    def evaluate_41a_03_3(t: float):
+        return 1.24 * .798 * exp(-(t / .5) ** 2 / 2)
+    shape = [evaluate_41a_03, evaluate_41a_03_2, evaluate_41a_03_3][i]
     top = 38
     pts = [(cx + w * t, y0 - top * shape(t)) for t in span(-1.25, 1.25, 200)]
     f.poly([(cx - w * u, y0)] + [(cx + w * t, y0 - top * shape(t)) for t in span(-u, u, 60)] + [(cx + w * u, y0)], 0, 0, "g", True)
@@ -108,7 +121,9 @@ f.save("41A-06")
 
 f = Fig()
 a = f.graph((1, 100), (0, 13), "effective degrees of freedom ν", "factor k (95%)", ((1, "1"), (2, "2"), (5, "5"), (10, "10"), (20, "20"), (50, "50"), (100, "100")), (0, 2, 5, 10), logx=True)
-t = lambda v: stats.t.ppf(.975, v)
+def t_41a_07(v: float):
+    return stats.t.ppf(.975, v)
+t = t_41a_07
 a.curve(t); a.hline(1.96, 1); a.dots([(v, t(v)) for v in (1, 2, 4, 9)], 2)
 a.text(1.13, 12.0, "2 readings: 12.7"); a.text(2.15, 5.3, "3 readings: 4.30"); a.text(4.35, 3.7, "5 readings: 2.78"); a.text(14, 3.2, "10 readings: 2.26"); a.text(95, .6, "many readings: 1.96 (dashed)", "e"); f.save("41A-07")
 assert [round(t(v), 2) for v in (1, 2, 4, 9)] == [12.71, 4.30, 2.78, 2.26]
@@ -131,7 +146,9 @@ assert abs(1000 / 4096 - .244) < 5e-4 and abs(2e-3 * 5 * 250 - 2.5) < 1e-12
 
 f = Fig()
 a = f.axes(30, 6, 90, 40, (0, 1), (0, 8), "", "code", (), ((0, "0"), (4, "4"), (7, "7")))
-q = 1 / 8; code = lambda x: min(7, int(x / q + .5))
+q = 1 / 8
+def code(x: float):
+    return min(7, int(x / q + .5))
 xs = span(0, .999, 800); f.poly([(a.X(x), a.Y(code(x))) for x in xs], 1.2); f.line(a.X(0), a.Y(0), a.X(.99), a.Y(7.92), .6, 1)
 b = f.axes(30, 56, 90, 20, (0, 1), (-1, 1), "", "error", ((0, "0"), (1, "FSR")), ((-.5, "−q/2"), (.5, "+q/2")), size=6.8)
 f.poly([(b.X(x), b.Y(code(x) - x / q)) for x in xs if x / q < 7.5], 1)
@@ -146,7 +163,8 @@ f.line(146, 30, 256, 30, .6); f.save("41B-02")
 assert [round(5 / 2 ** N * 1e3, 3) for N in (8, 12, 16)] == [19.531, 1.221, .076]
 
 f = Fig()
-sig = lambda t: sin(2 * pi * 2 * t)
+def sig(t: float):
+    return sin(2 * pi * 2 * t)
 nt = 260; noise = rng.normal(0, .8, (64, nt)); tt = np.linspace(0, 1, nt)
 for i, (n, lab) in enumerate(((1, "one record"), (64, "average of 64 records"))):
     a = f.axes(18 + 124 * i, 18, 110, 56, (0, 1), (-3, 3), "", "", (), (0,), grid=False); f.text(73 + 124 * i, 85, "time", 7.3)
@@ -164,7 +182,10 @@ f.save("41B-04")
 
 f = Fig()
 a = f.graph((0, 100), (0, 100), "true value [% of span]", "reading [%]", (0, 50, 100), (0, 50, 100), grid=False)
-up = lambda x: x - 26 * sin(pi * x / 100) ** 1.0 * .85; dn = lambda x: x - 4 * sin(pi * x / 100)
+def up(x: float):
+    return x - 26 * sin(pi * x / 100) ** 1.0 * .85
+def dn(x: float):
+    return x - 4 * sin(pi * x / 100)
 a.curve(up); a.curve(dn, dash=1); f.line(a.X(0), a.Y(0), a.X(100), a.Y(100), .5)
 f.arrow(a.X(58), a.Y(58), a.X(58), a.Y(up(58)), .8, both=True, s=4); a.text(58, up(58) - 14, "*e*_L", "m", 7.5)
 f.arrow(a.X(40), a.Y(dn(40)), a.X(40), a.Y(up(40)), .8, both=True, s=4); a.text(40, up(40) - 14, "*e*_H", "m", 7.5)
@@ -173,14 +194,17 @@ a.text(75, 36, "load increasing"); a.text(3, 88, "load decreasing (dashed)"); a.
 
 f = Fig()
 a = f.graph((0, 10), (0, 12), "reference value x", "indication y", (0, 2, 4, 6, 8, 10), (0, 4, 8, 12))
-A, B = 1.2, .95; cx = [0, 2, 4, 6, 8, 10]; cy = [A + B * x + e for x, e in zip(cx, (.25, -.35, .2, .3, -.4, .1))]
+matrix, matrix_b = 1.2, .95; cx = [0, 2, 4, 6, 8, 10]; cy = [matrix + matrix_b * x + e for x, e in zip(cx, (.25, -.35, .2, .3, -.4, .1))]
 b1, a1 = np.polyfit(cx, cy, 1); a.curve(lambda x: a1 + b1 * x); a.dots(list(zip(cx, cy)), 2.2, "w")
 y0 = 7.4; xh = (y0 - a1) / b1; f.arrow(a.X(0), a.Y(y0), a.X(xh), a.Y(y0), .9, 1); f.arrow(a.X(xh), a.Y(y0), a.X(xh), a.Y(0), .9, 1)
 a.text(.25, y0 + .7, "1  new reading *y*"); a.text(xh + .2, 1, "2  corrected value x̂"); a.text(.25, 10.9, "circles: reference points, line: fit"); f.save("41B-06")
 
 f = Fig()
 a = f.graph((0, 24), (-1, 3.4), "months since calibration", "deviation [mV]", (0, 6, 12, 18, 24), (0, 1, 2, 3))
-bb = lambda m_: .11 * m_; ub = lambda m_: .28 + .035 * m_
+def bb(m_: float):
+    return .11 * m_
+def ub(m_: float):
+    return .28 + .035 * m_
 f.poly([(a.X(m_), a.Y(bb(m_) + ub(m_))) for m_ in span(0, 24, 40)] + [(a.X(m_), a.Y(bb(m_) - ub(m_))) for m_ in span(24, 0, 40)], 0, 0, "#dedede", True)
 a.curve(bb); a.hline(2.0, 1, .9)
 for m_, e in ((0, .05), (6, -.12), (12, .1), (18, -.08)):
@@ -200,17 +224,20 @@ f.line(182, 20.5, 242, 20.5, .5); f.save("41C-01")
 
 yv = 14.4037
 f = Fig()
-X = lambda v: 24 + (v - 14.24) / .32 * 214
-f.line(X(14.24), 40, X(14.56), 40, .9)
+def x_41c_02(v: float):
+    return 24 + (v - 14.24) / .32 * 214
+paper_x = x_41c_02
+f.line(paper_x(14.24), 40, paper_x(14.56), 40, .9)
 for k_ in range(25, 56):
     v = 14 + k_ / 100; big = k_ % 5 == 0
-    f.line(X(v), 40, X(v), 40 + (5 if big else 3), .7)
+    f.line(paper_x(v), 40, paper_x(v), 40 + (5 if big else 3), .7)
     if big:
-        f.text(X(v), 53.5, f"{v:.2f}", 7)
-f.rect(X(14.29), 32, X(14.51) - X(14.29), 8, "g", .8); f.dot(X(yv), 36, 2.2)
-f.arrow(X(14.29), 25, X(14.40), 25, .7, both=True, s=4); f.text(X(14.345), 21, "0.1059 → 0.11", 7.3); f.arrow(X(yv) + 28, 21, X(yv) + 3, 33.5, .7, s=4); f.text(X(yv) + 31, 21, "14.4037 → 14.40", 7.3, "s")
+        f.text(paper_x(v), 53.5, f"{v:.2f}", 7)
+f.rect(paper_x(14.29), 32, paper_x(14.51) - paper_x(14.29), 8, "g", .8); f.dot(paper_x(yv), 36, 2.2)
+f.arrow(paper_x(14.29), 25, paper_x(14.40), 25, .7, both=True, s=4); f.text(paper_x(14.345), 21, "0.1059 → 0.11", 7.3); f.arrow(paper_x(yv) + 28, 21, paper_x(yv) + 3, 33.5, .7, s=4); f.text(paper_x(yv) + 31, 21, "14.4037 → 14.40", 7.3, "s")
 f.text(131, 9, "round the uncertainty first, then the result to the same place", 7.5, bold=True)
-Z = lambda v: 60 + 46 * v
+def Z(v: float):
+    return 60 + 46 * v
 f.line(Z(-.15), 84, Z(4.15), 84, .9); f.text(8, 80, "exact\nhalf:", 7.5, "s", bold=True)
 for v in range(5):
     f.line(Z(v), 82, Z(v), 86, .9); f.text(Z(v) + 6, 91, str(v), 7, bold=v % 2 == 0)
@@ -239,16 +266,18 @@ f.rect(a.x, a.Y(hi), a.w, a.Y(lo) - a.Y(hi), "l", 0); a.hline(0, 0, .5); a.hline
 a.text(16, hi + .5, f"upper limit {hi:.1f}"); a.text(84, 5.9, "mean difference 1.6 (thick line)", "e"); a.text(84, lo - 1.25, f"lower limit {lo:.1f}".replace("-", "−"), "e"); f.save("41C-04")
 
 f = Fig()
-X = lambda v: 18 + 226 * v
+def x_41c_05(v: float):
+    return 18 + 226 * v
+paper_x = x_41c_05
 lo, hi, g = .12, .88, .11
-f.rect(X(lo), 20, X(lo + g) - X(lo), 60, "h1", 0); f.rect(X(hi - g), 20, X(hi) - X(hi - g), 60, "h1", 0)
-f.line(X(lo), 14, X(lo), 82, 1.4); f.line(X(hi), 14, X(hi), 82, 1.4); f.line(X(lo + g), 20, X(lo + g), 80, .7, 1); f.line(X(hi - g), 20, X(hi - g), 80, .7, 1)
-f.text(X(lo), 10, "*T*_L", 8); f.text(X(hi), 10, "*T*_U", 8); f.arrow(X(lo + g), 16, X(hi - g), 16, .8, both=True, s=4); f.text(X(.5), 12.5, "acceptance zone", 7.5)
-def hbar(x, y, u, r=2):
-    f.line(X(x - u), y, X(x + u), y, 1); f.line(X(x - u), y - 3, X(x - u), y + 3, 1); f.line(X(x + u), y - 3, X(x + u), y + 3, 1); f.dot(X(x), y, r)
+f.rect(paper_x(lo), 20, paper_x(lo + g) - paper_x(lo), 60, "h1", 0); f.rect(paper_x(hi - g), 20, paper_x(hi) - paper_x(hi - g), 60, "h1", 0)
+f.line(paper_x(lo), 14, paper_x(lo), 82, 1.4); f.line(paper_x(hi), 14, paper_x(hi), 82, 1.4); f.line(paper_x(lo + g), 20, paper_x(lo + g), 80, .7, 1); f.line(paper_x(hi - g), 20, paper_x(hi - g), 80, .7, 1)
+f.text(paper_x(lo), 10, "*T*_L", 8); f.text(paper_x(hi), 10, "*T*_U", 8); f.arrow(paper_x(lo + g), 16, paper_x(hi - g), 16, .8, both=True, s=4); f.text(paper_x(.5), 12.5, "acceptance zone", 7.5)
+def hbar(x: float, y: float, u: float, r: float =2):
+    f.line(paper_x(x - u), y, paper_x(x + u), y, 1); f.line(paper_x(x - u), y - 3, paper_x(x - u), y + 3, 1); f.line(paper_x(x + u), y - 3, paper_x(x + u), y + 3, 1); f.dot(paper_x(x), y, r)
 hbar(.50, 34, g); hbar(.82, 52, g)
-f.text(X(.37), 36.5, "accept", 7.5, "e"); f.text(X(.69), 54.5, "not accepted, may be good", 7.5, "e")
-f.text(X(.5), 72.5, "hatched: guard bands of width *g* = *U*", 7.5); f.text(X(lo) - 22, 40, "bad", 7.5); f.text(X(hi) + 22, 40, "bad", 7.5); f.line(X(0), 82, X(1), 82, .7); f.text(X(.5), 91, "measured value *y* ± *U*", 7.5); f.save("41C-05")
+f.text(paper_x(.37), 36.5, "accept", 7.5, "e"); f.text(paper_x(.69), 54.5, "not accepted, may be good", 7.5, "e")
+f.text(paper_x(.5), 72.5, "hatched: guard bands of width *g* = *U*", 7.5); f.text(paper_x(lo) - 22, 40, "bad", 7.5); f.text(paper_x(hi) + 22, 40, "bad", 7.5); f.line(paper_x(0), 82, paper_x(1), 82, .7); f.text(paper_x(.5), 91, "measured value *y* ± *U*", 7.5); f.save("41C-05")
 
 f = Fig()
 a = f.graph((0, 26), (-4.6, 4.9), "sample number", "sample mean", (0, 5, 10, 15, 20, 25), ((-3, "LCL"), (0, "center"), (3, "UCL")))
@@ -261,11 +290,12 @@ f = Fig()
 sg = 1 / 5.0
 a = bare(f, 8, 34, 238, 40, (-1.35, 1.35), (0, 2.05))
 for m_, dsh in ((0, 0), (.4, 1)):
-    a.curve(lambda x: gauss(x, m_, sg), dash=dsh)
+    a.curve(lambda x, *, m_ = m_: gauss(x, m_, sg), dash=dsh)
 a.fill([(x, gauss(x, .4, sg)) for x in span(1, 1.35, 30)], fill="k")
 for v, s_ in ((-1, "LSL"), (1, "USL")):
     f.line(a.X(v), 14, a.X(v), 74, 1.4); f.text(a.X(v), 11, s_, 7.5, bold=True)
-cpk = lambda m_: min(1 - m_, m_ + 1) / (3 * sg)
+def cpk(m_: float):
+    return min(1 - m_, m_ + 1) / (3 * sg)
 f.text(127, 19, f"solid: centered, *C*_p = *C*_{{pk}} = {cpk(0):.2f}", 7.5); f.text(127, 29, f"dashed: shifted by 2σ, *C*_{{pk}} = {cpk(.4):.2f}", 7.5)
 f.arrow(a.X(1.13), 59, a.X(1.03), 72, .7, s=4); f.text(a.X(1.03), 46, f"{1e6 * stats.norm.sf((1 - .4) / sg):.0f} ppm\ntoo large", 7.2, "s")
 f.arrow(a.X(-.6), 83, a.X(.6), 83, .7, both=True, s=4); f.text(a.X(0), 85.5, "6σ", 7.5, bg=True); f.save("41C-07")
@@ -274,47 +304,88 @@ assert abs(cpk(0) - 5 / 3) < 1e-9 and abs(cpk(.4) - 1) < 1e-9
 xo = np.array([9.8, 9.9, 9.95, 10.0, 10.0, 10.05, 10.1, 10.15, 10.2, 13.0]); med = np.median(xo); mad = np.median(abs(xo - med)); z1 = (13 - xo.mean()) / xo.std(ddof=1); z2 = (13 - med) / (1.4826 * mad)
 assert z1 < 9 / sqrt(10) < 3 < z2
 f = Fig()
-X = lambda v: 28 + (v - 8) * 40
-f.line(X(8), 74, X(13.5), 74, .8)
+def x_41c_08(v: float):
+    return 28 + (v - 8) * 40
+paper_x = x_41c_08
+f.line(paper_x(8), 74, paper_x(13.5), 74, .8)
 for v in range(8, 14):
-    f.line(X(v), 74, X(v), 77, .7); f.text(X(v), 85, str(v), 7)
+    f.line(paper_x(v), 74, paper_x(v), 77, .7); f.text(paper_x(v), 85, str(v), 7)
 for v, yy in zip(xo, (70, 70, 65, 70, 65, 60, 65, 70, 65, 70)):
-    f.circle(X(v), yy, 2, "k" if v < 12 else "w", 0 if v < 12 else 1)
+    f.circle(paper_x(v), yy, 2, "k" if v < 12 else "w", 0 if v < 12 else 1)
 for y, c, w_, s_ in ((16, xo.mean(), 3 * xo.std(ddof=1), f"mean ± 3*s*:  {z1:.1f} *s*, not detected"), (40, med, 3.5 * 1.4826 * mad, f"median ± 3.5 MAD*:  {z2:.0f} units, detected")):
-    f.rect(X(max(8, c - w_)), y, X(min(13.45, c + w_)) - X(max(8, c - w_)), 7, "g", .8); f.line(X(c), y - 1.5, X(c), y + 8.5, 1.3)
-f.text(X(8), 11, f"mean ± 3 standard deviations: the outlier hides itself (*z* = {z1:.1f})", 7.3, "s"); f.text(X(8), 35, f"robust limits from the median: found (*z* = {z2:.0f})", 7.3, "s"); f.text(X(13), 64, "outlier", 7.3); f.save("41C-08")
+    c, w_ = float(c), float(w_)
+    f.rect(paper_x(max(8, c - w_)), y, paper_x(min(13.45, c + w_)) - paper_x(max(8, c - w_)), 7, "g", .8); f.line(paper_x(c), y - 1.5, paper_x(c), y + 8.5, 1.3)
+f.text(paper_x(8), 11, f"mean ± 3 standard deviations: the outlier hides itself (*z* = {z1:.1f})", 7.3, "s"); f.text(paper_x(8), 35, f"robust limits from the median: found (*z* = {z2:.0f})", 7.3, "s"); f.text(paper_x(13), 64, "outlier", 7.3); f.save("41C-08")
 
 # ================================ 41D  Experiments and model checks
 eff = {"A": 6, "B": 3, "C": 1, "AB": 4}
-resp = lambda A, B, C: 70 + eff["A"] * A + eff["B"] * B + eff["C"] * C + eff["AB"] * A * B
-mean = lambda cond: np.mean([resp(A, B, C) for A in (-1, 1) for B in (-1, 1) for C in (-1, 1) if cond(A, B, C)])
-EA = mean(lambda A, B, C: A > 0) - mean(lambda A, B, C: A < 0); EB = mean(lambda A, B, C: B > 0) - mean(lambda A, B, C: B < 0); EC = mean(lambda A, B, C: C > 0) - mean(lambda A, B, C: C < 0)
-EAB = mean(lambda A, B, C: A * B > 0) - mean(lambda A, B, C: A * B < 0)
+def resp(A: float, B: float, C: float):
+    return 70 + eff["A"] * A + eff["B"] * B + eff["C"] * C + eff["AB"] * A * B
+def mean(cond: Callable[[float, float, float], bool]):
+    return np.mean([resp(A, B, C) for A in (-1, 1) for B in (-1, 1) for C in (-1, 1) if cond(A, B, C)])
+def evaluate_41d_01(A: float, B: float, C: float):
+    return A > 0
+def evaluate_41d_01_2(A: float, B: float, C: float):
+    return A < 0
+EA = mean(evaluate_41d_01) - mean(evaluate_41d_01_2)
+def evaluate_41d_01_3(A: float, B: float, C: float):
+    return B > 0
+def evaluate_41d_01_4(A: float, B: float, C: float):
+    return B < 0
+EB = mean(evaluate_41d_01_3) - mean(evaluate_41d_01_4)
+def evaluate_41d_01_5(A: float, B: float, C: float):
+    return C > 0
+def evaluate_41d_01_6(A: float, B: float, C: float):
+    return C < 0
+EC = mean(evaluate_41d_01_5) - mean(evaluate_41d_01_6)
+def evaluate_41d_01_7(A: float, B: float, C: float):
+    return A * B > 0
+def evaluate_41d_01_8(A: float, B: float, C: float):
+    return A * B < 0
+EAB = mean(evaluate_41d_01_7) - mean(evaluate_41d_01_8)
 assert (EA, EB, EC, EAB) == (12, 6, 2, 8)
 f = Fig(WIDE)
 ox, oy, s, dx, dy = 66, 92, 62, 34, 24
-P = lambda A, B, C: (ox + (A + 1) / 2 * s + (C + 1) / 2 * dx, oy - (B + 1) / 2 * s * .84 - (C + 1) / 2 * dy)
+def P(A: float, B: float, C: float, *, size: float = s) -> Point:
+    return (ox + (A + 1) / 2 * size + (C + 1) / 2 * dx, oy - (B + 1) / 2 * size * .84 - (C + 1) / 2 * dy)
 for i, u in enumerate([(A, B, C) for A in (-1, 1) for B in (-1, 1) for C in (-1, 1)]):
     for j in range(3):
         if u[j] < 0:
             v = list(u); v[j] = 1; hidden = (u[0] < 0 and u[1] < 0 and u[2] > 0) or (tuple(v) == (-1, -1, 1))
             f.line(*P(*u), *P(*v), .8, 1 if hidden else 0)
-for A in (-1, 1):
-    for B in (-1, 1):
+for matrix in (-1, 1):
+    for matrix_b in (-1, 1):
         for C in (-1, 1):
-            f.node(*P(A, B, C), 8.5, f"{resp(A, B, C):.0f}", "w" if C < 0 else "l", 7.3, .8)
+            f.node(*P(matrix, matrix_b, C), 8.5, f"{resp(matrix, matrix_b, C):.0f}", "w" if C < 0 else "l", 7.3, .8)
 f.text(ox + s / 2, oy + 12, "A temperature", 7.5); f.text(ox - 13, oy - 26, "B pressure", 7.5, rot=-90); f.text(ox + s + 28, oy - 6, "C time", 7.5, "s"); f.text(4, 12, "yield [%] of\n2^3 = 8 runs", 7.5, "s", bold=True)
 a = f.axes(220, 20, 122, 62, (0, 6), (60, 80), "", "mean yield [%]", (), (60, 70, 80))
-for i, (k_, fn) in enumerate((("A", lambda A, B, C: A), ("B", lambda A, B, C: B), ("C", lambda A, B, C: C))):
-    lo_, hi_ = mean(lambda *u: fn(*u) < 0), mean(lambda *u: fn(*u) > 0); x = .4 + 2 * i
+factor_selectors: tuple[tuple[str, Callable[[float, float, float], float]], ...] = (
+    ("A", lambda A, B, C: A),
+    ("B", lambda A, B, C: B),
+    ("C", lambda A, B, C: C),
+)
+for i, (k_, fn) in enumerate(factor_selectors):
+    def evaluate_41d_01_9(*u: float, fn: Callable[[float, float, float], float] = fn):
+        return fn(*u) < 0
+    def evaluate_41d_01_10(*u: float, fn: Callable[[float, float, float], float] = fn):
+        return fn(*u) > 0
+    lo_, hi_ = mean(evaluate_41d_01_9), mean(evaluate_41d_01_10); x = .4 + 2 * i
     a.data([(x, lo_), (x + 1.2, hi_)], 1.3); a.dots([(x, lo_), (x + 1.2, hi_)], 2)
     f.text(a.X(x), 91, "−", 7.5); f.text(a.X(x + 1.2), 91, "+", 7.5); f.text(a.X(x + .6), 102, f"{k_}: {hi_ - lo_:+.0f}", 7.5)
 f.text(281, 10, "main effects", 7.5, bold=True)
 a = f.axes(400, 20, 104, 62, (-1.3, 1.3), (60, 86), "", "mean yield [%]", ((-1, "A low"), (1, "A high")), (60, 70, 80))
-for B, d_ in ((-1, 1), (1, 0)):
-    p_ = [(A, mean(lambda a_, b_, c_: a_ == A and b_ == B)) for A in (-1, 1)]; a.data(p_, 1.3, d_); a.dots(p_, 2, "k" if B > 0 else "w")
-a.text(-.2, 78, "B high", "e", 7.5); a.text(.15, 64, "B low", "s", 7.5); f.text(452, 10, "interaction A × B: lines not parallel", 7.5, bold=True); f.text(452, 102, f"A gives +20 at high B, only +4 at low B", 7.5); f.save("41D-01")
-assert mean(lambda A, B, C: A > 0 and B > 0) - mean(lambda A, B, C: A < 0 and B > 0) == 20 and mean(lambda A, B, C: A > 0 and B < 0) - mean(lambda A, B, C: A < 0 and B < 0) == 4
+for matrix_b, d_ in ((-1, 1), (1, 0)):
+    p_ = [(A, mean(lambda a_, b_, c_, *, A = A, matrix_b = matrix_b: a_ == A and b_ == matrix_b)) for A in (-1, 1)]; a.data(p_, 1.3, d_); a.dots(p_, 2, "k" if matrix_b > 0 else "w")
+a.text(-.2, 78, "B high", "e", 7.5); a.text(.15, 64, "B low", "s", 7.5); f.text(452, 10, "interaction A × B: lines not parallel", 7.5, bold=True); f.text(452, 102, "A gives +20 at high B, only +4 at low B", 7.5); f.save("41D-01")
+def evaluate_41d_02(A: float, B: float, C: float):
+    return A > 0 and B > 0
+def evaluate_41d_02_2(A: float, B: float, C: float):
+    return A < 0 and B > 0
+def evaluate_41d_02_3(A: float, B: float, C: float):
+    return A > 0 and B < 0
+def evaluate_41d_02_4(A: float, B: float, C: float):
+    return A < 0 and B < 0
+assert mean(evaluate_41d_02) - mean(evaluate_41d_02_2) == 20 and mean(evaluate_41d_02_3) - mean(evaluate_41d_02_4) == 4
 
 f = Fig()
 for b_, order in enumerate(("CADB", "BDAC", "DBCA")):
@@ -333,7 +404,7 @@ base = rng.normal(0, 1, (3, 8)); base = (base - base.mean(1, keepdims=True)) / b
 for i, sd in enumerate((.35, 1.6)):
     a = f.axes(30 + 122 * i, 16, 98, 54, (.4, 3.6), (6.5, 15.5), "", "response" if i == 0 else "", ((1, "A"), (2, "B"), (3, "C")), (), grid=False)
     data = np.array(mu_)[:, None] + sd * base
-    F = 8 * data.mean(1).var(ddof=1) / data.var(1, ddof=1).mean(); p_ = stats.f.sf(F, 2, 21)
+    F = 8 * data.mean(1).var(ddof=1) / data.var(1, ddof=1).mean(); p_ = float(stats.f.sf(float(F), 2, 21))
     for g_ in range(3):
         a.dots([(g_ + 1 + (j - 3.5) * .06, v) for j, v in enumerate(data[g_])], 1.4, "w"); a.hline(data[g_].mean(), 0, 1.6, g_ + .68, g_ + 1.32)
     f.text(79 + 122 * i, 11, ("small scatter", "large scatter")[i], 7.5, bold=True); f.text(79 + 122 * i, 89, f"*F* = {F:.0f}: clear difference" if i == 0 else f"*F* = {F:.1f}: could be chance ({100 * p_:.0f}%)", 7.5)
@@ -343,17 +414,18 @@ f.save("41D-03")
 f = Fig()
 a = f.axes(30, 6, 116, 66, (-1.75, 1.75), (-1.75, 1.75), "x_1 (coded)", "x_2", (-1, 0, 1), (-1, 0, 1), grid=False)
 b0, b1_, b2_, b11, b22, b12 = 80, 2.2, 1.6, -3, -4, 1.8
-yq = lambda x, y: b0 + b1_ * x + b2_ * y + b11 * x * x + b22 * y * y + b12 * x * y
+def yq(x: float, y: float):
+    return b0 + b1_ * x + b2_ * y + b11 * x * x + b22 * y * y + b12 * x * y
 H = np.array([[2 * b11, b12], [b12, 2 * b22]]); xs_ = np.linalg.solve(H, [-b1_, -b2_]); ev, evec = np.linalg.eigh(-H / 2)
 for lev in (.5, 2, 5, 9, 14):
     pts = [xs_ + evec @ (np.sqrt(lev / ev) * np.array([cos(t_), sin(t_)])) for t_ in span(0, 2 * pi, 120)]
-    run = []
+    run = list[Point]()
     for x, y in pts + [pts[0]]:
         if abs(x) <= 1.75 and abs(y) <= 1.75:
             run.append((a.X(x), a.Y(y)))
         else:
             if len(run) > 1: f.poly(run, .6)
-            run = []
+            run = list[Point]()
     if len(run) > 1: f.poly(run, .6)
 r2 = sqrt(2)
 a.dots([(x, y) for x in (-1, 1) for y in (-1, 1)], 2.3); a.dots([(r2, 0), (-r2, 0), (0, r2), (0, -r2)], 2.3, "w"); f.circle(a.X(0), a.Y(0), 2.4, "gg", .8)
@@ -366,7 +438,12 @@ f = Fig()
 a = f.graph((0, 12), (0, 16), "x", "y", (0, 2, 4, 6, 8, 10, 12), (0, 5, 10, 15))
 xf = np.array([2, 3, 4, 4.5, 5.5, 6, 7, 8, 8.5, 9.]); yf = 2 + 1.0 * xf + rng.normal(0, .9, 10)
 bf, af = np.polyfit(xf, yf, 1); sf = sqrt(((yf - af - bf * xf) ** 2).sum() / 8); Sxx = ((xf - xf.mean()) ** 2).sum(); t8 = stats.t.ppf(.975, 8)
-w1 = lambda x: t8 * sf * sqrt(1 / 10 + (x - xf.mean()) ** 2 / Sxx); w2 = lambda x: t8 * sf * sqrt(1 + 1 / 10 + (x - xf.mean()) ** 2 / Sxx); fit = lambda x: af + bf * x
+def w1(x: float):
+    return t8 * sf * sqrt(1 / 10 + (x - xf.mean()) ** 2 / Sxx)
+def w2(x: float):
+    return t8 * sf * sqrt(1 + 1 / 10 + (x - xf.mean()) ** 2 / Sxx)
+def fit(x: float):
+    return af + bf * x
 f.poly([(a.X(x), a.Y(min(16, fit(x) + w1(x)))) for x in span(0, 12, 60)] + [(a.X(x), a.Y(max(0, fit(x) - w1(x)))) for x in span(12, 0, 60)], 0, 0, "#dadada", True)
 a.curve(fit); a.curve(lambda x: fit(x) + w2(x), dash=1, w=.8); a.curve(lambda x: fit(x) - w2(x), dash=1, w=.8); a.dots(list(zip(xf, yf)), 1.9)
 for x, y in zip(xf, yf):
@@ -388,7 +465,7 @@ f.text(131, 90, "horizontal: fitted value or time, vertical: residual", 7.2, ita
 f = Fig()
 a = f.graph((0, 10), (0, 13), "x", "y", (0, 2, 4, 6, 8, 10), (0, 5, 10))
 xw = np.array([1, 2, 3, 4, 6, 8, 9.]); sw = np.array([.35, .4, .5, .6, 1.4, 2.0, 2.4]); yw = 1.5 + .9 * xw + np.array([.2, -.3, .2, .1, -1.4, -3.0, -3.8])
-def wfit(w):
+def wfit(w: NDArray[np.float64]):
     X_ = np.column_stack([np.ones_like(xw), xw]); W = np.diag(w)
     return np.linalg.solve(X_.T @ W @ X_, X_.T @ W @ yw)
 

@@ -1,19 +1,22 @@
 """Regression tests for source-to-printed-page reference resolution."""
-import json
 import unittest
 
+from catalog_data import load_catalog
 from refresh_index import CATALOG, build_index, reference_page
 
+
 class ReferenceIndexTest(unittest.TestCase):
-    def setUp(self):
-        self.catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
+    def setUp(self) -> None:
+        self.catalog = load_catalog(CATALOG)
         self.index = build_index(self.catalog)
         self.chapters = {c["number"]: c for p in self.catalog["parts"] for c in p["chapters"]}
 
-    def check_ref(self, chapter, ref, expected_stem):
+    def check_ref(self, chapter: int, ref: str, expected_stem: str) -> None:
         c = self.chapters[chapter]
         page = reference_page(c, ref)
-        source = c["pages"][page-c["page_start"]]
+        start = c["page_start"]
+        assert start is not None
+        source = c["pages"][page-start]
         self.assertTrue(source.endswith(f"/{expected_stem}.typ"), (ref, source))
 
     def test_reference_conventions(self):
@@ -34,6 +37,7 @@ class ReferenceIndexTest(unittest.TestCase):
 
     def test_index_locations_are_current(self):
         end = self.chapters[max(self.chapters)]["page_start"]
+        assert end is not None
         for page in self.index["pages"]:
             for entry in page["left"] + page["right"]:
                 self.assertTrue(entry["locations"])

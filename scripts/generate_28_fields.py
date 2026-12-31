@@ -1,16 +1,21 @@
 """Draw the electrostatic and magnetic field figures (28A, 28B); field lines are integrated from the field equations."""
-from math import atan, cos, degrees, exp, hypot, log, pi, radians, sin, sinh, sqrt, tan, tanh
-from figkit import WIDE, Fig, span
+
+from __future__ import annotations
+
+from collections.abc import Callable, Iterable, Sequence
+from math import atan, cos, degrees, exp, hypot, pi, radians, sin, sqrt, tan, tanh
+
+from figkit import WIDE, Fig, Point, span
 from generate_29_circuits import Ckt
 
 EPS0, MU0, C0 = 8.8541878128e-12, 4e-7 * pi, 299792458
 
 
-def follow(field, x, y, box, step=1.0, turn=0, stop=(), n=900, sign=1):
+def follow(field: Callable[[float, float], Point], x: float, y: float, box: tuple[float, float, float, float], step: float =1.0, turn: float =0, stop: Iterable[tuple[float, float, float]] =(), n: int =900, sign: float =1):
     """Trace a field line (turn=0) or its normal (turn=1) from (x, y) until it leaves the box, closes or meets a stop circle."""
     pts, x0, y0 = [(x, y)], x, y
 
-    def unit(p, q):
+    def unit(p: float, q: float):
         a, b = field(p, q)
         L = hypot(a, b) or 1
         return (sign * a / L, sign * b / L) if not turn else (-sign * b / L, sign * a / L)
@@ -28,7 +33,7 @@ def follow(field, x, y, box, step=1.0, turn=0, stop=(), n=900, sign=1):
     return pts
 
 
-def mid(f, pts, t=.5, s=5):
+def mid(f: Fig, pts: Sequence[Point], t: float =.5, s: float =5):
     """Arrowhead on a traced line at the given fraction of its length."""
     k = max(1, min(len(pts) - 2, int(t * len(pts))))
     return f.head(*pts[k - 1], *pts[k + 1], s)
@@ -41,7 +46,8 @@ f.text(46, 26, "*q*_1", 8); f.text(120, 26, "*q*_2", 8); f.text(18, 34, "**F**_{
 f.arrow(56, 40, 78, 40); f.text(68, 35.5, "*r̂*", 8)
 f.line(46, 50, 46, 66, .5); f.line(120, 50, 120, 66, .5); f.arrow(46, 62, 120, 62, .7, both=True); f.text(83, 58.5, "*r*", 8)
 f.text(83, 82, "equal and opposite forces", 7, ital=True)
-force = lambda r: 1e-12 / (4 * pi * EPS0 * r * r)
+def force(r: float):
+    return 1e-12 / (4 * pi * EPS0 * r * r)
 assert abs(force(1) - 8.99e-3) < 1e-5
 a = f.axes(188, 14, 66, 54, (0, .5), (0, 4), "*r* [m]", "*F* [N]", [0, .25, .5], [0, 2, 4]); a.curve(force, .04743, .5); a.text(.17, 2.6, "∝ 1/*r*^2", size=7.5)
 f.save("28A-01")
@@ -50,21 +56,21 @@ f = Fig()
 for cx, q2 in ((66, -1), (196, 1)):
     A, B, box = (cx - 24, 45), (cx + 24, 45), (cx - 62, 3, cx + 62, 87)
 
-    def E(x, y, A=A, B=B, q2=q2):
+    def E(x: float, y: float, A: Point =A, B: Point =B, q2: float =q2):
         r1, r2 = hypot(x - A[0], y - A[1]) ** 3 or 1, hypot(x - B[0], y - B[1]) ** 3 or 1
         return (x - A[0]) / r1 + q2 * (x - B[0]) / r2, (y - A[1]) / r1 + q2 * (y - B[1]) / r2
     for k in range(12):
         t = radians(30 * k + 15)
-        for P in ((A, B) if q2 > 0 else (A,)):
-            p = follow(E, P[0] + 6 * cos(t), P[1] + 6 * sin(t), box, stop=[(*B, 6)] if q2 < 0 else [])
+        for map_point in ((A, B) if q2 > 0 else (A,)):
+            p = follow(E, map_point[0] + 6 * cos(t), map_point[1] + 6 * sin(t), box, stop=[(*B, 6)] if q2 < 0 else [])
             f.poly(p, .8); mid(f, p, .5 if len(p) < 90 else .3, 4.2)
         if q2 < 0:                    # lines that arrive from outside
             p = follow(E, B[0] + 6 * cos(t), B[1] + 6 * sin(t), box, sign=-1, stop=[(*A, 6)])
             if hypot(p[-1][0] - A[0], p[-1][1] - A[1]) > 7:
                 f.poly(p, .8); mid(f, p[::-1], .7, 4.2)
     for d in (10, 16):
-        for P in (A, B):
-            p = follow(E, P[0] + (d if P is A else -d), P[1], box, step=.5, turn=1, n=2000); f.poly(p, .8, 1)
+        for map_point in (A, B):
+            p = follow(E, map_point[0] + (d if map_point is A else -d), map_point[1], box, step=.5, turn=1, n=2000); f.poly(p, .8, 1)
     if q2 < 0:
         f.line(cx, 3, cx, 87, .8, 1)
     f.node(*A, 6, "+", "g", 9); f.node(*B, 6, "−" if q2 < 0 else "+", "g", 9)
@@ -122,7 +128,8 @@ f.text(212, 13, "voltage across two layers", 7, ital=True); f.text(212, 51, "sol
 f.save("28A-06")
 
 f = Fig()
-u = lambda E, er=1: EPS0 * er * E * E / 2
+def u(E: float, er: float = 1):
+    return EPS0 * er * E * E / 2
 assert abs(u(3e6) - 40) < .3 and abs(1 / (2 * MU0) / u(3e6) - 1e4) < 20
 a = f.graph((1e5, 1e9), (1e-2, 1e8), "field strength [V/m]", "energy [J/m³]", logx=True, logy=True, yt=[(1e-2, "10^{−2}"), (1, "1"), (1e2, "10^2"), (1e4, "10^4"), (1e6, "10^6"), (1e8, "10^8")])
 a.curve(u, 1e5, 3e6); a.curve(u, 3e6, 1e9, .8, 1); a.curve(lambda E: u(E, 2.2), 1e5, 5e8, .8, 2); a.dots([(3e6, u(3e6)), (5e8, u(5e8, 2.2))])
@@ -133,7 +140,7 @@ f = Fig()
 x0, y0, s = 40, 12, 72
 
 
-def trough(x, y):
+def trough(x: float, y: float):
     """Unit square, top side at 1, other sides at 0; y measured from the bottom."""
     return sum(4 / (n * pi) * sin(n * pi * x) * (exp(n * pi * (y - 1)) - exp(-n * pi * (y + 1))) / (1 - exp(-2 * n * pi)) for n in range(1, 160, 2))
 
@@ -141,7 +148,7 @@ def trough(x, y):
 assert abs(trough(.5, .5) - .25) < 1e-6
 f.rect(x0, y0, s, s, None, 1.4); f.line(x0, y0, x0 + s, y0, 3)
 for lev in (.05, .1, .25, .5, .75):
-    pts = []
+    pts = list[Point]()
     for x in [.004 + .496 * (k / 40) ** 1.6 for k in range(41)]:
         if trough(x, .9999) > lev:
             lo, hi = 0, .99995
@@ -164,17 +171,17 @@ for k in range(12):
     f.arrow(c + 7 * cos(t), y + 7 * sin(t), c + 37 * cos(t), y + 37 * sin(t), .8, s=4.5)
 f.node(c, y, 7, "+", "g", 9); f.circle(c, y, 23, None, .9, 1); f.text(c, 106, "charge is the source of *D*", 7.5, ital=True)
 c = 201                               # bar magnet, closed lines
-P, Q = (c - 24, y), (c + 24, y)
+map_point, Q = (c - 24, y), (c + 24, y)
 
 
-def dip(x, yy):
-    r1, r2 = hypot(x - P[0], yy - P[1]) ** 3 or 1, hypot(x - Q[0], yy - Q[1]) ** 3 or 1
-    return (x - Q[0]) / r2 - (x - P[0]) / r1, (yy - Q[1]) / r2 - (yy - P[1]) / r1
+def dip(x: float, yy: float):
+    r1, r2 = hypot(x - map_point[0], yy - map_point[1]) ** 3 or 1, hypot(x - Q[0], yy - Q[1]) ** 3 or 1
+    return (x - Q[0]) / r2 - (x - map_point[0]) / r1, (yy - Q[1]) / r2 - (yy - map_point[1]) / r1
 
 
 for t in (62, 88, 116):
     for sg in (1, -1):
-        p = follow(dip, Q[0] + 7 * cos(radians(t)), y + sg * 7 * sin(radians(t)), (c - 65, 3, c + 65, 97), stop=[(*P, 7)]); f.poly(p, .8); mid(f, p, .5, 4.5)
+        p = follow(dip, Q[0] + 7 * cos(radians(t)), y + sg * 7 * sin(radians(t)), (c - 65, 3, c + 65, 97), stop=[(*map_point, 7)]); f.poly(p, .8); mid(f, p, .5, 4.5)
 for t in (0, 32, -32):
     p = follow(dip, Q[0] + 9 * cos(radians(t)), y + 9 * sin(radians(t)), (c - 65, 3, c + 65, 97), n=22); f.poly(p, .8); mid(f, p, .8, 4.5)
     f.poly([(2 * c - a, b) for a, b in p], .8); mid(f, [(2 * c - a, b) for a, b in p][::-1], .45, 4.5)
@@ -186,7 +193,8 @@ for yy, r in ((66, 24), (48, 40), (30, 24)):
     f.line(c, yy - r * .3 - 3, c, yy - r * .3 + 3, 3)
 f.text(c + 44, 52, "*E*", 8, "s"); f.text(c, 106, "changing *B* makes an *E* loop", 7.5, ital=True)
 c = 474                               # Ampere–Maxwell with displacement current
-loop = lambda x, a, b: [(x + 7 * cos(t), y + 24 * sin(t)) for t in span(a, b, 30)]
+def loop(x: float, a: float, b: float):
+    return [(x + 7 * cos(t), y + 24 * sin(t)) for t in span(a, b, 30)]
 for x in (c - 36, c + 39):
     f.poly(loop(x, pi / 2, 3 * pi / 2), .9); f.raw(f'<path d="M{x - 11} {y}H{x - 3}" stroke="white" stroke-width="4"/>')
 f.line(c - 58, y, c - 9, y, 1.6); f.line(c + 9, y, c + 58, y, 1.6); f.ellipse(c - 9, y, 5, 26, "g"); f.ellipse(c + 9, y, 5, 26, "g")
@@ -222,7 +230,7 @@ f.circle(cx, cy, 5, "w", 1.2); f.dot(cx, cy, 1.8); f.text(cx + 5.5, cy - 4, "*I*
 N, x1, x2, h, yc = 13, 134, 222, 15, 45
 
 
-def sol(x, y):
+def sol(x: float, y: float):
     bx = by = 0
     for k in range(N):
         xk = x1 + (x2 - x1) * k / (N - 1)
@@ -286,16 +294,21 @@ f.dot(ox, oy - sy * br); f.dot(ox + sx * h0, oy); f.text(ox - 4, oy - sy * br - 
 f.save("28B-06")
 
 f = Fig()
-ax = lambda z, e=0, h=0: (22 + 1.0 * z - .52 * h, 47 - e + .42 * h)
+def ax(z: float, e: float = 0, h: float = 0):
+    return (22 + 1.0 * z - .52 * h, 47 - e + .42 * h)
 L = 88
 f.arrow(*ax(-14), *ax(226), .8); f.text(250, 57, "*S*", 8.5)
-for amp, fn in ((34, lambda z, a: ax(z, e=a)), (38, lambda z, a: ax(z, h=a))):
+field_projections: tuple[tuple[float, Callable[[float, float], Point]], ...] = (
+    (34, lambda z, a: ax(z, e=a)),
+    (38, lambda z, a: ax(z, h=a)),
+)
+for amp, fn in field_projections:
     f.poly([fn(z, amp * sin(2 * pi * z / L)) for z in span(0, 2 * L, 120)], 1.3 if amp == 34 else 1.1)
     for z in span(0, 2 * L, 32):
         q = amp * sin(2 * pi * z / L)
         if abs(q) > 6:
             f.arrow(*ax(z), *fn(z, q), .6, s=3.4)
-f.text(*(v + d for v, d in zip(ax(L * .25, e=34), (0, -4))), "*E*", 8.5); f.text(ax(L * .25, h=38)[0] - 7, ax(L * .25, h=38)[1] + 8, "*H*", 8.5)
+ex, ey = ax(L * .25, e=34); f.text(ex, ey - 4, "*E*", 8.5); f.text(ax(L * .25, h=38)[0] - 7, ax(L * .25, h=38)[1] + 8, "*H*", 8.5)
 f.arrow(ax(0)[0], 88, ax(L)[0], 88, .6, both=True, s=4); f.line(ax(L)[0], 50, ax(L)[0], 90, .5, 2); f.line(ax(0)[0], 50, ax(0)[0], 90, .5, 2); f.text(ax(L * .3)[0], 85, "*λ*", 8.5); f.text(212, 22, "direction = *E* × *H*", 7, ital=True)
 f.save("28B-07")
 assert abs(sqrt(MU0 / EPS0) - 376.73) < .01 and abs(1 / sqrt(MU0 * EPS0) - C0) < 1

@@ -1,10 +1,16 @@
 """Draw safety figures: machines and electricity (58A), explosion protection (58B), dangerous goods and exposure (58C)."""
-from math import cos, exp, log, log10, pi, radians, sin, sqrt
-from figkit import *
+
+from __future__ import annotations
+
+from collections.abc import Iterable, Sequence
+from math import cos, exp, log, log10, radians, sin
+from typing import TypedDict
+
+from figkit import WIDE, Fig, Fill, span
 
 FLAME = "M0,10 C-8,10 -9,2 -4.5,-2.5 C-4.4,0 -3,1.6 -1.6,.6 C-4,-4.5 -.5,-9 2.5,-11.5 C1.6,-6 8.6,-3 7.4,4 C6.6,8.2 4,10 0,10 Z"
 
-def picto(f, name, x, y, s=1.0):
+def picto(f: Fig, name: str, x: float, y: float, s: float =1.0):
     """Simplified hazard symbol, about 22 units high at s = 1."""
     b = {
         "flame": f'<path d="{FLAME}"/>',
@@ -22,7 +28,7 @@ def picto(f, name, x, y, s=1.0):
     }[name]
     f.raw(f'<g transform="translate({x:.2f},{y:.2f}) scale({s})">{b}</g>')
 
-def diamond(f, x, y, r, name=None, num="", fill="w", lower=None, stripes=None, s=None, dy=-5):
+def diamond(f: Fig, x: float, y: float, r: float, name: str | None =None, num: str ="", fill: Fill ="w", lower: Fill =None, stripes: str | None =None, s: float | None =None, dy: float =-5):
     f.poly([(x, y - r), (x + r, y), (x, y + r), (x - r, y)], 1.2, 0, fill, True)
     if lower: f.poly([(x - r, y), (x + r, y), (x, y + r)], .7, 0, lower, True)
     if stripes:
@@ -32,7 +38,7 @@ def diamond(f, x, y, r, name=None, num="", fill="w", lower=None, stripes=None, s
     if name: picto(f, name, x, y + dy, s or r / 24)
     if num: f.text(x, y + r - 6, num, 6.8, bold=True, bg=stripes == "all")
 
-def table(f, cols, rows, y=9, step=13, size=7.2, width=None, bold0=True, italic=()):
+def table(f: Fig, cols: Sequence[tuple[float, str]], rows: Iterable[Sequence[object]], y: float =9, step: float =13, size: float =7.2, width: float | None =None, bold0: bool =True, italic: Iterable[int] =()):
     for x, h in cols: f.text(x, y, h, size, "s", bold=True)
     w = width or f.w - 2; x0 = cols[0][0] - 4; f.line(x0, y + 3.5, w, y + 3.5, .8)
     for i, r in enumerate(rows):
@@ -51,7 +57,7 @@ f.arrow(404, 19, 416, 19, .9); f.arrow(470, 19, 482, 19, .9); f.arrow(509, 30, 5
 f.text(345, 98, "repeat for each hazard\nand each life phase", 7.2, "s", ital=True); f.save("58A-01")
 
 f = Fig(); f.dot(12, 46, 2.4); lv = {}
-def br(x0, y0, x1, y1, s, up): f.line(x0, y0, x1 - 14, y1, .8); f.line(x1 - 14, y1, x1, y1, .8); f.text(x1 - 6, y1 - 3 if up else y1 + 8, s, 7, bold=True)
+def br(x0: float, y0: float, x1: float, y1: float, s: str, up: bool): f.line(x0, y0, x1 - 14, y1, .8); f.line(x1 - 14, y1, x1, y1, .8); f.text(x1 - 6, y1 - 3 if up else y1 + 8, s, 7, bold=True)
 for a_, (n1_, y1) in enumerate((("S1", 25), ("S2", 67))):
     br(12, 46, 58, y1, n1_, a_ == 0)
     for b_, dy in enumerate((-10.5, 10.5)):
@@ -62,10 +68,13 @@ for a_, (n1_, y1) in enumerate((("S1", 25), ("S2", 67))):
 for i, (s, t) in enumerate((("S", "injury: 1 light, 2 serious"), ("F", "exposure: 1 rare, 2 often"), ("P", "escape: 1 possible, 2 hardly"), ("a … e", "needed level PL_r"))): f.text(174, 14 + 21 * i, s, 7.4, "s", bold=True); f.text(174, 22 + 21 * i, t, 6.9, "s")
 f.save("58A-02")
 
-f = Fig(); X = lambda v: 30 + (-4 - log10(v)) * 44
-for k in range(4, 10): f.line(X(10.0 ** -k), 14, X(10.0 ** -k), 66, .4, 2); f.text(X(10.0 ** -k), 76, f"10^{{−{k}}}", 7)
-for s, hi, lo in (("a", 1e-4, 1e-5), ("b", 1e-5, 3e-6), ("c", 3e-6, 1e-6), ("d", 1e-6, 1e-7), ("e", 1e-7, 1e-8)): f.box(X(hi), 18, X(lo) - X(hi), 17, s, "g" if s in "bd" else "w", 8, bold=True)
-for k, hi, lo in ((1, 1e-5, 1e-6), (2, 1e-6, 1e-7), (3, 1e-7, 1e-8), (4, 1e-8, 1e-9)): f.box(X(hi), 44, X(lo) - X(hi), 17, str(k), "w" if k % 2 else "g", 8, bold=True)
+f = Fig()
+def x_58a_03(v: float):
+    return 30 + (-4 - log10(v)) * 44
+paper_x = x_58a_03
+for k in range(4, 10): f.line(paper_x(10.0 ** -k), 14, paper_x(10.0 ** -k), 66, .4, 2); f.text(paper_x(10.0 ** -k), 76, f"10^{{−{k}}}", 7)
+for s, hi, lo in (("a", 1e-4, 1e-5), ("b", 1e-5, 3e-6), ("c", 3e-6, 1e-6), ("d", 1e-6, 1e-7), ("e", 1e-7, 1e-8)): f.box(paper_x(hi), 18, paper_x(lo) - paper_x(hi), 17, s, "g" if s in "bd" else "w", 8, bold=True)
+for k, hi, lo in ((1, 1e-5, 1e-6), (2, 1e-6, 1e-7), (3, 1e-7, 1e-8), (4, 1e-8, 1e-9)): f.box(paper_x(hi), 44, paper_x(lo) - paper_x(hi), 17, str(k), "w" if k % 2 else "g", 8, bold=True)
 f.text(26, 30, "PL", 7.6, "e", bold=True); f.text(26, 56, "SIL", 7.6, "e", bold=True); f.text(140, 89, "dangerous failures per hour", 7.4); f.text(74, 56, "none", 7, "e", ital=True); f.save("58A-03")
 
 f = Fig()
@@ -85,7 +94,7 @@ f.text(131, 92, "*T* = 0.2 s, resolution 14 mm: *S* = 2000 · 0.2 = 400 mm + *Z*
 f = Fig(); a = f.axes(36, 6, 142, 66, (.1, 10000), (.01, 10), "current through the body [mA], 50 Hz", "time [s]", [(.1, "0.1"), (1, "1"), (10, "10"), (100, "100"), (1000, "1000")], [(.01, "0.01"), (.1, "0.1"), (1, "1"), (10, "10")], logx=True, logy=True)
 B = [(200, .01), (100, .1), (35, .4), (10, 1.5), (5, 4), (5, 10)]; C = [(500, .01), (450, .1), (200, .3), (100, .5), (50, 1), (40, 3), (40, 10)]
 f.poly([(a.X(i), a.Y(t)) for i, t in C] + [(a.X(1e4), a.Y(10)), (a.X(1e4), a.Y(.01))], 0, 0, "gg", True); f.poly([(a.X(i), a.Y(t)) for i, t in B] + [(a.X(i), a.Y(t)) for i, t in C[::-1]], 0, 0, "l", True)
-for L in ([(.5, .01), (.5, 10)], B, C): f.poly([(a.X(i), a.Y(t)) for i, t in L], 1.2)
+for l in ([(.5, .01), (.5, 10)], B, C): f.poly([(a.X(i), a.Y(t)) for i, t in l], 1.2)
 rcd = [(30, 10), (30, .3), (60, .15), (150, .04), (1e4, .04)]; f.poly([(a.X(i), a.Y(t)) for i, t in rcd], 1.5, 1)
 for i, t, s in ((.22, .3, "1"), (2.2, .3, "2"), (17, 4.5, "3"), (900, 1.0, "4")): f.text(a.X(i), a.Y(t) + 3, s, 9, bold=True)
 for i, (s, t) in enumerate((("1", "not felt"), ("2", "felt, no harm"), ("3", "cramp, no letting go"), ("4", "heart may stop"))): f.text(184, 16 + 13 * i, s, 7.8, "s", bold=True); f.text(193, 16 + 13 * i, t, 7.2, "s")
@@ -93,7 +102,10 @@ f.line(184, 70, 198, 70, 1.5, 1); f.text(202, 72.5, "30 mA residual", 7, "s"); f
 
 f = Fig()
 for i, s in enumerate(("disconnect completely", "secure against reconnection", "verify absence of voltage", "earth and short-circuit", "cover live parts nearby")): f.box(6, 5 + 16.4 * i, 13, 13, str(i + 1), "g", 8, bold=True); f.text(24, 14.5 + 16.4 * i, s, 7.6, "s")
-a = f.axes(166, 10, 84, 58, (0, 5), (0, 800), "time [s]", "", [0, 1, 2, 3, 4, 5], [0, 400, 800]); V = lambda t: 800 * exp(-t); a.curve(V, w=1.5); a.hline(60, 1); t60 = log(800 / 60); a.dots([(t60, 60)], 2); a.text(1.3, 640, "1 mF, 1 kΩ", "s"); a.text(2.0, 200, f"60 V after {t60:.1f} s", "s"); print("discharge", t60, .5 * 1e-3 * 800 ** 2); f.save("58A-07")
+a = f.axes(166, 10, 84, 58, (0, 5), (0, 800), "time [s]", "", [0, 1, 2, 3, 4, 5], [0, 400, 800])
+def v_58a_07(t: float):
+    return 800 * exp(-t)
+voltage = v_58a_07; a.curve(voltage, w=1.5); a.hline(60, 1); t60 = log(800 / 60); a.dots([(t60, 60)], 2); a.text(1.3, 640, "1 mF, 1 kΩ", "s"); a.text(2.0, 200, f"60 V after {t60:.1f} s", "s"); print("discharge", t60, .5 * 1e-3 * 800 ** 2); f.save("58A-07")
 
 # ---- 58B
 f = Fig(WIDE); f.ellipse(82, 32, 74, 28, "l", .8, 1); f.ellipse(82, 32, 40, 21, "g", .8); f.rect(30, 44, 104, 58, "w", 1.4); f.line(30, 44, 82, 34, 1.4); f.line(134, 44, 82, 34, 1.4); f.poly([(30, 44), (82, 34), (134, 44), (134, 72), (30, 72)], 1.2, 0, "h1", True)
@@ -108,21 +120,24 @@ for i, (x, s, t) in enumerate(M):
     f.line(x, 77, x, 84, .5); f.text(x, 91, t, 6.8)
 f.text(486, 14, "example:", 7.4, bold=True); f.text(486, 26, "motor next to\na filling hose", 7.2, ital=True); f.save("58B-01")
 
-f = Fig(); X = lambda v: 62 + log10(v) * 92
-for v in (1, 2, 5, 10, 20, 50, 100): f.line(X(v), 6, X(v), 74, .35, 2); f.text(X(v), 83, v, 7)
-for i, (s, lo, hi) in enumerate((("hydrogen", 4, 77), ("acetylene", 2.3, 100), ("ethanol", 3.1, 19), ("methane", 4.4, 17), ("propane", 1.7, 10.9), ("petrol", 1.4, 7.6))): y = 9 + 11 * i; f.text(57, y + 6.5, s, 7.4, "e"); f.rect(X(lo), y, X(hi) - X(lo), 8, "g", .8); f.text(X(lo) + 3, y + 6.3, f"{lo:g}", 6.6, "s"); f.text(X(hi) - 3, y + 6.3, f"{hi:g}", 6.6, "e")
+f = Fig()
+def x_58b_02(v: float):
+    return 62 + log10(v) * 92
+paper_x = x_58b_02
+for v in (1, 2, 5, 10, 20, 50, 100): f.line(paper_x(v), 6, paper_x(v), 74, .35, 2); f.text(paper_x(v), 83, v, 7)
+for i, (s, lo, hi) in enumerate((("hydrogen", 4, 77), ("acetylene", 2.3, 100), ("ethanol", 3.1, 19), ("methane", 4.4, 17), ("propane", 1.7, 10.9), ("petrol", 1.4, 7.6))): y = 9 + 11 * i; f.text(57, y + 6.5, s, 7.4, "e"); f.rect(paper_x(lo), y, paper_x(hi) - paper_x(lo), 8, "g", .8); f.text(paper_x(lo) + 3, y + 6.3, f"{lo:g}", 6.6, "s"); f.text(paper_x(hi) - 3, y + 6.3, f"{hi:g}", 6.6, "e")
 f.text(154, 92.5, "volume share in air [%]", 7.4); f.save("58B-02")
 
 f = Fig(); T = (("T1", 450), ("T2", 300), ("T3", 200), ("T4", 135), ("T5", 100), ("T6", 85)); f.text(6, 13, "group", 7.2, "s", bold=True)
 for k, (s, v) in enumerate(T): f.text(52 + 37.6 * k, 9, s, 7.6, bold=True); f.text(52 + 37.6 * k, 18, f"{v} °C", 6.8)
-G = (("IIA", {0: "methane\nammonia", 1: "propane\nbutane", 2: "petrol\ndiesel"}), ("IIB", {1: "ethylene\nethanol", 3: "diethyl\nether"}), ("IIC", {0: "hydrogen", 1: "acetylene", 5: "carbon\ndisulfide"}))
-for i, (s, d) in enumerate(G):
+g = (("IIA", {0: "methane\nammonia", 1: "propane\nbutane", 2: "petrol\ndiesel"}), ("IIB", {1: "ethylene\nethanol", 3: "diethyl\nether"}), ("IIC", {0: "hydrogen", 1: "acetylene", 5: "carbon\ndisulfide"}))
+for i, (s, d) in enumerate(g):
     y = 23 + 20 * i; f.text(13, y + 13, s, 8, bold=True)
     for k in range(6): f.box(33.6 + 37.6 * k, y, 36.8, 19, d.get(k, ""), "g" if k in d else "w", 6.7, lw=.5)
 f.arrow(27, 24, 27, 82, .8); f.text(131, 92, "right and down: easier to ignite, stricter equipment", 7.2, ital=True); f.save("58B-03")
 
 f = Fig()
-def case(x, y, k):
+def case(x: float, y: float, k: str):
     lw = {"d": 3, "t": 2}.get(k, 1); fl = {"m": "gg", "q": "dots", "o": "g"}.get(k, "w"); f.rect(x - 14, y - 9, 28, 18, fl, lw)
     if k not in "ei": f.raw(f'<path transform="translate({x},{y}) scale(.48)" d="M0,-9 L2,-3 L9,-4 L4,0 L8,6 L1,3 L-3,9 L-3,2 L-9,1 L-4,-2 L-6,-8 L-1,-4 Z" fill="white" stroke="black" stroke-width="1.6"/>')
     if k == "d": f.arrow(x + 5, y, x + 24, y, .8, 1)
@@ -140,24 +155,34 @@ I = 28 / 300; P = 28 * I / 4; print("barrier", I, P)
 for i, s in enumerate(("*U*_o = 28 V", f"*I*_o = {I * 1000:.0f} mA", f"*P*_o = {P:.2f} W")): f.text(194, 26 + 15 * i, s, 7.8, "s")
 f.text(194, 72, "cable C and L", 7.2, "s"); f.text(194, 81, "count, too", 7.2, "s"); f.save("58B-05")
 
-f = Fig(); X = lambda v: 98 + (log10(v) + 2) * 38
-for k in range(-2, 3): f.line(X(10.0 ** k), 4, X(10.0 ** k), 75, .35, 2); f.text(X(10.0 ** k), 84, f"{10.0 ** k:g}", 7)
-body = lambda u: .5 * 150e-12 * u * u * 1000; print("body spark mJ", body(2000), body(10000))
+f = Fig()
+def x_58b_06(v: float):
+    return 98 + (log10(v) + 2) * 38
+paper_x = x_58b_06
+for k in range(-2, 3): f.line(paper_x(10.0 ** k), 4, paper_x(10.0 ** k), 75, .35, 2); f.text(paper_x(10.0 ** k), 84, f"{10.0 ** k:g}", 7)
+def body(u: float):
+    return .5 * 150e-12 * u * u * 1000
+print("body spark mJ", body(2000), body(10000))
 for i, (s, lo, hi, fl) in enumerate((("hydrogen, acetylene", .017, .02, "k"), ("ethylene", .07, .085, "k"), ("petrol, propane", .2, .3, "k"), ("flour, plastic dust", 1, 100, "g"), ("person at 2 kV", body(2000), 0, "o"), ("person at 10 kV", body(10000), 0, "o"))):
     y = 11 + 11.5 * i; f.text(93, y + 2.5, s, 7.2, "e", ital=fl == "o")
-    if fl == "o": f.circle(X(lo), y, 3, "w", 1.2); f.text(X(lo) + 7, y + 2.5, f"{lo:.1f} mJ", 7, "s")
-    else: f.rect(X(lo), y - 3.4, max(X(hi) - X(lo), 4), 6.8, fl, .7)
+    if fl == "o": f.circle(paper_x(lo), y, 3, "w", 1.2); f.text(paper_x(lo) + 7, y + 2.5, f"{lo:.1f} mJ", 7, "s")
+    else: f.rect(paper_x(lo), y - 3.4, max(paper_x(hi) - paper_x(lo), 4), 6.8, fl, .7)
 f.text(174, 93, "energy that ignites [mJ]", 7.4); f.save("58B-06")
 
 f = Fig(); table(f, ((6, "class"), (36, "what burns"), (134, "put out with")), (("A", "wood, paper, fabric", "water, foam, powder"), ("B", "petrol, solvent, plastic melt", "foam, CO₂, powder"), ("C", "gas", "close the valve, powder"), ("D", "magnesium, aluminum", "special powder, dry sand"), ("F", "cooking oil", "wet chemical, never water"), ("–", "live electrical device", "switch off, then CO₂"), ("L", "lithium-ion battery", "much water: cool for hours")), y=8, step=11.6, size=7.2); f.save("58B-07")
 
 # ---- 58C
-f = Fig(WIDE); L = ("burst", "flame", "cylinder", "skull", "flame", "flame", "flame", "flame", "oxidizer", "flame", "skull", "bio", "trefoil", "corrosion", None, "battery")
-D = (("1", "explosives", "orange", {}), ("2.1", "flammable gas", "red", {}), ("2.2", "other gas", "green", {}), ("2.3", "toxic gas", "white", {}), ("3", "flammable liquid", "red", {}), ("4.1", "flammable solid", "white, red", {"stripes": "all"}), ("4.2", "self-heating", "white, red", {"lower": "g"}), ("4.3", "dangerous wet", "blue", {"fill": "g"}),
+f = Fig(WIDE); l = ("burst", "flame", "cylinder", "skull", "flame", "flame", "flame", "flame", "oxidizer", "flame", "skull", "bio", "trefoil", "corrosion", None, "battery")
+class DiamondStyle(TypedDict, total=False):
+    fill: Fill
+    lower: Fill
+    stripes: str
+
+D: tuple[tuple[str, str, str, DiamondStyle], ...] = (("1", "explosives", "orange", {}), ("2.1", "flammable gas", "red", {}), ("2.2", "other gas", "green", {}), ("2.3", "toxic gas", "white", {}), ("3", "flammable liquid", "red", {}), ("4.1", "flammable solid", "white, red", {"stripes": "all"}), ("4.2", "self-heating", "white, red", {"lower": "g"}), ("4.3", "dangerous wet", "blue", {"fill": "g"}),
      ("5.1", "oxidizer", "yellow", {}), ("5.2", "organic peroxide", "red, yellow", {"lower": "l"}), ("6.1", "toxic", "white", {}), ("6.2", "infectious", "white", {}), ("7", "radioactive", "yellow, white", {"lower": "w"}), ("8", "corrosive", "white, black", {"lower": "k"}), ("9", "other hazards", "white, black", {"stripes": "half"}), ("9A", "lithium battery", "white, black", {"stripes": "half"}))
-for i, ((num, t, c, kw), p) in enumerate(zip(D, L)):
+for i, ((num, t, c, kw), p) in enumerate(zip(D, l)):
     x, y = 34 + 67.3 * (i % 8), 19.8 + 54.5 * (i // 8); r = 19.5
-    name = p; kw = dict(kw)
+    name = p
     if num == "4.1": f.poly([(x, y - r), (x + r, y), (x, y + r), (x - r, y)], 1.2, 0, "w", True); diamond(f, x, y, r, None, "", **kw); f.circle(x, y - 3, 8.5, "w", 0); picto(f, "flame", x, y - 3, .75); f.text(x, y + r - 6, num, 6.8, bold=True, bg=True)
     else:
         diamond(f, x, y, r, name if num != "9A" else None, "" if num == "8" else num.replace("9A", "9"), s=.68, dy=-5.6, **kw)
@@ -183,6 +208,6 @@ f = Fig(); a = f.axes(34, 8, 128, 60, (80, 110), (.02, 10), "sound level [dB(A)]
 for i, (s, t) in enumerate((("80", "offer ear protection"), ("85", "must wear it"), ("87", "never exceed at the ear"))): f.text(172, 18 + 21 * i, f"{s} dB(A)", 7.6, "s", bold=True); f.text(172, 27.5 + 21 * i, t, 7.2, "s")
 f.text(172, 84, "+3 dB = double energy", 7.2, "s", ital=True); f.save("58C-06")
 
-f = Fig(); a = f.graph((0, 60), (0, 1.5), "time [min]", "gas share [%]", [0, 15, 30, 45, 60], [0, .5, 1, 1.5]); V, G = 30, .3
-for Q, d in ((20, 1), (60, 0)): a.curve(lambda t: 100 * G / Q * (1 - exp(-Q * t / 60 / V)), dash=d, w=1.5); print("vent", Q, 100 * G / Q)
+f = Fig(); a = f.graph((0, 60), (0, 1.5), "time [min]", "gas share [%]", [0, 15, 30, 45, 60], [0, .5, 1, 1.5]); room_volume, gas_release = 30, .3
+for Q, d in ((20, 1), (60, 0)): a.curve(lambda t, *, Q = Q: 100 * gas_release / Q * (1 - exp(-Q * t / 60 / room_volume)), dash=d, w=1.5); print("vent", Q, 100 * gas_release / Q)
 a.hline(1, 2, .8); a.text(59, 1.05, "limit 1% = 25% of lower limit of hydrogen", "e"); a.text(41, .68, "20 m³/h", "e"); a.text(46, .22, "60 m³/h", "s"); a.text(1, 1.33, "room 30 m³, leak 0.3 m³/h", "s"); f.save("58C-07")

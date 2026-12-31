@@ -1,35 +1,43 @@
 """Draw the fractal sheet 06B: every image is computed from the rule printed on its card."""
-import base64, struct, zlib
-from math import cos, log, pi, sin, sqrt
+
+from __future__ import annotations
+
+import base64
+import struct
+import zlib
+from math import log, pi, sqrt
+
 import numpy as np
-from figkit import *
+from figkit import TALL, Fig
+from numpy.typing import NDArray
 
 
-def png(a):
+def png(a: NDArray[np.float64]):
     """Grayscale PNG as a data URI; a holds values 0 (black) to 255 (white)."""
     h, w = a.shape
     raw = b"".join(b"\0" + row.tobytes() for row in a.astype(np.uint8))
-    chunk = lambda t, d: struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d))
+    def chunk(t: bytes, d: bytes):
+        return struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d))
     data = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 0, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(raw, 9)) + chunk(b"IEND", b"")
     return "data:image/png;base64," + base64.b64encode(data).decode()
 
 
-def image(f, a, x, y, w, h, frame=True):
+def image(f: Fig, a: NDArray[np.float64], x: float, y: float, w: float, h: float, frame: bool =True):
     f.raw(f'<image x="{x}" y="{y}" width="{w}" height="{h}" preserveAspectRatio="none" href="{png(a)}"/>')
     if frame: f.rect(x, y, w, h, None, .7)
 
 
-def escape_map(cx, cy, half, w, h, limit, julia=None):
+def escape_map(cx: float, cy: float, half: float, w: int, h: int, limit: int, julia: complex | None =None) -> NDArray[np.float64]:
     """Smooth escape time of z → z² + c; members of the set are black, the outside shows gray bands."""
     x = np.linspace(cx - half * w / h, cx + half * w / h, w)
     y = np.linspace(cy + half, cy - half, h)
-    p = (x[None, :] + 1j * y[:, None]).ravel()
+    p: NDArray[np.complex128] = (x[None, :] + 1j * y[:, None]).ravel()
     n = np.full(p.size, np.inf)
     where = np.arange(p.size)
     if julia is None:  # the heart and the large disc are known members: no need to iterate them
         q = (p.real - .25) ** 2 + p.imag ** 2
         where = where[(q * (q + p.real - .25) > .25 * p.imag ** 2) & ((p.real + 1) ** 2 + p.imag ** 2 > .0625)]
-    z = np.zeros(where.size, complex) if julia is None else p[where].copy()
+    z = np.zeros(where.size, dtype=np.complex128) if julia is None else p[where].copy()
     c = p[where] if julia is None else julia
     for k in range(limit):
         z = z * z + c
@@ -38,11 +46,12 @@ def escape_map(cx, cy, half, w, h, limit, julia=None):
         if out.any():
             n[where[out]] = k + 1 - np.log2(np.log(size[out]) / log(256))
             z, where = z[~out], where[~out]
-            if julia is None: c = c[~out]
+            if isinstance(c, np.ndarray):
+                c = c[~out]
     return n.reshape(h, w)
 
 
-def shade(n, scale):
+def shade(n: NDArray[np.float64], scale: float) -> NDArray[np.float64]:
     inside = ~np.isfinite(n)
     v = np.where(inside, 0, n)
     lo = v[~inside].min()
@@ -52,7 +61,7 @@ def shade(n, scale):
     return a
 
 
-def average(a, k=2):
+def average(a: NDArray[np.float64], k: int =2) -> NDArray[np.float64]:
     h, w = a.shape
     return a.reshape(h // k, k, w // k, k).mean(axis=(1, 3))
 
@@ -64,7 +73,8 @@ S = 128
 for i, (cx, cy, half, limit, scale) in enumerate(views):
     x = 5 + i * 134
     image(f, average(shade(escape_map(cx, cy, half, 2 * 330, 2 * 330, limit), scale)), x, 14, S, S)
-place = lambda i, cx, cy: (5 + i * 134 + S / 2 + (cx - views[i][0]) / views[i][2] * S / 2, 14 + S / 2 - (cy - views[i][1]) / views[i][2] * S / 2)
+def place(i: int, cx: float, cy: float):
+    return (5 + i * 134 + S / 2 + (cx - views[i][0]) / views[i][2] * S / 2, 14 + S / 2 - (cy - views[i][1]) / views[i][2] * S / 2)
 for i, j in ((0, 1), (1, 2), (0, 3)):
     x, y = place(i, *views[j][:2]); s = max(views[j][2] / views[i][2] * S, 7)
     f.raw(f'<rect x="{x - s/2:.1f}" y="{y - s/2:.1f}" width="{s:.1f}" height="{s:.1f}" fill="none" stroke="white" stroke-width="2.4"/>'); f.rect(x - s / 2, y - s / 2, s, s, None, 1)
@@ -80,14 +90,14 @@ f.save("06B-01")
 
 
 # 06B-02 Koch curve
-def koch(p, q, depth):
+def koch(p: complex, q: complex, depth: int) -> list[complex]:
     if depth == 0: return [p]
     d = (q - p) / 3
     a, b = p + d, p + 2 * d
     return [s for u, v in ((p, a), (a, a + d * np.exp(-1j * pi / 3)), (a + d * np.exp(-1j * pi / 3), b), (b, q)) for s in koch(u, v, depth - 1)]
 
 
-def flake(depth, cx, cy, r):
+def flake(depth: int, cx: float, cy: float, r: float):
     v = [cx + 1j * cy + r * np.exp(1j * (-pi / 2 + k * 2 * pi / 3)) for k in range(3)]
     return [(z.real, z.imag) for k in range(3) for z in koch(v[k], v[(k + 1) % 3], depth)]
 
@@ -101,7 +111,7 @@ assert abs(log(4) / log(3) - 1.2619) < 1e-4
 
 
 # 06B-03 Sierpinski triangle, with one corner enlarged
-def sierpinski(f, x, y, s, depth):
+def sierpinski(f: Fig, x: float, y: float, s: float, depth: int) -> Fig | None:
     h = s * sqrt(3) / 2
     if depth == 0: return f.poly([(x, y), (x + s, y), (x + s / 2, y - h)], 0, 0, "k", True)
     for dx, dy in ((0, 0), (s / 2, 0), (s / 4, h / 2)): sierpinski(f, x + dx, y - dy, s / 2, depth - 1)
@@ -139,7 +149,7 @@ f.save("06B-04")
 
 
 # 06B-05 Logistic map: bifurcation diagram with zoom
-def bifurcation(r0, r1, x0, x1, w, h, runs=600):
+def bifurcation(r0: float, r1: float, x0: float, x1: float, w: int, h: int, runs: int =600):
     r = np.linspace(r0, r1, w); x = np.full(w, .5); g = np.zeros((h, w))
     for k in range(runs + 700):
         x = r * x * (1 - x)
@@ -153,7 +163,8 @@ f = Fig()
 image(f, bifurcation(2.8, 4, 0, 1, 900, 480), 26, 6, 112, 70); image(f, bifurcation(3.44, 3.6, .33, .56, 700, 480), 164, 6, 94, 70)
 for r, t in ((3, "3"), (3.5, "3.5"), (4, "4")): f.text(26 + (r - 2.8) / 1.2 * 112, 84, t, 7)
 f.text(76, 91, "*r*", 7.5); f.text(22, 10, "1", 7, "e"); f.text(22, 77, "0", 7, "e"); f.text(14, 44, "*x*", 8)
-X = lambda r: 26 + (r - 2.8) / 1.2 * 112
+def X(r: float):
+    return 26 + (r - 2.8) / 1.2 * 112
 f.rect(X(3.44), 6 + .44 * 70, X(3.6) - X(3.44), .23 * 70, None, .9); f.line(X(3.6), 6 + .44 * 70, 164, 6, .5, 1); f.line(X(3.6), 6 + .67 * 70, 164, 76, .5, 1)
 f.text(211, 86, "zoom: the same tree again", 7.2, ital=True)
 f.save("06B-05")

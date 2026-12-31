@@ -1,21 +1,28 @@
 """Draw SI unit and dimension figures (02A, 02B)."""
-from math import cos, log10, pi, sin, sqrt
+
+from __future__ import annotations
+
+from collections.abc import Iterable
+from math import cos, log10, pi, sin
+
 from figkit import WIDE, Fig, span
 
 C, NA, KB, G0 = 299792458, 6.02214076e23, 1.380649e-23, 9.80665
 
 # ---- 02A
 f = Fig(WIDE)
-X = lambda e: 22 + 11.0 * (e + 18)
+def x_02a_01(e: float):
+    return 22 + 11.0 * (e + 18)
+paper_x = x_02a_01
 f.arrow(12, 56, 531, 56, 1); f.text(527, 69, "length [m]", 7.5, "e")
 for e in range(-18, 28):
-    f.line(X(e), 53 if e % 3 == 0 else 54.5, X(e), 56, .6)
-for e, p in zip(range(-18, 28, 3), "am fm pm nm µm mm m km Mm Gm Tm Pm Em Zm Ym".split() + [""]):
-    f.text(X(e), 48, p, 7.5, bold=e == 0); f.text(X(e), 66, f"10^{{{e}}}".replace("-", "−") if e else "1", 7) if e < 25 else None
+    f.line(paper_x(e), 53 if e % 3 == 0 else 54.5, paper_x(e), 56, .6)
+for e, p in zip(range(-18, 28, 3), ["am", "fm", "pm", "nm", "µm", "mm", "m", "km", "Mm", "Gm", "Tm", "Pm", "Em", "Zm", "Ym"] + [""]):
+    f.text(paper_x(e), 48, p, 7.5, bold=e == 0); f.text(paper_x(e), 66, f"10^{{{e}}}".replace("-", "−") if e else "1", 7) if e < 25 else None
 items = ((1.7e-15, "proton", 0), (1.06e-10, "hydrogen\natom", 0), (1e-7, "virus", 0), (7e-5, "hair\nthickness", 0), (1.7, "person", 0), (1.274e7, "Earth", 0), (1.392e9, "Sun", 1), (1.496e11, "distance\nto the Sun", 0), (9.461e15, "light-year", 0), (9e20, "Milky Way", 0), (8.8e26, "visible\nuniverse", 0),
          (5.5e-7, "visible\nlight", 1), (.02, "coin", 1), (2e-9, "DNA", 1), (8.85e3, "Mt. Everest", 1), (4.04e16, "nearest star", 1), (2.4e22, "distance to\nAndromeda", 1))
 for v, s, low in items:
-    x = X(log10(v)); f.dot(x, 56, 2.2)
+    x = paper_x(log10(v)); f.dot(x, 56, 2.2)
     if low:
         f.line(x, 69, x, 78, .5); f.text(x, 87, s, 7.5)
     else:
@@ -24,7 +31,7 @@ f.save("02A-01")
 
 f = Fig()
 D = (("speed", (1, 0, -1, 0, 0, 0, 0), "m/s"), ("force", (1, 1, -2, 0, 0, 0, 0), "N"), ("pressure", (-1, 1, -2, 0, 0, 0, 0), "Pa"), ("energy", (2, 1, -2, 0, 0, 0, 0), "J"), ("voltage", (2, 1, -3, -1, 0, 0, 0), "V"), ("entropy", (2, 1, -2, 0, -1, 0, 0), "J/K"), ("illuminance", (-2, 0, 0, 0, 0, 0, 1), "lx"))
-for k, (s, u) in enumerate(zip("LMTIΘNJ", "m kg s A K mol cd".split())):
+for k, (s, u) in enumerate(zip("LMTIΘNJ", ["m", "kg", "s", "A", "K", "mol", "cd"])):
     x = 80 + 22 * k; f.text(x + 11, 8, s, 8, bold=True); f.text(x + 11, 16.5, u, 7)
 for i, (nm, ex, u) in enumerate(D):
     y = 20 + 10.2 * i; f.text(74, y + 7.6, nm, 7.5, "e"); f.text(242, y + 7.6, u, 7.5, "m")
@@ -35,7 +42,7 @@ for i, (nm, ex, u) in enumerate(D):
 f.save("02A-02")
 
 
-def apple(f, x, y, r=6):
+def apple(f: Fig, x: float, y: float, r: float =6):
     f.path(f"M{x} {y - r * .7}C{x + r * 1.5} {y - r * 1.5} {x + r * 1.4} {y + r} {x} {y + r * .95}C{x - r * 1.4} {y + r} {x - r * 1.5} {y - r * 1.5} {x} {y - r * .7}Z", .9, 0, "g"); f.path(f"M{x} {y - r * .7}Q{x + 1} {y - r * 1.3} {x + 3} {y - r * 1.6}", .9)
 
 
@@ -57,16 +64,16 @@ for x, s, n_ in ((33, "N = kg m/s²", "force"), (99, "Pa = N/m²", "pressure"), 
 f.save("02A-03")
 
 f = Fig()
-P = {"W": (22, 15, "power"), "V": (92, 15, "voltage"), "Ω": (162, 15, "resistance"), "S": (232, 15, "conductance"), "Wb": (92, 46, "magnetic flux"), "H": (162, 46, "inductance"), "T": (22, 46, "flux density"), "A": (22, 77, "current"), "C": (92, 77, "charge"), "F": (162, 77, "capacitance")}
+map_point = {"W": (22, 15, "power"), "V": (92, 15, "voltage"), "Ω": (162, 15, "resistance"), "S": (232, 15, "conductance"), "Wb": (92, 46, "magnetic flux"), "H": (162, 46, "inductance"), "T": (22, 46, "flux density"), "A": (22, 77, "current"), "C": (92, 77, "charge"), "F": (162, 77, "capacitance")}
 for a, b, s in (("W", "V", "÷ A"), ("V", "Ω", "÷ A"), ("Ω", "S", "1/x"), ("Wb", "H", "÷ A"), ("Wb", "T", "÷ m²"), ("A", "C", "× s"), ("C", "F", "÷ V")):
-    (x, y, _), (X_, Y_, _) = P[a], P[b]; d = 1 if X_ > x else -1; f.arrow(x + 15 * d, y, X_ - 15 * d, Y_, .8, s=4); f.text((x + X_) / 2, y - 3, s, 7.5)
+    (x, y, _), (X_, Y_, _) = map_point[a], map_point[b]; d = 1 if X_ > x else -1; f.arrow(x + 15 * d, y, X_ - 15 * d, Y_, .8, s=4); f.text((x + X_) / 2, y - 3, s, 7.5)
 f.flow([(104, 22), (104, 39)], .8, s=4); f.text(108, 33, "× s", 7.5, "s")
-for s, (x, y, nm) in P.items():
+for s, (x, y, nm) in map_point.items():
     f.box(x - 14, y - 7, 28, 14, s, "gg" if s == "A" else "g", 8.5, bold=True); f.text(x if s not in ("V",) else x - 8, y + 14.5, nm, 7, ital=True)
 f.text(192, 80, "dark: SI base unit", 7, "s", ital=True); f.save("02A-04")
 
 
-def ruler(f, x0, x1, y, up, lo, name_up, name_lo):
+def ruler(f: Fig, x0: float, x1: float, y: float, up: Iterable[tuple[float, str]], lo: Iterable[tuple[float, str]], name_up: str, name_lo: str):
     """Double scale: up and lo are lists of (fraction, label)."""
     f.line(x0, y, x1, y, 1)
     for t, s in up:
@@ -79,7 +86,9 @@ def ruler(f, x0, x1, y, up, lo, name_up, name_lo):
 f = Fig()
 ruler(f, 16, 222, 22, [(v / 126, str(v)) for v in range(0, 121, 20)], [(v / 35, str(v)) for v in range(0, 36, 5)], "km/h", "m/s"); f.line(16 + 206 * 90 / 126, 8, 16 + 206 * 90 / 126, 22, .6, 1); f.dot(16 + 206 * 90 / 126, 22, 2.2); f.text(16 + 206 * 90 / 126, 6, "90", 7.2)
 f.text(119, 44, "one factor: both scales start at zero", 7.2, ital=True)
-T0, T1 = -40, 110; q = lambda c: (c - T0) / (T1 - T0)
+T0, T1 = -40, 110
+def q(c: float):
+    return (c - T0) / (T1 - T0)
 ruler(f, 16, 222, 66, [(q(v), str(v).replace("-", "−")) for v in range(-40, 101, 20)], [(q(k - 273.15), str(k)) for k in range(240, 381, 20)], "°C", "K"); f.text(119, 89, "same step size, but the zero points differ by 273.15", 7.2, ital=True); f.save("02A-05")
 
 f = Fig()
@@ -97,7 +106,8 @@ f.text(228, 64, "✓", 9)
 f.line(14, 72, 248, 72, .4); f.text(14, 86, "*v*_0 *t* + *a* *t*:  m + m/s", 8, "s"); f.text(116, 86, "cannot be added, so the formula is wrong", 7.5, "s", ital=True); f.save("02A-06")
 
 f = Fig()
-cd = lambda r: 24 / r * (1 + .15 * r ** .687) + .42 / (1 + 42500 * r ** -1.16)
+def cd(r: float):
+    return 24 / r * (1 + .15 * r ** .687) + .42 / (1 + 42500 * r ** -1.16)
 a = f.graph((.1, 2e5), (.1, 1000), "Reynolds number Re = ρUD/μ", "drag coefficient", [(10.0 ** k, f"10^{{{k}}}".replace("-", "−") if k else "1") for k in range(-1, 6)], [(10.0 ** k, f"10^{k}" if k > 1 else ("0.1", "1", "10")[k + 1]) for k in range(-1, 4)], logx=True, logy=True)
 a.curve(cd); a.curve(lambda r: 24 / r, .1, 60, .8, 1)
 pts = ((1260 * .1 * .005 / 1.4, "5 mm ball in glycerin", 1.6, 1.25, "s"), (998 * .3 * .01 / 1.0e-3, "10 mm ball in water", .35, 4.5, "m"), (1.2 * 10 * .22 / 1.8e-5, "football in air", 1.2, 2.3, "e"))
@@ -152,10 +162,12 @@ for x0, s, L in ((4, "cold: slow", 7), (64, "hot: fast", 17)):
     for x, y, u, v in ((12, 14, 1, .1), (36, 12, -.7, .7), (40, 34, -.3, -1), (13, 40, .6, -.8), (30, 42, .8, .6 if L < 10 else -.5)):
         f.dot(x0 + x, 18 + y, 2.4); f.arrow(x0 + x, 18 + y, x0 + x + L * u, 18 + y + L * v, .8, s=3.2)
 f.text(60, 84, "mean energy per atom 3/2 *k*_B*T*", 7.5)
-X = lambda T: 136 + .285 * T
+def x_02b_05(T: float):
+    return 136 + .285 * T
+paper_x = x_02b_05
 f.arrow(136, 46, 256, 46, 1)
 for T, s, up in ((0, "0 K\nnothing colder", 1), (77.4, "77 K\nnitrogen boils", 0), (273.15, "273.15 K\nwater freezes", 1), (373.12, "373.1 K\nwater boils", 0)):
-    f.line(X(T), 42, X(T), 50, 1); f.text(max(X(T), 160) if T == 0 else X(T) - (8 if T > 300 else 0), 26 if up else 62, s, 7.2)
+    f.line(paper_x(T), 42, paper_x(T), 50, 1); f.text(max(paper_x(T), 160) if T == 0 else paper_x(T) - (8 if T > 300 else 0), 26 if up else 62, s, 7.2)
 f.text(196, 88, "absolute temperature", 7.2, ital=True); f.save("02B-05")
 
 f = Fig()
@@ -186,9 +198,9 @@ f.save("02B-07")
 
 f = Fig()
 f.rect(6, 4, 146, 58, None, .7, 1, r=6)
-P = {"s": (28, 36, "Δν_{Cs}"), "m": (78, 36, "*c*"), "kg": (128, 36, "*h*"), "K": (190, 19, "*k*_B"), "cd": (190, 51, "*K*_{cd}"), "A": (28, 80, "*e*"), "mol": (100, 80, "*N*_A")}
+map_point = {"s": (28, 36, "Δν_{Cs}"), "m": (78, 36, "*c*"), "kg": (128, 36, "*h*"), "K": (190, 19, "*k*_B"), "cd": (190, 51, "*K*_{cd}"), "A": (28, 80, "*e*"), "mol": (100, 80, "*N*_A")}
 f.arrow(39, 36, 66, 36, 1); f.arrow(89, 36, 116, 36, 1); f.bend(34, 26, 78, 0, 121, 26, 1); f.arrow(28, 47, 28, 68, 1); f.arrow(152, 27, 178, 20.5, 1); f.arrow(152, 43, 178, 49.5, 1)
-for u, (x, y, c) in P.items():
+for u, (x, y, c) in map_point.items():
     f.node(x, y, 11, u, "gg" if u == "s" else "w", 9, 1, bold=True)
     if u in "ms kg":
         f.text(x + (14 if u == "s" else 0), y + (18 if u == "s" else 20), c, 8.5)

@@ -1,8 +1,14 @@
 """Draw psychology (54A), team (54B) and human-factor (54C) figures."""
-from math import comb, cos, erf, exp, log2, pi, radians, sin, sqrt
-from figkit import *
 
-def table(f, cols, rows, y=9, step=13, size=7.2, width=None, bold0=True, italic=()):
+from __future__ import annotations
+
+from collections.abc import Callable, Iterable, Sequence
+from math import comb, erf, exp, log2, sqrt
+
+from figkit import WIDE, Fig, Point, span
+
+
+def table(f: Fig, cols: Sequence[tuple[float, str]], rows: Iterable[Sequence[object]], y: float =9, step: float =13, size: float =7.2, width: float | None =None, bold0: bool =True, italic: Iterable[int] =()):
     """Compact text table: cols holds (x, heading)."""
     for x, h in cols: f.text(x, y, h, size, "s", bold=True)
     w = width or f.w - 2; f.line(2, y + 3.5, w, y + 3.5, .8)
@@ -42,8 +48,15 @@ for x0, v in ((1.1, (83, 78, 71)), (3.9, (40, 56, 61))):
 for i, (s, fl) in enumerate((("read 4 times", "w"), ("read 3, recall 1", "g"), ("read 1, recall 3", "k"))): f.rect(192, 14 + 15 * i, 8, 8, fl, .8); f.text(204, 21 + 15 * i, s, 7.2, "s")
 f.text(192, 66, "self-testing wins", 7.4, "s", bold=True); f.text(192, 76, "in the long run", 7.4, "s", bold=True); f.save("54A-05")
 
-f = Fig(); v = lambda x: x ** .88 if x >= 0 else -2.25 * (-x) ** .88
-X = lambda x: 131 + x * 1.1; Y = lambda y: 40 - y * .40
+f = Fig()
+def v_54a_06(x: float):
+    return x ** .88 if x >= 0 else -2.25 * (-x) ** .88
+v = v_54a_06
+def X(x: float):
+    return 131 + x * 1.1
+def y_54a_06(y: float):
+    return 40 - y * .40
+Y = y_54a_06
 f.arrow(12, 40, 252, 40, .8); f.arrow(131, 90, 131, 4, .8); f.poly([(X(x), Y(v(x))) for x in span(-100, 100, 161) if Y(v(x)) < 90], 1.6)
 f.text(252, 50, "gain", 7.5, "e"); f.text(14, 36, "loss", 7.5, "s"); f.text(137, 9, "felt value", 7.5, "s")
 for x in (45, -45): f.line(X(x), 40, X(x), Y(v(x)), .7, 1); f.line(X(x), Y(v(x)), 131, Y(v(x)), .7, 1); f.dot(X(x), Y(v(x)), 2.1)
@@ -67,11 +80,13 @@ f.text(252, 95, "The same person can need S4 for one task and S1 for another.", 
 
 f = Fig(); f.arrow(20, 72, 256, 72, .8); f.arrow(20, 72, 20, 2, .8); f.text(13, 38, "performance", 7.3, rot=-90)
 K = [(20, 48), (45, 44), (72, 58), (98, 64), (124, 52), (156, 32), (196, 17), (252, 12)]
-def smooth(p, m=14):
-    out = []
+def smooth(p: Sequence[Point], m: int =14):
+    out = list[Point]()
     for i in range(len(p) - 1):
         a_, b_, c_, d_ = p[max(i - 1, 0)], p[i], p[i + 1], p[min(i + 2, len(p) - 1)]
-        for t in span(0, 1, m): out.append(tuple(.5 * (2 * b_[k] + (c_[k] - a_[k]) * t + (2 * a_[k] - 5 * b_[k] + 4 * c_[k] - d_[k]) * t * t + (3 * b_[k] - a_[k] - 3 * c_[k] + d_[k]) * t ** 3) for k in (0, 1)))
+        for t in span(0, 1, m):
+            x, y = tuple(.5 * (2 * b_[k] + (c_[k] - a_[k]) * t + (2 * a_[k] - 5 * b_[k] + 4 * c_[k] - d_[k]) * t * t + (3 * b_[k] - a_[k] - 3 * c_[k] + d_[k]) * t ** 3) for k in (0, 1))
+            out.append((x, y))
     return out
 f.poly(smooth(K), 1.6)
 for x in (66, 118, 182): f.line(x, 4, x, 72, .6, 1)
@@ -91,7 +106,9 @@ f = Fig(); f.arrow(24, 80, 256, 80, .8); f.arrow(24, 80, 24, 4, .8); f.text(140,
 for x, y, s, t, fl in ((28, 7, "comfort", "nice, but little progress", "w"), (142, 7, "learning", "mistakes are reported early", "g"), (28, 44, "apathy", "nobody cares", "w"), (142, 44, "fear", "problems are hidden", "gg")): f.rect(x, y, 110, 33, fl, .8); f.text(x + 55, y + 14, s, 8.4, bold=True); f.text(x + 55, y + 25, t, 7.2, ital=True)
 f.save("54B-05")
 
-f = Fig(); C = lambda k, p: sum(comb(k, j) * p ** j * (1 - p) ** (k - j) for j in range(k // 2 + 1, k + 1))
+f = Fig()
+def C(k: int, p: float):
+    return sum(comb(k, j) * p ** j * (1 - p) ** (k - j) for j in range(k // 2 + 1, k + 1))
 a = f.graph((1, 25), (0, 1.2), "number of independent people (odd)", "majority is right", [1, 5, 9, 13, 17, 21, 25], [0, .25, .5, .75, 1]); ks = range(1, 26, 2)
 for p, d in ((.7, 0), (.6, 0), (.45, 1)): a.data([(k, C(k, p)) for k in ks], 1.3, d); a.dots([(k, C(k, p)) for k in ks], 1.4)
 print("jury", C(9, .7), C(9, .6), C(9, .45)); a.text(9, 1.06, "each 70% right"); a.text(21.5, .71, "60%"); a.text(11, .14, "45%: worse than one alone"); f.save("54B-06")
@@ -120,7 +137,9 @@ f = Fig(); f.circle(30, 46, 3, "k"); f.arrow(33, 46, 128, 46, 1.2); f.rect(128, 
 a = f.axes(186, 10, 68, 54, (0, 6), (0, 1.2), "difficulty [bit]", "time [s]", [0, 2, 4, 6], [0, .5, 1]); a.curve(lambda i: .1 + .15 * i, w=1.4); f.save("54C-03")
 
 f = Fig(); a = f.axes(14, 10, 150, 60, (1450, 2050), (0, 1.15), "body height [mm]", "", [1500, 1600, 1700, 1800, 1900, 2000], [])
-g = lambda m, s: (lambda x: exp(-((x - m) / s) ** 2 / 2)); a.curve(g(1650, 65), w=1.4, dash=1); a.curve(g(1780, 70), w=1.4)
+def g(m: float, s: float) -> Callable[[float], float]:
+    return (lambda x: exp(-((x - m) / s) ** 2 / 2))
+a.curve(g(1650, 65), w=1.4, dash=1); a.curve(g(1780, 70), w=1.4)
 lo, hi = 1650 - 1.645 * 65, 1780 + 1.645 * 70; print("P5 P95", lo, hi); a.vline(lo, 0, 1, 0, .5); a.vline(hi, 0, 1, 0, .5); a.text(1600, 1.05, "women", "m"); a.text(1845, 1.05, "men", "m"); a.text(lo - 6, .52, "P5", "e"); a.text(hi + 6, .52, "P95")
 for i, (s, t) in enumerate((("reach", "fit the small person: P5"), ("clearance", "fit the tall person: P95"), ("adjust", "chair, desk, seat: P5 to P95"))): f.text(172, 18 + 25 * i, s, 7.6, "s", bold=True); f.text(172, 28 + 25 * i, t, 7, "s", ital=True)
 f.save("54C-04")
@@ -135,9 +154,15 @@ for i, s in enumerate(("top of screen at or", "below eye height", "forearms supp
 f.save("54C-05")
 
 f = Fig(); a = f.axes(16, 8, 232, 60, (-3.5, 5.5), (0, 1.12), "strength of the signal", "", [], []); d, c = 2, 1.2
-n0, n1 = (lambda x: exp(-x * x / 2)), (lambda x: exp(-(x - d) ** 2 / 2))
+def n0_54c_06(x: float):
+    return exp(-x * x / 2)
+def n1_54c_06(x: float):
+    return exp(-(x - d) ** 2 / 2)
+n0, n1 = n0_54c_06, n1_54c_06
 a.fill([(x, n1(x)) for x in span(-3.5, c, 60)], fill="h1"); a.fill([(x, n0(x)) for x in span(c, 5.5, 60)], fill="gg"); a.curve(n0, w=1.3, dash=1); a.curve(n1, w=1.4); a.vline(c, 0, 1.3)
-Phi = lambda z: .5 * (1 + erf(z / sqrt(2))); miss, false = Phi(c - d), 1 - Phi(c); print("miss", miss, "false alarm", false)
+def Phi(z: float):
+    return .5 * (1 + erf(z / sqrt(2)))
+miss, false = Phi(c - d), 1 - Phi(c); print("miss", miss, "false alarm", false)
 a.text(-1.1, .93, "good part", "e"); a.text(3.1, .93, "defect"); a.text(c + .1, 1.03, "limit"); f.text(a.X(-3.3), a.Y(.66), f"missed defects\n(hatched): {miss * 100:.0f}%", 7.2, "s"); f.text(a.X(5.4), a.Y(.66), f"false alarms\n(gray): {false * 100:.0f}%", 7.2, "e"); f.save("54C-06")
 
 f = Fig(); a = f.graph((0, 24), (0, 1.1), "time of day", "alertness", [0, 4, 8, 12, 16, 20, 24], [])

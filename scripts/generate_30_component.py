@@ -1,12 +1,18 @@
 """Draw the component-engineering figures (30R1 to 30R8). Curves are computed from the formulas on the cards."""
-from math import comb, erf, exp, log, log10, pi, sin, sqrt
+
+from __future__ import annotations
+
+import itertools
 import random
-from figkit import CARD, WIDE, Fig, span
+from collections.abc import Iterable, Sequence
+from math import comb, erf, exp, log, log10, pi, sin, sqrt
+
+from figkit import WIDE, Fig, Point, span
 
 K_EV = 8.617333e-5  # Boltzmann constant in eV/K
 
 
-def table(f, x, y, cols, rows, size=7, rh=11.8, bold0=False, lines=True):
+def table(f: Fig, x: float, y: float, cols: Sequence[tuple[float, str]], rows: Iterable[Sequence[object]], size: float =7, rh: float =11.8, bold0: bool =False, lines: bool =True):
     """Ruled table; cols holds (width, anchor) and the first row is the header."""
     X = [x]
     for w, _ in cols:
@@ -23,18 +29,24 @@ def table(f, x, y, cols, rows, size=7, rh=11.8, bold0=False, lines=True):
     return f
 
 
-def arrhenius(ea, tu, ts):
+def arrhenius(ea: float, tu: float, ts: float):
     return exp(ea / K_EV * (1 / (tu + 273.15) - 1 / (ts + 273.15)))
 
 
-def norm_cdf(z):
+def norm_cdf(z: float):
     return .5 * (1 + erf(z / sqrt(2)))
 
 
 # ---------------------------------------------------------------- 30R1 Component reliability
 f = Fig()
 a = f.graph((0, 20), (0, 100), "time in use [years]", "failure rate [FIT]", (0, 5, 10, 15, 20), (0, 50, 100))
-early, rnd, wear = lambda t: 26 * max(t, .02) ** -.6, lambda t: 12, lambda t: 6 * 6 * (t / 17) ** 5
+def early_30r1_01(t: float):
+    return 26 * max(t, .02) ** -.6
+def rnd_30r1_01(t: float):
+    return 12
+def wear_30r1_01(t: float):
+    return 6 * 6 * (t / 17) ** 5
+early, rnd, wear = early_30r1_01, rnd_30r1_01, wear_30r1_01
 f.rect(a.X(3), a.y, a.X(15) - a.X(3), a.h, "l", 0)
 a.curve(lambda t: early(t) + rnd(t) + wear(t), .1, 20, 1.5); a.curve(early, .1, 20, .8, 1); a.curve(wear, 0, 20, .8, 2); a.hline(12, 3, .6)
 a.vline(15, 0, .7); a.text(1.7, 78, "early failures:", bold=True); a.text(1.7, 66, "defects, β < 1"); a.text(9, 44, "useful life:", "m", bold=True); a.text(9, 32, "random, β ≈ 1", "m")
@@ -48,7 +60,8 @@ assert abs((1 - exp(-1000e-9 * 8000)) - .00797) < 1e-4
 
 rng = random.Random(4)
 f = Fig()
-W = lambda F: log(-log(1 - F))
+def W(F: float):
+    return log(-log(1 - F))
 a = f.graph((100, 10000), (W(.01), W(.995)), "life [cycles]", "failed", ((100, "100"), (1000, "1000"), (10000, "10 000")), ((W(.01), "1%"), (W(.1), "10%"), (W(.632), "63%"), (W(.99), "99%")), logx=True)
 beta, eta = 3.0, 2000.0
 life = sorted(eta * (-log(1 - rng.random())) ** (1 / beta) for _ in range(12))
@@ -60,7 +73,7 @@ assert abs(b10 - 945) < 2
 f = Fig()
 a = f.graph((1e6, 1e9), (1, 5000), "equivalent device hours T", "upper bound [FIT]", logx=True, logy=True)
 for conf, d in ((.95, 1), (.6, 0)):
-    a.curve(lambda T: -log(1 - conf) / T * 1e9, dash=d)
+    a.curve(lambda T, *, conf = conf: -log(1 - conf) / T * 1e9, dash=d)
 T0 = 231 * 1000 * arrhenius(.7, 55, 125); lam = -log(.4) / T0 * 1e9
 f.line(a.X(T0), a.Y(1), a.X(T0), a.Y(lam), .7, 2); f.line(a.X(1e6), a.Y(lam), a.X(T0), a.Y(lam), .7, 2); a.dots([(T0, lam)], 2.2)
 a.text(2.1e7, 160, "95% confidence (dashed)", bg=True); a.text(4e7, 1.6, "60% (solid)"); a.text(1.2e6, 8, "231 parts · 1000 h · 78"); a.text(1.2e6, 3, "= 1.8·10^7 h: 51 FIT"); f.save("30R1-04")
@@ -69,7 +82,7 @@ assert abs(lam - 51) < 1 and abs(arrhenius(.7, 55, 125) - 77.6) < .5
 f = Fig()
 a = f.graph((55, 175), (1, 5000), "stress temperature [°C]", "acceleration A_F", (55, 85, 125, 150, 175), logy=True)
 for ea, d in ((.5, 2), (.7, 0), (.9, 1)):
-    a.curve(lambda t: arrhenius(ea, 55, t), dash=d); 
+    a.curve(lambda t, *, ea = ea: arrhenius(ea, 55, t), dash=d);
 a.dots([(125, arrhenius(.7, 55, 125))], 2.2); a.vline(125, 2, .6, y1=77.6); a.text(127, 5, "78 at 125 °C"); a.text(119, 900, "*E*_a = 0.9 eV", "e"); a.text(151, 480, "0.7 eV", bg=True); a.text(152, 19, "0.5 eV"); f.save("30R1-05")
 
 f = Fig()
@@ -79,10 +92,11 @@ a.text(192, 330, "test: 1000 cycles, 205 K", "e"); a.text(56, 5200, "11 700 cycl
 assert abs((205 / 60) ** 2 - 11.67) < .02
 
 f = Fig()
-peck = lambda rh, t: (85 / rh) ** 3 * arrhenius(.7, t, 85)
+def peck(rh: float, t: float):
+    return (85 / rh) ** 3 * arrhenius(.7, t, 85)
 a = f.graph((30, 85), (.1, 200), "relative humidity in use [%]", "years", (30, 40, 50, 60, 70, 85), ((.1, "0.1"), (1, "1"), (10, "10"), (100, "100")), logy=True)
 for t, d in ((30, 1), (40, 0), (60, 2)):
-    a.curve(lambda rh: peck(rh, t) * 1000 / 8760, dash=d)
+    a.curve(lambda rh, *, t = t: peck(rh, t) * 1000 / 8760, dash=d)
 y40 = peck(60, 40) * 1000 / 8760; a.dots([(60, y40)], 2.2); a.text(40, 54, "30 °C", "m", bg=True); a.text(40, 23, "40 °C", "m", bg=True); a.text(40, 4.8, "60 °C", "m", bg=True); a.text(62, 62, "40 °C, 60%: 8.4 years"); a.arrow(67, 52, 60.7, 11, w=.6, s=4); f.save("30R1-07")
 assert abs(y40 - 8.4) < .1
 
@@ -98,7 +112,8 @@ f.save("30R1-08"); print(f"30R1-08 equivalent hours {sum(eq):.0f}, shares {[roun
 # ---------------------------------------------------------------- 30R2 Power devices
 f = Fig()
 a = f.graph((0, 200), (0, 700), "time [ns]", "V_{DS} [V]", (0, 50, 100, 150, 200), (0, 200, 400, 650))
-ring = lambda t: 0 if t < 30 else 400 * (t - 30) / 20 if t < 50 else 400 + 60 * exp(-(t - 57) / 40) * sin(2 * pi * (t - 50) / 28) / sin(2 * pi * 7 / 28) if t > 57 else 400 + 60 * sin(2 * pi * (t - 50) / 28)
+def ring(t: float):
+    return 0 if t < 30 else 400 * (t - 30) / 20 if t < 50 else 400 + 60 * exp(-(t - 57) / 40) * sin(2 * pi * (t - 50) / 28) / sin(2 * pi * 7 / 28) if t > 57 else 400 + 60 * sin(2 * pi * (t - 50) / 28)
 a.curve(ring, count=400); a.hline(650, 0, 1.1); a.hline(520, 1, .8); a.hline(400, 2, .5); a.text(4, 590, "rating 650 V"); a.text(4, 465, "80%: 520 V")
 f.arrow(a.X(150), a.Y(500), a.X(63), a.Y(466), .6); a.text(152, 462, "overshoot 60 V", bg=True); a.text(110, 200, "supply 400 V, 20 nH, 3 A/ns"); f.save("30R2-01")
 
@@ -130,7 +145,8 @@ f.coil(212, 8, 212, 30, 4, 4); f.line(212, 4, 212, 8); f.text(221, 22, "*L* = 1 
 
 # 30R2-05 switching waveforms, computed from piecewise-linear current and voltage.
 f = Fig(WIDE)
-lerp = lambda pts, t: next((p[1] + (q[1] - p[1]) * (t - p[0]) / (q[0] - p[0]) for p, q in zip(pts, pts[1:]) if p[0] <= t <= q[0]), pts[-1][1])
+def lerp(pts: Sequence[Point], t: float):
+    return next((p[1] + (q[1] - p[1]) * (t - p[0]) / (q[0] - p[0]) for p, q in itertools.pairwise(pts) if p[0] <= t <= q[0]), pts[-1][1])
 for x0, ttl, vg, vd, cur, marks in (
     (60, "turn-on", [(0, 0), (40, .33), (62, .5), (72, .5), (112, .5), (150, 1), (200, 1)], [(0, 1), (40, 1), (62, .9), (72, .88), (112, .06), (200, .03)], [(0, 0), (40, 0), (62, 1), (72, 1.45), (80, 1), (200, 1)], (40, 62, 72, 112)),
     (318, "turn-off", [(0, 1), (30, .52), (80, .5), (106, .3), (140, .06), (200, 0)], [(0, .03), (30, .06), (80, 1), (90, 1.25), (106, 1.02), (112, .97), (120, 1), (200, 1)], [(0, 1), (30, 1), (80, .98), (106, 0), (200, 0)], (30, 80, 106))):
@@ -140,7 +156,7 @@ for x0, ttl, vg, vd, cur, marks in (
     for y0, h in ((36, 20), (72, 20), (106, 26)):
         f.line(x0, y0, x0 + 204, y0, .6)
     f.poly([(x0 + t, 36 - 20 * v) for t, v in vg], 1.3); f.poly([(x0 + t, 72 - 20 * v) for t, v in vd], 1.3); f.poly([(x0 + t, 72 - 20 * v) for t, v in cur], 1.2, 1)
-    ts = [t for t in range(0, 201)]; pw = [(x0 + t, 106 - 19 * lerp(vd, t) * lerp(cur, t)) for t in ts]
+    ts = [t for t in range(201)]; pw = [(x0 + t, 106 - 19 * lerp(vd, t) * lerp(cur, t)) for t in ts]
     f.poly([(x0, 106)] + pw + [(x0 + 200, 106)], .9, 0, "g", True)
 for s, y in (("gate voltage", 28), ("V_{DS} solid", 58), ("I_D dashed", 67), ("loss V · I", 96)):
     f.text(54, y, s, 7.2, "e")
@@ -148,7 +164,9 @@ f.text(152, 23, "Miller plateau", 7.2, "m", bg=True); f.text(214, 47, "peak from
 f.save("30R2-05")
 
 f = Fig()
-FOSTER = ((.05, 5e-5), (.15, 1e-3), (.2, 1e-2), (.1, 1e-1)); Z = lambda t: sum(r * (1 - exp(-t / tau)) for r, tau in FOSTER)
+FOSTER = ((.05, 5e-5), (.15, 1e-3), (.2, 1e-2), (.1, 1e-1))
+def Z(t: float):
+    return sum(r * (1 - exp(-t / tau)) for r, tau in FOSTER)
 a = f.graph((1e-5, 1), (.005, 1), "pulse length [s]", "Z_{θJC} [K/W]", logx=True, logy=True, yt=((.01, "0.01"), (.1, "0.1"), (1, "1")))
 a.curve(Z); a.curve(lambda t: .1 * .5 + .9 * Z(t), dash=1); a.curve(lambda t: .5 * .5 + .5 * Z(t), dash=2); a.dots([(1e-3, Z(1e-3))], 2.2)
 a.text(1.35e-5, .36, "D = 0.5 (dotted)"); a.text(1.35e-5, .13, "D = 0.1 (dashed)"); a.text(2.2e-4, .013, "single pulse"); a.text(1.4e-3, .075, f"1 ms: {Z(1e-3):.2f} K/W"); a.text(.9, .62, "steady R_θ = 0.5", "e"); f.save("30R2-06"); print("Z 1 ms", Z(1e-3))
@@ -169,21 +187,24 @@ VREF, R1, R2 = .8, 52.3, 10.0
 VOUT = VREF * (1 + R1 / R2); cR = R1 / (R1 + R2); parts = (("reference", 1.5), ("*R*_1", cR), ("*R*_2", cR))
 wc, rss = sum(p for _, p in parts), sqrt(sum(p * p for _, p in parts)); assert abs(wc - 3.18) < .01 and abs(rss - 1.92) < .01
 f = Fig()
-X = lambda p: 92 + 46 * p
+def x_30r3_01(p: float):
+    return 92 + 46 * p
+paper_x = x_30r3_01
 f.text(88, 21, "worst case: add", 7.3, "e"); f.text(88, 56, "root sum square", 7.3, "e"); x = 0
 for (s, p), fill in zip(parts, ("g", "w", "gg")):
-    f.rect(X(x), 12, 46 * p, 14, fill); f.text(X(x + p / 2), 21.5, s, 7); x += p
-f.text(X(wc) - 2, 36, f"±{wc:.1f}% = {VOUT * (1 - wc / 100):.2f} to {VOUT * (1 + wc / 100):.2f} V", 7.3, "e"); f.rect(X(0), 47, 46 * rss, 14, "h1"); f.text(X(rss) + 5, 56.5, f"±{rss:.1f}%", 7.3, "s")
-f.line(X(0), 8, X(0), 74, .9); f.line(X(0), 74, X(3.4), 74, .8)
+    f.rect(paper_x(x), 12, 46 * p, 14, fill); f.text(paper_x(x + p / 2), 21.5, s, 7); x += p
+f.text(paper_x(wc) - 2, 36, f"±{wc:.1f}% = {VOUT * (1 - wc / 100):.2f} to {VOUT * (1 + wc / 100):.2f} V", 7.3, "e"); f.rect(paper_x(0), 47, 46 * rss, 14, "h1"); f.text(paper_x(rss) + 5, 56.5, f"±{rss:.1f}%", 7.3, "s")
+f.line(paper_x(0), 8, paper_x(0), 74, .9); f.line(paper_x(0), 74, paper_x(3.4), 74, .8)
 for t in (0, 1, 2, 3):
-    f.line(X(t), 74, X(t), 76, .6); f.text(X(t), 83, f"{t}%", 7)
-f.text(X(1.7), 91, "deviation of the output voltage", 7.3); f.save("30R3-01")
+    f.line(paper_x(t), 74, paper_x(t), 76, .6); f.text(paper_x(t), 83, f"{t}%", 7)
+f.text(paper_x(1.7), 91, "deviation of the output voltage", 7.3); f.save("30R3-01")
 
 f = Fig()
 rng = random.Random(1); N = 40000
 sim = [VREF * (1 + rng.gauss(0, .005)) * (1 + R1 * (1 + rng.gauss(0, .01 / 3)) / (R2 * (1 + rng.gauss(0, .01 / 3)))) for _ in range(N)]
 a = f.graph((4.80, 5.16), (0, 19), "output voltage [V]", "share [%]", ((4.8, "4.80"), (4.9, "4.90"), (5.0, "5.00"), (5.1, "5.10")), (0, 5, 10, 15))
-bw = .01; hist = {}
+bw = .01
+hist: dict[int, int] = {}
 for v in sim:
     hist[int(v / bw)] = hist.get(int(v / bw), 0) + 1
 a.bars([((k + .5) * bw, 100 * c / N) for k, c in sorted(hist.items()) if 4.8 < k * bw < 5.155], bw * .92, "g", .5)
@@ -194,10 +215,11 @@ f.arrow(a.X(VOUT * (1 - rss / 100)), a.Y(13), a.X(VOUT * (1 + rss / 100)), a.Y(1
 sd = sqrt(sum((v - VOUT) ** 2 for v in sim) / N) / VOUT * 100; assert abs(3 * sd - rss) < .05
 
 f = Fig(WIDE)
-g = lambda x, m, s: exp(-((x - m) / s) ** 2 / 2)
+def g(x: float, m: float, s: float):
+    return exp(-((x - m) / s) ** 2 / 2)
 for i, (m, s, t1, t2) in enumerate(((0, 1, "centered", "*C*_p = 1.67,  *C*_{pk} = 1.67"), (2, 1, "same spread, shifted", "*C*_p = 1.67,  *C*_{pk} = 1.00"))):
     a = f.axes(14 + 158 * i, 26, 142, 66, (-7, 7), (0, 1.1), "", "", ((-5, "LSL"), (0, "target"), (5, "USL")), (), grid=False)
-    a.fill([(x, g(x, m, s)) for x in span(-7, 7, 160)]); a.curve(lambda x: g(x, m, s)); a.vline(-5, 0, 1.1); a.vline(5, 0, 1.1); a.vline(m, 2, .6)
+    a.fill([(x, g(x, m, s)) for x in span(-7, 7, 160)]); a.curve(lambda x, *, m = m, s = s: g(x, m, s)); a.vline(-5, 0, 1.1); a.vline(5, 0, 1.1); a.vline(m, 2, .6)
     f.text(85 + 158 * i, 9, t1, 8, bold=True); f.text(85 + 158 * i, 20, t2, 8)
     y = a.Y(.3); f.arrow(a.X(m), y, a.X(5), y, .7, both=True, s=4); f.text((a.X(m) + a.X(5)) / 2, y - 3, "5σ" if m == 0 else "3σ", 7.5, bg=True)
 rows = [["*C*_{pk}", "distance", "beyond this limit", "meaning"]]
@@ -209,7 +231,7 @@ print([r[2] for r in rows])
 rng = random.Random(8)
 f = Fig()
 a = f.graph((0, 26), (-9, 9), "time (subgroups)", "value", (0, 5, 10, 15, 20, 25), ((-5, "LSL"), (0, "0"), (5, "USL")))
-allv, within = [], []
+allv, within = list[float](), list[float]()
 for k in range(1, 26):
     m = 1.5 * sin(2 * pi * k / 18); v = [m + rng.gauss(0, 1) * .9 for _ in range(5)]; allv += v; mv = sum(v) / 5; within.append(sum((q - mv) ** 2 for q in v) / 4)
     f.line(a.X(k), a.Y(min(v)), a.X(k), a.Y(max(v)), 1.6); a.dots([(k, mv)], 1.8, "w")
@@ -217,7 +239,8 @@ mu = sum(allv) / len(allv); sw = sqrt(sum(within) / 25); so = sqrt(sum((q - mu) 
 a.hline(5, 0, 1); a.hline(-5, 0, 1); a.text(.8, 6.6, f"inside one subgroup: σ = {sw:.2f},  *C*_{{pk}} = {cpk:.2f}"); a.text(.8, -7.8, f"over the whole time: s = {so:.2f},  *P*_{{pk}} = {ppk:.2f}"); f.save("30R3-04"); print("Cpk, Ppk", cpk, ppk)
 
 f = Fig()
-oc = lambda p, nn, c: sum(comb(nn, k) * p ** k * (1 - p) ** (nn - k) for k in range(c + 1))
+def oc(p: float, nn: int, c: int):
+    return sum(comb(nn, k) * p ** k * (1 - p) ** (nn - k) for k in range(c + 1))
 a = f.graph((0, .12), (0, 1), "share of defects in the lot", "accept lot", ((0, "0"), (.02, "2%"), (.04, "4%"), (.06, "6%"), (.08, "8%"), (.10, "10%"), (.12, "12%")), ((0, "0"), (.5, "50%"), (1, "100%")))
 a.curve(lambda p: oc(p, 50, 0)); a.curve(lambda p: oc(p, 50, 1), dash=1); pu = 1 - .05 ** (1 / 50); a.dots([(pu, .05)], 2.2); f.line(a.X(pu), a.Y(0), a.X(pu), a.Y(.05), .7, 2)
 a.text(.036, .56, "1 bad part allowed (dashed)"); a.text(.0035, .1, "none allowed"); a.text(.066, .40, "5% chance to miss\na lot with 5.8% defects"); f.arrow(a.X(.075), a.Y(.2), a.X(pu) + 3, a.Y(.055), .6, s=4); f.save("30R3-05"); assert abs(pu - .058) < .001
@@ -234,7 +257,9 @@ a.text(1, 5.4, "design sets the specification limits", size=7); a.text(1, -5.6, 
 
 f = Fig()
 a = f.graph((-1.4, 1.4), (0, 1.12), "true value", "chance to accept", ((-1, "LSL"), (0, "nominal"), (1, "USL")), ((0, "0"), (.5, "50%"), (1, "100%")))
-sm, gb = .1, .2; acc = lambda x, h: norm_cdf((h - x) / sm) - norm_cdf((-h - x) / sm)
+sm, gb = .1, .2
+def acc(x: float, h: float):
+    return norm_cdf((h - x) / sm) - norm_cdf((-h - x) / sm)
 for s in (-1, 1):
     f.rect(min(a.X(s), a.X(s * (1 - gb))), a.y, a.X(gb) - a.X(0), a.h, "l", 0); a.vline(s, 0, 1)
 a.curve(lambda x: acc(x, 1), dash=1); a.curve(lambda x: acc(x, 1 - gb)); a.text(0, .62, "with guard band *g* (gray): solid", "m"); a.text(0, .42, "without: dashed", "m"); a.text(0, .2, "measurement spread σ = 5% of the tolerance", "m", size=6.8); f.save("30R3-07")
@@ -254,13 +279,15 @@ table(f, 0, 0, ((56, "s"), (356, "s"), (127, "s")), [["document", "full title", 
 f.save("30R4-01")
 
 f = Fig()
-X = lambda t: 62 + (t + 40) * .62
+def x_30r4_02(t: float):
+    return 62 + (t + 40) * .62
+paper_x = x_30r4_02
 for k, (gr, t, s) in enumerate((("grade 0", 150, "next to engine, brakes"), ("grade 1", 125, "engine compartment"), ("grade 2", 105, "hot cabin places"), ("grade 3", 85, "passenger cabin"))):
-    y = 4 + 17.5 * k; f.text(56, y + 9, gr, 7.5, "e", bold=True); f.rect(X(-40), y, X(t) - X(-40), 13, "g"); f.text((X(-40) + X(t)) / 2, y + 9, s, 7.2); f.text(X(t) + 4, y + 9, f"{t} °C", 7.5, "s")
-f.line(X(-40), 0, X(-40), 75, .8); f.line(X(-40), 75, X(165), 75, .8)
+    y = 4 + 17.5 * k; f.text(56, y + 9, gr, 7.5, "e", bold=True); f.rect(paper_x(-40), y, paper_x(t) - paper_x(-40), 13, "g"); f.text((paper_x(-40) + paper_x(t)) / 2, y + 9, s, 7.2); f.text(paper_x(t) + 4, y + 9, f"{t} °C", 7.5, "s")
+f.line(paper_x(-40), 0, paper_x(-40), 75, .8); f.line(paper_x(-40), 75, paper_x(165), 75, .8)
 for t in (-40, 0, 25, 85, 125, 150):
-    f.line(X(t), 75, X(t), 77, .6); f.text(X(t), 84, f"{t}".replace("-", "−"), 7)
-f.text(X(55), 91.5, "ambient temperature [°C]", 7.3); f.save("30R4-02")
+    f.line(paper_x(t), 75, paper_x(t), 77, .6); f.text(paper_x(t), 84, f"{t}".replace("-", "−"), 7)
+f.text(paper_x(55), 91.5, "ambient temperature [°C]", 7.3); f.save("30R4-02")
 
 f = Fig()
 table(f, 0, 0, ((92, "s"), (106, "s"), (64, "s")), [["test (grade 1)", "conditions", "lots × parts"], ["operating life", "125 °C, 1000 h, biased", "3 × 77"], ["temperature cycling", "−55 to 150 °C, 1000 ×", "3 × 77"], ["moisture with bias", "85 °C, 85%, 1000 h", "3 × 77"], ["hot storage", "150 °C, 1000 h", "1 × 45"], ["ESD: body, device", "2 kV, 500 V", "3 per level"], ["latch-up", "±100 mA, overvoltage", "1 × 6"]], 7, 13.3); f.save("30R4-03")
@@ -305,9 +332,11 @@ table(f, 0, 0, ((78, "s"), (337, "s"), (124, "s")), [["document", "full title", 
 f.save("30R5-01")
 
 f = Fig()
-X = lambda h: 44 + 56 * (log10(h) - 1)
+def x_30r5_02(h: float):
+    return 44 + 56 * (log10(h) - 1)
+paper_x = x_30r5_02
 for k, (lv, h, s) in enumerate((("1", 16000, "unlimited"), ("2", 8760, "1 year"), ("2a", 672, "4 weeks"), ("3", 168, "168 hours"), ("4", 72, "72 hours"), ("5", 48, "48 hours"), ("5a", 24, "24 hours"))):
-    y = 11 + 9.6 * k; f.text(38, y + 6.6, lv, 7.5, "e", bold=True); f.rect(44, y, X(h) - 44, 7.6, "g" if h > 200 else "h1", .8); f.text(X(h) + 4, y + 6.4, s, 7.2, "s")
+    y = 11 + 9.6 * k; f.text(38, y + 6.6, lv, 7.5, "e", bold=True); f.rect(44, y, paper_x(h) - 44, 7.6, "g" if h > 200 else "h1", .8); f.text(paper_x(h) + 4, y + 6.4, s, 7.2, "s")
 f.text(38, 7, "level", 7.2, "e", ital=True); f.text(48, 7, "time allowed outside the dry bag at 30 °C, 60% humidity (log scale)", 7.2, "s", ital=True); f.text(38, 84.5, "6", 7.5, "e", bold=True); f.text(48, 84.5, "always bake first, then solder within the time on the label", 7.2, "s"); f.save("30R5-02")
 
 f = Fig()
@@ -340,12 +369,12 @@ f = Fig()
 f.rect(6, 62, 250, 14, "w"); f.text(131, 72, "circuit board with flux residue", 7.2); f.rect(20, 50, 46, 12, "gg"); f.rect(196, 50, 46, 12, "gg"); f.text(43, 58.5, "anode +", 7.5, bold=True); f.text(219, 58.5, "cathode −", 7.5, bold=True)
 f.poly([(66, 62), (66, 46), (90, 40), (131, 38), (172, 40), (196, 46), (196, 62)], .7, 1, "l"); f.text(110, 34, "thin water film", 7.2)
 rng = random.Random(3)
-def branch(x, y, ang, ln, d):
+def branch(x: float, y: float, ang: float, ln: float, d: float):
     from math import cos
     if d == 0 or x < 100:
         return
-    X_, Y_ = x - ln * cos(ang), y - ln * sin(ang) * .55
-    Y_ = max(43, min(61, Y_)); f.line(x, y, X_, Y_, .4 + .25 * d); branch(X_, Y_, ang * .4 + rng.uniform(-.35, .35), ln * .82, d - 1); branch(X_, Y_, ang + rng.choice((-.8, .8)), ln * .62, d - 1)
+    X_, y_ = x - ln * cos(ang), y - ln * sin(ang) * .55
+    y_ = max(43, min(61, y_)); f.line(x, y, X_, y_, .4 + .25 * d); branch(X_, y_, ang * .4 + rng.uniform(-.35, .35), ln * .82, d - 1); branch(X_, y_, ang + rng.choice((-.8, .8)), ln * .62, d - 1)
 for y0, an in ((52, .1), (58, .3), (60, -.1)):
     branch(196, y0, an, 21, 5)
 f.arrow(72, 53, 104, 53, .8); f.text(88, 50, "Ag^+, Cu^{2+}", 7); f.text(152, 19, "metal tree grows back to the anode", 7.2); f.arrow(152, 21, 138, 46, .6, s=4)
@@ -392,7 +421,8 @@ table(f, 6, 53, ((58, "s"), (66, "s"), (58, "s"), (66, "s")), [["metal", "used f
 
 f = Fig()
 a = f.axes(14, 8, 240, 44, (0, 25), (0, 1.15), "", "", (), (), grid=False)
-sale = lambda t: exp(-((t - 5.2) / 2.9) ** 2)
+def sale(t: float):
+    return exp(-((t - 5.2) / 2.9) ** 2)
 a.fill([(t, sale(t)) for t in span(0, 14, 120)]); a.curve(sale)
 for x0, x1, s in ((0, 2.2, "launch"), (2.2, 8, "mature"), (8, 11, "decline"), (11, 25, "obsolete")):
     f.text(a.X((x0 + min(x1, 16)) / 2), a.Y(1.13), s, 7, ital=True); a.vline(x1, 2, .4) if x1 < 25 else None
@@ -404,12 +434,14 @@ for t in (0, 5, 10, 15, 20, 25):
 f.text(134, 89.5, "years since the part was introduced", 7.3); f.save("30R6-05")
 
 f = Fig()
-X = lambda d: 12 + 2.15 * d
-f.line(X(0), 30, X(112), 30, 1.1)
+def x_30r6_06(d: float):
+    return 12 + 2.15 * d
+paper_x = x_30r6_06
+f.line(paper_x(0), 30, paper_x(112), 30, 1.1)
 for d, s, up in ((0, "notice arrives", "day 0"), (30, "confirm receipt", "30"), (90, "changed parts may ship", "90")):
-    f.poly([(X(d), 25.5), (X(d) + 4.5, 30), (X(d), 34.5), (X(d) - 4.5, 30)], 0, 0, "k", True); f.text(X(d) if d else X(0) - 5, 20, up, 7.5, "m" if d else "s", bold=True); f.text(X(d) if d else X(0) - 5, 11, s, 7.2, "m" if d else "s")
+    f.poly([(paper_x(d), 25.5), (paper_x(d) + 4.5, 30), (paper_x(d), 34.5), (paper_x(d) - 4.5, 30)], 0, 0, "k", True); f.text(paper_x(d) if d else paper_x(0) - 5, 20, up, 7.5, "m" if d else "s", bold=True); f.text(paper_x(d) if d else paper_x(0) - 5, 11, s, 7.2, "m" if d else "s")
 for x0, x1, y, s in ((0, 26, 42, "where used?"), (8, 48, 53, "rate the risk"), (30, 86, 64, "samples, retest, stock"), (70, 110, 75, "release or stop")):
-    f.rect(X(x0), y, X(x1) - X(x0), 9.5, "g", .7); f.text((X(x0) + X(x1)) / 2, y + 7, s, 7)
+    f.rect(paper_x(x0), y, paper_x(x1) - paper_x(x0), 9.5, "g", .7); f.text((paper_x(x0) + paper_x(x1)) / 2, y + 7, s, 7)
 f.text(131, 91.5, "high risk: new chip, factory, bond wire or mold compound", 7.2, ital=True); f.save("30R6-06")
 
 f = Fig()
@@ -439,22 +471,28 @@ f.save("30R6-08")
 f = Fig(WIDE)
 levels = (("load dump, not limited", (79, 101), (151, 202), "79–101 V", "151–202 V"), ("load dump, clamped", (0, 35), (0, 58), "35 V", "58 V"), ("jump start, 1 min", (0, 24), None, "24 V", "—"), ("overvoltage, 1 h", (0, 18), (0, 36), "18 V", "36 V"), ("normal operation", (9, 16), (16, 32), "9–16 V", "16–32 V"), ("engine start, lowest", (3, 8), (6, 10), "3–8 V", "6–10 V"), ("reversed battery", (-14, 0), (-28, 0), "−14 V", "−28 V"))
 for col, (x0, lo, hi, w, ttl) in enumerate(((120, -20, 110, 175, "12 V system (cars)"), (328, -40, 220, 186, "24 V system (trucks)"))):
-    X = lambda v: x0 + w * (v - lo) / (hi - lo)
-    f.text(x0 + w / 2, 7, ttl, 8, bold=True); f.line(X(0), 10, X(0), 98, .8); f.line(x0, 98, x0 + w, 98, .8)
+    def x_30r7_01(v: float, *, hi: float = hi, lo: float = lo, w: float = w, x0: float = x0):
+        return x0 + w * (v - lo) / (hi - lo)
+    paper_x = x_30r7_01
+    f.text(x0 + w / 2, 7, ttl, 8, bold=True); f.line(paper_x(0), 10, paper_x(0), 98, .8); f.line(x0, 98, x0 + w, 98, .8)
     for t in ((0, 20, 40, 60, 80, 100) if col == 0 else (0, 50, 100, 150, 200)):
-        f.line(X(t), 98, X(t), 100, .6); f.text(X(t), 107.5, f"{t}", 7)
+        f.line(paper_x(t), 98, paper_x(t), 100, .6); f.text(paper_x(t), 107.5, f"{t}", 7)
     f.text(x0 + w + 2, 107.5, "V", 7.2)
-    for k, row in enumerate(levels):
-        y = 12 + 12.2 * k; r = row[1 + col]
+    for k, (label, car_range, truck_range, car_label, truck_label) in enumerate(levels):
+        y = 12 + 12.2 * k
+        r = (car_range, truck_range)[col]
         if col == 0:
-            f.text(112, y + 7.6, row[0], 7.5, "e")
+            f.text(112, y + 7.6, label, 7.5, "e")
         if r:
-            f.rect(X(r[0]), y + 1, X(r[1]) - X(r[0]), 8.4, "gg" if k == 4 else "h1" if k in (0, 6) else "g", .8)
-        f.text(X(max(r[1], 0)) + 4 if r and k else X(r[0]) - 4 if r else X(0) + 4, y + 7.6, row[3 + col], 7.5, "s" if k else "e", bold=k == 4)
+            f.rect(paper_x(r[0]), y + 1, paper_x(r[1]) - paper_x(r[0]), 8.4, "gg" if k == 4 else "h1" if k in (0, 6) else "g", .8)
+        f.text(paper_x(max(r[1], 0)) + 4 if r and k else paper_x(r[0]) - 4 if r else paper_x(0) + 4, y + 7.6, (car_label, truck_label)[col], 7.5, "s" if k else "e", bold=k == 4)
 f.save("30R7-01")
 
 f = Fig()
-tau = .4 / log(10); U = lambda t: 14 if t < .05 else 14 + 87 * exp(-(t - .05) / tau); RI, VC = 2, 36
+tau = .4 / log(10)
+def U(t: float):
+    return 14 if t < .05 else 14 + 87 * exp(-(t - .05) / tau)
+RI, VC = 2, 36
 a = f.graph((0, .6), (0, 110), "time [s]", "supply voltage [V]", (0, .1, .2, .3, .4, .5, .6), (0, 14, 36, 101))
 dt = 1e-4; EN = sum(VC * max(0, U(k * dt) - VC) / RI * dt for k in range(500, 6000)); ts = [t for t in span(.05, .6, 200)]
 a.fill([(t, U(t)) for t in ts if U(t) > VC], VC, "h1"); a.data([(0, 14), (.05, 14), (.0501, 101)] + [(t, U(t)) for t in ts], 1.2, 1); a.data([(0, 14), (.05, 14), (.0501, VC)] + [(t, min(VC, U(t))) for t in ts], 1.5)
@@ -472,20 +510,25 @@ for k, (s, sg, d, v12, v24) in enumerate(pulses):
 f.save("30R7-03")
 
 f = Fig()
-def iec(t, kv):
+def iec(t: float, kv: float):
     """Current [A] of the IEC 61000-4-2 contact discharge, t in ns, from the fitted waveform equation."""
     if t <= 0:
         return 0
-    k1, k2 = exp(-(1.1 / 2) * (1.8 * 2 / 1.1) ** (1 / 1.8)), exp(-(12 / 37) * (1.8 * 37 / 12) ** (1 / 1.8)); h = lambda i, k, t1, t2: i / k * (t / t1) ** 1.8 / (1 + (t / t1) ** 1.8) * exp(-t / t2)
+    k1, k2 = exp(-(1.1 / 2) * (1.8 * 2 / 1.1) ** (1 / 1.8)), exp(-(12 / 37) * (1.8 * 37 / 12) ** (1 / 1.8))
+    def h_30r7_04(i: float, k: float, t1: float, t2: float):
+        return i / k * (t / t1) ** 1.8 / (1 + (t / t1) ** 1.8) * exp(-t / t2)
+    h = h_30r7_04
     return (h(16.6, k1, 1.1, 2) + h(9.3, k2, 12, 37)) * kv / 4
-hbm = lambda t, kv: kv * 1000 / 1500 * (1 - exp(-t / 3)) * exp(-t / 150)
+def hbm(t: float, kv: float):
+    return kv * 1000 / 1500 * (1 - exp(-t / 3)) * exp(-t / 150)
 a = f.graph((0, 120), (0, 32), "time [ns]", "current [A]", (0, 30, 60, 90, 120), (0, 10, 20, 30))
 a.curve(lambda t: iec(t, 8), count=600); a.curve(lambda t: hbm(t, 2), dash=1); a.text(10, 26, "system test, 8 kV contact: 30 A in 1 ns"); a.text(52, 14, "16 A at 30 ns, 8 A at 60 ns"); a.text(118, 20, "component test (HBM), 2 kV: 1.3 A (dashed)", "e"); f.save("30R7-04")
 pk = max(iec(t, 8) for t in span(0, 10, 1000)); print("IEC peak", pk, iec(30, 8), iec(60, 8)); assert 28 < pk < 33
 
 f = Fig()
 A, T, d = 12, 2.5e-6, .5
-env = lambda fr, tr: 20 * log10(2 * A * d * min(1, 1 / (pi * fr * d * T)) * min(1, 1 / (pi * fr * tr)) / 1e-6)
+def env(fr: float, tr: float, *, A: float = A, T: float = T, d: float = d):
+    return 20 * log10(2 * A * d * min(1, 1 / (pi * fr * d * T)) * min(1, 1 / (pi * fr * tr)) / 1e-6)
 a = f.graph((1e5, 3e8), (20, 145), "frequency [Hz]", "level [dBµV]", ((1e5, "100 k"), (1e6, "1 M"), (1e7, "10 M"), (1e8, "100 M")), (40, 80, 120), logx=True)
 f.rect(a.X(8.75e7), a.y, a.X(1.08e8) - a.X(8.75e7), a.h, "g", 0)
 a.curve(lambda x: env(x, 10e-9)); a.curve(lambda x: env(x, 50e-9), dash=1); f1 = 1 / (pi * d * T); f2 = 1 / (pi * 10e-9); a.dots([(f1, env(f1, 1e-9)), (f2, env(f2, 10e-9))], 2.1)
@@ -513,7 +556,7 @@ rows = [["100 V MOSFET (example)", "part in use", "candidate", "verdict", "why i
     ["factories (chip, assembly)", "2, 2", "1, 1", "check", "a second source must not share the same factory"]]
 table(f, 0, 0, ((132, "s"), (68, "m"), (68, "m"), (17, "s"), (55, "s"), (199, "s")), [r[:3] + [""] + r[3:] for r in rows], 7.2, 12.2, bold0=True)
 for i, r in enumerate(rows[1:], 1):
-    y = 12.2 * i + 6.1; {"ok": lambda: f.circle(276, y, 3.4, "w"), "check": lambda: (f.circle(276, y, 3.4, "w"), f.path(f"M276 {y - 3.4}A3.4 3.4 0 0 1 276 {y + 3.4}Z", 0, 0, "k")), "risk": lambda: f.circle(276, y, 3.4, "k")}[r[3]]()
+    y = 12.2 * i + 6.1; {"ok": lambda *, y = y: f.circle(276, y, 3.4, "w"), "check": lambda *, y = y: (f.circle(276, y, 3.4, "w"), f.path(f"M276 {y - 3.4}A3.4 3.4 0 0 1 276 {y + 3.4}Z", 0, 0, "k")), "risk": lambda *, y = y: f.circle(276, y, 3.4, "k")}[r[3]]()
 f.save("30R8-01")
 
 f = Fig()
@@ -525,15 +568,17 @@ f.text(134, 45.5, "fails: go back to step 2", 7.2, ital=True); f.save("30R8-02")
 
 f = Fig()
 els = (("P2  project management", 92), ("P3  planning of product and process", 88), ("P4  realization of the plan", 90), ("P5  management of own suppliers", 78), ("P6  production process", 86), ("P7  customer care", 95))
-X = lambda p: 138 + (p - 50) * 2.2
-f.rect(X(80), 2, X(90) - X(80), 73, "l", 0); f.rect(X(90), 2, X(100) - X(90), 73, "g", 0)
+def x_30r8_03(p: float):
+    return 138 + (p - 50) * 2.2
+paper_x = x_30r8_03
+f.rect(paper_x(80), 2, paper_x(90) - paper_x(80), 73, "l", 0); f.rect(paper_x(90), 2, paper_x(100) - paper_x(90), 73, "g", 0)
 for k, (s, v) in enumerate(els):
-    y = 5 + 11.6 * k; f.text(133, y + 6.6, s, 7.2, "e"); f.rect(X(50), y, X(v) - X(50), 8, "h1" if v < 80 else "w", .8); f.text(X(v) + 3 if v < 88 else X(v) - 3, y + 6.4, f"{v}%", 7, "s" if v < 88 else "e")
-f.line(X(50), 75, X(100), 75, .8)
+    y = 5 + 11.6 * k; f.text(133, y + 6.6, s, 7.2, "e"); f.rect(paper_x(50), y, paper_x(v) - paper_x(50), 8, "h1" if v < 80 else "w", .8); f.text(paper_x(v) + 3 if v < 88 else paper_x(v) - 3, y + 6.4, f"{v}%", 7, "s" if v < 88 else "e")
+f.line(paper_x(50), 75, paper_x(100), 75, .8)
 for p in (50, 60, 70, 80, 90, 100):
-    f.line(X(p), 75, X(p), 77, .6); f.text(X(p) - (3 if p == 100 else 0), 84, f"{p}%", 7)
+    f.line(paper_x(p), 75, paper_x(p), 77, .6); f.text(paper_x(p) - (3 if p == 100 else 0), 84, f"{p}%", 7)
 for p, s in ((65, "C"), (85, "B"), (95, "A")):
-    f.text(X(p), 91.5, s, 7.5, bold=True)
+    f.text(paper_x(p), 91.5, s, 7.5, bold=True)
 f.save("30R8-03")
 
 f = Fig()

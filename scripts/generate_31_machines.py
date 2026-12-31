@@ -1,14 +1,19 @@
 """Draw the electrical machine and power system figures (31A, 31B); curves follow the formulas on the cards."""
-from cmath import exp as cexp, phase, rect
-from math import atan2, cos, degrees, exp, hypot, pi, radians, sin, sqrt, tanh
-from figkit import Fig, span
+
+from __future__ import annotations
+
+from cmath import rect
+from math import atan2, cos, exp, hypot, pi, radians, sin, sqrt, tanh
+
+from figkit import Fig, Fill, Point, span
 
 # ---------------------------------------------------------------- 31A Electrical machines
 f = Fig()
-pol = lambda x, y, r, a: (x + r * cos(radians(a)), y - r * sin(radians(a)))
+def pol(x: float, y: float, r: float, a: float):
+    return (x + r * cos(radians(a)), y - r * sin(radians(a)))
 
 
-def ring(x, y, r0, r1, a, b, fill, lw=.7):
+def ring(x: float, y: float, r0: float, r1: float, a: float, b: float, fill: Fill, lw: float =.7):
     f.poly([pol(x, y, r1, t) for t in span(a, b, 16)] + [pol(x, y, r0, t) for t in span(b, a, 16)], lw, 0, fill, True)
 
 
@@ -44,7 +49,8 @@ f.save("31A-01")
 f = Fig()
 TB, NB = 200, 4000; PB = TB * 2 * pi * NB / 60 / 1000; assert abs(PB - 83.8) < .1
 a = f.graph((0, 12000), (0, 240), "speed [rev/min]", "T [N·m]", ((0, "0"), (4000, "4000"), (8000, "8000"), (12000, "12 000")), (0, 100, 200))
-T = lambda q: TB if q <= NB else TB * NB / q
+def T(q: float):
+    return TB if q <= NB else TB * NB / q
 a.curve(T); a.curve(lambda q: T(q) * q / NB * 210 / TB, dash=1); a.vline(NB, 2, .6)
 a.text(300, 216, "current limit", size=7); a.text(6600, 168, "voltage limit: weaken the field,\n*T* falls as 1 / *n*", size=7); a.text(11900, 219, "power 84 kW (dashed)", "e", size=7); a.text(4150, 12, "base speed", size=7); f.save("31A-02")
 
@@ -52,14 +58,15 @@ f = Fig()
 KE, RA = .04, .5
 a = f.graph((0, 320), (0, 1.1), "speed ω [rad/s]", "torque [N·m]", (0, 100, 200, 300), (0, .5, 1))
 for V, d in ((12, 0), (8, 1), (4, 2)):
-    a.curve(lambda w: KE * (V - KE * w) / RA, 0, V / KE, dash=d); a.dots([((V - .24 * RA / KE) / KE, .24)], 2)
+    a.curve(lambda w, *, V = V: KE * (V - KE * w) / RA, 0, V / KE, dash=d); a.dots([((V - .24 * RA / KE) / KE, .24)], 2)
 a.hline(.24, 0, .5); a.text(296, .27, "load 0.24 N·m", "e", size=7); a.text(100, .73, "12 V (solid)"); a.text(10, 1.0, "start: 24 A, 0.96 N·m"); a.text(318, .4, "no load: *V* / *k*", "e"); f.arrow(a.X(306), a.Y(.37), a.X(301), a.Y(.02), .6, s=4); a.text(122, .1, "8 V"); a.text(22, .06, "4 V"); f.save("31A-03")
 
 f = Fig()
 a = f.axes(16, 9, 108, 58, (0, 360), (-1.15, 1.15), "electrical angle ωt [°]", "", (0, 90, 180, 270, 360), (), grid=False); a.hline(0, 0, .5)
-cur = lambda k, th: cos(radians(th - 120 * k))
+def cur(k: float, th: float):
+    return cos(radians(th - 120 * k))
 for k, d in ((0, 0), (1, 1), (2, 2)):
-    a.curve(lambda th: cur(k, th), dash=d)
+    a.curve(lambda th, *, k = k: cur(k, th), dash=d)
 for j, th in enumerate((0, 60, 120)):
     a.vline(th, 0, .4); x, y = 154 + 41 * j, 34; f.circle(x, y, 18, "w"); vx = sum(cur(k, th) * cos(radians(120 * k)) for k in range(3)); vy = sum(cur(k, th) * sin(radians(120 * k)) for k in range(3)); assert abs(hypot(vx, vy) - 1.5) < 1e-9
     for k in range(3):
@@ -73,7 +80,9 @@ for j, th in enumerate((0, 60, 120)):
 f.text(70, 5.5, "currents a (solid), b, c", 7); f.text(195, 77, "constant field, 1.5 times one phase,", 7.2, ital=True); f.text(195, 86, "turns with the current", 7.2, ital=True); f.save("31A-04")
 
 f = Fig()
-SB, NS = .2, 1500; tq = lambda n_: 0 if n_ == NS else 2 / ((1 - n_ / NS) / SB + SB / (1 - n_ / NS))
+SB, NS = .2, 1500
+def tq(n_: float):
+    return 0 if n_ == NS else 2 / ((1 - n_ / NS) / SB + SB / (1 - n_ / NS))
 a = f.graph((0, 2700), (-1.2, 1.2), "speed [rev/min]", "T / T_b", (0, 500, 1000, 1500, 2000, 2500), (-1, 0, 1))
 a.curve(tq, 0, 2700, count=400); a.hline(0, 0, .5); a.vline(NS, 1, .6); a.dots([(1200, 1), (0, tq(0)), (1455, tq(1455))], 2.2)
 a.text(1120, 1.07, "breakdown torque", "e", size=7); a.text(40, .55, "start", size=7); a.text(1400, .2, "rated: 3% slip", "e", size=7); a.text(1540, .72, "synchronous speed 1500", size=7); a.text(700, -.55, "motor, *s* > 0", "m", bold=True); a.text(2100, -.45, "generator, *s* < 0", "m", bold=True); f.save("31A-05")
@@ -84,15 +93,22 @@ f.circle(x, y, 40, "l"); f.circle(x, y, 28, "w", .7); f.circle(x, y, 26, "g", .8
 ring(x, y, 20, 26, -25, 85, "k"); ring(x, y, 20, 26, 155, 265, "w")
 f.arrow(x, y, *pol(x, y, 46, 30), 1.1); f.arrow(x, y, *pol(x, y, 46, 120), 1.1); f.text(*pol(x, y - 1, 53, 30), "*d*", 8.5); f.text(x - 30, y - 38, "*q*", 8.5)
 f.arrow(x, y, *pol(x, y, 34, 148), 1.8); f.text(x - 34, y - 21, "*i*_s", 8, bg=True)
-ax = lambda p: 222 + 82 * p; ay = lambda q: 76 - 62 * q
+def ax_31a_06(p: float):
+    return 222 + 82 * p
+ax = ax_31a_06
+def ay_31a_06(q: float):
+    return 76 - 62 * q
+ay = ay_31a_06
 f.arrow(118, 76, 258, 76, .7); f.arrow(222, 80, 222, 4, .7); f.text(253, 72, "*i*_d", 8); f.text(231, 9, "*i*_q", 8)
 f.poly([(ax(cos(radians(t))), ay(sin(radians(t)))) for t in span(76, 180, 60)], 1.3)
 LD, LQ, PSI = .55, .9, .55
 for wb, d in ((1.1, 1), (1.8, 2)):
     f.poly([(ax(p), ay(q)) for t in span(0, 180, 160) for p, q in [((cos(radians(t)) / wb - PSI) / LD, sin(radians(t)) / wb / LQ)] if -1.25 <= p <= .38], .9, d)
-mt = []
+mt = list[Point]()
+best = None
 for i in span(.05, 1, 30):
     best = max(span(90, 170, 320), key=lambda t: PSI * i * sin(radians(t)) + (LD - LQ) * i * i * sin(radians(t)) * cos(radians(t))); mt.append((i * cos(radians(best)), i * sin(radians(best))))
+assert best is not None
 f.flow([(ax(0), ay(0))] + [(ax(p), ay(q)) for p, q in mt], 1.4); print("best angle at full current", best)
 f.text(188, 91, "solid: current limit; dashed, dotted: voltage limit", 7); f.text(161, 52, "faster", 7, ital=True); f.arrow(163, 17, 163, 38, .7, s=4); f.save("31A-06")
 
@@ -104,7 +120,9 @@ for k in range(3):
     f.poly([(94, 40 + 6 * k), (120, 38 + 6 * k)], 1.1)
 f.line(4, 36, 20, 36); f.line(4, 58, 20, 58); f.line(120, 38, 136, 38); f.line(120, 50, 136, 50)
 f.rect(33, 23, 74, 48, None, .8, 1, 6); f.arrow(66, 23, 74, 23, .8); f.text(70, 11, "flux Φ", 7.3); f.text(6, 49, "*V*_1", 8); f.text(131, 47, "*V*_2", 8); f.text(33, 90, "*N*_1", 8); f.text(108, 90, "*N*_2", 8)
-a = f.axes(172, 9, 82, 63, (0, 1.2), (0, 2), "H [kA/m]", "B [T]", (0, .5, 1), (0, 1, 2)); b = lambda h: 1.62 * tanh(h / .16) + .16 * h
+a = f.axes(172, 9, 82, 63, (0, 1.2), (0, 2), "H [kA/m]", "B [T]", (0, .5, 1), (0, 1, 2))
+def b(h: float):
+    return 1.62 * tanh(h / .16) + .16 * h
 a.curve(b); a.dots([(.28, b(.28))], 2.2); a.text(.36, 1.25, "stay below\nthe knee", size=7); f.save("31A-07")
 
 f = Fig()
@@ -118,9 +136,11 @@ f.save("31A-08")
 # ---------------------------------------------------------------- 31B Power systems
 f = Fig()
 a = f.graph((0, 20), (-.25, 1.25), "time [ms], 50 Hz", "power / total P", (0, 5, 10, 15, 20), (0, .5, 1))
-PHI = radians(36.87); pw = lambda t, k: 2 / 3 / cos(PHI) * cos(2 * pi * t / 20 - 2 * pi * k / 3) * cos(2 * pi * t / 20 - 2 * pi * k / 3 - PHI)
+PHI = radians(36.87)
+def pw(t: float, k: float):
+    return 2 / 3 / cos(PHI) * cos(2 * pi * t / 20 - 2 * pi * k / 3) * cos(2 * pi * t / 20 - 2 * pi * k / 3 - PHI)
 for k, d in ((0, 0), (1, 1), (2, 2)):
-    a.curve(lambda t: pw(t, k), dash=d, w=.9)
+    a.curve(lambda t, *, k = k: pw(t, k), dash=d, w=.9)
 assert all(abs(sum(pw(t, k) for k in range(3)) - 1) < 1e-9 for t in span(0, 20, 50))
 a.hline(1, 0, 1.7); a.hline(0, 0, .5); a.text(.2, 1.07, "sum of the three phases: constant"); f.save("31B-01")
 
@@ -136,7 +156,9 @@ ZB = 20e3 ** 2 / 10e6; IB = 10e6 / sqrt(3) / 20e3; assert ZB == 40 and abs(IB - 
 
 f = Fig()
 f.zigzag(20, 20, 52, 20, 5, 3); f.coil(62, 20, 96, 20, 6, 3.6); f.line(6, 20, 20, 20); f.line(52, 20, 62, 20); f.line(96, 20, 116, 20); f.dot(6, 20, 1.6); f.dot(116, 20, 1.6); f.dot(6, 52, 1.6); f.dot(116, 52, 1.6); f.line(6, 52, 116, 52); f.text(36, 12, "*R*", 8); f.text(79, 12, "*X*", 8); f.text(8, 39, "*V*_s", 8, "s"); f.text(114, 39, "*V*_r", 8, "e"); f.arrow(50, 30, 72, 30, .8); f.text(61, 40, "*I*", 8)
-O = (134, 60); S = 88; I, th, R, XL = .32, radians(30), .35, .9; vr = 1 + 0j; ir = rect(I, -th); vs = vr + ir * (R + 1j * XL); P = lambda z: (O[0] + S * z.real, O[1] - S * z.imag)
+O = (134, 60); S = 88; I, th, R, XL = .32, radians(30), .35, .9; vr = 1 + 0j; ir = rect(I, -th); vs = vr + ir * (R + 1j * XL)
+def P(z: complex):
+    return (O[0] + S * z.real, O[1] - S * z.imag)
 f.arrow(*O, *P(vr), 1.4); f.arrow(*O, *P(ir * 1.6), 1.1); f.arrow(*P(vr), *P(vr + ir * R), 1, s=4); f.arrow(*P(vr + ir * R), *P(vs), 1); f.arrow(*O, *P(vs), 1.4)
 f.text(*(P(vr * .55)[0], P(vr)[1] + 9), "*V*_r", 8); f.text(P(vs * .55)[0] - 2, P(vs * .55)[1] - 5, "*V*_s", 8); f.text(P(ir * 1.6)[0] + 3, P(ir * 1.6)[1] + 7, "*I*", 8, "s"); f.text(P(vr + ir * R)[0] + 5, P(vr + ir * R)[1] + 4, "*R I*", 7.6, "s"); f.text(P(vs)[0] + 2, P(vs)[1] - 6, "*jX I*", 7.6, "m"); f.arc(*O, 26, 0, -30, .6); f.text(O[0] + 34, O[1] + 9.5, "θ", 7.5)
 f.text(60, 72, f"example: *V*_s is {100 * (abs(vs) - 1):.0f}% higher", 7.2); f.text(60, 81, f"estimate {100 * I * (R * cos(th) + XL * sin(th)):.0f}%", 7.2); f.save("31B-03"); print("drop", abs(vs) - 1, I * (R * cos(th) + XL * sin(th)))
@@ -174,12 +196,14 @@ f.save("31B-06"); print("sequence", [round(abs(v), 2) for v in (v0, v1, v2)])
 
 f = Fig()
 RX = .1; kap = 1.02 + .98 * exp(-3 * RX); tau = 1 / (2 * pi * 50 * RX) * 1000
-sc = lambda t: sin(2 * pi * t / 20 - pi / 2 + atan2(RX, 1) * 0) + exp(-t / tau)
+def sc(t: float):
+    return sin(2 * pi * t / 20 - pi / 2 + atan2(RX, 1) * 0) + exp(-t / tau)
 a = f.graph((0, 120), (-1.2, 2.1), "time [ms]", "i / √2 I_k", (0, 20, 40, 60, 80, 100, 120), (-1, 0, 1, 2))
 a.curve(sc, count=600); a.curve(lambda t: exp(-t / tau), dash=1); a.hline(0, 0, .5); pk = max(sc(t) for t in span(0, 20, 400)); a.dots([(10, pk)], 2.2); a.text(14, 1.82, f"peak κ = {kap:.2f} for *R*/*X* = 0.1"); a.text(66, 1.2, "direct part fades (dashed)", bg=True); f.save("31B-07"); print("kappa", kap, pk, tau)
 
 f = Fig()
-idmt = lambda m, tms: tms * .14 / (m ** .02 - 1)
+def idmt(m: float, tms: float):
+    return tms * .14 / (m ** .02 - 1)
 a = f.graph((100, 10000), (.05, 100), "current [A]", "time [s]", ((100, "100"), (1000, "1000"), (10000, "10 000")), ((.1, "0.1"), (1, "1"), (10, "10"), (100, "100")), logx=True, logy=True)
 a.curve(lambda i: idmt(i / 200, .1), 215, 10000); a.curve(lambda i: idmt(i / 500, .15) , 540, 10000, dash=1)
 isc = 3000; t1, t2 = idmt(isc / 200, .1), idmt(isc / 500, .15); a.vline(isc, 2, .6); f.arrow(a.X(isc), a.Y(t1), a.X(isc), a.Y(t2), .8, both=True, s=3.6)

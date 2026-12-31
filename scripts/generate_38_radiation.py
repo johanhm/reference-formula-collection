@@ -1,13 +1,18 @@
 """Draw nuclide, decay and radiation figures (38A, 38B)."""
-from math import cos, exp, log, pi, sin, sqrt
+
+from __future__ import annotations
+
+import itertools
 import random
-from figkit import TALL, WIDE, Fig, span
+from math import cos, exp, log, pi, sin, sqrt
+
+from figkit import TALL, WIDE, Fig
 
 NA, YEAR, LN2 = 6.02214076e23, 365.25 * 86400, log(2)
 rnd = random.Random(5)
 
 
-def nucleus(f, x, y, Z, N, r=3.1, spread=None):
+def nucleus(f: Fig, x: float, y: float, Z: int, N: int, r: float =3.1, spread: float | None =None):
     """Nucleons in a sunflower arrangement: gray protons, white neutrons, evenly mixed."""
     A = Z + N; pts = [(k + .5, (k * 2.39996)) for k in range(A)]
     kinds = [int((k + 1) * Z / A) > int(k * Z / A) for k in range(A)]
@@ -43,7 +48,11 @@ ST = [(int(z), int(a)) for z, row in (r.split(":") for r in STABLE.split("|")) f
 assert 245 < len(ST) < 256 and 43 not in {z for z, _ in ST} and 61 not in {z for z, _ in ST}
 f = Fig(TALL); s = 1.6; x0, y0 = 30, 186
 f.text(148, 10, "About 250 stable nuclides form a narrow valley", 8.5, bold=True)
-X, Y = lambda N: x0 + s * N, lambda Z: y0 - s * Z
+def x_38a_03(N: float):
+    return x0 + s * N
+def y_38a_03(Z: float):
+    return y0 - s * Z
+X, Y = x_38a_03, y_38a_03
 for m in (20, 28, 50, 82, 126):
     f.raw(f'<path d="M{X(m):.1f} {y0}V{Y(98):.1f}" stroke="#c4c4c4" stroke-width=".6"/>'); f.text(X(m), Y(98) - 2, m, 6.8)
 for m in (20, 28, 50, 82):
@@ -64,9 +73,13 @@ f.text(148, 266, "Gray lines: magic numbers 20, 28, 50, 82, 126, filled shells a
 f.line(283, 4, 283, 294, .5)
 f.text(411, 10, "Decay chain of uranium-238", 8.5, bold=True)
 CH = [("U", 92, 238), ("Th", 90, 234), ("Pa", 91, 234), ("U", 92, 234), ("Th", 90, 230), ("Ra", 88, 226), ("Rn", 86, 222), ("Po", 84, 218), ("Pb", 82, 214), ("Bi", 83, 214), ("Po", 84, 214), ("Pb", 82, 210), ("Bi", 83, 210), ("Po", 84, 210), ("Pb", 82, 206)]
-U, V = lambda z: 303 + 22 * (z - 82), lambda a: 26 + 30.5 * (238 - a) / 4
+def u_38a_03(z: float):
+    return 303 + 22 * (z - 82)
+def v_38a_03(a: float):
+    return 26 + 30.5 * (238 - a) / 4
+U, V = u_38a_03, v_38a_03
 steps = {"α": 0, "β": 0}
-for (e1, z1, a1), (e2, z2, a2) in zip(CH, CH[1:]):
+for (e1, z1, a1), (e2, z2, a2) in itertools.pairwise(CH):
     if a1 == a2: steps["β"] += 1; assert z2 == z1 + 1; f.arrow(U(z1) + 8.5, V(a1), U(z2) - 8.5, V(a2), .9, s=3.4)
     else: steps["α"] += 1; assert (z1 - z2, a1 - a2) == (2, 4); f.arrow(U(z1) - 5, V(a1) + 6.5, U(z2) + 5, V(a2) - 6.5, .9, s=4); f.text((U(z1) + U(z2)) / 2 - 5, (V(a1) + V(a2)) / 2 - 1, "α", 8, "e")
 assert steps == {"α": 8, "β": 6}
@@ -85,7 +98,7 @@ for k, t in enumerate(times):
     st += [(t, 1 - k / M), (t, 1 - (k + 1) / M)]
 a.data(st, .6)
 for k in (1, 2): f.poly([(a.X(k - 1), a.Y(2.0 ** -k)), (a.X(k), a.Y(2.0 ** -k)), (a.X(k), a.Y(0))], .6, 1)
-a.dots([(k, 2.0 ** -k) for k in range(0, 6)], 2); a.text(1.25, .83, "smooth: average of very many nuclei", "s", 7.5); a.text(1.25, .68, "steps: 40 nuclei, each decays by chance", "s", 7.5); f.save("38A-04")
+a.dots([(k, 2.0 ** -k) for k in range(6)], 2); a.text(1.25, .83, "smooth: average of very many nuclei", "s", 7.5); a.text(1.25, .68, "steps: 40 nuclei, each decays by chance", "s", 7.5); f.save("38A-04")
 
 # ---- 38A-05 Growth of a short-lived daughter: radium-226 and radon-222.
 Aact = LN2 / (1600 * YEAR) * NA / 226.025; assert abs(Aact - 3.66e10) < 2e8
@@ -114,7 +127,7 @@ a = f.axes(18, 12, 94, 58, (5.3, 5.6), (0, 1.1), "energy [MeV]", "", ((5.3, "5.3
 for e, p in ((5.486, .848), (5.443, .131), (5.388, .0166)): f.line(a.X(e), a.Y(0), a.X(e), a.Y(p / .9), 2.2)
 f.text(9, 42, "number", 7.3, rot=-90); a.text(5.31, .62, "5.486 MeV", "s", 7.5); f.text(65, 8, "alpha, americium-241", 7.5)
 me, Q = 510.999, 156.5
-def beta(K):
+def beta(K: float):
     if not 0 < K < Q: return 0
     W = K + me; p = sqrt(K * K + 2 * K * me); eta = 7 / 137.036 * W / p
     return p * W * (Q - K) ** 2 * 2 * pi * eta / (1 - exp(-2 * pi * eta))
@@ -126,7 +139,7 @@ a.fill([(k, beta(k) / bm) for k in ks[::20]], 0, "l"); a.curve(lambda k: beta(k)
 MU = {"lead": .0710 * 11.35, "iron": .0600 * 7.874, "concrete": .0650 * 2.3, "water": .0707 * 1.0}
 f = Fig()
 a = f.graph((0, 60), (1e-3, 1), "thickness [cm]", "share passing", (0, 10, 20, 30, 40, 50, 60), [(1, "1"), (.1, "0.1"), (.01, "0.01"), (.001, "0.001")], logy=True)
-for (s_, mu), d in zip(MU.items(), (0, 1, 3, 2)): a.curve(lambda x: exp(-mu * x), 0, min(60, log(1000) / mu), dash=d)
+for (s_, mu), d in zip(MU.items(), (0, 1, 3, 2)): a.curve(lambda x, *, mu = mu: exp(-mu * x), 0, min(60, log(1000) / mu), dash=d)
 a.text(1.2, .0016, "lead", "s", 7.5); a.text(16, .0016, "iron", "s", 7.5); a.text(31, .0016, "concrete", "s", 7.5); a.text(47, .0125, "water", "s", 7.5)
 half = {k: LN2 / v for k, v in MU.items()}; assert [round(v, 1) for v in half.values()] == [.9, 1.5, 4.6, 9.8]
 a.text(59.5, .42, "half stopped by: lead 0.9, iron 1.5,\nconcrete 4.6, water 9.8 cm", "e", 7.5); f.save("38B-03")

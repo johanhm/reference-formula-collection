@@ -1,19 +1,22 @@
 """Draw the finite-element and CFD figures (42A, 42B) from small worked models."""
+
+from __future__ import annotations
+
+from collections.abc import Callable, Iterable
 from math import atan2, cos, exp, log, pi, sin, sqrt
+
 import numpy as np
-from figkit import WIDE, Fig, span
+from figkit import WIDE, Fig, Point, Tick, span
 
 
-
-
-def bare(f, x, y, w, h, xr, yr, xt=()):
+def bare(f: Fig, x: float, y: float, w: float, h: float, xr: Point, yr: Point, xt: Iterable[Tick] =()):
     """Axes with a base line only (no vertical axis)."""
     a = f.axes(x, y, w, h, xr, yr, "", "", xt, (), grid=False)
     f.b.pop(); f.line(x, y + h, x + w, y + h, .8)
     return a
 
 
-def wall(f, x, y, h, side=-1):
+def wall(f: Fig, x: float, y: float, h: float, side: float =-1):
     f.rect(x if side > 0 else x - 5, y, 5, h, "h1", 0); return f.line(x, y, x, y + h, 1.3)
 
 
@@ -62,7 +65,8 @@ f.save("42A-01")
 
 f = Fig()
 a = f.axes(30, 7, 108, 50, (0, 1), (0, .14), "", "u", (), (0, .1), grid=False)
-ue = lambda x: x * (1 - x) / 2
+def ue(x: float):
+    return x * (1 - x) / 2
 nod = [i / 4 for i in range(5)]
 Kh = 4 * (2 * np.eye(3) - np.eye(3, k=1) - np.eye(3, k=-1)); uh = np.linalg.solve(Kh, np.full(3, .25)); assert np.allclose(uh, [ue(x) for x in nod[1:4]])
 a.curve(ue, dash=1, w=1); a.data(list(zip(nod, [0, *uh, 0])), 1.4); a.dots(list(zip(nod, [0, *uh, 0])), 2)
@@ -72,7 +76,11 @@ for i in range(5):
 f.text(156, 16, "dashed: exact solution", 7.5, "s"); f.text(156, 30, "solid: four linear elements,\nexact at the nodes here", 7.5, "s"); f.text(156, 56, "below: one test function\nper node (solid for the\nmiddle node)", 7.5, "s"); f.arrow(154, 70, 141, 74, .6, s=4); f.save("42A-02")
 
 f = Fig()
-for i, (lab, fns, nodes) in enumerate((("linear, 2 nodes", (lambda t: (1 - t) / 2, lambda t: (1 + t) / 2), (-1, 1)), ("quadratic, 3 nodes", (lambda t: t * (t - 1) / 2, lambda t: 1 - t * t, lambda t: t * (t + 1) / 2), (-1, 0, 1)))):
+shape_functions: tuple[tuple[str, tuple[Callable[[float], float], ...], tuple[int, ...]], ...] = (
+    ("linear, 2 nodes", (lambda t: (1 - t) / 2, lambda t: (1 + t) / 2), (-1, 1)),
+    ("quadratic, 3 nodes", (lambda t: t * (t - 1) / 2, lambda t: 1 - t * t, lambda t: t * (t + 1) / 2), (-1, 0, 1)),
+)
+for i, (lab, fns, nodes) in enumerate(shape_functions):
     a = f.axes(24 + 126 * i, 15, 100, 54, (-1, 1), (-.2, 1.05), "", "", ((-1, "−1"), (0, "0"), (1, "1")), ((0, "0"), (1, "1")), grid=False)
     a.hline(0, 0, .4)
     for j, g in enumerate(fns):
@@ -85,10 +93,15 @@ for t in span(-1, 1, 10):
     assert abs(t * (t - 1) / 2 + 1 - t * t + t * (t + 1) / 2 - 1) < 1e-12
 
 f = Fig()
-q = 1 / sqrt(3); ref = lambda s, t: (48 + 28 * s, 42 - 28 * t)
+q = 1 / sqrt(3)
+def ref(s: float, t: float):
+    return (48 + 28 * s, 42 - 28 * t)
 P4 = np.array([(152, 74), (226, 64), (240, 14), (166, 22)], float)
-N4 = lambda s, t: np.array([(1 - s) * (1 - t), (1 + s) * (1 - t), (1 + s) * (1 + t), (1 - s) * (1 + t)]) / 4
-mp = lambda s, t: tuple(N4(s, t) @ P4)
+def N4(s: float, t: float):
+    return np.array([(1 - s) * (1 - t), (1 + s) * (1 - t), (1 + s) * (1 + t), (1 - s) * (1 + t)]) / 4
+def mp(s: float, t: float) -> Point:
+    x, y = N4(s, t) @ P4
+    return x, y
 f.poly([ref(-1, -1), ref(1, -1), ref(1, 1), ref(-1, 1)], 1.1, 0, "l", True); f.poly([tuple(p) for p in P4], 1.1, 0, "l", True)
 for m_ in (ref, mp):
     f.line(*m_(0, -1), *m_(0, 1), .5, 2); f.line(*m_(-1, 0), *m_(1, 0), .5, 2)
@@ -98,21 +111,23 @@ for m_ in (ref, mp):
             x, y = m_(s * q, t * q); f.line(x - 2.6, y - 2.6, x + 2.6, y + 2.6, 1.2); f.line(x - 2.6, y + 2.6, x + 2.6, y - 2.6, 1.2)
 f.bend(82, 34, 118, 18, 154, 36, .9); f.text(118, 18, "mapping *J*", 7.5)
 f.text(48, 81, "reference square, ξ, η = ±1", 7.3); f.text(200, 85, "real element", 7.3); f.text(114, 52, "× integration\npoint", 7.2); f.text(114, 72, "○ node", 7.2); f.save("42A-04")
-J = lambda s, t: abs(np.linalg.det(np.array([[-(1 - t), (1 - t), (1 + t), -(1 + t)], [-(1 - s), -(1 + s), (1 + s), (1 - s)]]) / 4 @ P4))
+def J(s: float, t: float):
+    return abs(np.linalg.det(np.array([[-(1 - t), (1 - t), (1 + t), -(1 + t)], [-(1 - s), -(1 + s), (1 + s), (1 - s)]]) / 4 @ P4))
 area = .5 * abs(sum(P4[i][0] * P4[(i + 1) % 4][1] - P4[(i + 1) % 4][0] * P4[i][1] for i in range(4)))
 assert abs(sum(J(s * q, t * q) for s in (-1, 1) for t in (-1, 1)) - area) < 1e-9
 
 f = Fig()
 x0, y0, r0, Wd, Hh = 30, 78, 16, 108, 66
 nr = 8
-def edge(th):
+def edge(th: float):
     c, s = cos(th), sin(th)
     return min(Wd / c if c > 1e-9 else 1e9, Hh / s if s > 1e-9 else 1e9)
 
 
 corner = atan2(Hh, Wd); ths = [corner * i / 5 for i in range(6)] + [corner + (pi / 2 - corner) * i / 5 for i in range(1, 6)]
 gr = [(1.38 ** i - 1) / (1.38 ** nr - 1) for i in range(nr + 1)]
-pt = lambda i, j: (x0 + (r0 + (edge(ths[j]) - r0) * gr[i]) * cos(ths[j]), y0 - (r0 + (edge(ths[j]) - r0) * gr[i]) * sin(ths[j]))
+def pt(i: int, j: int):
+    return (x0 + (r0 + (edge(ths[j]) - r0) * gr[i]) * cos(ths[j]), y0 - (r0 + (edge(ths[j]) - r0) * gr[i]) * sin(ths[j]))
 for i in range(nr + 1):
     f.poly([pt(i, j) for j in range(len(ths))], .9 if i in (0, nr) else .5)
 for j in range(len(ths)):
@@ -129,7 +144,8 @@ f.text(x0 + Wd + 21, y0 - 30, "σ", 9)
 f.text(172, 15, "quarter model", 7.5, "s", bold=True)
 f.text(172, 30, "fine mesh at the hole,\nwhere the stress changes\nquickly", 7.4, "s"); f.text(172, 62, "rollers: symmetry planes,\nfree to slide, no motion\nthrough them", 7.4, "s"); f.save("42A-05")
 
-Q = lambda h: 100 - 16 * h * h
+def Q(h: float):
+    return 100 - 16 * h * h
 q3, q2, q1 = Q(1), Q(.5), Q(.25); p = log((q3 - q2) / (q2 - q1)) / log(2); q0 = q1 + (q1 - q2) / (2 ** p - 1)
 assert abs(p - 2) < 1e-12 and abs(q0 - 100) < 1e-12 and (q3, q2, q1) == (84, 96, 99)
 f = Fig()
@@ -139,7 +155,10 @@ a.text(.97, 82.3, "*Q*_3 = 84", "e", 7.5); a.text(.49, 92.6, "*Q*_2 = 96", "m", 
 
 f = Fig()
 a = f.graph((1, 200), (0, 12), "elements along the edge, 1/h", "peak stress / nominal", ((1, "1"), (10, "10"), (100, "100")), (0, 4, 8, 12), logx=True)
-sing = lambda n_: 1.15 * n_ ** .4555; fil = lambda n_: 2.6 - 1.45 / (1 + .06 * n_ ** 1.6)
+def sing(n_: float):
+    return 1.15 * n_ ** .4555
+def fil(n_: float):
+    return 2.6 - 1.45 / (1 + .06 * n_ ** 1.6)
 a.curve(sing); a.dots([(n_, sing(n_)) for n_ in (2, 4, 8, 16, 32, 64, 128)], 2); a.curve(fil, dash=1); a.dots([(n_, fil(n_)) for n_ in (2, 4, 8, 16, 32, 64, 128)], 2, "w")
 a.text(1.2, 10.3, "sharp corner (solid): never converges", "s", 7.5); a.text(185, .4, "real fillet (dashed): converges to 2.6", "e", 7.5)
 f.path("M46 26V50H70V41H55V26", .9, fill="g"); f.path("M92 26V50H116V41H109A8 8 0 0 1 101 33V26", .9, fill="g"); f.dot(55, 41, 1.8); f.text(72, 34, "sharp", 7.2); f.text(118, 34, "fillet", 7.2)
@@ -163,10 +182,11 @@ for x, y, s in ((cx - cw / 2 - 7, cy - 6, "6"), (cx + cw / 2 + 7, cy - 6, "5"), 
 f.text(176, 18, "steady flow, no source:", 7.5, "s", bold=True); f.text(176, 32, "in 6 + 3 = out 5 + 4", 7.5, "s"); f.text(176, 52, "What leaves P through\nthe face to E enters E:\nnothing gets lost.", 7.5, "s"); f.save("42B-01")
 
 n_, Pe = 12, 4.0
-ex = lambda x: (np.exp(Pe * x) - 1) / (np.exp(Pe * n_) - 1)
+def ex(x: float):
+    return (np.exp(Pe * x) - 1) / (np.exp(Pe * n_) - 1)
 
 
-def cd(up):
+def cd(up: bool):
     A, b = np.zeros((n_ + 1, n_ + 1)), np.zeros(n_ + 1); A[0, 0] = A[-1, -1] = 1; b[-1] = 1
     for i in range(1, n_):
         w_, e_ = (1 + Pe, 1) if up else (1 + Pe / 2, 1 - Pe / 2); A[i, i - 1], A[i, i + 1], A[i, i] = -w_, -e_, w_ + e_
@@ -198,7 +218,8 @@ f.text(150, 90, "gray: data used by the upwind scheme", 7.2, ital=True); f.save(
 f = Fig()
 a = f.axes(30, 5, 214, 47, (1, 2e4), (1e-9, 3), "", "energy", (), (), grid=False, logx=True, logy=True)
 eta = 2e-4
-E_ = lambda kk: (kk / 6) ** (-5 / 3) * ((kk / 6) / sqrt((kk / 6) ** 2 + .8)) ** (5 / 3 + 2) * exp(-5.2 * (((kk * eta) ** 4 + .4 ** 4) ** .25 - .4)) * 1.6
+def E_(kk: float):
+    return (kk / 6) ** (-5 / 3) * ((kk / 6) / sqrt((kk / 6) ** 2 + .8)) ** (5 / 3 + 2) * exp(-5.2 * (((kk * eta) ** 4 + .4 ** 4) ** .25 - .4)) * 1.6
 a.curve(E_); f.line(a.X(40), a.Y(E_(40) * 6), a.X(900), a.Y(E_(40) * 6 * (900 / 40) ** (-5 / 3)), .8, 1); f.text(a.X(260), a.Y(E_(260) * 22), "slope −5/3", 7.3, "s")
 f.text(34, 48, "large eddies carry the energy", 7.2, "s"); f.text(136, 48, "small eddies turn it to heat", 7.2, "s")
 for j, (s, cut) in enumerate((("RANS", 0), ("LES", .52), ("DNS", 1))):
@@ -212,7 +233,8 @@ f.save("42B-04")
 f = Fig()
 a = f.graph((.5, 1000), (0, 26), "distance from the wall y^{+}", "speed u^{+}", ((1, "1"), (5, "5"), (30, "30"), (300, "300")), (0, 10, 20), logx=True)
 kap, B = .41, 5.0
-rei = lambda y: log(1 + kap * y) / kap + 7.8 * (1 - exp(-y / 11) - y / 11 * exp(-y / 3))
+def rei(y: float):
+    return log(1 + kap * y) / kap + 7.8 * (1 - exp(-y / 11) - y / 11 * exp(-y / 3))
 f.rect(a.X(5), a.y, a.X(30) - a.X(5), a.h, "l", 0)
 a.curve(rei); a.curve(lambda y: y, .5, 24, dash=1, w=.9); a.curve(lambda y: log(y) / kap + B, 6, 1000, dash=1, w=.9)
 f.text((a.X(.5) + a.X(5)) / 2, 17, "viscous layer\n*u*^+ = *y*^+", 7.4); f.text((a.X(5) + a.X(30)) / 2, 17, "buffer:\navoid", 7.4); f.text(a.X(190), 50, "logarithmic layer:\nwall function", 7.4)
@@ -221,11 +243,11 @@ Re = 20 * 1.0 / 1.5e-5; cf = .026 / Re ** (1 / 7); ut = 20 * sqrt(cf / 2); y1p =
 assert abs(y1p - 1.8e-5) < 5e-7, y1p
 print(f"flat plate: Re {Re:.3g}, cf {cf:.5f}, u_tau {ut:.3f} m/s, y(y+=1) = {y1p * 1e6:.1f} um")
 
-m = 40; T = np.zeros(m + 2); src = 1.0; hist, val = [], []
+m = 40; T = np.zeros(m + 2); src = 1.0; hist, val = list[float](), list[float]()
 exact = max(i * (m + 1 - i) / 2 for i in range(m + 2))
 A_ = 2 * np.eye(m) - np.eye(m, k=1) - np.eye(m, k=-1)
 for it in range(3001):
-    hist.append(np.linalg.norm(np.ones(m) - A_ @ T[1:-1]) / sqrt(m)); val.append(T.max() / exact)
+    hist.append(float(np.linalg.norm(np.ones(m) - A_ @ T[1:-1]) / sqrt(m))); val.append(float(T.max() / exact))
     for i in range(1, m + 1):
         T[i] = .5 * (T[i - 1] + T[i + 1] + src)
 i1 = next(i for i, r in enumerate(hist) if r < 1e-1); i3 = next(i for i, r in enumerate(hist) if r < 1e-3)

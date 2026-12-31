@@ -1,17 +1,19 @@
 """Generate the PDF artifact package, checksums and scoped CycloneDX SBOM."""
 from __future__ import annotations
+
 import argparse
-from datetime import datetime, timezone
-from hashlib import sha256
-from importlib.metadata import version
 import json
 import os
-from pathlib import Path
 import platform
 import shutil
 import subprocess
-from typing import Any
-from calver import validate_calver, release_notes
+from datetime import UTC, datetime
+from hashlib import sha256
+from importlib.metadata import version
+from pathlib import Path
+
+from calver import release_notes, validate_calver
+from catalog_data import load_catalog, load_index
 
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = (ROOT / "VERSION").read_text().strip()
@@ -22,11 +24,11 @@ BINDING = "0.15.2"
 def digest(path: Path) -> str:
     return sha256(path.read_bytes()).hexdigest()
 
-def write_json(path: Path, payload: Any) -> None:
+def write_json(path: Path, payload: object) -> None:
     path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
-def component(ref: str, name: str, v: str, typ: str, lic: str | None=None, *, optional=False, purl=None, url=None):
-    item={"bom-ref":ref,"type":typ,"name":name,"version":v,"scope":"optional" if optional else "required"}
+def component(ref: str, name: str, v: str, typ: str, lic: str | None = None, *, optional: bool = False, purl: str | None = None, url: str | None = None) -> dict[str, object]:
+    item: dict[str, object] = {"bom-ref":ref,"type":typ,"name":name,"version":v,"scope":"optional" if optional else "required"}
     if lic:
         item["licenses"]=[{"license": {"name": lic[5:]} if lic.startswith("name:") else {"id":lic}}]
     if purl:item["purl"]=purl
@@ -57,12 +59,12 @@ def main():
     for name in ("CHANGELOG.md","THIRD_PARTY_NOTICE.md","LICENSE.md","VERSION"):
         if (ROOT/name).is_file():shutil.copyfile(ROOT/name,output/name)
     shutil.copytree(ROOT/"licenses",output/"licenses",dirs_exist_ok=True)
-    cat=json.loads((ROOT/"catalog.json").read_text())
+    cat=load_catalog(ROOT/"catalog.json")
     chapters=[c for p in cat["parts"] for c in p["chapters"]]
-    index=json.loads((ROOT/"src/appendices/index.json").read_text())
+    index=load_index(ROOT/"src/appendices/index.json")
     expected=1+sum(c["page_count"] for c in chapters)
     epoch=int(os.environ.get("SOURCE_DATE_EPOCH","1798502400"))
-    stamp=datetime.fromtimestamp(epoch,timezone.utc).isoformat()
+    stamp=datetime.fromtimestamp(epoch,UTC).isoformat()
     source=commit()
     pinned_hash=REQUIREMENTS.read_text().split("sha256:")[1].strip()
     info={"project":"Reference Formula Collection","version":VERSION,
@@ -98,7 +100,7 @@ def main():
             "properties":[{"name":"reference:sbom:scope","value":"Direct pinned build tooling, known bundled compiler/assets and optional figure tooling. Not a complete OS or native feature-resolved dependency inventory."},
                           {"name":"reference:compiler:cargo-lock","value":"https://github.com/messense/typst-py/blob/v0.15.2/Cargo.lock"}]},
          "components":components,
-         "dependencies":[{"ref":"reference-pdf","dependsOn":[c["bom-ref"] for c in components if not c["scope"]=="optional"]},
+         "dependencies":[{"ref":"reference-pdf","dependsOn":[c["bom-ref"] for c in components if c["scope"] != "optional"]},
                          {"ref":"typst-py","dependsOn":["python","typst-compiler"]},
                          {"ref":"typst-compiler","dependsOn":["typst-assets"]},
                          {"ref":"typst-assets","dependsOn":["libertinus","newcm"]}]}

@@ -1,5 +1,6 @@
 """Draw mathematical-notation figures (03A)."""
 from math import ceil, e, factorial, floor, log, pi, sin, sqrt
+
 from figkit import WIDE, Fig, span
 
 # 03A-01 Four constants.
@@ -17,7 +18,6 @@ a.curve(lambda n: (1 + 1 / n) ** n); a.hline(e, 1); a.text(1.4, 2.78, "*e* = 2.7
 phi = (1 + sqrt(5)) / 2
 x, y, w, h = 296.0, 20.0, 60 * phi, 60.0
 f.rect(x, y, w, h, "l", 1); f.text(x + w / 2, 96, "cut off a square: the rest has the same shape", 7.5, ital=True)
-from math import cos
 for k in range(6):  # cut squares left, top, right, bottom and draw the quarter arcs
     s = min(w, h)
     if k % 4 == 0:
@@ -64,12 +64,16 @@ a.text(1.15, 2.25, "*x*", "e", 8); a.text(2.25, 1.25, "⌊*x*⌋", "s", 8.5); f.
 assert floor(-1.3) == -2 and ceil(-1.3) == -1 and int(-1.3) == -1
 
 f = Fig()
-F = lambda x: .35 + .22 * x * x; D = lambda x: .44 * x
+def F(x: float):
+    return .35 + .22 * x * x
+def D(x: float):
+    return .44 * x
 a = f.axes(14, 8, 116, 66, (0, 3), (0, 2.4), "", "", (), (), grid=False); a.curve(F); p, q = 1.1, 2.4
 a.data([(x, F(p) + D(p) * (x - p)) for x in (.4, 2.95)], .9, 1); a.dots([(p, F(p)), (q, F(q))], 2.2)
 f.line(a.X(p), a.Y(F(p)), a.X(q), a.Y(F(p)), .7); f.line(a.X(q), a.Y(F(p)), a.X(q), a.Y(F(q)), 1.6); T = F(p) + D(p) * (q - p); f.line(a.X(2.62), a.Y(F(p)), a.X(2.62), a.Y(T), .6); f.arrow(a.X(2.62), a.Y(F(p)), a.X(2.62), a.Y(T), .7, both=True, s=3)
 f.text(a.X(1.75), a.Y(F(p)) + 9, "Δ*x* = d*x*", 7.8); f.text(a.X(q) - 4, a.Y(.75), "Δ*y*", 8, "e"); f.text(a.X(2.62) + 4, a.Y(.86), "d*y*", 8, "s"); f.text(a.X(.75), a.Y(1.9), "Δ: real change\nd: change along\nthe tangent", 7.2)
-G = lambda x: .5 + 1.3 * sin(.75 * x + .2)
+def G(x: float):
+    return .5 + 1.3 * sin(.75 * x + .2)
 a = f.axes(154, 8, 98, 66, (0, 3), (0, 2.4), "", "", (), (), grid=False)
 for k in range(8):
     x = .4 + .28 * k; f.rect(a.X(x), a.Y(G(x + .14)), a.X(.28) - a.X(0), a.Y(0) - a.Y(G(x + .14)), "gg" if k == 4 else "l", .5)
@@ -103,6 +107,6 @@ for y, n_, s, up in ((26, 5.08, "cm", 1), (48, 2, "in", 0)):
     f.line(x0, y, x0 + L, y, .8)
     for k in range(int(n_) + 1):
         x = x0 + L * k / n_; f.line(x, y, x, y - 4 if up else y + 4, .7); f.text(x, y - 7 if up else y + 12, str(k), 7.2)
-    f.text(x0 + L + 7, y - 7 if up else y + 12, s, 7.5, "s" if up else "s")
+    f.text(x0 + L + 7, y - 7 if up else y + 12, s, 7.5, "s")
 f.text(x0 + L / 2, 76, "5.08 cm = 2 in", 8.5, bold=True); f.text(x0 + L / 2, 88, "two numbers, one quantity", 7.2, ital=True); assert abs(2 * 2.54 - 5.08) < 1e-12
 f.save("03A-07")

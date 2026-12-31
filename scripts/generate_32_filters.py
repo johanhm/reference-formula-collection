@@ -1,19 +1,32 @@
 """Draw the filter-design (32C) and time-frequency (32D) figures from the actual filters."""
+
+from __future__ import annotations
+
+from collections.abc import Callable, Iterable
 from math import cos, exp, pi, sin, sqrt
+
 import numpy as np
+from figkit import Fig, Point, Tick, span
+from numpy.typing import ArrayLike, NDArray
 from scipy import signal
-from figkit import Fig, span
 
 rng = np.random.default_rng(4)
 
 
-def mag(b, a, w):
-    return abs(signal.freqs(b, a, [w])[1][0]) if not isinstance(w, np.ndarray) else np.abs(signal.freqs(b, a, w)[1])
+def mag(b: ArrayLike, a: ArrayLike, w: NDArray[np.float64]) -> NDArray[np.float64]:
+    _, h = signal.freqs(np.asarray(b, dtype=np.float64), np.asarray(a, dtype=np.float64), w)
+    return np.abs(h)
 
 
 # 32C-01 Four basic responses.
 f = Fig()
-for i, (s, fn) in enumerate((("low-pass", lambda w: 1 / sqrt(1 + w ** 4)), ("high-pass", lambda w: w * w / sqrt(1 + w ** 4)), ("band-pass", lambda w: 1 / sqrt(1 + (2 * (w - 1 / w)) ** 2)), ("notch", lambda w: abs(w - 1 / w) * 2 / sqrt(1 + (2 * (w - 1 / w)) ** 2)))):
+filter_responses: tuple[tuple[str, Callable[[float], float]], ...] = (
+    ("low-pass", lambda w: 1 / sqrt(1 + w ** 4)),
+    ("high-pass", lambda w: w * w / sqrt(1 + w ** 4)),
+    ("band-pass", lambda w: 1 / sqrt(1 + (2 * (w - 1 / w)) ** 2)),
+    ("notch", lambda w: abs(w - 1 / w) * 2 / sqrt(1 + (2 * (w - 1 / w)) ** 2)),
+)
+for i, (s, fn) in enumerate(filter_responses):
     a = f.axes(14 + 63 * i, 16, 54, 52, (.1, 10), (0, 1.1), "", "", ((1, "f_0"),), (), logx=True)
     a.curve(fn); f.text(41 + 63 * i, 10, s, 7.5, bold=True)
 f.text(131, 91, "horizontal: frequency (log), vertical: gain", 7.5, ital=True)
@@ -22,18 +35,19 @@ f.save("32C-01")
 w = np.logspace(-1, 1, 400)
 
 
-def bode(name, filters, labels, yr=(-60, 5), yt=(-60, -40, -20, 0)):
+def bode(filters: Iterable[tuple[ArrayLike, ArrayLike]], labels: Iterable[tuple[float, float, str] | tuple[float, float, str, str]], yr: Point =(-60, 5), yt: Iterable[Tick] =(-60, -40, -20, 0)):
     f = Fig()
     a = f.graph((.1, 10), yr, "frequency f / f_c", "gain [dB]", ((.1, "0.1"), (1, "1"), (10, "10")), yt, logx=True)
     for i, (b, c) in enumerate(filters):
         a.data([(x, 20 * np.log10(max(m, 1e-9))) for x, m in zip(w, mag(b, c, w))], dash=i)
-    for x, y, s, *an in labels:
-        a.text(x, y, s, *(an or ["s"]))
+    for label in labels:
+        x, y, s = label[:3]
+        a.text(x, y, s, label[3] if len(label) == 4 else "s")
     return f, a
 
 
-f, a = bode("", [signal.butter(n, 1, analog=True) for n in (1, 2, 4)], [(4.6, -7.5, "n = 1"), (6.2, -24, "n = 2"), (2.0, -44, "n = 4", "e"), (.12, -12, "−3 dB at *f*_c for every order")]); a.hline(-3, 1, .5); f.save("32C-02")
-f, a = bode("", [signal.cheby1(4, 1, 1, analog=True), signal.butter(4, 1, analog=True)], [(.12, -14, "1 dB ripple in the passband"), (2.0, -50, "Chebyshev", "e"), (3.0, -30, "Butterworth (dashed)")]); f.save("32C-03")
+f, a = bode([signal.butter(n, 1, analog=True) for n in (1, 2, 4)], [(4.6, -7.5, "n = 1"), (6.2, -24, "n = 2"), (2.0, -44, "n = 4", "e"), (.12, -12, "−3 dB at *f*_c for every order")]); a.hline(-3, 1, .5); f.save("32C-02")
+f, a = bode([signal.cheby1(4, 1, 1, analog=True), signal.butter(4, 1, analog=True)], [(.12, -14, "1 dB ripple in the passband"), (2.0, -50, "Chebyshev", "e"), (3.0, -30, "Butterworth (dashed)")]); f.save("32C-03")
 
 f = Fig()
 a = f.graph((0, 14), (0, 1.25), "time × ω_c", "step response", yt=(0, .5, 1))
@@ -77,12 +91,12 @@ a.text(17, 2.55, "outliers"); a.text(48, 2.1, "median: keeps the edge", "e"); a.
 f = Fig()
 a = f.axes(34, 6, 100, 66, (0, 2), (0, 200), "time [s]", "frequency [Hz]", (0, 1, 2), (0, 100, 200), grid=False)
 t = np.arange(0, 2, 1 / 800); x = signal.chirp(t, 20, 2, 170) + .7 * np.sin(2 * pi * 120 * t) * ((t > .4) & (t < .9))
-F, T, Z = signal.stft(x, 800, nperseg=128, noverlap=96)
-Z = np.abs(Z) / np.abs(Z).max(); dt, df = T[1] - T[0], F[1] - F[0]
+F, T, z = signal.stft(x, 800, nperseg=128, noverlap=96)
+z = np.abs(z) / np.abs(z).max(); dt, df = T[1] - T[0], F[1] - F[0]
 for i, fr in enumerate(F):
     for j, tt in enumerate(T):
-        if Z[i, j] > .13 and fr <= 197 and 0 < tt < 1.98:
-            g = int(235 - 235 * min(Z[i, j] * 1.1, 1)); f.rect(a.X(tt - dt / 2), a.Y(fr + df / 2), a.w * dt / 2 + .1, a.h * df / 200 + .1, f"#{g:02x}{g:02x}{g:02x}", 0)
+        if z[i, j] > .13 and fr <= 197 and 0 < tt < 1.98:
+            g = int(235 - 235 * min(z[i, j] * 1.1, 1)); f.rect(a.X(tt - dt / 2), a.Y(fr + df / 2), a.w * dt / 2 + .1, a.h * df / 200 + .1, f"#{g:02x}{g:02x}{g:02x}", 0)
 f.text(146, 24, "rising line: a sweep", 7.5, "s"); f.text(146, 40, "short bar: a 120 Hz tone\nfrom 0.4 to 0.9 s", 7.5, "s"); f.text(146, 68, "a plain spectrum would\nlose the timing", 7.5, "s"); f.save("32D-01")
 
 f = Fig()
@@ -94,7 +108,8 @@ for i, (sg, s) in enumerate(((.35, "short in time: wide band"), (1.4, "long in t
 f.text(66, 8, "signal", 7.5, ital=True); f.text(190, 8, "spectrum", 7.5, ital=True); f.save("32D-02")
 
 f = Fig()
-mor = lambda u: exp(-u * u / 2) * cos(5 * u)
+def mor(u: float):
+    return exp(-u * u / 2) * cos(5 * u)
 for x0, s, name in ((44, 6, "small scale *a*:\nfast details"), (128, 13, "large scale *a*:\nslow trends")):
     f.poly([(x0 + s * u, 34 - 20 * mor(u)) for u in span(-3.2, 3.2, 200)], 1.1); f.text(x0, 72, name, 7.5)
 f.line(180, 10, 180, 86, .5)
@@ -106,7 +121,9 @@ f.text(220, 90, "time", 7.5); f.text(255, 46, "frequency", 7.5, rot=-90); f.save
 
 f = Fig()
 a = f.graph((0, 10), (0, 1.2), "frequency", "power, gain", (), (0, 1))
-Sx = lambda v: 1 / (1 + (v / 2.2) ** 4); Sn = .22
+def Sx(v: float):
+    return 1 / (1 + (v / 2.2) ** 4)
+Sn = .22
 a.fill([(v, Sn) for v in (0, 10)], fill="g"); a.curve(Sx); a.curve(lambda v: Sx(v) / (Sx(v) + Sn), dash=1)
 a.text(.25, .08, "noise power"); a.text(1.3, 1.08, "signal power"); a.text(4.0, .5, "Wiener gain (dashed): pass where\nthe signal dominates"); f.save("32D-04")
 
@@ -122,7 +139,8 @@ f.arrow(191, 24, 240, 24); f.text(250, 27, "*e*_k", 9); f.flow([(216, 24), (216,
 
 f = Fig()
 a = f.graph((0, 1), (-1.2, 1.2), "time [s]", "signal", yt=(-1, 0, 1))
-env = lambda t: .55 + .4 * sin(2 * pi * 2 * t)
+def env(t: float):
+    return .55 + .4 * sin(2 * pi * 2 * t)
 a.curve(lambda t: env(t) * cos(2 * pi * 40 * t), w=.6, count=900); a.curve(env, dash=1); a.curve(lambda t: -env(t), dash=1); a.text(.32, .95, "envelope (dashed)"); f.save("32D-07")
 
 f = Fig()

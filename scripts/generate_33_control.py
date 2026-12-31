@@ -1,8 +1,13 @@
 """Draw controller-design, modern-control and estimation figures (33C, 33D, 33E) by simulation."""
+
+from __future__ import annotations
+
+from collections.abc import Iterable
 from math import cos, exp, pi, sin, sqrt
+
 import numpy as np
+from figkit import TALL, WIDE, Fig, Point, span
 from scipy import linalg, signal
-from figkit import TALL, WIDE, Fig, span
 
 rng = np.random.default_rng(2)
 
@@ -16,14 +21,14 @@ f.flow([(30, y), (30, 12), (278, 12), (278, y - 5)]); f.dot(30, y); f.box(120, 3
 f.save("33C-01")
 
 
-def loop(kp, ki, kd, umax=1e9, aw=False, T=30, r=1.0, dt=.005):
+def loop(kp: float, ki: float, kd: float, umax: float =1e9, aw: bool =False, T: float =30, r: float =1.0, dt: float =.005):
     """Unit-feedback PID on 1/((s+1)(0.4s+1)(0.2s+1))."""
-    x = np.zeros(3); I = 0; out = []; ep = r
+    x = np.zeros(3); i_value = 0; out = list[tuple[float, float, float]](); ep = r
     for k in range(int(T / dt)):
         e = r - x[2]; d = (e - ep) / dt if k else 0; ep = e
-        u0 = kp * e + ki * I + kd * d * (1 if k > 0 else 0); u = max(-umax, min(umax, u0))
+        u0 = kp * e + ki * i_value + kd * d * (1 if k > 0 else 0); u = max(-umax, min(umax, u0))
         if not (aw and u != u0 and (u0 > 0) == (e > 0)):
-            I += e * dt
+            i_value += e * dt
         x = x + dt * np.array([(u - x[0]) / 1, (x[0] - x[1]) / .4, (x[1] - x[2]) / .2]); out.append((k * dt, x[2], u))
     return out
 
@@ -43,7 +48,8 @@ a.hline(1, 1, .4); a.text(4.4, 1.5, "integral keeps growing at the limit (dashed
 f = Fig()
 for i, (z, p, s) in enumerate(((1 / 3, 3, "lead: adds phase"), (3, 1 / 3, "lag: adds low-frequency gain"))):
     a = f.axes(32 + 124 * i, 14, 96, 26, (.03, 30), (-15, 25) if i == 0 else (-5, 25), "", "dB" if i == 0 else "", (), (0, 20), logx=True)
-    G = lambda w: (1j * w / z + 1) / (1j * w / p + 1) * (1 if i == 0 else 9)
+    def G(w: float, *, i: int = i, p: float = p, z: float = z):
+        return (1j * w / z + 1) / (1j * w / p + 1) * (1 if i == 0 else 9)
     a.curve(lambda w: 20 * np.log10(abs(G(w)))); f.text(80 + 124 * i, 9, s, 7.5, bold=True)
     a = f.axes(32 + 124 * i, 48, 96, 26, (.03, 30), (-60, 60), "ω/ω_0", "phase" if i == 0 else "", ((.1, "0.1"), (1, "1"), (10, "10")), (-45, 0, 45), logx=True)
     a.curve(lambda w: np.degrees(np.angle(G(w))))
@@ -53,9 +59,9 @@ f = Fig()
 a = f.graph((-5, 1), (-3, 3), "Re s", "Im s", yt=(-2, 0, 2))
 f.rect(a.X(0), a.y, a.X(1) - a.X(0), a.h, "l", 0)
 K = np.concatenate([np.linspace(0, 1, 60), np.linspace(1, 60, 500)])
-prev = np.array([-4, -2, 0], complex); tr = [[], [], []]
+prev = np.array([-4, -2, 0], complex); tr: list[list[Point]] = [[], [], []]
 for k in K:
-    rt = list(np.roots([1, 6, 8, k])); new = []
+    rt = list(map(complex, np.roots([1, 6, 8, k]))); new = list[complex]()
     for p in prev:
         j = min(range(len(rt)), key=lambda q: abs(rt[q] - p)); new.append(rt.pop(j))
     prev = np.array(new)
@@ -84,7 +90,7 @@ f.text(8, 33, "*r*", 9); f.arrow(13, 30, 22, 30); f.box(22, 19, 24, 22, "*N*", "
 A = np.array([[0, 1], [0, 0]]); B = np.array([[0], [1]])
 f = Fig()
 a = f.graph((0, 5), (-1.2, 1.4), "time [s]", "position", yt=(-1, 0, 1))
-x, xh, pts, est = np.array([1., 0.]), np.array([-1., 0.]), [], []
+x, xh, pts, est = np.array([1., 0.]), np.array([-1., 0.]), list[Point](), list[Point]()
 Lg = signal.place_poles(A.T, np.array([[1.], [0.]]), [-4, -5]).gain_matrix.T
 for k in range(1000):
     y_ = x[0]; u = np.array([-1.5 * x[0] - 1.6 * x[1]]); x, xh = x + .005 * (A @ x + B @ u), xh + .005 * (A @ xh + B @ u + (Lg @ [y_ - xh[0]])); pts.append((k * .005, x[0])); est.append((k * .005, xh[0]))
@@ -93,16 +99,16 @@ a.data(pts); a.data(est, dash=1); a.text(1.5, .72, "true state"); a.text(.5, -.8
 f = Fig()
 a = f.axes(34, 9, 92, 63, (0, 6), (-.2, 1.05), "time [s]", "position", (0, 2, 4, 6), (0, .5, 1)); b = f.axes(166, 9, 86, 63, (0, 6), (-3.4, .6), "time [s]", "effort u", (0, 2, 4, 6), (-3, -2, -1, 0))
 for i, rho in enumerate((.1, 1, 10)):
-    Kq = B.T @ linalg.solve_continuous_are(A, B, np.diag([1, 0]), np.array([[rho]])) / rho; x = np.array([1., 0.]); P, U = [], []
+    Kq = B.T @ linalg.solve_continuous_are(A, B, np.diag([1, 0]), np.array([[rho]])) / rho; x = np.array([1., 0.]); map_point, U = list[Point](), list[Point]()
     for k in range(1200):
-        u = -(Kq @ x); P.append((k * .005, x[0])); U.append((k * .005, u[0])); x = x + .005 * (A @ x + B @ u)
-    a.data(P, dash=i); b.data(U, dash=i)
+        u = -(Kq @ x); map_point.append((k * .005, x[0])); U.append((k * .005, u[0])); x = x + .005 * (A @ x + B @ u)
+    a.data(map_point, dash=i); b.data(U, dash=i)
 b.text(1.6, -1.5, "R = 0.1 solid\nR = 1 dashed\nR = 10 dotted"); f.save("33D-03")
 
 f = Fig()
 a = f.graph((-5, 10), (0, 1.25), "time steps", "output", ((-5, "past"), (0, "now"), (10, "horizon")), ())
 f.rect(a.X(0), a.y, a.X(10) - a.X(0), a.h, "l", 0); a.hline(1.0, 1); a.text(-4.8, .88, "target"); a.hline(1.14, 0, .6); f.rect(a.X(-5), a.Y(1.25), a.w, a.Y(1.14) - a.Y(1.25), "h1", 0)
-a.data([(k, .12 + .27 * ((k + 5) / 5) ** 1.5) for k in span(-5, 0, 20)], 1.3); a.dots([(k, 1 - .61 * exp(-k * .42)) for k in range(0, 11)], 1.8)
+a.data([(k, .12 + .27 * ((k + 5) / 5) ** 1.5) for k in span(-5, 0, 20)], 1.3); a.dots([(k, 1 - .61 * exp(-k * .42)) for k in range(11)], 1.8)
 us = (.75, .75, .52, .4, .34, .3, .3, .3, .3, .3)
 f.poly([p for k, v in enumerate(us) for p in ((a.X(k), a.Y(v * .6)), (a.X(k + 1), a.Y(v * .6)))], 1); a.text(9.8, .3, "planned inputs: use only the first", "e"); a.text(3.2, .66, "predicted outputs"); a.text(9.8, 1.165, "limit", "e", bold=True, bg=True); f.save("33D-04")
 
@@ -110,18 +116,18 @@ f = Fig()
 a = f.axes(34, 6, 100, 66, (-2, 2), (-2, 2), "x_1", "x_2", (-1, 0, 1), (-1, 0, 1))
 for r in (.5, 1, 1.5):
     f.poly([(a.X(r * cos(t)), a.Y(r * 1.15 * sin(t))) for t in span(0, 2 * pi, 80)], .5, 1)
-x = np.array([1.55, .9]); P = []
+x = np.array([1.55, .9]); map_point = list[Point]()
 for k in range(1600):
-    P.append(tuple(x)); x = x + .01 * np.array([x[1], -1.3 * x[0] - .55 * x[1]])
-a.data(P, 1.2); a.dots([(0, 0)], 2)
+    map_point.append((x[0], x[1])); x = x + .01 * np.array([x[1], -1.3 * x[0] - .55 * x[1]])
+a.data(map_point, 1.2); a.dots([(0, 0)], 2)
 f.text(148, 24, "dashed: levels of constant *V*", 7.5, "s"); f.text(148, 40, "every path crosses them inwards,\nso it must end at the origin", 7.5, "s"); f.text(148, 70, "like energy lost to friction", 7.5, "s", ital=True); f.save("33D-05")
 
 f = Fig()
 a = f.graph((-2, 2), (-2, 2), "error e", "rate of error", (-1, 0, 1), (-1, 0, 1))
-a.curve(lambda e: -1.2 * e, dash=1); x = np.array([-1.7, .4]); P = []
+a.curve(lambda e: -1.2 * e, dash=1); x = np.array([-1.7, .4]); map_point = list[Point]()
 for k in range(5000):
-    P.append(tuple(x)); s_ = x[1] + 1.2 * x[0]; x = x + .002 * np.array([x[1], -1.2 * x[1] - 3.2 * (1 if s_ > 0 else -1 if s_ < 0 else 0)])
-a.data(P[::3], 1); a.dots([P[0], (0, 0)], 2); a.text(.75, -.45, "surface *s* = 0"); a.text(-1.05, 1.6, "1 reach the surface"); a.text(-.4, 1.0, "2 slide to zero"); f.save("33D-06")
+    map_point.append((x[0], x[1])); s_ = x[1] + 1.2 * x[0]; x = x + .002 * np.array([x[1], -1.2 * x[1] - 3.2 * (1 if s_ > 0 else -1 if s_ < 0 else 0)])
+a.data(map_point[::3], 1); a.dots([map_point[0], (0, 0)], 2); a.text(.75, -.45, "surface *s* = 0"); a.text(-1.05, 1.6, "1 reach the surface"); a.text(-.4, 1.0, "2 slide to zero"); f.save("33D-06")
 
 f = Fig()
 f.box(90, 8, 82, 22, "uncertainty Δ,  ‖Δ‖ ≤ 1", "g", 7.5); f.box(90, 46, 82, 24, "closed loop *M*(s)", "w", 8); f.flow([(172, 19), (206, 19), (206, 52), (172, 52)]); f.flow([(90, 52), (56, 52), (56, 19), (90, 19)]); f.arrow(236, 64, 172, 64); f.text(240, 60, "*w*", 9); f.arrow(90, 64, 26, 64); f.text(20, 60, "*z*", 9)
@@ -139,24 +145,26 @@ f.arrow(96, 86, 96, 122, 1.4); f.arrow(168, 122, 168, 86, 1.4); f.text(90, 107, 
 f.text(132, 238, "Example values for one dimension", 8.5, bold=True); f.text(132, 252, "prediction 20.0 ± 2.0, sensor 23.0 ± 1.0 (standard deviations)", 7.5); f.text(132, 265, "*K* = 4 / (4 + 1) = 0.8", 7.5); f.text(132, 278, "result 20 + 0.8 · 3 = 22.4 ± 0.89: better than either source", 7.5, bold=True)
 f.line(262, 6, 262, 292, .5)
 f.text(404, 10, "Two beliefs become one sharper belief", 9, bold=True)
-g = lambda x, m, s: exp(-((x - m) / s) ** 2 / 2) / (s * sqrt(2 * pi))
+def gaussian(x: float, m: float, s: float) -> float:
+    return exp(-((x - m) / s) ** 2 / 2) / (s * sqrt(2 * pi))
 a = f.axes(296, 20, 226, 92, (13, 28), (0, .5), "measured quantity", "belief", (15, 20, 25), ())
-a.fill([(x, g(x, 22.4, sqrt(.8))) for x in span(18, 27, 80)]); a.curve(lambda x: g(x, 20, 2), dash=1); a.curve(lambda x: g(x, 23, 1), dash=2); a.curve(lambda x: g(x, 22.4, sqrt(.8)))
+a.fill([(x, gaussian(x, 22.4, sqrt(.8))) for x in span(18, 27, 80)]); a.curve(lambda x: gaussian(x, 20, 2), dash=1); a.curve(lambda x: gaussian(x, 23, 1), dash=2); a.curve(lambda x: gaussian(x, 22.4, sqrt(.8)))
 a.text(16.8, .15, "prediction", "e", 7.5); a.text(24.6, .24, "measurement", size=7.5); a.text(21.0, .42, "combined", "e", 7.5)
 f.text(404, 152, "Tracking a car: position from a noisy sensor", 9, bold=True)
 a = f.axes(296, 162, 226, 104, (0, 40), (-6, 90), "time step", "position [m]", (0, 10, 20, 30, 40), (0, 40, 80))
 dt = 1.0; F_ = np.array([[1, dt], [0, 1]]); H = np.array([[1., 0]]); Q = .06 * np.array([[dt ** 4 / 4, dt ** 3 / 2], [dt ** 3 / 2, dt ** 2]]); Rm = 36.0
-x = np.array([0., 2.]); xh, P = np.array([0., 0.]), np.diag([100., 25.]); T_, M_, E_, V_ = [], [], [], []
+x = np.array([0., 2.]); xh, map_point = np.array([0., 0.]), np.diag([100., 25.]); T_, M_, E_, V_ = list[Point](), list[Point](), list[Point](), list[float]()
 for k in range(41):
     if k:
         x = F_ @ x + np.array([.5, 1]) * rng.normal(0, .24)
-    z = x[0] + rng.normal(0, 6); xh, P = F_ @ xh if k else xh, F_ @ P @ F_.T + Q if k else P
-    S_ = (H @ P @ H.T)[0, 0] + Rm; Kk = (P @ H.T)[:, 0] / S_; xh = xh + Kk * (z - xh[0]); P = (np.eye(2) - np.outer(Kk, H[0])) @ P
-    T_.append((k, x[0])); M_.append((k, z)); E_.append((k, xh[0])); V_.append(1.96 * sqrt(P[0, 0]))
+    z = x[0] + rng.normal(0, 6); xh, map_point = F_ @ xh if k else xh, F_ @ map_point @ F_.T + Q if k else map_point
+    S_ = (H @ map_point @ H.T)[0, 0] + Rm; Kk = (map_point @ H.T)[:, 0] / S_; xh = xh + Kk * (z - xh[0]); map_point = (np.eye(2) - np.outer(Kk, H[0])) @ map_point
+    T_.append((k, x[0])); M_.append((k, z)); E_.append((k, xh[0])); V_.append(1.96 * sqrt(map_point[0, 0]))
 f.poly([(a.X(k), a.Y(min(v + s, 90))) for (k, v), s in zip(E_, V_)] + [(a.X(k), a.Y(max(v - s, -6))) for (k, v), s in reversed(list(zip(E_, V_)))], 0, 0, "#e2e2e2", True)
 a.data(T_, .8, 1); a.dots([p for p in M_ if -6 < p[1] < 90], 1.5, "w"); a.data(E_, 1.3)
 a.text(1, 80, "circles: measurements", size=7.5); a.text(1, 71, "solid: estimate, dashed: truth", size=7.5); a.text(39, 4, "gray: 95% range", "e", 7.5)
-rms = lambda s: sqrt(np.mean([(p[1] - q[1]) ** 2 for p, q in zip(s, T_)][5:]))
+def rms(s: Iterable[Point]):
+    return sqrt(np.mean([(p[1] - q[1]) ** 2 for p, q in zip(s, T_)][5:]))
 f.text(404, 295, f"typical error: sensor {rms(M_):.1f} m, filter {rms(E_):.1f} m; the speed is estimated as well", 7.5)
 f.save("33E-01")
 print(f"Kalman example rms: sensor {rms(M_):.2f} m, filter {rms(E_):.2f} m")
@@ -167,7 +175,8 @@ f.text(145, 45, "both with the same τ", 7.5, ital=True); f.text(80, 45, "drifts
 
 f = Fig()
 a = f.graph((-2, 3), (-1, 4.4), "state x", "measurement h(x)", yt=(0, 2, 4))
-h = lambda x: .45 * x * x + .4 * x
+def h(x: float):
+    return .45 * x * x + .4 * x
 a.curve(h); a.curve(lambda x: h(1.2) + (.9 * 1.2 + .4) * (x - 1.2), -.2, 2.9, dash=1); a.dots([(1.2, h(1.2))], 2.2)
 for x in (.3, 1.2, 2.1):
     a.dots([(x, -.7)], 2, "w"); f.arrow(a.X(x), a.Y(-.55), a.X(x), a.Y(h(x)) + 3, .5, 2, s=3)
@@ -177,8 +186,10 @@ f = Fig()
 pw = rng.normal(0, 1, 70)
 for i, (s, y0) in enumerate((("move", 16), ("weigh", 44), ("resample", 72))):
     f.text(8, y0 + 8, s, 8, "s", bold=True); f.line(56, y0 + 10, 252, y0 + 10, .5)
-X = lambda v: 152 + 30 * v
-like = lambda v: exp(-((v - 1.1) / .35) ** 2 / 2) + .75 * exp(-((v + 1.2) / .3) ** 2 / 2)
+def X(v: float):
+    return 152 + 30 * v
+def like(v: float):
+    return exp(-((v - 1.1) / .35) ** 2 / 2) + .75 * exp(-((v + 1.2) / .3) ** 2 / 2)
 W_ = np.array([like(v) for v in pw]) + 1e-6
 for v, w_ in zip(pw, W_):
     f.dot(X(v), 21, 1.3); f.circle(X(v), 50, .5 + 3 * w_, "g", .5)

@@ -2,6 +2,7 @@
 import argparse
 import os
 from pathlib import Path
+
 import typst
 
 root = Path(__file__).resolve().parents[1]

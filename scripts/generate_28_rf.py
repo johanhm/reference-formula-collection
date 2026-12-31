@@ -1,12 +1,15 @@
 """Draw the radio and antenna figures of sheet 28C."""
-from math import cos, exp, log10, pi, sin, sqrt
+from math import cos, log10, pi, sin, sqrt
+
 import numpy as np
-from scipy.special import erfc
 from figkit import Fig, span
+from scipy.special import erfc
 
 rng = np.random.default_rng(1)
 f = Fig()
-f.line(24, 46, 244, 46); X = lambda d: 134 + d * 3.4
+f.line(24, 46, 244, 46)
+def X(d: float):
+    return 134 + d * 3.4
 for d in (-30, -20, -10, 0, 10, 20, 30):
     f.line(X(d), 43, X(d), 49, .8); f.text(X(d), 38, f"{d:+d}".replace("-", "−").replace("+0", "0"), 7.5); r = 10 ** (d / 10); f.text(X(d), 60, f"{r:g}", 7.5)
 f.text(134, 24, "decibels [dB]", 7.5, bold=True); f.text(134, 74, "power ratio", 7.5, bold=True); f.text(134, 90, "+3 dB ≈ ×2 power;  +6 dB ≈ ×2 voltage;  +20 dB = ×10 voltage", 7.5); f.save("28C-01")
@@ -19,7 +22,9 @@ f.arrow(52, 48, 128, 48, .7); f.text(136, 24, "dashed: ideal point source, gain 
 f = Fig()
 a = f.graph((1, 1e4), (20, 140), "distance [m]", "path loss [dB]", [(10.0 ** e, f"10^{e}" if e else "1") for e in range(5)], (40, 80, 120), logx=True)
 for i, (g, s, y) in enumerate(((.868, "868 MHz", 48), (2.4, "2.4 GHz", 70), (77, "77 GHz", 104))):
-    L = lambda d, g=g: 20 * log10(4 * pi * d * g * 1e9 / 299792458); a.curve(L, dash=i); a.text(70, L(70) + (8 if i else -14), s, "e" if i else "s")
+    def L(d: float, g: float = g):
+        return 20 * log10(4 * pi * d * g * 1e9 / 299792458)
+    a.curve(L, dash=i); a.text(70, L(70) + (8 if i else -14), s, "e" if i else "s")
 f.save("28C-03")
 
 f = Fig()
@@ -45,7 +50,8 @@ for q in (0, 1, 2):
     f.line(20 + 7 * q, 50 - 13 * q, 98 + 7 * q, 32 - 13 * q, .8, 1)
 f.arrow(62, 40, 72, 8, 1.2)
 a = f.axes(150, 9, 102, 63, (-90, 90), (-30, 0), "angle [°]", "", (-90, 0, 90), (-20, 0))
-af = lambda t, n=8, s0=sin(pi / 9): 20 * log10(max(abs(sin(n * pi / 2 * (sin(t * pi / 180) - s0)) / (n * sin(pi / 2 * (sin(t * pi / 180) - s0)) + 1e-12)), 1e-3))
+def af(t: float, n: int = 8, s0: float = sin(pi / 9)):
+    return 20 * log10(max(abs(sin(n * pi / 2 * (sin(t * pi / 180) - s0)) / (n * sin(pi / 2 * (sin(t * pi / 180) - s0)) + 1e-12)), 1e-3))
 a.curve(lambda t: max(af(t), -30), w=1, count=600); a.text(-86, -5, "beam at 20°"); f.save("28C-06")
 
 f = Fig()
@@ -62,6 +68,7 @@ for i in (-3, -1, 1, 3):
             f.circle(a.X(i + rng.normal(0, .22)), a.Y(q + rng.normal(0, .22)), .7, "k", 0)
 f.text(24, 39, "Q", 7.5)
 b = f.axes(146, 6, 106, 66, (0, 20), (1e-6, 1), "E_b/N_0 [dB]", "", (0, 5, 10, 15, 20), [(10.0 ** -e, f"10^{{−{e}}}" if e else "1") for e in (0, 2, 4, 6)], logy=True)
-Q = lambda x: .5 * erfc(x / sqrt(2))
+def Q(x: float):
+    return .5 * erfc(x / sqrt(2))
 b.curve(lambda d: Q(sqrt(2 * 10 ** (d / 10)))); b.curve(lambda d: .75 * Q(sqrt(.8 * 10 ** (d / 10))), dash=1)
 b.text(6.8, 1e-5, "QPSK", "e"); b.text(12.5, 1e-2, "16-QAM"); f.save("28C-08")

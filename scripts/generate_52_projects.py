@@ -1,8 +1,9 @@
 """Draw communication (52A, 52B) and project-management (52C) figures."""
-from math import cos, exp, pi, sin, sqrt
+from math import cos, exp, pi, sin
+
 import numpy as np
+from figkit import TALL, Fig, Point, span
 from scipy.stats import beta
-from figkit import TALL, Fig, span
 
 rng = np.random.default_rng(8)
 f = Fig(TALL)
@@ -43,18 +44,21 @@ for n, cx in ((4, 32), (8, 96)):
     f.text(cx, 82, f"{n} people: {n * (n - 1) // 2} paths", 7.5)
 a = f.axes(164, 8, 88, 62, (2, 20), (0, 200), "people", "", (2, 10, 20), (0, 45, 190)); a.curve(lambda n: n * (n - 1) / 2); a.dots([(10, 45), (20, 190)], 2); f.save("52A-04")
 
-f = Fig(); a = f.graph((0, 30), (0, 1.08), "days", "still remembered", (0, 1, 3, 8, 20, 30), (0, .5, 1)); S, t0, pts = 2.0, 0, []
+f = Fig(); a = f.graph((0, 30), (0, 1.08), "days", "still remembered", (0, 1, 3, 8, 20, 30), (0, .5, 1)); scale, t0, pts = 2.0, 0, list[Point]()
 a.curve(lambda t: exp(-t / 2.0), dash=1)
 for t1 in (1, 3, 8, 20, 30):
-    pts += [(t, exp(-(t - t0) / S)) for t in span(t0, t1, 40)]; t0 = t1; S *= 2.3
+    pts += [(t, exp(-(t - t0) / scale)) for t in span(t0, t1, 40)]; t0 = t1; scale *= 2.3
 a.data(pts, 1.3); a.text(9.0, .62, "repeat after 1, 3, 8, 20 days", bg=True); a.text(6.2, .08, "once only (dashed)"); f.save("52A-05")
 
 # ---- 52B
 f = Fig(); f.poly([(66, 6), (18, 84), (114, 84)], 1.1, 0, "w", True); f.line(46.3, 38, 85.7, 38, .8); f.line(33, 60, 99, 60, .8); f.text(66, 33.5, "answer", 7, bold=True); f.text(66, 52, "2–4 reasons", 7.5); f.text(66, 76, "data, details, history", 7.5); f.text(126, 24, "1  what I recommend or need", 7.5, "s", bold=True); f.text(126, 50, "2  why, in groups without overlap", 7.5, "s"); f.text(126, 76, "3  proof, for those who want it", 7.5, "s"); f.save("52B-01")
 
-f = Fig(); a = f.graph((5, 40), (0, 118), "words per sentence", "reading ease", (10, 20, 30, 40), (30, 60, 90)); fl = lambda w, s: 206.835 - 1.015 * w - 84.6 * s
-for s, d in ((1.4, 0), (1.7, 1), (2.0, 2)): a.curve(lambda w: max(fl(w, s), 0), dash=d)
-a.text(39.5, 106, "syllables per word: 1.4 solid, 1.7 dashed, 2.0 dotted", "e"); a.text(39.5, 92, "above 60: easy for most readers", "e"); f.save("52B-02"); print("flesch", fl(15, 1.4), fl(30, 1.7))
+f = Fig(); a = f.graph((5, 40), (0, 118), "words per sentence", "reading ease", (10, 20, 30, 40), (30, 60, 90))
+def fl_52b_02(w: float, s: float):
+    return 206.835 - 1.015 * w - 84.6 * s
+reading_ease = fl_52b_02
+for s, d in ((1.4, 0), (1.7, 1), (2.0, 2)): a.curve(lambda w, *, s = s: max(reading_ease(w, s), 0), dash=d)
+a.text(39.5, 106, "syllables per word: 1.4 solid, 1.7 dashed, 2.0 dotted", "e"); a.text(39.5, 92, "above 60: easy for most readers", "e"); f.save("52B-02"); print("flesch", reading_ease(15, 1.4), reading_ease(30, 1.7))
 
 f = Fig(); f.box(8, 10, 246, 24, "", "w"); f.text(16, 20, "unclear", 7, "s", bold=True); f.text(16, 30, "“We should look at the capacitor problem soon.”", 8, "s", ital=True); f.arrow(131, 35, 131, 45, 1); f.box(8, 46, 246, 40, "", "g"); f.text(16, 56, "clear", 7, "s", bold=True); f.text(16, 67, "“Anna, please test 20 capacitors C12 at 85 °C", 8, "s", ital=True); f.text(16, 79, "and send me the leakage values by Friday 12:00.”", 8, "s", ital=True); f.save("52B-03")
 
@@ -99,11 +103,11 @@ for i, (s, sub) in enumerate((("hardware", ("schematic", "layout", "samples")), 
     for j, t in enumerate(sub): f.line(x + 5, 46, x + 5, 56 + 14 * j, .7); f.line(x + 5, 56 + 14 * j, x + 12, 56 + 14 * j, .7); f.text(x + 15, 59 + 14 * j, t, 7.3, "s")
 f.save("52C-01")
 
-tasks = {"A": (3, ""), "B": (5, "A"), "C": (2, "A"), "D": (4, "B"), "E": (3, "C"), "F": (2, "DE")}; ef, lf = {}, {}
+tasks = {"A": (3, ""), "B": (5, "A"), "C": (2, "A"), "D": (4, "B"), "E": (3, "C"), "F": (2, "DE")}; ef, lf = dict[str, int](), dict[str, int]()
 for k, (d, p) in tasks.items(): ef[k] = d + max([ef[q] for q in p] or [0])
 T = max(ef.values())
 for k in reversed(tasks): lf[k] = min([lf[q] - tasks[q][0] for q in tasks if k in tasks[q][1]] or [T])
-f = Fig(); pos = dict(A=(8, 38), B=(70, 12), C=(70, 64), D=(132, 12), E=(132, 64), F=(194, 38))
+f = Fig(); pos = {"A": (8, 38), "B": (70, 12), "C": (70, 64), "D": (132, 12), "E": (132, 64), "F": (194, 38)}
 for k, (d, p) in tasks.items():
     for q in p:
         x0, y0 = pos[q]; x1, y1 = pos[k]; crit = ef[k] == lf[k] and ef[q] == lf[q]; f.arrow(x0 + 44, y0 + 11, x1, y1 + 11, 2 if crit else .8)
@@ -113,7 +117,10 @@ f.text(131, 48, f"thick: critical path, {T} days", 7.5, bold=True); f.save("52C-
 o, m, p_ = 4, 6, 14; te, sd = (o + 4 * m + p_) / 6, (p_ - o) / 6; f = Fig(); al, be = 1 + 4 * (m - o) / (p_ - o), 1 + 4 * (p_ - m) / (p_ - o)
 a = f.graph((3, 15), (0, .29), "days", "probability", ((o, "4 best"), (m, "6"), (te, "7"), (p_, "14 worst")), ()); a.curve(lambda t: beta.pdf((t - o) / (p_ - o), al, be) / (p_ - o)); a.vline(te, 1, 1); a.vline(m, 2, .7); a.text(7.2, .262, "expected 7 (dashed)"); a.text(8.8, .19, "most likely is not the average:\ndelays have a long tail"); f.save("52C-03"); print("PERT", te, sd)
 
-BAC = 100; pv = lambda t: BAC * (3 * (t / 12) ** 2 - 2 * (t / 12) ** 3); f = Fig(); now = 6; PV, EV, AC = pv(6), 40, 55; a = f.graph((0, 16), (0, 150), "months", "cost [1000 EUR]", (0, 6, 12, 16), (0, 40, 100, BAC * AC / EV)); a.curve(pv, 0, 12, dash=1); a.data([(t, EV * (pv(t) / PV)) for t in span(0, 6, 40)], 1.4); a.data([(t, AC * (pv(t) / PV)) for t in span(0, 6, 40)], 1, 2); a.vline(now, 1, .6); a.dots([(6, PV), (6, EV), (6, AC)], 2); a.text(5.6, 72, "spent 55 (dotted)", "e"); a.text(6.4, 26, "earned 40 (solid)"); a.text(12.2, 100, "plan 100 (dashed)", "s") ; a.text(.3, 128, f"cost index 40/55 = {EV / AC:.2f}: forecast {BAC * AC / EV:.0f}"); f.save("52C-04"); print("EVM", PV, EV / AC, EV / PV, BAC * AC / EV)
+BAC = 100
+def pv(t: float):
+    return BAC * (3 * (t / 12) ** 2 - 2 * (t / 12) ** 3)
+f = Fig(); now = 6; PV, EV, AC = pv(6), 40, 55; a = f.graph((0, 16), (0, 150), "months", "cost [1000 EUR]", (0, 6, 12, 16), (0, 40, 100, BAC * AC / EV)); a.curve(pv, 0, 12, dash=1); a.data([(t, EV * (pv(t) / PV)) for t in span(0, 6, 40)], 1.4); a.data([(t, AC * (pv(t) / PV)) for t in span(0, 6, 40)], 1, 2); a.vline(now, 1, .6); a.dots([(6, PV), (6, EV), (6, AC)], 2); a.text(5.6, 72, "spent 55 (dotted)", "e"); a.text(6.4, 26, "earned 40 (solid)"); a.text(12.2, 100, "plan 100 (dashed)", "s") ; a.text(.3, 128, f"cost index 40/55 = {EV / AC:.2f}: forecast {BAC * AC / EV:.0f}"); f.save("52C-04"); print("EVM", PV, EV / AC, EV / PV, BAC * AC / EV)
 
 f = Fig()
 for i in range(5):
@@ -131,4 +138,7 @@ f.box(96, 74, 70, 14, "build", "gg", 7.3); f.arrow(76, 66, 98, 74, .9); f.arrow(
 for (s, x, y), (t, u, v) in zip(L[:2], R[:2]): f.arrow(x + 28, y + 14, x + 34, y + 22, .9); f.arrow(u + 36, v + 22, u + 42, v + 14, .9)
 f.save("52C-07")
 
-f = Fig(); out = lambda n: n - .06 * n * (n - 1) / 2; a = f.graph((1, 30), (0, 16), "people in one team", "useful output", (1, 5, 10, 17, 25, 30), (0, 5, 10, 15)); a.curve(lambda n: n, 1, 16, dash=1); a.curve(lambda n: max(out(n), 0), 1, 30); nb = max(range(1, 31), key=out); a.dots([(nb, out(nb))], 2.4); a.text(17.4, 14, "without coordination (dashed)"); a.text(12, 3.6, "each pair costs 6%\nof one person"); f.save("52C-08"); print("team", nb, out(nb))
+f = Fig()
+def out(n: float):
+    return n - .06 * n * (n - 1) / 2
+a = f.graph((1, 30), (0, 16), "people in one team", "useful output", (1, 5, 10, 17, 25, 30), (0, 5, 10, 15)); a.curve(lambda n: n, 1, 16, dash=1); a.curve(lambda n: max(out(n), 0), 1, 30); nb = max(range(1, 31), key=out); a.dots([(nb, out(nb))], 2.4); a.text(17.4, 14, "without coordination (dashed)"); a.text(12, 3.6, "each pair costs 6%\nof one person"); f.save("52C-08"); print("team", nb, out(nb))

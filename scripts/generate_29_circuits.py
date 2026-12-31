@@ -3,39 +3,53 @@
 ``Ckt`` extends the drawing kit with IEC style symbols (IEC 60617) so that every schematic of
 chapters 28 to 30 looks the same. Other generators import it; only running this file writes figures.
 """
-from cmath import exp as cexp, phase
-from collections import namedtuple
-from math import atan, atan2, cos, degrees, exp, hypot, log10, pi, radians, sin, sqrt, tan
-from figkit import CARD, TALL, WIDE, Fig, span
 
-Pins = namedtuple("Pins", "d g s")
-Amp = namedtuple("Amp", "m p o")
+from __future__ import annotations
+
+from cmath import phase
+from collections.abc import Callable, Iterable, Sequence
+from math import atan2, cos, degrees, exp, hypot, log10, pi, radians, sin, sqrt, tan
+from typing import NamedTuple, overload
+
+from figkit import WIDE, Fig, Fill, Point, span
+
+
+class Pins(NamedTuple):
+    d: Point
+    g: Point
+    s: Point
+
+
+class Amp(NamedTuple):
+    m: Point
+    p: Point
+    o: Point
 
 
 class Ckt(Fig):
     """Figure with circuit symbols. Two-terminal parts are drawn between two points, leads included."""
 
-    def wire(self, *p, w=.9, dash=0):
+    def wire(self, *p: float, w: float =.9, dash: int =0):
         return self.poly(list(zip(p[::2], p[1::2])), w, dash)
 
-    def j(self, *p):
+    def j(self, *p: float):
         """Connection dots."""
         for x, y in zip(p[::2], p[1::2]):
             self.dot(x, y, 1.6)
         return self
 
-    def term(self, x, y, s="", side="l", size=7.5):
+    def term(self, x: float, y: float, s: str ="", side: str ="l", size: float =7.5):
         """Open terminal with a label on the left, right, top or bottom."""
         self.circle(x, y, 1.7, "w", .8)
         dx, dy, a = {"l": (-4, 2.5, "e"), "r": (4, 2.5, "s"), "t": (0, -4.5, "m"), "b": (0, 9.5, "m")}[side]
         return self.text(x + dx, y + dy, s, size, a) if s else self
 
-    def gnd(self, x, y):
+    def gnd(self, x: float, y: float):
         for w, k in ((5.5, 0), (3.6, 2.2), (1.6, 4.4)):
             self.line(x - w, y + k, x + w, y + k, .9)
         return self
 
-    def cur(self, x, y, X, Y, s="", dx=0, dy=-4, a="m", size=7.5):
+    def cur(self, x: float, y: float, X: float, Y: float, s: str ="", dx: float =0, dy: float =-4, a: str ="m", size: float =7.5):
         """Current arrow on a wire: arrowhead in the middle of the given piece."""
         L = hypot(X - x, Y - y)
         u, v = (X - x) / L, (Y - y) / L
@@ -43,15 +57,21 @@ class Ckt(Fig):
         self.head(mx - u, my - v, mx + 2.2 * u, my + 2.2 * v, 5)
         return self.text(mx + dx, my + dy, s, size, a) if s else self
 
-    def two(self, kind, x, y, X, Y, s="", side=1, off=None, size=7.5, a=None, dx=0, dy=0):
+    def two(self, kind: str, x: float, y: float, X: float, Y: float, s: str ="", side: float =1, off: float | None =None, size: float =7.5, a: str | None =None, dx: float =0, dy: float =0):
         """Two-terminal part of the given kind between two points; side=1 puts the label above or to the right."""
         L = hypot(X - x, Y - y)
         u, v = (X - x) / L, (Y - y) / L
         cx, cy = (x + X) / 2, (y + Y) / 2
-        P = lambda p, q: (cx + p * u - q * v, cy + p * v + q * u)
-        ln = lambda *p, w=.9: self.poly([P(*q) for q in zip(p[::2], p[1::2])], w)
-        pg = lambda *p, fill="w": self.poly([P(*q) for q in zip(p[::2], p[1::2])], .9, 0, fill, True)
-        ar = lambda p, q, r, t, k=4: self.arrow(*P(p, q), *P(r, t), s=k)
+        def p_29a_01(p: float, q: float):
+            return (cx + p * u - q * v, cy + p * v + q * u)
+        P = p_29a_01
+        def ln_29a_01(*p: float, w: float = .9):
+            return self.poly([P(*q) for q in zip(p[::2], p[1::2])], w)
+        ln = ln_29a_01
+        def pg(*p: float, fill: Fill = "w"):
+            return self.poly([P(*q) for q in zip(p[::2], p[1::2])], .9, 0, fill, True)
+        def ar(p: float, q: float, r: float, t: float, k: int = 4):
+            return self.arrow(*P(p, q), *P(r, t), s=k)
         half, wide = {"R": (9, 3.2), "NTC": (9, 7), "Rvar": (9, 7), "C": (1.7, 7), "Cp": (1.7, 7), "L": (14.4, 4), "Lc": (14.4, 7), "D": (5, 5), "S": (5, 6), "Z": (5, 6), "TVS": (10, 6), "LED": (5, 9),
                       "V": (8, 8), "VAC": (8, 8), "I": (8, 8), "SW": (8, 6), "F": (9, 3.2), "BAT": (1.7, 7), "FB": (8, 7), "M": (8.5, 8.5), "PD": (5, 9), "A": (7, 7), "VM": (7, 7), "BOX": (11, 5), "Vn": (8, 8)}[kind]
         horiz = abs(u) > abs(v)
@@ -69,7 +89,7 @@ class Ckt(Fig):
         elif kind in ("C", "Cp"):
             ln(-1.7, -6.5, -1.7, 6.5, w=1.4); ln(1.7, -6.5, 1.7, 6.5, w=1.4)
             if kind == "Cp":
-                self.text(*[c + d for c, d in zip(P(-6, 5.5 * flip), (0, 2.6))], "+", 7)
+                px, py = P(-6, 5.5 * flip); self.text(px, py + 2.6, "+", 7)
         elif kind in ("L", "Lc"):
             r = 3.6
             self.poly([P((2 * i - 3) * r - r * cos(t), -flip * r * sin(t) * 1.15) for i in range(4) for t in span(0, pi, 10)], .9)
@@ -96,7 +116,7 @@ class Ckt(Fig):
         elif kind == "SW":
             ln(-8, 0, 7, -7 * flip); self.dot(*P(-8, 0), 1.2); self.dot(*P(8, 0), 1.2)
         elif kind == "BAT":
-            ln(-1.7, -7, -1.7, 7); ln(1.7, -3.6, 1.7, 3.6, w=2); self.text(*[c + d for c, d in zip(P(-6, 5.5 * flip), (0, 2.6))], "+", 7)
+            ln(-1.7, -7, -1.7, 7); ln(1.7, -3.6, 1.7, 3.6, w=2); px, py = P(-6, 5.5 * flip); self.text(px, py + 2.6, "+", 7)
         elif kind == "FB":
             ln(-8, 0, 8, 0); pg(-8, 4.5, 3, -6.5, 8, -4.5, -3, 6.5, fill="g")
         if s:
@@ -108,18 +128,20 @@ class Ckt(Fig):
                 self.text(cx + dx + side * off, cy + dy + size * .32 - rows * size * .58, s, size, a or ("s" if side > 0 else "e"))
         return self
 
-    def _frame(self, x, y, rot, fx, fy, sc, ox):
+    def _frame(self, x: float, y: float, rot: float, fx: bool, fy: bool, sc: float, ox: float) -> Callable[[float, float], Point]:
         c, s = round(cos(radians(rot))), round(sin(radians(rot)))
 
-        def P(p, q):
+        def P(p: float, q: float):
             p, q = (p - ox) * sc * (-1 if fx else 1), q * sc * (-1 if fy else 1)
             return x + p * c - q * s, y + p * s + q * c
         return P
 
-    def mos(self, x, y, kind="n", rot=0, fx=False, fy=False, sc=.8, diode=False):
+    def mos(self, x: float, y: float, kind: str ="n", rot: float =0, fx: bool =False, fy: bool =False, sc: float =.8, diode: bool =False):
         """Enhancement MOSFET; (x, y) is the middle of the drain–source line. Unturned: gate left, drain on top. Returns pin positions."""
         P = self._frame(x, y, rot, fx, fy, sc, 9)
-        ln = lambda *p, w=.9: self.poly([P(*q) for q in zip(p[::2], p[1::2])], w)
+        def ln_29a_01_2(*p: float, w: float = .9):
+            return self.poly([P(*q) for q in zip(p[::2], p[1::2])], w)
+        ln = ln_29a_01_2
         ln(-18, 8, -8, 8, -8, -8)
         for q in (-9.5, -2.5, 4.5):
             ln(-4, q, -4, q + 5, w=1.6)
@@ -131,15 +153,17 @@ class Ckt(Fig):
             self.poly([P(14, -3.5 * up), P(22, -3.5 * up), P(18, 3.5 * up)], .9, 0, "w", True); ln(14, 3.5 * up, 22, 3.5 * up, w=1.1)
         return Pins(P(9, -15), P(-18, 8), P(9, 15))
 
-    def bjt(self, x, y, kind="n", rot=0, fx=False, fy=False, sc=.8):
+    def bjt(self, x: float, y: float, kind: str ="n", rot: float =0, fx: bool =False, fy: bool =False, sc: float =.8):
         """Bipolar transistor; (x, y) is the middle of the collector–emitter line. Returns collector, base, emitter as d, g, s."""
         P = self._frame(x, y, rot, fx, fy, sc, 9)
-        ln = lambda *p, w=.9: self.poly([P(*q) for q in zip(p[::2], p[1::2])], w)
+        def ln_29a_01_3(*p: float, w: float = .9):
+            return self.poly([P(*q) for q in zip(p[::2], p[1::2])], w)
+        ln = ln_29a_01_3
         ln(-18, 0, -5, 0); ln(-5, -9, -5, 9, w=1.8); ln(-5, -4, 9, -11, 9, -15); ln(-5, 4, 9, 11, 9, 15)
         self.head(*(P(-5, 4) + P(7.5, 10.2) if kind == "n" else P(9, 11) + P(-3.4, 4.8)), 4.4)
         return Pins(P(9, -15), P(-18, 0), P(9, 15))
 
-    def amp(self, x, y, sc=1, top="−", s=""):
+    def amp(self, x: float, y: float, sc: float =1, top: str ="−", s: str =""):
         """Operational amplifier with its center at (x, y). Returns the inverting, noninverting and output pin."""
         self.poly([(x - 10 * sc, y - 13 * sc), (x - 10 * sc, y + 13 * sc), (x + 14 * sc, y)], .9, 0, "w", True)
         a, b = (x - 10 * sc, y - 6 * sc), (x - 10 * sc, y + 6 * sc)
@@ -149,22 +173,26 @@ class Ckt(Fig):
             self.text(x + 1 * sc, y + 2.4, s, 7)
         return Amp(*((a, b) if top == "−" else (b, a)), (x + 14 * sc, y))
 
-    def buf(self, x, y, s=6, inv=False):
+    def buf(self, x: float, y: float, s: float =6, inv: bool =False):
         """Digital driver or inverter pointing right; returns the output x position."""
         self.poly([(x - s, y - s), (x - s, y + s), (x + s * 1.1, y)], .9, 0, "w", True)
         if inv:
             self.circle(x + s * 1.1 + 1.8, y, 1.8, "w")
         return x + s * 1.1 + (3.6 if inv else 0)
 
-    def pm(self, x, y, X, Y, s="", dx=4, dy=2.5, a="s", size=7.5):
+    def pm(self, x: float, y: float, X: float, Y: float, s: str ="", dx: float =4, dy: float =2.5, a: str ="s", size: float =7.5):
         """Voltage between two points: thin arrow from + to − with its label."""
         self.arrow(x, y, X, Y, .6, s=4)
         return self.text((x + X) / 2 + dx, (y + Y) / 2 + dy, s, size, a) if s else self
 
-    def trace(self, x, y, w, h, pts, xr, yr, s="", dash=0, lw=1.2, frame=True, tip=6, zero=None):
+    def trace(self, x: float, y: float, w: float, h: float, pts: Iterable[Point], xr: Point, yr: Point, s: str ="", dash: int =0, lw: float =1.2, frame: bool =True, tip: float =6, zero: float | None =None) -> tuple[Callable[[float], float], Callable[[float], float]]:
         """Small waveform panel without numbers: thin axes, name on the left, curve scaled to the ranges."""
-        X = lambda t: x + w * (t - xr[0]) / (xr[1] - xr[0])
-        Y = lambda q: y + h * (1 - (q - yr[0]) / (yr[1] - yr[0]))
+        def x_29a_01(t: float):
+            return x + w * (t - xr[0]) / (xr[1] - xr[0])
+        X = x_29a_01
+        def y_29a_01(q: float):
+            return y + h * (1 - (q - yr[0]) / (yr[1] - yr[0]))
+        Y = y_29a_01
         if frame:
             self.line(x, y - 2, x, y + h, .6)
             self.arrow(x, Y(zero or 0) if yr[0] <= (zero or 0) else y + h, x + w + tip, Y(zero or 0) if yr[0] <= (zero or 0) else y + h, .6, s=4)
@@ -174,9 +202,10 @@ class Ckt(Fig):
         return X, Y
 
 
-def rk(deriv, x, T, n=600):
+def rk(deriv: Callable[[float, Sequence[float]], Sequence[float]], x: Sequence[float], T: float, n: int =600) -> list[tuple[float, tuple[float, ...]]]:
     """Fourth-order Runge–Kutta integration; returns a list of (time, state)."""
-    out, h, t = [(0, tuple(x))], T / n, 0
+    out: list[tuple[float, tuple[float, ...]]] = [(0, tuple(x))]
+    h, t = T / n, 0
     for _ in range(n):
         k1 = deriv(t, x)
         k2 = deriv(t + h / 2, [a + h / 2 * b for a, b in zip(x, k1)])
@@ -188,7 +217,15 @@ def rk(deriv, x, T, n=600):
     return out
 
 
-def par(*z):
+@overload
+def par(*z: float) -> float: ...
+
+
+@overload
+def par(*z: complex) -> complex: ...
+
+
+def par(*z: complex) -> complex:
     return 1 / sum(1 / v for v in z)
 
 
@@ -259,13 +296,20 @@ def figures():
     f = Ckt()
     f.two("V", 16, 18, 16, 70); f.two("R", 16, 18, 48, 18, "*R*"); f.two("L", 48, 18, 88, 18, "*L*"); f.two("C", 88, 18, 88, 70, "*C*", -1); f.wire(16, 70, 88, 70); f.pm(100, 30, 100, 58, "*v*_C")
 
-    def step(z):
+    def step(z: float):
         if z < 1:
-            wd = sqrt(1 - z * z); return lambda t: 1 - exp(-z * t) * (cos(wd * t) + z / wd * sin(wd * t))
+            wd = sqrt(1 - z * z)
+            def evaluate_29a_08(t: float):
+                return 1 - exp(-z * t) * (cos(wd * t) + z / wd * sin(wd * t))
+            return evaluate_29a_08
         if z == 1:
-            return lambda t: 1 - exp(-t) * (1 + t)
+            def evaluate_29a_08_2(t: float):
+                return 1 - exp(-t) * (1 + t)
+            return evaluate_29a_08_2
         r = sqrt(z * z - 1); a1, a2 = -z + r, -z - r
-        return lambda t: 1 + (a2 * exp(a1 * t) - a1 * exp(a2 * t)) / (a1 - a2)
+        def evaluate_29a_08_3(t: float):
+            return 1 + (a2 * exp(a1 * t) - a1 * exp(a2 * t)) / (a1 - a2)
+        return evaluate_29a_08_3
     a = f.axes(148, 9, 104, 63, (0, 14), (0, 1.8), "time *ω*_0*t*", "*v*_C / step", [0, 5, 10], [0, 1])
     for z, d in ((.15, 0), (1, 1), (3, 2)):
         a.curve(step(z), dash=d)
@@ -276,15 +320,21 @@ def figures():
     # ---- 29B AC circuits and power
     f = Ckt()
     D = .25
-    for k, (name, fn, rms, lab) in enumerate((("sine", lambda t: sin(2 * pi * t), 1 / sqrt(2), "*V*_p/√2"), ("triangle", lambda t: 1 - 4 * abs((t + .25) % 1 - .5), 1 / sqrt(3), "*V*_p/√3"), ("square", lambda t: 1 if t % 1 < .5 else -1, 1, "*V*_p"), ("PWM, *D* = 25%", lambda t: 1 if t % 1 < D else 0, sqrt(D), "*V*_p√*D*"))):
+    waveforms: tuple[tuple[str, Callable[[float], float], float, str], ...] = (
+        ("sine", lambda t: sin(2 * pi * t), 1 / sqrt(2), "*V*_p/√2"),
+        ("triangle", lambda t: 1 - 4 * abs((t + .25) % 1 - .5), 1 / sqrt(3), "*V*_p/√3"),
+        ("square", lambda t: 1 if t % 1 < .5 else -1, 1, "*V*_p"),
+        ("PWM, *D* = 25%", lambda t: 1 if t % 1 < D else 0, sqrt(D), "*V*_p√*D*"),
+    )
+    for k, (name, fn, rms, lab) in enumerate(waveforms):
         x = 10 + 64 * k
         num = sqrt(sum(fn((i + .5) / 4000) ** 2 for i in range(4000)) / 4000); assert abs(num - rms) < 1e-3
         ts = sorted(set([i / 200 for i in range(400)] + [e + d for e in (.25, .5, 1, 1.25, 1.5) for d in (-1e-6, 1e-6)]))
-        X, Y = f.trace(x, 18, 48, 50, [(t, fn(t)) for t in ts], (0, 2), (-1.05, 1.05), tip=5)
+        paper_x, paper_y = f.trace(x, 18, 48, 50, [(t, fn(t)) for t in ts], (0, 2), (-1.05, 1.05), tip=5)
         if k == 2:
-            f.line(x, Y(1) - 2.5, X(2), Y(1) - 2.5, .8, 1); f.text(x + 26, Y(1) - 6, lab, 7)
+            f.line(x, paper_y(1) - 2.5, paper_x(2), paper_y(1) - 2.5, .8, 1); f.text(x + 26, paper_y(1) - 6, lab, 7)
         else:
-            f.line(x, Y(rms), X(2), Y(rms), .8, 1); f.text(x + 26, Y(1) - 4.7, lab, 7)
+            f.line(x, paper_y(rms), paper_x(2), paper_y(rms), .8, 1); f.text(x + 26, paper_y(1) - 4.7, lab, 7)
         f.text(x + 24, 80, name, 7.5)
     f.text(131, 91, "dashed: RMS value", 7, ital=True)
     f.save("29B-01")
@@ -304,17 +354,19 @@ def figures():
     v, i = radians(60), radians(60 - th)
     f.arrow(ox, oy, ox + r * cos(v), oy - r * sin(v), 1.5); f.arrow(ox, oy, ox + .62 * r * cos(i), oy - .62 * r * sin(i), 1.5); f.arc(ox, oy, 13, 60 - th, 60, .7); f.text(ox + 15, oy - 12, "*θ*", 7.5); f.text(ox + r * cos(v) + 5, oy - r * sin(v) - 3.5, "*V*", 8); f.text(ox + 26, oy - 7.5, "*I*", 8); f.arc(ox, oy, r + 5, 112, 150, .8, arrow=True); f.text(8, 10, "*ω*", 8)
     x0, w = 104, 146
-    X = lambda t: x0 + w * t / (3.4 * pi)
-    f.arrow(x0, oy, 257, oy, .6, s=4); f.poly([(X(t), oy - r * sin(v + t)) for t in span(0, 3.4 * pi, 200)], 1.3); f.poly([(X(t), oy - .62 * r * sin(i + t)) for t in span(0, 3.4 * pi, 200)], 1.3, 1)
+    def x_29b_03(t: float):
+        return x0 + w * t / (3.4 * pi)
+    paper_x = x_29b_03
+    f.arrow(x0, oy, 257, oy, .6, s=4); f.poly([(paper_x(t), oy - r * sin(v + t)) for t in span(0, 3.4 * pi, 200)], 1.3); f.poly([(paper_x(t), oy - .62 * r * sin(i + t)) for t in span(0, 3.4 * pi, 200)], 1.3, 1)
     f.line(ox + r * cos(v), oy - r * sin(v), x0, oy - r * sin(v), .5, 2); f.line(ox + .62 * r * cos(i), oy - .62 * r * sin(i), x0, oy - .62 * r * sin(i), .5, 2)
-    p1, p2 = X(pi / 2 - v + 2 * pi), X(pi / 2 - i + 2 * pi)
+    p1, p2 = paper_x(pi / 2 - v + 2 * pi), paper_x(pi / 2 - i + 2 * pi)
     f.line(p1, oy - r, p1, 86, .5, 2); f.line(p2, oy - .62 * r, p2, 86, .5, 2); f.arrow(p1 - 11, 85, p1, 85, .6, s=4); f.arrow(p2 + 11, 85, p2, 85, .6, s=4); f.text(p2 + 14, 87.5, "*θ*/*ω*", 7.5, "s"); f.text(p1 + 8, 11, "*v*(*t*)", 7.5, "s"); f.text(p2 + 11, 28, "*i*(*t*)", 7.5, "s"); f.text(p1 - 14, 88, "current lags", 7, "e", ital=True)
     f.save("29B-03")
 
     f = Ckt()
     a = f.axes(150, 9, 102, 63, (.25, 4), (0, 1), "frequency *f*/*f*_0", "*I*/*I*_{max}", [(.25, "¼"), (.5, "½"), (1, "1"), (2, "2"), (4, "4")], [0, .5, 1], logx=True)
     for Q, d in ((2, 1), (10, 0)):
-        a.curve(lambda u: 1 / sqrt(1 + (Q * (u - 1 / u)) ** 2), dash=d)
+        a.curve(lambda u, *, Q = Q: 1 / sqrt(1 + (Q * (u - 1 / u)) ** 2), dash=d)
     a.text(1.75, .62, "*Q* = 2", "s", 7.5); a.text(1.16, .9, "*Q* = 10", "s", 7.5); lo, hi = (sqrt(1 + 16) - 1) / 4, (sqrt(1 + 16) + 1) / 4
     a.hline(1 / sqrt(2), 2, .7, lo, hi); f.text(a.X(.62), a.Y(.75), "Δ*f*", 7.5, "e")
     f.two("VAC", 16, 20, 16, 72); f.two("R", 16, 20, 46, 20, "*R*"); f.two("L", 46, 20, 84, 20, "*L*"); f.two("C", 84, 20, 84, 72, "*C*", 1); f.wire(16, 72, 84, 72); f.text(52, 42, "at *f*_0 the voltages of", 7, ital=True); f.text(52, 51, "*L* and *C* cancel", 7, ital=True)
@@ -328,10 +380,10 @@ def figures():
     f.line(x0 + P, y0, x0 + P, y0 - P * tan(radians(t2)), 1.2); f.arrow(x0 + P + 9, y0 - P * tan(radians(t1)), x0 + P + 9, y0 - P * tan(radians(t2)), 1.2)
     f.text(x0 + P + 13, y0 - 38, "*Q*_C", 8, "s"); f.text(x0 + P + 4, y0 - 7, "*Q*_2", 8, "s"); f.text(x0 + P / 2, y0 + 10, "*P*", 8.5); f.text(x0 + 24, y0 - 36, "*S*_1", 8); f.text(x0 + 47, y0 - 21, "*S*_2", 8); f.text(x0 + 32, y0 - 3, "*θ*_2", 7)
     th = radians(t1)
-    X, Y = f.trace(132, 12, 116, 62, [(t, cos(t)) for t in span(0, 4 * pi, 200)], (0, 4 * pi), (-1.2, 1.6), lw=.8)
+    paper_x, paper_y = f.trace(132, 12, 116, 62, [(t, cos(t)) for t in span(0, 4 * pi, 200)], (0, 4 * pi), (-1.2, 1.6), lw=.8)
     pw = [(t, 1.6 * cos(t) * cos(t - th)) for t in span(0, 4 * pi, 240)]
-    f.poly([(X(a), Y(b)) for a, b in pw], 1.4); f.poly([(X(t), Y(.7 * cos(t - th))) for t in span(0, 4 * pi, 200)], .8, 1); f.line(X(0), Y(.8 * .7), X(4 * pi), Y(.8 * .7), .8, 2)
-    f.text(X(4 * pi) + 6, Y(.56) + 2.5, "*P*", 8, "s"); f.text(X(1.2), 86, "*v* thin, *i* dashed, power *p* thick", 7, "s", ital=True)
+    f.poly([(paper_x(a), paper_y(b)) for a, b in pw], 1.4); f.poly([(paper_x(t), paper_y(.7 * cos(t - th))) for t in span(0, 4 * pi, 200)], .8, 1); f.line(paper_x(0), paper_y(.8 * .7), paper_x(4 * pi), paper_y(.8 * .7), .8, 2)
+    f.text(paper_x(4 * pi) + 6, paper_y(.56) + 2.5, "*P*", 8, "s"); f.text(paper_x(1.2), 86, "*v* thin, *i* dashed, power *p* thick", 7, "s", ital=True)
     f.save("29B-05")
 
     f = Ckt()
@@ -340,9 +392,9 @@ def figures():
     for (x, y), s, dx, dy in zip(tip, ("L1", "L2", "L3"), (0, 9, -9), (-5, 7, 7)):
         f.arrow(ox, oy, x, y, 1.4); f.text(x + dx, y + dy, s, 7.5)
     f.poly(tip, .8, 1, None, True); f.text(ox + 2.5, oy - 4, "*V*_p", 7.5, "s"); f.text(ox + 26, oy - 12, "*V*_L = √3 *V*_p", 7.5, "s"); f.text(ox + 3, 91, "230 V to neutral, 400 V line to line", 7, ital=True)
-    X, Y = f.trace(150, 8, 98, 66, [(t, cos(t)) for t in span(0, 4 * pi, 200)], (0, 4 * pi), (-1.05, 1.05))
+    paper_x, paper_y = f.trace(150, 8, 98, 66, [(t, cos(t)) for t in span(0, 4 * pi, 200)], (0, 4 * pi), (-1.05, 1.05))
     for k in (1, 2):
-        f.poly([(X(t), Y(cos(t - 2 * pi * k / 3))) for t in span(0, 4 * pi, 200)], 1.2, k)
+        f.poly([(paper_x(t), paper_y(cos(t - 2 * pi * k / 3))) for t in span(0, 4 * pi, 200)], 1.2, k)
     f.text(200, 88, "phases 120° apart: sum is zero", 7, ital=True)
     f.save("29B-06")
     assert abs(sqrt(3) * 400 * 16 - 11085) < 1
@@ -350,19 +402,21 @@ def figures():
     f = Ckt(WIDE)
     f.term(12, 16, ""); f.two("R", 14, 16, 58, 16, "*R*"); f.two("C", 58, 16, 58, 42, "*C*"); f.wire(58, 16, 80, 16); f.term(82, 16); f.j(58, 16); f.gnd(58, 42); f.text(98, 34, "1st order", 7.5, "s", bold=True)
     f.term(12, 66, ""); f.two("L", 14, 66, 58, 66, "*L*"); f.two("C", 58, 66, 58, 92, "*C*", -1); f.wire(58, 66, 80, 66); f.two("R", 80, 66, 80, 92, "*R*"); f.wire(80, 66, 94, 66); f.term(96, 66); f.j(58, 66, 80, 66); f.gnd(58, 92); f.gnd(80, 92); f.text(98, 84, "2nd order", 7.5, "s", bold=True)
-    H1 = lambda u: 1 / (1 + 1j * u)
-    H2 = lambda u, z: 1 / (1 - u * u + 2j * z * u)
+    def H1(u: float):
+        return 1 / (1 + 1j * u)
+    def H2(u: float, z: float):
+        return 1 / (1 - u * u + 2j * z * u)
     a = f.axes(178, 8, 150, 78, (.01, 100), (-60, 20), "frequency *f*/*f*_c", "gain [dB]", [(.01, "0.01"), (.1, "0.1"), (1, "1"), (10, "10"), (100, "100")], [-60, -40, -20, 0, 20], logx=True)
     b = f.axes(384, 8, 145, 78, (.01, 100), (-180, 0), "frequency *f*/*f*_c", "phase [°]", [(.01, "0.01"), (.1, "0.1"), (1, "1"), (10, "10"), (100, "100")], [-180, -135, -90, -45, 0], logx=True)
     a.curve(lambda u: 20 * log10(abs(H1(u))), w=1.4); b.curve(lambda u: degrees(phase(H1(u))), w=1.4)
     for z, d in ((.707, 1), (.15, 2)):
-        a.curve(lambda u: 20 * log10(abs(H2(u, z))), dash=d); b.curve(lambda u: degrees(phase(H2(u, z))), dash=d)
+        a.curve(lambda u, *, z = z: 20 * log10(abs(H2(u, z))), dash=d); b.curve(lambda u, *, z = z: degrees(phase(H2(u, z))), dash=d)
     a.dots([(1, -3.01)]); b.dots([(1, -45), (1, -90)]); a.text(.012, -12, "−3 dB at *f*_c", "s", 7.5); a.text(.55, 12, "*ζ* = 0.15", "e", 7.5); a.text(6, -7, "−20 dB per decade", "s", 7.5); a.text(4.4, -38, "−40 dB\nper decade", "e", 7.5); b.text(14, -70, "1st order", "s", 7.5); b.text(.55, -120, "*ζ* = 0.7 dashed\n*ζ* = 0.15 dotted", "e", 7.5)
     f.save("29B-07")
     assert abs(20 * log10(abs(H1(1))) + 3.01) < .001
 
 
-def acos_deg(x):
+def acos_deg(x: float):
     return degrees(atan2(sqrt(1 - x * x), x))
 
 
