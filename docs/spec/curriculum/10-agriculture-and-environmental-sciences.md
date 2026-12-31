@@ -1,6 +1,6 @@
 # 10 Agriculture and Environmental Sciences
 
-8 disciplines, 44 courses, about 84 sheets. See the [main spec](../README.md) for depth levels and rules.
+8 disciplines, 48 courses, about 92 sheets. See the [main spec](../README.md) for depth levels and rules.
 
 ## AGR Agricultural Science
 
@@ -14,6 +14,7 @@ Depth C.
 - `AGR06` **Plant Breeding** (new): Crosses; Selection gain; Marker selection
 - `AGR07` **Agroecology and Crop Protection** (new): Rotation; Weeds; Integrated pest management
 - `AGR08` **Agricultural Economics** (new): Margins; Policy; Risk
+- `AGR09` **Agribusiness and Rural Development** (new): Value chain; Diversification; Policy
 
 ## HOR Horticulture (new)
 
@@ -43,6 +44,8 @@ Depth C.
 - `ANS04` **Animal Husbandry**: Housing; Welfare; Production systems
 - `ANS05` **Animal Behavior and Welfare** (new): Needs; Indicators; Law links
 - `ANS06` **Equine Science** (new): Gaits; Feeding; Training
+- `ANS07` **Reindeer Husbandry** (new): Seasons; Grazing; Rights
+- `ANS08` **Beekeeping and Pollination** (new): Colony; Seasons; Disease
 
 ## FSC Food Science
 
@@ -54,6 +57,7 @@ Depth C.
 - `FSC04` **Food Safety**: HACCP; Hazards; Traceability
 - `FSC05` **Food Engineering and Physics** (new): Heat treatment; Water activity; Rheology
 - `FSC06` **Sensory Science** (new): Taste; Panels; Statistics
+- `FSC07` **Fermented Foods and Beverages** (new): Beer; Wine; Cheese; Bread
 
 ## ENS Environmental Science
 

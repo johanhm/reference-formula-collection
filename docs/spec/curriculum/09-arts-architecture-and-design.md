@@ -1,6 +1,6 @@
 # 09 Arts, Architecture and Design
 
-14 disciplines, 64 courses, about 141 sheets. See the [main spec](../README.md) for depth levels and rules.
+14 disciplines, 76 courses, about 168 sheets. See the [main spec](../README.md) for depth levels and rules.
 
 ## ARK Architecture
 
@@ -13,6 +13,7 @@ Depth C.
 - `ARK05` **Spatial Planning**: Circulation; Accessibility; Land use
 - `ARK06` **Architectural Theory** (new): Form and function; Proportion; Key ideas
 - `ARK07` **Sustainable Building and Restoration** (new): Passive design; Reuse; Preservation
+- `ARK08` **Universal Design and Building Types** (new): Accessibility; Dimensions; Housing; Public buildings
 
 ## LAR Landscape Architecture (new)
 
@@ -61,6 +62,7 @@ Depth C.
 - `FAR04` **Art History**: Movements; Iconography; Context
 - `FAR05` **Color Theory** (new): Color models; Contrast; Harmony
 - `FAR06` **Printmaking and Digital Art** (new): Relief; Intaglio; Screen print; Digital tools
+- `FAR07` **Curating and the Art World** (new): Exhibition; Market; Rights
 
 ## PHO Photography (new)
 
@@ -82,6 +84,7 @@ Depth C.
 
 - `CRA01` **Ceramics and Glass**: Clay; Glaze; Blowing
 - `CRA02` **Metal, Wood and Textile Craft**: Forging; Joinery; Weaving
+- `CRA03` **Leather and Upholstery**: Cutting; Stitching; Springs and padding
 
 ## MUS Music
 
@@ -96,6 +99,8 @@ Depth C.
 - `MUS07` **Music Performance**: Technique; Interpretation; Ensemble practice
 - `MUS08` **Tuning and Musical Acoustics** (new): Harmonics; Temperament; Instruments
 - `MUS09` **Music Technology** (new): Synthesis; Recording; MIDI
+- `MUS10` **Jazz, Popular and World Music** (new): Forms; Rhythm; Improvisation
+- `MUS11` **Conducting and Music Teaching** (new): Beat patterns; Rehearsal; Progression
 
 ## FLM Film and Media Production
 
@@ -107,6 +112,8 @@ Depth C.
 - `FLM04` **Sound Production**: Recording; Mixing; Sound design
 - `FLM05` **Film History and Theory** (new): Movements; Genre; Analysis
 - `FLM06` **Production Management** (new): Budget; Schedule; Rights
+- `FLM07` **Documentary, Radio and Podcast** (new): Interview; Story; Sound
+- `FLM08` **Visual Effects** (new): Compositing; Tracking; Computer graphics
 
 ## GAM Game Design and Animation (new)
 
@@ -114,6 +121,7 @@ Depth C.
 
 - `GAM01` **Game Design**: Rules; Balance; Feedback loops
 - `GAM02` **Animation**: Twelve principles; Rigging; Timing
+- `GAM03` **Game Engines and Level Design**: Game loop; Physics; Story and levels
 
 ## PER Performing Arts
 
@@ -124,6 +132,7 @@ Depth C.
 - `PER03` **Dance**: Technique; Choreography; Movement analysis
 - `PER04` **Stage Production**: Lighting; Scenography; Production planning
 - `PER05` **Theater, Opera and Dance History** (new): Periods; Forms; Key works
+- `PER06` **Costume, Mask and Makeup** (new): Period; Character; Technique
 
 ## GID Graphic and Interaction Design
 
@@ -135,3 +144,6 @@ Depth B.
 - `GID04` **Human-Computer Interaction**: Usability testing; Cognitive models; Interaction evaluation
 - `GID05` **Design Systems** (new): Grid; Components; Tokens
 - `GID06` **Illustration and Technical Drawing** (new): Exploded view; Line weight; Isometric drawing
+- `GID07` **Wayfinding, Web and Packaging Graphics** (new): Signs; Responsive layout; Print
+- `GID08` **Scientific and Medical Illustration** (new): Accuracy; Simplification; Labels
+- `GID09` **Print Production** (new): Paper; Color separation; Binding; Printing methods

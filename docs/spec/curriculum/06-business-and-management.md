@@ -1,6 +1,6 @@
 # 06 Business and Management
 
-16 disciplines, 91 courses, about 353 sheets. See the [main spec](../README.md) for depth levels and rules.
+17 disciplines, 102 courses, about 390 sheets. See the [main spec](../README.md) for depth levels and rules.
 
 ## BUS Business Administration
 
@@ -14,6 +14,9 @@ Depth A.
 - `BUS06` **International Business** (new): Entry modes; Currency risk; Culture
 - `BUS07` **Business Ethics and Sustainability** (new): Stakeholders; Due diligence; Reporting
 - `BUS08` **Quality and Process Improvement** (new): Process maps; Bottlenecks; Continuous improvement
+- `BUS09` **Business Analytics** (new): Key figures; Forecasting; Dashboards
+- `BUS10` **Small Business Management** (new): Company forms; Cash flow; Growth
+- `BUS11` **Foresight and Scenario Planning** (new): Drivers; Scenarios; Weak signals
 
 ## LOC Leadership and Organizational Change (new)
 
@@ -65,6 +68,7 @@ Depth A.
 - `CMM02` **Negotiation**: Best alternative; Bargaining zone; Concessions; Preparation
 - `CMM03` **Tenders and Commercial Contracts**: Requirements; Price models; Risk sharing; Change terms
 - `CMM04` **Key Account and Supplier Relations**: Dependency; Reviews; Cooperation
+- `CMM05` **Retail and E-commerce**: Assortment; Conversion; Returns
 
 ## FIN Finance
 
@@ -81,6 +85,7 @@ Depth B.
 - `FIN09` **Banking** (new): Balance sheet; Capital rules; Liquidity
 - `FIN10` **Behavioral Finance** (new): Biases; Bubbles; Limits to arbitrage
 - `FIN11` **Mergers and Acquisitions** (new): Synergy; Due diligence; Integration
+- `FIN12` **Insurance** (new): Risk pooling; Deductible; Moral hazard
 
 ## ACC Accounting
 
@@ -106,6 +111,7 @@ Depth B.
 - `MKT05` **Brand and Service Marketing** (new): Brand equity; Service quality; Loyalty
 - `MKT06` **Business-to-Business Marketing** (new): Buying center; Lead process; Value selling
 - `MKT07` **Digital Marketing** (new): Search; Experiments; Measurement limits
+- `MKT08` **Advertising** (new): Reach; Message; Rules
 
 ## LGS Logistics
 
@@ -140,6 +146,7 @@ Depth B.
 - `INF05` **Enterprise Systems** (new): ERP; Product data; Master data
 - `INF06` **Service Management and Governance** (new): Incidents; Changes; Service levels
 - `INF07` **Digital Transformation** (new): Legacy; Adoption; Benefits
+- `INF08` **IT Administration** (new): Users; Servers; Networks; Backups
 
 ## ACT Actuarial Science
 
@@ -172,3 +179,12 @@ Depth C.
 
 - `TOU01` **Tourism Systems**: Demand; Seasonality; Carrying capacity
 - `TOU02` **Hotel, Restaurant and Event Operations**: Occupancy; Revenue management; Safety
+- `TOU03` **Culinary Arts and Meal Science**: Taste; Menu; Service
+- `TOU04` **Recreation and Leisure**: Facilities; Visitors; Nature tourism
+
+## ACM Arts and Cultural Management (new)
+
+Depth C.
+
+- `ACM01` **Cultural Policy and Funding**: Goals; Grants; Swedish system
+- `ACM02` **Managing Cultural Organizations**: Audience; Program; Rights

@@ -1,6 +1,6 @@
 # 04 Medicine and Health Sciences
 
-18 disciplines, 136 courses, about 319 sheets. See the [main spec](../README.md) for depth levels and rules.
+19 disciplines, 154 courses, about 363 sheets. See the [main spec](../README.md) for depth levels and rules.
 
 ## MED Medicine
 
@@ -46,6 +46,14 @@ Depth B.
 - `MED38` **Forensic Medicine** (new): Cause of death; Injury documentation; Certificates
 - `MED39` **Evidence-Based Medicine** (new): Sensitivity and specificity; Number needed to treat; Trials
 - `MED40` **Medical Ethics** (new): Autonomy; Consent; Priorities
+- `MED41` **Medical Terminology** (new): Word roots; Directions; Abbreviations
+- `MED42` **Molecular Medicine** (new): Disease mechanisms; Biomarkers; Gene therapy
+- `MED43` **Surgical Specialties** (new): Neurosurgery; Thoracic; Plastic; Transplantation
+- `MED44` **Child and Adolescent Psychiatry** (new): ADHD; Autism; Anxiety
+- `MED45` **Rehabilitation and Pain Medicine** (new): Pain types; Function; Teamwork
+- `MED46` **Sleep Medicine** (new): Sleep stages; Insomnia; Apnea
+- `MED47` **Travel and Tropical Medicine** (new): Malaria; Vaccines; Prevention
+- `MED48` **History of Medicine** (new): Main discoveries; Failed treatments; Lessons
 
 ## DEN Dentistry
 
@@ -60,6 +68,7 @@ Depth C.
 - `DEN07` **Prosthodontics** (new): Crowns; Bridges; Dentures
 - `DEN08` **Dental Materials and Technology** (new): Composites; Ceramics; Digital manufacture
 - `DEN09` **Dental Hygiene and Prevention** (new): Plaque; Fluoride; Risk assessment
+- `DEN10` **Oral Radiology and Pediatric Dentistry** (new): Imaging; Tooth development; Child care
 
 ## PHA Pharmacy
 
@@ -88,6 +97,7 @@ Depth C.
 - `NUR07` **Perioperative and Prehospital Nursing** (new): Preparation; Handover; Transport
 - `NUR08` **Pediatric and Geriatric Nursing** (new): Development; Fluid needs; Falls
 - `NUR09` **Caring Science and Ethics** (new): Models of care; Dignity; Professional role
+- `NUR10` **Specialist Nursing Areas** (new): Intensive care; Surgery; Cancer; District nursing
 
 ## MID Midwifery (new)
 
@@ -117,6 +127,7 @@ Depth C.
 - `OCT03` **Assistive Technology**: Mobility aids; Accessibility; Device fitting
 - `OCT04` **Occupational Science** (new): Activity; Roles; Environment
 - `OCT05` **Hand Therapy and Work Adaptation** (new): Grip; Splints; Workplace changes
+- `OCT06` **Arts and Music Therapy** (new): Methods; State of the evidence; Limits
 
 ## SLH Speech, Language and Hearing Sciences (new)
 
@@ -139,6 +150,7 @@ Depth C.
 
 - `POR01` **Prosthetics**: Sockets; Joints; Gait
 - `POR02` **Orthotics**: Support; Alignment; Pressure
+- `POR03` **Podiatry and Foot Care**: Foot mechanics; Diabetes; Insoles
 
 ## BLS Biomedical Laboratory Science (new)
 
@@ -184,6 +196,7 @@ Depth C.
 - `PUB07` **Infectious Disease Control** (new): Reproduction number; Herd immunity; Outbreak work
 - `PUB08` **Health Promotion and Social Determinants** (new): Living conditions; Behavior; Equality
 - `PUB09` **Global Health** (new): Burden of disease; Maternal health; Vaccination
+- `PUB10` **Health Care Management** (new): Flow; Quality registers; Patient safety
 
 ## NTR Nutrition Science
 
@@ -208,6 +221,7 @@ Depth C.
 - `VET06` **Veterinary Microbiology and Epidemiology** (new): Pathogens; Spread; Biosecurity
 - `VET07` **Zoonoses and Food Control** (new): Transmission; Inspection; One Health
 - `VET08` **Companion and Farm Animal Medicine** (new): Common disease; Herd health; Prevention
+- `VET09` **Veterinary Nursing** (new): Handling; Monitoring; Hygiene
 
 ## SPO Sports Science
 
@@ -220,6 +234,7 @@ Depth C.
 - `SPO05` **Sports Medicine**: Injury prevention; Assessment; Rehabilitation
 - `SPO06` **Sport Psychology** (new): Motivation; Stress; Mental skills
 - `SPO07` **Testing and Performance Analysis** (new): Fitness tests; Validity; Anti-doping
+- `SPO08` **Sport Management and Outdoor Education** (new): Organization; Events; Learning outdoors
 
 ## HIN Health Informatics (new)
 
@@ -227,3 +242,11 @@ Depth C.
 
 - `HIN01` **Health Records and Standards**: Structured data; Coding systems; Interoperability
 - `HIN02` **Clinical Decision Support**: Alerts; Prediction models; Safety
+
+## GER Gerontology (new)
+
+Depth C.
+
+- `GER01` **Biology of Aging**: Cells; Organs; Life span
+- `GER02` **Aging and Society**: Demography; Work; Loneliness
+- `GER03` **Elderly Care**: Dementia; Daily function; Environment

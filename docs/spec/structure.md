@@ -70,7 +70,8 @@ Today one `catalog.json` of 427 kB holds everything. Agents working in parallel 
 python scripts/build_pdf.py --select AUT              # one discipline
 python scripts/build_pdf.py --select AUT09,PHY,07     # course, discipline, domain
 python scripts/build_pdf.py --edition vehicle         # a saved selection
-python scripts/build_pdf.py --all                     # every volume
+python scripts/build_pdf.py --all                     # everything in one PDF
+python scripts/build_pdf.py --volumes                 # everything, one PDF per volume
 ```
 
 An edition is a small file:
@@ -85,19 +86,30 @@ How it works: the script turns the selection into a list of sheets and gives the
 
 Both parts were tried with the compiler version used here: the selection as an input, and the reference with and without its target.
 
-### Volumes
+### Everything in one PDF, or volumes
 
-Measured today on this PC: the full book takes 8 seconds, about 2.5 GB of memory at most, and gives a 13 MB PDF. If memory grows in step with the pages, about 20 times more content would need close to 50 GB. This was not tested, but plan for separate volumes from the start:
+**One PDF with everything is possible.** Tested with copies of today's sheets on this PC (compiler limited to 15 GB of memory):
 
-- One volume has at most 400 sheets and is compiled alone.
-- Each domain is a volume. A larger domain is split between two disciplines.
+| Pages | Time | Memory at most | PDF |
+| ---: | ---: | ---: | ---: |
+| 221 (today) | 7 s | 2.5 GB | 13 MB |
+| 413 | 11 s | 3.2 GB | 24 MB |
+| 797 | 15 s | 4.5 GB | 46 MB |
+| 1,565 | 26 s | 7.2 GB | 90 MB |
+
+Memory grows evenly, about 0.35 GB per 100 pages. The whole tree with index is about 5,800 pages, so expect around 22 GB of memory, a minute or two, and a PDF of about 340 MB. That is calculated from the table, not tested. It fits in this PC's 32 GB, but WSL gets only 15 GB today and would need a higher limit.
+
+Volumes are still useful for printing, for small computers and for CI:
+
+- One volume has at most 400 sheets. Each domain is a volume, and a larger domain is split between two disciplines.
 - Page numbers start at 1 in each volume. References between volumes use codes.
-- `--all` builds the volumes one by one and skips those that have not changed.
+- `--volumes` skips volumes that have not changed.
+- If one run needs too much memory, the volumes can be joined into one PDF afterwards. Links between volumes then need extra work.
 - `reference.pdf` stays as the **core** edition with today's content, so the existing download link keeps working.
 
 ### Index
 
-Today there are about 8 terms per sheet and 54 terms per index page. With 4,217 sheets that would be around 33,000 terms and 600 index pages. So there are three levels:
+Today there are about 8 terms per sheet and 54 terms per index page. With 5,058 sheets that would be around 40,000 terms and 730 index pages. So there are three levels:
 
 1. **Course:** a short term list on the last sheet of the course.
 2. **Volume:** a full alphabetical index with definitions, as today.
@@ -131,7 +143,7 @@ python scripts/figures.py --changed   # only scripts changed since the last comm
 It must no longer expect exactly 63 chapters.
 
 - **Pull request:** check everything, but compile only the volumes that changed.
-- **Master:** compile all volumes as parallel jobs.
+- **Master:** compile all volumes as parallel jobs. The standard GitHub machines may not have enough memory for one single PDF.
 - **Release:** one PDF per volume, the core edition and the master index, with checksums as today.
 
 ## Also change in phase 1

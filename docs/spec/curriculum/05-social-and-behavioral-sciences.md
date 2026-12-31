@@ -1,6 +1,6 @@
 # 05 Social and Behavioral Sciences
 
-12 disciplines, 99 courses, about 256 sheets. See the [main spec](../README.md) for depth levels and rules.
+14 disciplines, 123 courses, about 311 sheets. See the [main spec](../README.md) for depth levels and rules.
 
 ## SNE Society: Sweden, Nordic and EU (new)
 
@@ -36,6 +36,9 @@ Depth B.
 - `PSY13` **Work and Organizational Psychology** (new): Stress; Selection; Work design
 - `PSY14` **Health Psychology** (new): Behavior change; Sleep; Coping
 - `PSY15` **Psychotherapy Methods** (new): Cognitive behavioral therapy; Evidence; Outcome measurement
+- `PSY16` **Forensic and Legal Psychology** (new): Testimony; Risk assessment; Interviewing
+- `PSY17` **Environmental and Traffic Psychology** (new): Nudges; Attention; Driver behavior
+- `PSY18` **History of Psychology** (new): Schools; Classic studies; Replication
 
 ## SOC Sociology
 
@@ -50,6 +53,9 @@ Depth C.
 - `SOC07` **Family and Gender Sociology** (new): Family forms; Work division; Equality measures
 - `SOC08` **Migration and Ethnicity** (new): Integration; Discrimination; Data sources
 - `SOC09` **Digital Society** (new): Platforms; Trust; Digital divide
+- `SOC10` **Urban and Rural Sociology** (new): Neighborhoods; Segregation; Depopulation
+- `SOC11` **Political Sociology and Social Movements** (new): Mobilization; Power; Participation
+- `SOC12` **Medical Sociology** (new): Health inequality; Professions; Illness roles
 
 ## ECO Economics
 
@@ -68,6 +74,10 @@ Depth B.
 - `ECO11` **Environmental and Energy Economics** (new): Carbon price; Abatement cost; Discounting
 - `ECO12` **Financial Crises and Economic Growth** (new): Credit cycles; Productivity; Institutions
 - `ECO13` **History of Economic Thought** (new): Main schools; Key ideas; Evidence
+- `ECO14` **Urban and Regional Economics** (new): Agglomeration; Land rent; Commuting
+- `ECO15` **Inequality and Welfare Economics** (new): Gini index; Redistribution; Efficiency
+- `ECO16` **Experimental Economics** (new): Lab and field tests; Fairness; Trust games
+- `ECO17` **Mathematical Economics** (new): Optimization; Equilibrium; Dynamic models
 
 ## POL Political Science
 
@@ -81,6 +91,8 @@ Depth C.
 - `POL06` **Public Policy Analysis** (new): Policy cycle; Instruments; Evaluation
 - `POL07` **Political Behavior** (new): Voting; Opinion; Parties
 - `POL08` **European Politics** (new): Party systems; EU policy; Welfare models
+- `POL09` **Political Ideologies** (new): Liberalism; Conservatism; Socialism; Others
+- `POL10` **Political Psychology** (new): Polarization; Identity; Motivated reasoning
 
 ## PCD Peace, Conflict and Development Studies (new)
 
@@ -136,6 +148,8 @@ Depth C.
 - `EDU06` **Adult and Workplace Learning** (new): Experience; Deliberate practice; Transfer
 - `EDU07` **Educational Technology** (new): Multimedia principles; Feedback systems; Evidence
 - `EDU08` **Education Policy and Systems** (new): Swedish school system; Comparisons; Equality
+- `EDU09` **Multilingual Education** (new): Language support; Mother tongue; Evidence
+- `EDU10` **School Leadership** (new): Quality work; Organization; Legal duties
 
 ## COM Communication Science
 
@@ -148,6 +162,9 @@ Depth C.
 - `COM05` **Strategic and Crisis Communication** (new): Audience; Message; Timing
 - `COM06` **Intercultural Communication** (new): Norms; Language; Misunderstanding
 - `COM07` **Digital and Political Communication** (new): Algorithms; Disinformation; Agenda setting
+- `COM08` **Public Relations** (new): Relations; Press; Reputation
+- `COM09` **Science and Health Communication** (new): Risk numbers; Trust; Plain language
+- `COM10` **Interpersonal Communication** (new): Listening; Nonverbal signals; Relations
 
 ## SWK Social Work
 
@@ -160,3 +177,20 @@ Depth C.
 - `SWK05` **Social Work Methods** (new): Interview; Investigation; Network work
 - `SWK06` **Child and Family Welfare** (new): Protection; Support; Law links
 - `SWK07` **Disability, Elderly and Addiction Services** (new): Support forms; Participation; Outcomes
+- `SWK08` **Community Work** (new): Mobilization; Cooperation; Prevention
+
+## CYF Child, Youth and Family Studies (new)
+
+Depth C.
+
+- `CYF01` **Child Development**: Milestones; Attachment; Play
+- `CYF02` **Youth Work**: Leisure; Participation; Prevention
+- `CYF03` **Family Science**: Family stages; Parenting research; Separation
+
+## GDS Gender Studies (new)
+
+Depth C.
+
+- `GDS01` **Gender and Society**: Concepts; Work and pay; Statistics
+- `GDS02` **History of Gender Equality**: Rights; Suffrage; Reforms
+- `GDS03` **Theories and Methods**: Main theories; Critique; Data

@@ -1,6 +1,6 @@
 # 12 Professional and Applied Education
 
-11 disciplines, 56 courses, about 116 sheets. See the [main spec](../README.md) for depth levels and rules.
+11 disciplines, 59 courses, about 122 sheets. See the [main spec](../README.md) for depth levels and rules.
 
 ## MIL Military Science
 
@@ -12,6 +12,7 @@ Depth C.
 - `MIL04` **Defense Technology**: Systems evaluation; Technology policy; Interoperability
 - `MIL05` **Military Leadership and Law** (new): Command; Ethics; Law of armed conflict
 - `MIL06` **Total Defense Studies** (new): Civil-military cooperation; Host nation support; Resilience
+- `MIL07` **Tactics and Military History** (new): Principles; Combined arms; Case studies
 
 ## SEC Security Studies
 
@@ -60,6 +61,7 @@ Depth C.
 - `AVI04` **Aviation Safety**: Human factors; Safety management; Incident investigation
 - `AVI05` **Air Traffic Management** (new): Separation; Airspace; Communication
 - `AVI06` **Aircraft Maintenance and Operations** (new): Inspections; Weight and balance; Limits
+- `AVI07` **Airports and Ground Operations** (new): Runways; Capacity; Turnaround
 
 ## NAU Maritime Studies
 
@@ -105,6 +107,7 @@ Depth C.
 - `TEA06` **Special Needs Education** (new): Reading difficulty; Adaptation; Support
 - `TEA07` **Vocational and Adult Education** (new): Workplace learning; Validation; Motivation
 - `TEA08` **Study and Career Guidance** (new): Interview; Choice theory; Labor market information
+- `TEA09` **Folk High School and Driver Education** (new): Adult groups; Practical teaching; Assessment
 
 ## ITR Interpreting and Translation (new)
 

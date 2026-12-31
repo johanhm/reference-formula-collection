@@ -22,7 +22,32 @@
 | Ada, and proof that it cannot crash | Missing | `CSC21` High-Integrity Programming |
 | Flexible build | One fixed book | [Structure](structure.md#flexible-build) |
 | Figure scripts in the same folders as the courses | One flat folder | [Structure](structure.md#folders) |
-| Cooking, clothing and more | Missing | Domain 14, last phase |
+
+## Skills outside university
+
+All are missing today unless noted.
+
+| Wish | Where it goes |
+| --- | --- |
+| Cooking | All of `COO` |
+| Clothing | All of `CLO` |
+| People skills, communication | All of `PEO`. Listening and writing are in `52B` today |
+| Presentations | `RHE03` Speech and Presentation. `53B` today |
+| Cultural knowledge | All of `CUL` |
+| Traffic | All of `TRA` |
+| Project management | All of `PRM`. `52C` today |
+| Managing emotions | All of `EMO` |
+| Personal planning and focus | All of `PLN` |
+| Planning at work | `LOC06` Personal Effectiveness and Prioritization |
+| Workout and health | All of `FIT` and `AID` |
+| Electrical work | `DIY02` Electrical Work at Home |
+| Plumbing | `DIY03` Plumbing |
+| Woodworking | `DIY04` Woodworking |
+| House painting | `DIY05` Painting and Wallpapering |
+| Handyman and house work | The rest of `DIY`, all of `HOM` |
+| Garden, flowers and fruit | All of `GAR` |
+
+Added after the search: personal finance (`PFI`), digital life (`DIG`), preparedness (`PRE`), outdoor life (`OUT`), life events and paperwork (`LEV`), and children (`PAR`).
 
 ## People and business
 

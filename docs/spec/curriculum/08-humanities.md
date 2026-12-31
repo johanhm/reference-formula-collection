@@ -1,6 +1,6 @@
 # 08 Humanities
 
-11 disciplines, 87 courses, about 199 sheets. See the [main spec](../README.md) for depth levels and rules.
+11 disciplines, 115 courses, about 264 sheets. See the [main spec](../README.md) for depth levels and rules.
 
 ## HIS History
 
@@ -20,6 +20,12 @@ Depth B.
 - `HIS12` **History of Ideas** (new): Enlightenment; Scientific revolution; Political ideas
 - `HIS13` **History of Technology** (new): Materials; Power; Transport; Computing
 - `HIS14` **Social and Cultural History** (new): Daily life; Work; Class and gender
+- `HIS15` **History of Asia** (new): China; India; Japan; Empires and trade
+- `HIS16` **History of Africa** (new): Early states; Colonial period; Independence
+- `HIS17` **History of the Americas** (new): Early cultures; Colonies; State formation
+- `HIS18` **History of the Middle East** (new): Early empires; Caliphates; Ottoman Empire; Modern states
+- `HIS19` **World Wars and Cold War** (new): Causes; Turning points; Results
+- `HIS20` **Auxiliary Sciences of History** (new): Genealogy; Heraldry; Coins; Old handwriting
 
 ## ARC Archaeology
 
@@ -40,6 +46,7 @@ Depth C.
 - `CLA01` **Latin**: Cases; Verb forms; Word roots
 - `CLA02` **Ancient Greek**: Alphabet; Cases; Word roots
 - `CLA03` **Greek and Roman Civilization**: Politics; Literature; Architecture
+- `CLA04` **Egypt and the Ancient Near East**: Kingdoms; Hieroglyphs; Cuneiform
 
 ## PHI Philosophy
 
@@ -56,6 +63,9 @@ Depth B.
 - `PHI09` **Philosophy of Language** (new): Reference; Meaning; Speech acts
 - `PHI10` **Applied Ethics** (new): Technology; Medicine; Environment
 - `PHI11` **Aesthetics** (new): Beauty; Interpretation; Judgment
+- `PHI12` **Asian Philosophy** (new): Indian schools; Buddhist thought; Confucian and Daoist thought
+- `PHI13` **Phenomenology and Existentialism** (new): Experience; Freedom; Key thinkers
+- `PHI14` **Philosophy of Mathematics and Technology** (new): Platonism; Formalism; Values in design
 
 ## LNG Linguistics
 
@@ -74,6 +84,8 @@ Depth C.
 - `LNG11` **Writing Systems** (new): Alphabets; Syllabaries; Logographs
 - `LNG12` **Lexicography and Terminology** (new): Definitions; Term records; Standards
 - `LNG13` **Sign Languages** (new): Handshape; Space; Swedish Sign Language
+- `LNG14` **Discourse and Conversation Analysis** (new): Turn taking; Repair; Text structure
+- `LNG15` **Corpus Linguistics** (new): Frequency; Collocation; Tools
 
 ## LAN Languages
 
@@ -92,6 +104,16 @@ Depth C.
 - `LAN11` **Slavic Languages** (new): Script; Cases; Aspect
 - `LAN12` **Arabic** (new): Script; Roots; Sentence types
 - `LAN13` **Chinese and Japanese** (new): Characters; Tones; Particles
+- `LAN14` **Italian and Portuguese** (new): Sounds; Verb forms; Differences from Spanish
+- `LAN15` **Persian, Kurdish and Turkish** (new): Script; Vowel harmony; Sentence order
+- `LAN16` **Hindi, Urdu and South Asian Languages** (new): Scripts; Cases; Verb forms
+- `LAN17` **Korean** (new): Alphabet; Particles; Speech levels
+- `LAN18` **Hebrew and Amharic** (new): Script; Roots; Verb patterns
+- `LAN19` **Estonian and Hungarian** (new): Cases; Vowels; Suffixes
+- `LAN20` **African Languages** (new): Swahili; Somali; Noun classes; Tones
+- `LAN21` **Southeast Asian Languages** (new): Vietnamese; Thai; Indonesian; Tones
+- `LAN22` **Baltic, Celtic, Greek, Albanian and Armenian** (new): Scripts; Cases; Word order
+- `LAN23` **Indigenous Languages of the Americas** (new): Families; Long word forms; Examples
 
 ## LIT Literature
 
@@ -105,6 +127,7 @@ Depth C.
 - `LIT06` **World Literature** (new): Epics; Novel; Drama; Key works
 - `LIT07` **Poetry and Metrics** (new): Meter; Rhyme; Figures of speech
 - `LIT08` **Creative and Nonfiction Writing** (new): Scene; Structure; Revision
+- `LIT09` **Publishing and Book History** (new): Print; Editing; Copyright
 
 ## RHE Rhetoric (new)
 
@@ -124,6 +147,9 @@ Depth C.
 - `REL04` **Sociology of Religion**: Institutions; Secularization; Social practice
 - `REL05` **World Religions** (new): Main traditions; Texts; Calendars; Distribution
 - `REL06` **Religion, State and Society** (new): Freedom of religion; Secular state; Pluralism
+- `REL07` **Judaism, Christianity and Islam** (new): Texts; Beliefs; Practice; Branches
+- `REL08` **Hinduism, Buddhism and East Asian Traditions** (new): Texts; Beliefs; Practice; Branches
+- `REL09` **Indigenous and New Religions** (new): Sami religion; Nature traditions; New movements
 
 ## THE Theology
 
@@ -134,6 +160,7 @@ Depth C.
 - `THE03` **Systematic Theology**: Doctrinal frameworks; Arguments; Interpretation
 - `THE04` **Religious Ethics**: Moral traditions; Normative reasoning; Applied ethics
 - `THE05` **Church History** (new): Early church; Reformation; Nordic churches
+- `THE06` **Pastoral Care and Church Practice** (new): Care; Worship; Music; Church law
 
 ## CUH Cultural Studies and Heritage (new)
 
@@ -143,3 +170,4 @@ Depth C.
 - `CUH02` **Cultural Heritage and Museums**: Collections; Preservation; Exhibition
 - `CUH03` **Area Studies**: Region profiles; Language, politics and economy; Sources
 - `CUH04` **Digital Humanities**: Text encoding; Corpus analysis; Historical maps
+- `CUH05` **Sami and Indigenous Studies**: History; Land; Culture

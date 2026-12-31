@@ -1,6 +1,6 @@
 # 03 Engineering and Technology
 
-26 disciplines, 304 courses, about 1197 sheets. See the [main spec](../README.md) for depth levels and rules.
+27 disciplines, 337 courses, about 1335 sheets. See the [main spec](../README.md) for depth levels and rules.
 
 ## MEC Mechanical Engineering
 
@@ -31,6 +31,11 @@ Depth A.
 - `MEC23` **Welding and Joining** (new): Processes; Joint design; Bolted joints; Defects
 - `MEC24` **Additive Manufacturing** (new): Process families; Design rules; Post-processing
 - `MEC25` **Experimental Mechanics** (new): Strain gauges; Optical methods; Modal testing
+- `MEC26` **Rotating Machinery** (new): Critical speed; Balancing; Bearing faults
+- `MEC27` **Pressure Vessels and Piping** (new): Wall thickness; Relief; Thermal expansion
+- `MEC28` **Machining and CNC Programming** (new): Cutting data; Tool paths; Clamping
+- `MEC29` **Sheet Metal Forming** (new): Bending; Deep drawing; Springback
+- `MEC30` **Precision Engineering** (new): Kinematic mounts; Thermal drift; Error budget
 
 ## ELE Electrical Engineering
 
@@ -58,6 +63,9 @@ Depth A.
 - `ELE20` **Electrical Installations and Safety** (new): Earthing; Residual current devices; Selectivity; Arc flash
 - `ELE21` **Smart Grids and HVDC** (new): Converters; Demand response; Protection
 - `ELE22` **Lighting Engineering** (new): Lumen and lux; Glare; Light sources
+- `ELE23` **Switchgear, Substations and Control Panels** (new): Breakers; Busbars; Panel layout
+- `ELE24` **Lightning and Overvoltage Protection** (new): Surge paths; Arresters; Zones
+- `ELE25` **Audio and Electroacoustics** (new): Microphones; Loudspeakers; Room response
 
 ## COE Computer Engineering
 
@@ -86,7 +94,7 @@ Depth A.
 - `SWE04` **Software Testing**: Unit tests; Integration tests; Property testing
 - `SWE05` **Software Verification**: Static analysis; Specifications; Model checking
 - `SWE06` **Database Systems**: Indexes; Transactions; Query optimization
-- `SWE07` **Distributed Systems**: Consistency; Consensus; Replication
+- `SWE07` **Distributed Systems**: Consistency; Consensus; Replication; Distributed ledgers
 - `SWE08` **Cloud Computing**: Virtualization; Containers; Scalability
 - `SWE09` **Software Security**: Threat modeling; Access control; Secure coding
 - `SWE10` **Software Lifecycle Management**: Version control; CI/CD; Maintenance
@@ -97,6 +105,8 @@ Depth A.
 - `SWE15` **Software Performance** (new): Profiling; Latency; Caching
 - `SWE16` **Software Metrics and Estimation** (new): Complexity; Technical debt; Forecasting
 - `SWE17` **Open Source and Licensing** (new): License families; Obligations; Bill of materials
+- `SWE18` **Software Modeling** (new): UML; C4 model; State machines
+- `SWE19` **App Development** (new): Mobile; Desktop; Release channels
 
 ## CIV Civil Engineering
 
@@ -118,6 +128,10 @@ Depth B.
 - `CIV14` **Earthquake Engineering** (new): Response spectrum; Ductility; Isolation
 - `CIV15` **Structural Design Codes** (new): Eurocodes; Partial factors; Load combinations
 - `CIV16` **Building Information Modeling** (new): Models; Exchange formats; Clash checks
+- `CIV17` **Engineering Geology** (new): Rock classes; Site investigation; Groundwater
+- `CIV18` **Dams, Harbors and Flood Protection** (new): Dam types; Waves; Safety
+- `CIV19` **Building Renovation and Damage** (new): Moisture; Cracks; Strengthening
+- `CIV20` **Traffic Safety** (new): Crash models; Speed; Safe road design
 
 ## CEN Chemical Engineering
 
@@ -136,6 +150,8 @@ Depth B.
 - `CEN11` **Electrochemical Engineering** (new): Cells; Overpotential; Current distribution
 - `CEN12` **Biochemical Engineering** (new): Growth kinetics; Bioreactors; Downstream steps
 - `CEN13` **Plant Design and Economics** (new): Scale-up; Cost estimation; Flowsheet choice
+- `CEN14` **Refining and Petrochemicals** (new): Distillation; Cracking; Products
+- `CEN15` **Batch and Pharmaceutical Processes** (new): Batch control; Clean production; Validation
 
 ## MTR Materials Engineering
 
@@ -160,6 +176,9 @@ Depth A.
 - `MTR17` **Adhesives, Elastomers and Sealants** (new): Bond strength; Compression set; Aging
 - `MTR18` **Creep and High-Temperature Materials** (new): Creep stages; Larson-Miller; Superalloys
 - `MTR19` **Computational Materials** (new): Multiscale models; Phase field; CALPHAD
+- `MTR20` **Engineering Alloys** (new): Steel; Aluminum; Copper; Titanium; Designations
+- `MTR21` **Polymer Processing** (new): Injection molding; Extrusion; Defects
+- `MTR22` **Failure Analysis** (new): Fracture surfaces; Method; Typical cases
 
 ## AER Aerospace Engineering
 
@@ -181,6 +200,8 @@ Depth B.
 - `AER14` **Space Environment** (new): Radiation; Vacuum; Debris
 - `AER15` **Airworthiness and Certification** (new): Safety levels; Type certificate; Continued airworthiness
 - `AER16` **Unmanned Aircraft** (new): Multirotors; Autonomy; Airspace rules
+- `AER17` **Launch Vehicles** (new): Staging; Gravity turn; Reuse
+- `AER18` **Guidance, Navigation and Control** (new): Inertial navigation; Star tracker; Autopilot
 
 ## AUT Automotive Engineering
 
@@ -209,6 +230,9 @@ Depth A.
 - `AUT21` **Body and Crash Safety** (new): Crush zones; Restraints; Test methods
 - `AUT22` **Heavy Commercial Vehicles** (new): Axle loads; Combinations; Duty cycles; Bodywork interfaces
 - `AUT23` **Vehicle Testing and Validation** (new): Test rigs; Durability; Field data
+- `AUT24` **Off-Road and Construction Machinery** (new): Traction on soil; Hydraulics; Stability
+- `AUT25` **Two-Wheeled Vehicles** (new): Balance; Steering; Braking
+- `AUT26` **Connected Vehicles and Fleet Data** (new): Telematics; Remote diagnostics; Fleet economy
 
 ## MTX Mechatronics and Robotics
 
@@ -251,6 +275,9 @@ Depth A.
 - `ENR15` **Energy System Modeling** (new): Load curves; Capacity mix; Scenarios
 - `ENR16` **Hydrogen Safety** (new): Flammability; Embrittlement; Ventilation
 - `ENR17` **Carbon Capture and Storage** (new): Capture routes; Transport; Storage
+- `ENR18` **Combined Heat and Power** (new): Heat-to-power ratio; District heating; Waste heat
+- `ENR19` **Ocean Energy** (new): Tidal; Wave; Site limits
+- `ENR20` **Electrofuels** (new): Hydrogen; Methanol; Ammonia; Efficiency chain
 
 ## NUC Nuclear Engineering
 
@@ -283,6 +310,8 @@ Depth A.
 - `IND11` **Measurement Systems and Industrial Metrology** (new): Gauge study; Coordinate measuring; Surface texture
 - `IND12` **Work Study and Factory Layout** (new): Time study; Line balancing; Material flow
 - `IND13` **Engineering Economics** (new): Life cycle cost; Break-even; Make or buy
+- `IND14` **Production Planning** (new): Material requirements; Lot size; Capacity
+- `IND15` **Modular Product Platforms** (new): Interfaces; Variants; Commonality
 
 ## BME Biomedical Engineering
 
@@ -298,6 +327,7 @@ Depth B.
 - `BME08` **Physiological Modeling** (new): Compartments; Circulation; Glucose control
 - `BME09` **Neural Engineering** (new): Electrodes; Stimulation; Brain-computer interfaces
 - `BME10` **Medical Device Design and Regulation** (new): Risk classes; Clinical evaluation; ISO 13485
+- `BME11` **Medical Robotics and Rehabilitation Technology** (new): Surgical robots; Exoskeletons; Safety
 
 ## TEL Telecommunications Engineering
 
@@ -435,3 +465,11 @@ Depth C.
 - `TXT01` **Fiber Science**: Natural and synthetic fibers; Strength; Moisture
 - `TXT02` **Yarns and Fabrics**: Spinning; Weaving; Knitting; Nonwovens
 - `TXT03` **Dyeing, Finishing and Testing**: Color; Treatments; Wear tests
+
+## ABE Agricultural and Biosystems Engineering (new)
+
+Depth C.
+
+- `ABE01` **Agricultural Machinery**: Tractors; Implements; Power take-off
+- `ABE02` **Irrigation and Drainage**: Water need; Pumps; Soil water
+- `ABE03` **Farm Buildings and Climate**: Ventilation; Storage; Animal housing

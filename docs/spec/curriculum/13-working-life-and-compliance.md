@@ -1,6 +1,6 @@
 # 13 Working Life and Compliance
 
-5 disciplines, 17 courses, about 85 sheets. See the [main spec](../README.md) for depth levels and rules.
+5 disciplines, 19 courses, about 95 sheets. See the [main spec](../README.md) for depth levels and rules.
 
 ## CPA Compliance and Product Approval (new)
 
@@ -36,6 +36,7 @@ Depth A.
 - `PDT01` **Part Numbers and Labels**: Number systems; Revisions; Barcodes; Marking
 - `PDT02` **Bills of Materials and Product Structure**: Levels; Variants; Effectivity
 - `PDT03` **Document and Change Control**: Versions; Approval; Traceability
+- `PDT04` **Technical Documentation**: Manuals; Warnings; Service information
 
 ## WPC Workplace Communication (new)
 
@@ -43,3 +44,4 @@ Depth A.
 
 - `WPC01` **Clear Writing and Listening**: Plain language; Structure; Questions
 - `WPC02` **Meetings and Reports**: Purpose; Decisions; Status report
+- `WPC03` **Office Tools**: Documents; Spreadsheets; Calendar; Shared files

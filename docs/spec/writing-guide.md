@@ -33,6 +33,7 @@ The main line and the picture change, but the card stays the same.
 | Business | Key figure or decision rule | Chart, matrix or flow |
 | Programming | Short code or signature | Structure or sequence diagram |
 | Arts and music | Principle or notation | Drawn example |
+| Practical skill | Key number, ratio or rule | Steps in order, or right and wrong side by side |
 
 ## Parts of a course
 
@@ -91,6 +92,8 @@ Pictures that are wanted from the start:
 **Law:** cite the act and section from the official source. Write Swedish terms in brackets after the English word, for example "tort damages (skadestånd)". Print "Checked" and the date in the footer.
 
 **Medicine:** use current guidelines and print the date. The sheet explains. It does not tell a patient what to do.
+
+**Practical skills:** show tools, steps and the typical mistake. Say clearly where doing it yourself stops. Swedish rules decide what you may do with electricity, water in wet rooms, building permits and traffic, so check the authority's own page and print the date. Advice on health, training and emotions follows public health guidance or systematic reviews.
 
 **Standards:** give the number, title and purpose. Do not copy the content.
 

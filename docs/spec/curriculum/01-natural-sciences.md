@@ -1,6 +1,6 @@
 # 01 Natural Sciences
 
-9 disciplines, 124 courses, about 390 sheets. See the [main spec](../README.md) for depth levels and rules.
+9 disciplines, 134 courses, about 422 sheets. See the [main spec](../README.md) for depth levels and rules.
 
 ## PHY Physics
 
@@ -31,6 +31,7 @@ Depth A.
 - `PHY23` **Mathematical Methods of Physics** (new): Green functions; Special functions; Symmetry groups
 - `PHY24` **Accelerator Physics** (new): Synchrotrons; Beam optics; Luminosity
 - `PHY25` **Experimental Physics** (new): Detectors; Noise; Data analysis
+- `PHY26` **Quantum Optics** (new): Photon states; Squeezing; Cavity systems
 
 ## CHE Chemistry
 
@@ -54,6 +55,8 @@ Depth B.
 - `CHE16` **Computational Chemistry** (new): Force fields; Molecular dynamics; Electronic structure
 - `CHE17` **Green Chemistry** (new): Twelve principles; Atom economy; Solvent choice
 - `CHE18` **Laboratory Practice and Chemical Safety** (new): Dilution; GHS labels; Storage and waste
+- `CHE19` **Bioinorganic Chemistry** (new): Metal ions in proteins; Oxygen transport; Metal toxicity
+- `CHE20` **Chemometrics** (new): Calibration models; Multivariate data; Validation
 
 ## BIO Biology
 
@@ -79,6 +82,11 @@ Depth B.
 - `BIO18` **Cell Signaling** (new): Receptors; Second messengers; Pathways
 - `BIO19` **Systems Biology** (new): Gene networks; Feedback; Whole-cell models
 - `BIO20` **Bioethics** (new): Animal research; Gene technology; Consent
+- `BIO21` **Human Biology** (new): Body systems; Variation; Life cycle
+- `BIO22` **Limnology** (new): Lakes; Rivers; Layering; Nutrients
+- `BIO23` **Molecular Evolution and Phylogenetics** (new): Sequence change; Molecular clock; Trees
+- `BIO24` **Chronobiology** (new): Daily rhythm; Seasons; Sleep
+- `BIO25` **Field Methods and Species Identification** (new): Keys; Sampling; Counts
 
 ## BCH Biochemistry
 
@@ -115,6 +123,8 @@ Depth B.
 - `EAR14` **Quaternary Geology** (new): Ice ages; Land uplift; Nordic soils
 - `EAR15` **Economic Geology** (new): Ore formation; Reserves; Critical raw materials
 - `EAR16` **Natural Hazards** (new): Earthquakes; Landslides; Floods; Tsunamis
+- `EAR17` **Geodynamics** (new): Mantle convection; Plate forces; Heat flow
+- `EAR18` **Geobiology** (new): Life and rock; Oxygen history; Microbial mats
 
 ## GEO Physical Geography (new)
 

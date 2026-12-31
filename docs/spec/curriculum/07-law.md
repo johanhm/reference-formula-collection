@@ -1,6 +1,6 @@
 # 07 Law
 
-5 disciplines, 73 courses, about 329 sheets. See the [main spec](../README.md) for depth levels and rules.
+5 disciplines, 87 courses, about 393 sheets. See the [main spec](../README.md) for depth levels and rules.
 
 ## LGM Legal Method and Theory (new)
 
@@ -38,6 +38,15 @@ Depth A.
 - `LSE21` **Work Environment Law** (new): Employer duties; Safety representatives; Provisions
 - `LSE22` **Product Safety and Transport Law** (new): Vehicle rules; Dangerous goods; Market control
 - `LSE23` **Financial Market Law** (new): Licenses; Market abuse; Money laundering
+- `LSE24` **Insolvency and Enforcement Law** (new): Bankruptcy; Reorganization; Debt collection
+- `LSE25` **IT and Data Protection Law** (new): Personal data; E-signature; IT contracts
+- `LSE26` **Discrimination Law** (new): Protected grounds; Active measures; Compensation
+- `LSE27` **Health Care Law** (new): Patient rights; Duty of confidentiality; Supervision
+- `LSE28` **Education and Child Law** (new): Schools; Custody; Child protection
+- `LSE29` **Associations and Foundations** (new): Forms; Liability; Decisions
+- `LSE30` **Energy, Mining and Natural Resources Law** (new): Permits; Mineral rights; Water
+- `LSE31` **Police, Preparedness and Defense Law** (new): Use of force; Emergency powers; Duty to serve
+- `LSE32` **Sami and Minority Law** (new): Reindeer herding rights; Language rights; Consultation
 
 ## LNO Nordic Countries (new)
 
@@ -76,6 +85,8 @@ Depth A.
 - `LEU20` **EU Health and Medical Product Law** (new): Medicines; Medical devices; Food safety
 - `LEU21` **EU Migration and Criminal Justice** (new): Schengen; Asylum; Arrest warrant
 - `LEU22` **EU Trade and External Relations** (new): Trade policy; Sanctions; Export control
+- `LEU23` **EU Agriculture, Fisheries and Food Law** (new): Common policy; Quotas; Labels
+- `LEU24` **EU Court Procedure and Administrative Law** (new): Actions; Good administration; Access to documents
 
 ## LIN World and International Law
 
@@ -99,3 +110,6 @@ Depth B.
 - `LIN16` **Air and Space Law** (new): Airspace; Outer Space Treaty; Liability
 - `LIN17` **International Commercial Law and Arbitration** (new): Sale of goods convention; Delivery terms; Arbitration; Enforcement
 - `LIN18` **International Tax Law** (new): Residence; Tax treaties; Transfer pricing
+- `LIN19` **Major Legal Systems** (new): United States; United Kingdom; Germany; France; China; Islamic law
+- `LIN20` **International Labor Law** (new): ILO conventions; Core rights; Supervision
+- `LIN21` **Arctic and Antarctic Law** (new): Antarctic Treaty; Arctic cooperation; Claims

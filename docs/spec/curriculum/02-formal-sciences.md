@@ -1,6 +1,6 @@
 # 02 Formal Sciences
 
-6 disciplines, 111 courses, about 534 sheets. See the [main spec](../README.md) for depth levels and rules.
+6 disciplines, 119 courses, about 574 sheets. See the [main spec](../README.md) for depth levels and rules.
 
 ## MAT Mathematics
 
@@ -42,6 +42,9 @@ Depth A.
 - `MAT34` **Algebraic Topology** (new): Fundamental group; Homology; Euler characteristic
 - `MAT35` **Category Theory** (new): Objects and arrows; Functors; Natural transformations
 - `MAT36` **Mathematical Modeling** (new): Assumptions; Scaling; Validation
+- `MAT37` **Galois Theory** (new): Field extensions; Symmetry of roots; Solvability
+- `MAT38` **Mathematical Biology** (new): Population models; Epidemic models; Patterns
+- `MAT39` **History of Mathematics** (new): Main steps; Key problems; Notation
 
 ## STA Statistics
 
@@ -64,6 +67,8 @@ Depth A.
 - `STA15` **Extreme Value Theory** (new): Return period; Tail models; Block maxima
 - `STA16` **Spatial Statistics** (new): Variogram; Kriging; Point patterns
 - `STA17` **Meta-Analysis** (new): Effect size; Heterogeneity; Publication bias
+- `STA18` **Mixed and Longitudinal Models** (new): Random effects; Repeated measures; Growth curves
+- `STA19` **Missing Data and Official Statistics** (new): Missing data types; Imputation; Registers
 
 ## CSC Computer Science
 
@@ -98,6 +103,9 @@ Depth A.
 - `CSC27` **Reinforcement Learning** (new): Markov decision process; Value functions; Policies
 - `CSC28` **Web Technology** (new): HTTP; Browser model; Front end and back end
 - `CSC29` **Computational Geometry** (new): Convex hull; Triangulation; Spatial index
+- `CSC30` **Machine Code and Assembly** (new): Registers; Addressing; Calling conventions
+- `CSC31` **Generative AI and Agents** (new): Language model limits; Retrieval; Tool use; Evaluation
+- `CSC32` **AI Safety and Evaluation** (new): Robustness; Interpretability; Misuse; Human oversight
 
 ## CYB Cybersecurity (new)
 
