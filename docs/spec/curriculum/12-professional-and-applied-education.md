@@ -1,10 +1,10 @@
 # 12 Professional and Applied Education
 
-11 disciplines, 59 courses, about 122 sheets. See the [main spec](../README.md) for depth levels and rules.
+11 disciplines, 66 courses, about 150 sheets. See the [main spec](../README.md) for depth levels and rules.
 
 ## MIL Military Science
 
-Depth C.
+Depth B.
 
 - `MIL01` **Military Strategy**: Strategic theory; Deterrence; Civil military relations
 - `MIL02` **Operational Planning**: Planning frameworks; Coordination; Risk assessment
@@ -13,6 +13,13 @@ Depth C.
 - `MIL05` **Military Leadership and Law** (new): Command; Ethics; Law of armed conflict
 - `MIL06` **Total Defense Studies** (new): Civil-military cooperation; Host nation support; Resilience
 - `MIL07` **Tactics and Military History** (new): Principles; Combined arms; Case studies
+- `MIL08` **Classic Military Thinkers** (new): Sun Tzu; Clausewitz; Jomini; Liddell Hart; Mahan and Corbett on sea power
+- `MIL09` **Levels of War and Operational Art** (new): Strategy; Operations; Tactics; Campaign design; Ends, ways and means
+- `MIL10` **Forms of Warfare** (new): Maneuver and attrition; Offense and defense; Center of gravity; Principles of war
+- `MIL11` **Command and Decision-Making** (new): Mission command; OODA loop; Friction; Fog of war
+- `MIL12` **Domains of War** (new): Land; Sea; Air; Space; Cyber; Joint operations
+- `MIL13` **Irregular and Hybrid Warfare** (new): Guerrilla war; Counterinsurgency; Influence operations; Gray zone
+- `MIL14` **Nuclear Strategy** (new): Deterrence theory; Escalation; Arms race; Arms control
 
 ## SEC Security Studies
 

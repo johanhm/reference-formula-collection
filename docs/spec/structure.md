@@ -97,7 +97,7 @@ Both parts were tried with the compiler version used here: the selection as an i
 | 797 | 15 s | 4.5 GB | 46 MB |
 | 1,565 | 26 s | 7.2 GB | 90 MB |
 
-Memory grows evenly, about 0.35 GB per 100 pages. The whole tree with index is about 5,800 pages, so expect around 22 GB of memory, a minute or two, and a PDF of about 340 MB. That is calculated from the table, not tested. It fits in this PC's 32 GB, but WSL gets only 15 GB today and would need a higher limit.
+Memory grows evenly, about 0.35 GB per 100 pages. The whole tree with index is about 5,900 pages, so expect around 22 GB of memory, a minute or two, and a PDF of about 340 MB. That is calculated from the table, not tested. It fits in this PC's 32 GB, but WSL gets only 15 GB today and would need a higher limit.
 
 Volumes are still useful for printing, for small computers and for CI:
 
@@ -109,7 +109,7 @@ Volumes are still useful for printing, for small computers and for CI:
 
 ### Index
 
-Today there are about 8 terms per sheet and 54 terms per index page. With 5,058 sheets that would be around 40,000 terms and 730 index pages. So there are three levels:
+Today there are about 8 terms per sheet and 54 terms per index page. With 5,086 sheets that would be around 40,000 terms and 740 index pages. So there are three levels:
 
 1. **Course:** a short term list on the last sheet of the course.
 2. **Volume:** a full alphabetical index with definitions, as today.

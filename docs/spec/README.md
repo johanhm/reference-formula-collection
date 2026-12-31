@@ -20,7 +20,7 @@ An agent that writes a course reads the writing guide and its own part of one cu
 
 ## Coverage
 
-The tree covers 179 disciplines and 1,566 courses. Your JSON was the starting example (12 domains, 104 disciplines, 613 courses), and everything in it is kept. The other 75 disciplines and 953 courses are marked "(new)". When a whole discipline is new, only its heading is marked.
+The tree covers 179 disciplines and 1,573 courses. Your JSON was the starting example (12 domains, 104 disciplines, 613 courses), and everything in it is kept. The other 75 disciplines and 960 courses are marked "(new)". When a whole discipline is new, only its heading is marked.
 
 | Domain | Disciplines | of which new | Courses | of which new | Sheets, about |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -36,11 +36,11 @@ The tree covers 179 disciplines and 1,566 courses. Your JSON was the starting ex
 | [09 Arts, Architecture and Design](curriculum/09-arts-architecture-and-design.md) | 14 | 6 | 76 | 39 | 168 |
 | [10 Agriculture and Environmental Sciences](curriculum/10-agriculture-and-environmental-sciences.md) | 8 | 1 | 48 | 19 | 92 |
 | [11 Interdisciplinary Sciences](curriculum/11-interdisciplinary-sciences.md) | 11 | 3 | 56 | 24 | 141 |
-| [12 Professional and Applied Education](curriculum/12-professional-and-applied-education.md) | 11 | 3 | 59 | 27 | 122 |
+| [12 Professional and Applied Education](curriculum/12-professional-and-applied-education.md) | 11 | 3 | 66 | 34 | 150 |
 | [13 Working Life and Compliance](curriculum/13-working-life-and-compliance.md) | 5 | 5 | 19 | 19 | 95 |
 | [14 Life and Practical Skills](curriculum/14-life-and-practical-skills.md) | 18 | 18 | 118 | 118 | 315 |
 | [90 Reference Tables](curriculum/90-reference-tables.md) | 1 | 1 | 5 | 5 | 15 |
-| **Total** | **179** | **75** | **1566** | **953** | **5058** |
+| **Total** | **179** | **75** | **1573** | **960** | **5086** |
 
 - 26 of the courses are only links, because the same course is listed in two disciplines. They get no sheets of their own.
 - 128 courses already have at least one sheet today.
@@ -160,5 +160,5 @@ Finish with the checklist in the writing guide and report what you could not che
 ## Decisions
 
 - **Codes:** confirmed. Sheets get course codes such as `AUT09A` instead of `33A`.
-- **Size:** open. The full tree is about 5,058 sheets. Lower depth in domains 04 to 12 is the easiest way to make it smaller.
+- **Size:** open. The full tree is about 5,086 sheets. Lower depth in domains 04 to 12 is the easiest way to make it smaller.
 - **Languages:** open. The list in `LAN` is a suggestion.

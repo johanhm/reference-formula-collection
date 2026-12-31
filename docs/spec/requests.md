@@ -98,4 +98,5 @@ Added after the search: personal finance (`PFI`), digital life (`DIG`), prepared
 | Aerospace | `25A`, `25B` | All of `AER` |
 | Biomedical engineering and biomechanics | Missing | All of `BME` |
 | Geophysics, weather and earth science | Missing | `EAR`, `GEO`, `ATM`, `OCE` |
+| Military theory and strategy | Missing | All of `MIL`, `PCD02` Security Policy, `HIS05` Military History |
 | Photonics and optical engineering | Basics in `21B` | `EPH02` Photonics, `EPH05` Optical Engineering |
