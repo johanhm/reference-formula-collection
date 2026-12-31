@@ -1,6 +1,6 @@
 # 10 Agriculture and Environmental Sciences
 
-8 disciplines, 48 courses, about 92 sheets. See the [main spec](../README.md) for depth levels and rules.
+9 disciplines, 55 courses, about 113 sheets. See the [main spec](../../README.md) for depth levels and rules.
 
 ## AGR Agricultural Science
 
@@ -89,3 +89,15 @@ Depth C.
 - `FIS03` **Aquaculture Technology**: Culture systems; Feeding; Biosecurity
 - `FIS04` **Fisheries Management**: Harvest limits; Monitoring; Governance
 - `FIS05` **Fish Health** (new): Disease; Water quality; Welfare
+
+## SUS Sustainability Science
+
+Depth B.
+
+- `SUS01` **Life Cycle Assessment**: Functional units; System boundaries; Impact assessment
+- `SUS02` **Industrial Ecology**: Industrial symbiosis; Material cycles; System analysis
+- `SUS03` **Material Flow Analysis**: Stocks; Flows; Mass balance
+- `SUS04` **Resource Economics**: Scarcity; Externalities; Resource allocation
+- `SUS05` **Climate Policy and Carbon Accounting** (new): Targets; Emission scopes; Pricing
+- `SUS06` **Circular Economy and Ecodesign** (new): Repair; Recycling; Material choice
+- `SUS07` **Planetary Boundaries and Global Goals** (new): Limits; Indicators; Trade-offs

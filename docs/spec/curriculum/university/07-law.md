@@ -1,6 +1,6 @@
 # 07 Law
 
-5 disciplines, 87 courses, about 393 sheets. See the [main spec](../README.md) for depth levels and rules.
+5 disciplines, 87 courses, about 393 sheets. See the [main spec](../../README.md) for depth levels and rules.
 
 ## LGM Legal Method and Theory (new)
 
@@ -69,19 +69,19 @@ Depth A.
 - `LEU04` **Competition Law**: Cartels; Abuse of dominance; Merger control; State aid
 - `LEU05` **Fundamental Rights**: EU Charter; Proportionality; Judicial protection
 - `LEU06` **Data Protection and Digital Law**: GDPR; Digital Services Act; Digital Markets Act; AI Act
-- `LEU07` **Product and Technology Regulation**: CE marking; Type approval; Market surveillance; Battery Regulation
+- `LEU07` **Product and Technology Regulation**: CE marking; Type approval; Market surveillance; Battery Regulation; Battery passport
 - `LEU08` **Environmental and Energy Law**: Emissions trading; Waste law; Energy market; Climate legislation
 - `LEU09` **Consumer and Commercial Law**: Consumer contracts; Unfair terms; Product liability
 - `LEU10` **EU Labor and Social Law**: Working time; Equal treatment; Social security coordination
 - `LEU11` **EU Tax and Customs Law**: VAT framework; Customs union; Tax cooperation
 - `LEU12` **EU Private International Law**: Jurisdiction; Applicable law; Recognition of judgments
-- `LEU13` **EU Chemicals and Materials Law** (new): REACH; CLP; RoHS
+- `LEU13` **EU Chemicals and Materials Law** (new): REACH; CLP; RoHS; Restricted substances; Declarations
 - `LEU14` **EU Cybersecurity Law** (new): NIS2 Directive; Cyber Resilience Act; Vehicle cybersecurity
 - `LEU15` **EU Data and Intellectual Property Law** (new): Data Act; Trademarks; Unitary patent
 - `LEU16` **EU Company and Sustainability Law** (new): Reporting; Due diligence; Cross-border companies
 - `LEU17` **EU Financial Regulation** (new): Banking; Securities; Payments; Crypto-assets
 - `LEU18` **EU Public Procurement and State Aid** (new): Directives; Remedies; Exemptions
-- `LEU19` **EU Transport and Vehicle Law** (new): Type approval; Driving times; Emission standards
+- `LEU19` **EU Transport and Vehicle Law** (new): Type approval; Driving times; Emission standards; EMC limits; Conformity of production
 - `LEU20` **EU Health and Medical Product Law** (new): Medicines; Medical devices; Food safety
 - `LEU21` **EU Migration and Criminal Justice** (new): Schengen; Asylum; Arrest warrant
 - `LEU22` **EU Trade and External Relations** (new): Trade policy; Sanctions; Export control

@@ -1,6 +1,6 @@
 # 00 Foundations and Tools
 
-3 disciplines, 14 courses, about 58 sheets. See the [main spec](../README.md) for depth levels and rules.
+3 disciplines, 14 courses, about 58 sheets. See the [main spec](../../README.md) for depth levels and rules.
 
 ## QTY Quantities and Measurement (new)
 

@@ -164,7 +164,7 @@ This is the main home for each sheet. Some sheets contain cards that fit two cou
 | 51A | Strategy, Marketing & Decisions | `BUS02A` | Business Strategy (Business Administration) |
 | 51B | Operations & Supply Chain | `BUS03A` | Operations Management (Business Administration) |
 | 52A | Communication as a Signal Chain | `COM01A` | Communication Theory (Communication Science) |
-| 52B | Clear Writing, Speaking & Listening | `WPC01A` | Clear Writing and Listening (Workplace Communication) |
+| 52B | Clear Writing, Speaking & Listening | `WPC01A` | Clear Writing and Listening (Daily Work Skills) |
 | 52C | Project Management | `PRM01A` | Project Planning (Project Management) |
 | 52D | Organization & Structure | `BUS01A` | Organizational Theory (Business Administration) |
 | 53A | Rhetoric & Argument | `RHE01A` | Classical Rhetoric (Rhetoric) |
@@ -173,17 +173,17 @@ This is the main home for each sheet. Some sheets contain cards that fit two cou
 | 54B | Teams & Leadership | `LOC03A` | Teamwork and Conflict (Leadership and Organizational Change) |
 | 54C | Human Factors & Ergonomics | `IDE03A` | Human Factors (Industrial Design) |
 | 55A | Negotiation | `CMM02A` | Negotiation (Commercial Management) |
-| 55B | Problem Solving & Decisions | `LOC07A` | Decision-Making under Uncertainty (Leadership and Organizational Change) |
+| 55B | Problem Solving & Decisions | `LOC06A` | Decision-Making under Uncertainty (Leadership and Organizational Change) |
 | 55C | Ethics, Law & Contracts | `BUS07A` | Business Ethics and Sustainability (Business Administration) |
 | 56A | Innovation | `ITM01A` | Innovation Strategy (Innovation and Technology Management) |
 | 56B | Entrepreneurship | `BUS05A` | Entrepreneurship (Business Administration) |
-| 57A | Compliance & Approval | `CPA01A` | Product Compliance Overview (Compliance and Product Approval) |
-| 57B | Vehicle Approval & EMC | `CPA02A` | Vehicle and EMC Approval (Compliance and Product Approval) |
-| 57C | Software, Data & Battery Rules | `CPA03A` | Software, Data and Battery Rules (Compliance and Product Approval) |
-| 57D | Part Numbers & Labels | `PDT01A` | Part Numbers and Labels (Product Data and Documentation) |
-| 58A | Safety of Machines & Electricity | `SAF01A` | Machine and Electrical Safety (Practical Safety) |
-| 58B | Explosion & Fire Protection | `SAF02A` | Explosion Protection (Practical Safety) |
-| 58C | Dangerous Goods & Exposure | `SAF03A` | Dangerous Goods (Practical Safety) |
+| 57A | Compliance & Approval | `PDT04A` | Product Approval in Practice (Product Data and Approval) |
+| 57B | Vehicle Approval & EMC | `LEU19A` | EU Transport and Vehicle Law (European Union) |
+| 57C | Software, Data & Battery Rules | `LEU07A` | Product and Technology Regulation (European Union) |
+| 57D | Part Numbers & Labels | `PDT01A` | Part Numbers and Labels (Product Data and Approval) |
+| 58A | Safety of Machines & Electricity | `OHS05A` | Machine and Electrical Safety (Occupational Health and Safety) |
+| 58B | Explosion & Fire Protection | `OHS06A` | Explosion Protection (Occupational Health and Safety) |
+| 58C | Dangerous Goods & Exposure | `OHS07A` | Dangerous Goods (Occupational Health and Safety) |
 | 59A | Physical Constants | `TAB01A` | Physical Constants (Tables and Index) |
 | 59B | Unit Conversions | `TAB02A` | Unit Conversions (Tables and Index) |
 | 60A | Special Functions | `TAB03A` | Mathematical Identities and Special Functions (Tables and Index) |

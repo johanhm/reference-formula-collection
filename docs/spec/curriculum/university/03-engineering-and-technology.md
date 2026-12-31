@@ -1,6 +1,6 @@
 # 03 Engineering and Technology
 
-27 disciplines, 337 courses, about 1335 sheets. See the [main spec](../README.md) for depth levels and rules.
+27 disciplines, 337 courses, about 1335 sheets. See the [main spec](../../README.md) for depth levels and rules.
 
 ## MEC Mechanical Engineering
 
@@ -411,7 +411,7 @@ Depth A.
 - `SYE07` **Life Cycle Processes and the V-Model** (new): Stages; Left and right side; Reviews
 - `SYE08` **RAMS Engineering** (new): Reliability; Availability; Maintainability; Safety
 - `SYE09` **Verification and Validation** (new): Methods; Test levels; Evidence
-- `SYE10` **Configuration and Change Management** (new): Baselines; Change control; Variants
+- `SYE10` **Configuration and Change Management** (new): Baselines; Change control; Variants; Document control; Approval
 - `SYE11` **Interface Management** (new): Interface control; Compatibility; Ownership
 - `SYE12` **Human Systems Integration** (new): Task analysis; Workload; Alarms
 

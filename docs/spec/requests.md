@@ -25,29 +25,32 @@
 
 ## Skills outside university
 
-All are missing today unless noted.
+[The placement rules](placement-rules.md) decide the place. Some of these belong to a university subject.
 
-| Wish | Where it goes |
-| --- | --- |
-| Cooking | All of `COO` |
-| Clothing | All of `CLO` |
-| People skills, communication | All of `PEO`. Listening and writing are in `52B` today |
-| Presentations | `RHE03` Speech and Presentation. `53B` today |
-| Cultural knowledge | All of `CUL` |
-| Traffic | All of `TRA` |
-| Project management | All of `PRM`. `52C` today |
-| Managing emotions | All of `EMO` |
-| Personal planning and focus | All of `PLN` |
-| Planning at work | `LOC06` Personal Effectiveness and Prioritization |
-| Workout and health | All of `FIT` and `AID` |
-| Electrical work | `DIY02` Electrical Work at Home |
-| Plumbing | `DIY03` Plumbing |
-| Woodworking | `DIY04` Woodworking |
-| House painting | `DIY05` Painting and Wallpapering |
-| Handyman and house work | The rest of `DIY`, all of `HOM` |
-| Garden, flowers and fruit | All of `GAR` |
+| Wish | Source | Where it goes |
+| --- | --- | --- |
+| Cooking | Life | All of `COO` |
+| Clothing | Life | All of `CLO` |
+| People skills | Life | All of `PEO` |
+| Cultural knowledge | Life | All of `CUL` |
+| Personal planning and focus | Life | All of `PLN` |
+| House work | Life | All of `HOM` |
+| Garden, flowers and fruit | Life | All of `GAR` |
+| Health and first aid | Life | All of `AID` |
+| Planning at work | Work | `WPC04` Planning and Focus at Work |
+| Clear communication | Work | `WPC01` Clear Writing and Listening. `52B` today |
+| Electrical work | Trade school | All of `ELI` |
+| Plumbing | Trade school | All of `PLB` |
+| Woodworking | Trade school | All of `CAR` |
+| House painting | Trade school | All of `PNT` |
+| Handyman | Trade school | All of `WSK` and `MAS` |
+| Traffic | Trade school | All of `DRV` |
+| Project management | University | All of `PRM`. `52C` today |
+| Presentations | University | `RHE03` Speech and Presentation. `53B` today |
+| Managing emotions | University | `PSY19` Managing Emotions, `PSY20` Stress and Recovery |
+| Workout | University | `SPO09` Strength Training, `SPO10` Endurance Training and the courses after them |
 
-Added after the search: personal finance (`PFI`), digital life (`DIG`), preparedness (`PRE`), outdoor life (`OUT`), life events and paperwork (`LEV`), and children (`PAR`).
+Added after the search: personal finance (`PFI`), digital life (`DIG`), preparedness (`PRE`), outdoor life (`OUT`), life events and paperwork (`LEV`), children (`PAR`), and vehicle care (`VRP`).
 
 ## People and business
 
@@ -60,7 +63,7 @@ Added after the search: personal finance (`PFI`), digital life (`DIG`), prepared
 | Sales, procurement and negotiation | `55A` covers negotiation | All of `CMM`, `LGS03` Procurement |
 | Corporate governance and organizational power | Missing as its own subject | `BUS04` Corporate Governance, `LOC05` Organizational Power and Politics |
 | Innovation, roadmaps and R&D portfolios | `56A` covers innovation | All of `ITM` |
-| Personal effectiveness and decisions under uncertainty | `55B` covers decisions | `LOC06` Personal Effectiveness and Prioritization, `LOC07` Decision-Making under Uncertainty |
+| Personal effectiveness and decisions under uncertainty | `55B` covers decisions | `WPC04` Planning and Focus at Work, `LOC06` Decision-Making under Uncertainty |
 
 ## Priority 1: engineering work
 

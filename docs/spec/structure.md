@@ -4,37 +4,39 @@
 
 | Level | Example | Rule |
 | --- | --- | --- |
-| Domain | `03` | Two digits. Used for folders and volumes. |
+| Source | `university` | Folder name. Shown by the domain number: 00 to 19 university, 20 to 39 trade school, 40 to 59 work, 60 to 79 life, 90 to 99 reference. |
+| Domain | `03` | Two digits, unique in the whole book. Used for folders and volumes. |
 | Discipline | `AUT` | Three letters, unique in the whole book. |
 | Course | `AUT09` | Discipline plus two digits. |
 | Sheet | `AUT09A` | Course plus a letter. More than 26 sheets means the course must be split. |
 | Card | `AUT09A-03` | Sheet plus two digits. |
 
-- A code is permanent. It is never reused or renumbered, also when the reading order changes or a course is removed.
+- Codes are fixed when phase 1 starts. After that a code is never reused or renumbered, even when the reading order changes or a course is removed.
 - A new course gets the next free number in its discipline.
 - The reading order is the order in the discipline list, not the number.
 
 ## Folders
 
-Text, figures and figure scripts use the same path: domain / discipline / course.
+Text, figures and figure scripts use the same path: source / domain / discipline / course. [The placement rules](placement-rules.md) decide the path.
 
 ```text
 src/
-  catalog.json                       # domains and disciplines: code, name, order
+  catalog.json                       # sources, domains and disciplines: code, name, order
   style/page.typ
-  03-engineering-and-technology/
-    aut-automotive-engineering/
-      09-tire-mechanics/
-        course.json                  # everything about this course
-        a-slip-and-grip.typ          # sheet AUT09A
+  university/                        # also trade/, work/, life/ and reference/
+    03-engineering-and-technology/
+      aut-automotive-engineering/
+        09-tire-mechanics/
+          course.json                # everything about this course
+          a-slip-and-grip.typ        # sheet AUT09A
 assets/
-  03-engineering-and-technology/aut-automotive-engineering/09-tire-mechanics/
+  university/03-engineering-and-technology/aut-automotive-engineering/09-tire-mechanics/
     AUT09A-01.svg
 scripts/
   figkit.py  symbolkit.py            # shared drawing tools
   figures.py                         # runs the figure scripts
   figures/
-    03-engineering-and-technology/aut-automotive-engineering/09-tire-mechanics/
+    university/03-engineering-and-technology/aut-automotive-engineering/09-tire-mechanics/
       a_slip_and_grip.py             # draws the AUT09A figures
 editions/
   core.json  vehicle.json  ...       # what goes in a printed book
@@ -69,6 +71,7 @@ Today one `catalog.json` of 427 kB holds everything. Agents working in parallel 
 ```text
 python scripts/build_pdf.py --select AUT              # one discipline
 python scripts/build_pdf.py --select AUT09,PHY,07     # course, discipline, domain
+python scripts/build_pdf.py --select life             # a whole source
 python scripts/build_pdf.py --edition vehicle         # a saved selection
 python scripts/build_pdf.py --all                     # everything in one PDF
 python scripts/build_pdf.py --volumes                 # everything, one PDF per volume
@@ -109,7 +112,7 @@ Volumes are still useful for printing, for small computers and for CI:
 
 ### Index
 
-Today there are about 8 terms per sheet and 54 terms per index page. With 5,086 sheets that would be around 40,000 terms and 740 index pages. So there are three levels:
+Today there are about 8 terms per sheet and 54 terms per index page. With 5,087 sheets that would be around 40,000 terms and 740 index pages. So there are three levels:
 
 1. **Course:** a short term list on the last sheet of the course.
 2. **Volume:** a full alphabetical index with definitions, as today.

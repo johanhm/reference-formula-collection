@@ -55,7 +55,7 @@ The term list comes from `course.json`. Do not write the definitions twice.
 - **Needs:** courses to know first.
 - **Often misunderstood:** one thing.
 
-It is required for every course except domains 00, 13 and 90. In a depth C course a normal card is enough. For a single abstract idea, such as eigenvalues, add a short "Used in" line on its own card. If teaching research shows that people often misunderstand the idea, say what they get wrong and cite the study.
+It is required for every university course except domain 00. In the other sources it is needed only when the use is not obvious. In a depth C course a normal card is enough. For a single abstract idea, such as eigenvalues, add a short "Used in" line on its own card. If teaching research shows that people often misunderstand the idea, say what they get wrong and cite the study.
 
 ## Pictures
 

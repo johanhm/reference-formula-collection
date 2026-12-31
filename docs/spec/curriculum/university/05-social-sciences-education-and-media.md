@@ -1,6 +1,6 @@
-# 05 Social and Behavioral Sciences
+# 05 Social Sciences, Education and Media
 
-14 disciplines, 123 courses, about 311 sheets. See the [main spec](../README.md) for depth levels and rules.
+19 disciplines, 157 courses, about 376 sheets. See the [main spec](../../README.md) for depth levels and rules.
 
 ## SNE Society: Sweden, Nordic and EU (new)
 
@@ -12,7 +12,7 @@ Depth A.
 - `SNE04` **Swedish Labor Market Model**: Social partners; Collective agreements; Unemployment insurance
 - `SNE05` **Swedish Population and Geography**: Population pyramid; Regions; Migration; Land use
 - `SNE06` **Rights and Civic Life**: Public access to documents; Equality; Associations; Free press
-- `SNE07` **Preparedness and Total Defense**: Civil defense; Home preparedness; Critical services
+- `SNE07` **Preparedness and Total Defense**: Civil defense; Military defense; Critical services
 - `SNE08` **Nordic Cooperation and Comparison**: Nordic Council; Free movement; Differences between the countries
 - `SNE09` **European Union Institutions and Policy**: Institutions; Law making; Budget; Single market
 - `SNE10` **Europe Beyond the EU**: EEA; Council of Europe; NATO; OSCE
@@ -31,7 +31,7 @@ Depth B.
 - `PSY08` **Psychometrics**: Validity; Reliability; Measurement
 - `PSY09` **Experimental Psychology**: Design; Replication; Inference
 - `PSY10` **Personality Psychology** (new): Big Five; Trait stability; Measurement
-- `PSY11` **Emotion and Motivation** (new): Emotion models; Needs; Self-regulation
+- `PSY11` **Emotion and Motivation** (new): Emotion models; Needs; Self-regulation; Body signals; Naming emotions
 - `PSY12` **Perception** (new): Psychophysics; Illusions; Sensory limits
 - `PSY13` **Work and Organizational Psychology** (new): Stress; Selection; Work design
 - `PSY14` **Health Psychology** (new): Behavior change; Sleep; Coping
@@ -39,6 +39,11 @@ Depth B.
 - `PSY16` **Forensic and Legal Psychology** (new): Testimony; Risk assessment; Interviewing
 - `PSY17` **Environmental and Traffic Psychology** (new): Nudges; Attention; Driver behavior
 - `PSY18` **History of Psychology** (new): Schools; Classic studies; Replication
+- `PSY19` **Managing Emotions** (new): Reappraisal; Breathing; Anger; Anxiety
+- `PSY20` **Stress and Recovery** (new): Load; Signs; Recovery; Limits
+- `PSY21` **Habits and Behavior Change** (new): Cue; Small steps; Relapse
+- `PSY22` **Self-Knowledge and Values** (new): Strengths; Values; Self-criticism
+- `PSY23` **Grief, Crisis and Seeking Help** (new): Reactions; Support; Where to get help
 
 ## SOC Sociology
 
@@ -123,6 +128,7 @@ Depth C.
 - `HGE04` **Geographic Information Systems**: Spatial data; Projections; Spatial analysis
 - `HGE05` **Political Geography** (new): Borders; States; Resources
 - `HGE06` **Transport and Rural Geography** (new): Accessibility; Commuting; Services
+- `HGE07` **World Map** (new): Countries; Capitals; Seas; Mountains
 
 ## CRM Criminology
 
@@ -150,6 +156,7 @@ Depth C.
 - `EDU08` **Education Policy and Systems** (new): Swedish school system; Comparisons; Equality
 - `EDU09` **Multilingual Education** (new): Language support; Mother tongue; Evidence
 - `EDU10` **School Leadership** (new): Quality work; Organization; Legal duties
+- `EDU11` **Learning How to Learn** (new): Recall practice; Spacing; Sleep; Myths
 
 ## COM Communication Science
 
@@ -194,3 +201,55 @@ Depth C.
 - `GDS01` **Gender and Society**: Concepts; Work and pay; Statistics
 - `GDS02` **History of Gender Equality**: Rights; Suffrage; Reforms
 - `GDS03` **Theories and Methods**: Main theories; Critique; Data
+
+## COG Cognitive Science
+
+Depth C.
+
+- `COG01` **Cognition**: see `PSY01` Cognitive Psychology (Psychology)
+- `COG02` **Computational Cognition**: Cognitive architectures; Learning models; Simulation
+- `COG03` **Neuroscience**: see `NEU03` Cognitive Neuroscience (Neuroscience)
+- `COG04` **Psycholinguistics**: Language processing; Acquisition; Comprehension
+- `COG05` **Decision Making and Judgment** (new): Heuristics; Risk perception; Models
+
+## STS Science and Technology Studies (new)
+
+Depth C.
+
+- `STS01` **Technology and Society**: Adoption; Responsibility; Unintended effects
+- `STS02` **Science Policy**: Funding; Expertise; Risk communication
+
+## TEA Teacher Education
+
+Depth C.
+
+- `TEA01` **Subject Didactics**: Subject representation; Misconceptions; Instruction
+- `TEA02` **Educational Psychology**: see `EDU02` Educational Psychology (Education Science)
+- `TEA03` **Teaching Methodology**: Lesson planning; Instruction; Classroom management
+- `TEA04` **Educational Assessment**: see `EDU04` Educational Assessment (Education Science)
+- `TEA05` **Preschool Education** (new): Play; Language; Care
+- `TEA06` **Special Needs Education** (new): Reading difficulty; Adaptation; Support
+- `TEA07` **Vocational and Adult Education** (new): Workplace learning; Validation; Motivation
+- `TEA08` **Study and Career Guidance** (new): Interview; Choice theory; Labor market information
+- `TEA09` **Folk High School and Driver Education** (new): Adult groups; Practical teaching; Assessment
+
+## JOU Journalism
+
+Depth C.
+
+- `JOU01` **Investigative Journalism**: Research; Interviewing; Document analysis
+- `JOU02` **Source Verification**: Corroboration; Authenticity; Fact checking; Sender; Images; Bias
+- `JOU03` **Data Journalism**: Data cleaning; Statistical interpretation; Visualization
+- `JOU04` **Media Law**: Defamation; Privacy; Press freedom
+- `JOU05` **News Writing and Editing** (new): Lead; Structure; Headline
+- `JOU06` **Media Ethics and History** (new): Press ethics; Independence; Ownership
+
+## LIS Library and Information Science
+
+Depth C.
+
+- `LIS01` **Information Retrieval**: Indexing; Ranking; Search evaluation
+- `LIS02` **Knowledge Organization**: Taxonomies; Classification; Metadata
+- `LIS03` **Archival Science**: Provenance; Appraisal; Preservation
+- `LIS04` **Information Preservation**: Digital formats; Integrity; Migration
+- `LIS05` **Research Data and Open Science** (new): Persistent identifiers; Metadata; Sharing

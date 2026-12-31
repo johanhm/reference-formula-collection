@@ -4,15 +4,16 @@ Status: proposal, 2026-12-31. No sheets are changed yet.
 
 ## Goal
 
-One reference that covers the established knowledge taught in university degrees, plus the practical skills an adult needs, in the same style as today: one compact card per idea, with a formula or rule, its conditions and a picture. The book is organized like a university: **domain / discipline / course**. You can print all of it or only the part you need.
+One reference that covers the established knowledge taught in university degrees, plus the practical skills an adult needs, in the same style as today: one compact card per idea, with a formula or rule, its conditions and a picture. The book is organized by where you normally learn something, and then by subject: **source / domain / discipline / course**. You can print all of it or only the part you need.
 
 ## Files in this spec
 
 | File | Use it for |
 | --- | --- |
+| [placement-rules.md](placement-rules.md) | Where a course, discipline or domain belongs, and why |
 | [structure.md](structure.md) | Folders, codes, catalog, figures, flexible build |
 | [writing-guide.md](writing-guide.md) | How to write a sheet, also for subjects without formulas |
-| [curriculum/](curriculum/) | All disciplines, courses and topics, one file per domain |
+| [curriculum/](curriculum/) | All disciplines, courses and topics. One folder per source, one file per domain |
 | [migration.md](migration.md) | Where each of today's 193 sheets goes |
 | [requests.md](requests.md) | Your wish list: what exists, what is missing, where it goes |
 
@@ -20,29 +21,37 @@ An agent that writes a course reads the writing guide and its own part of one cu
 
 ## Coverage
 
-The tree covers 179 disciplines and 1,573 courses. Your JSON was the starting example (12 domains, 104 disciplines, 613 courses), and everything in it is kept. The other 75 disciplines and 960 courses are marked "(new)". When a whole discipline is new, only its heading is marked.
+The tree covers 181 disciplines and 1,575 courses. Your JSON was the starting example (12 domains, 104 disciplines, 613 courses), and everything in it is kept. The other 77 disciplines and 962 courses are marked "(new)". When a whole discipline is new, only its heading is marked.
 
-| Domain | Disciplines | of which new | Courses | of which new | Sheets, about |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| [00 Foundations and Tools](curriculum/00-foundations-and-tools.md) | 3 | 3 | 14 | 14 | 58 |
-| [01 Natural Sciences](curriculum/01-natural-sciences.md) | 9 | 1 | 134 | 71 | 422 |
-| [02 Formal Sciences](curriculum/02-formal-sciences.md) | 6 | 1 | 119 | 66 | 574 |
-| [03 Engineering and Technology](curriculum/03-engineering-and-technology.md) | 27 | 7 | 337 | 205 | 1335 |
-| [04 Medicine and Health Sciences](curriculum/04-medicine-and-health-sciences.md) | 19 | 8 | 154 | 89 | 363 |
-| [05 Social and Behavioral Sciences](curriculum/05-social-and-behavioral-sciences.md) | 14 | 4 | 123 | 70 | 311 |
-| [06 Business and Management](curriculum/06-business-and-management.md) | 17 | 9 | 102 | 66 | 390 |
-| [07 Law](curriculum/07-law.md) | 5 | 2 | 87 | 50 | 393 |
-| [08 Humanities](curriculum/08-humanities.md) | 11 | 3 | 115 | 71 | 264 |
-| [09 Arts, Architecture and Design](curriculum/09-arts-architecture-and-design.md) | 14 | 6 | 76 | 39 | 168 |
-| [10 Agriculture and Environmental Sciences](curriculum/10-agriculture-and-environmental-sciences.md) | 8 | 1 | 48 | 19 | 92 |
-| [11 Interdisciplinary Sciences](curriculum/11-interdisciplinary-sciences.md) | 11 | 3 | 56 | 24 | 141 |
-| [12 Professional and Applied Education](curriculum/12-professional-and-applied-education.md) | 11 | 3 | 66 | 34 | 150 |
-| [13 Working Life and Compliance](curriculum/13-working-life-and-compliance.md) | 5 | 5 | 19 | 19 | 95 |
-| [14 Life and Practical Skills](curriculum/14-life-and-practical-skills.md) | 18 | 18 | 118 | 118 | 315 |
-| [90 Reference Tables](curriculum/90-reference-tables.md) | 1 | 1 | 5 | 5 | 15 |
-| **Total** | **179** | **75** | **1573** | **960** | **5086** |
+| Domain | Disciplines | Courses | Sheets, about |
+| --- | ---: | ---: | ---: |
+| **University** | **153** | **1,437** | **4,657** |
+| [00 Foundations and Tools](curriculum/university/00-foundations-and-tools.md) | 3 | 14 | 58 |
+| [01 Natural Sciences](curriculum/university/01-natural-sciences.md) | 14 | 160 | 481 |
+| [02 Formal Sciences](curriculum/university/02-formal-sciences.md) | 8 | 129 | 613 |
+| [03 Engineering and Technology](curriculum/university/03-engineering-and-technology.md) | 27 | 337 | 1,335 |
+| [04 Medicine and Health Sciences](curriculum/university/04-medicine-and-health-sciences.md) | 19 | 160 | 375 |
+| [05 Social Sciences, Education and Media](curriculum/university/05-social-sciences-education-and-media.md) | 19 | 157 | 376 |
+| [06 Business and Management](curriculum/university/06-business-and-management.md) | 15 | 92 | 340 |
+| [07 Law](curriculum/university/07-law.md) | 5 | 87 | 393 |
+| [08 Humanities](curriculum/university/08-humanities.md) | 12 | 117 | 268 |
+| [09 Arts, Architecture and Design](curriculum/university/09-arts-architecture-and-design.md) | 14 | 76 | 168 |
+| [10 Agriculture and Environmental Sciences](curriculum/university/10-agriculture-and-environmental-sciences.md) | 9 | 55 | 113 |
+| [11 Services, Safety and Defense](curriculum/university/11-services-safety-and-defense.md) | 8 | 53 | 137 |
+| **Trade school** | **8** | **31** | **93** |
+| [20 Building and Workshop Trades](curriculum/trade/20-building-and-workshop-trades.md) | 6 | 23 | 69 |
+| [21 Driving and Vehicle Trades](curriculum/trade/21-driving-and-vehicle-trades.md) | 2 | 8 | 24 |
+| **Work** | **4** | **17** | **85** |
+| [40 Working Life](curriculum/work/40-working-life.md) | 4 | 17 | 85 |
+| **Life** | **14** | **80** | **212** |
+| [60 Home and Household](curriculum/life/60-home-and-household.md) | 5 | 32 | 89 |
+| [61 Personal and Social Life](curriculum/life/61-personal-and-social-life.md) | 6 | 33 | 88 |
+| [62 Health, Safety and Outdoors](curriculum/life/62-health-safety-and-outdoors.md) | 3 | 15 | 35 |
+| **Reference** | **2** | **10** | **40** |
+| [90 Reference Tables](curriculum/reference/90-reference-tables.md) | 2 | 10 | 40 |
+| **Total** | **181** | **1,575** | **5,087** |
 
-- 26 of the courses are only links, because the same course is listed in two disciplines. They get no sheets of their own.
+- 22 of the courses are only links, because the same course is listed in two disciplines. They get no sheets of their own.
 - 128 courses already have at least one sheet today.
 - Topics are the minimum for a course. The writer may add what a normal textbook for the course treats as basic.
 
@@ -59,9 +68,9 @@ The tree was compared with these lists:
 
 This makes the list of fields close to complete. The list of courses can never be: universities create new ones every year, and the added courses come from general knowledge and not from course catalogs. A missing course can be added at any time without changing other codes. A missing topic is added by the person who writes the course.
 
-### Life and practical skills
+### Outside university
 
-Domain 14 has 18 areas and 118 courses. It covers your own list, plus what these sources point to as essential:
+Trade school, work and life have 26 disciplines and 128 courses. They cover your own list, what the book already had about working life, and what these sources point to as essential:
 
 | Source | What it adds |
 | --- | --- |
@@ -70,7 +79,7 @@ Domain 14 has 18 areas and 118 courses. It covers your own list, plus what these
 | Surveys of what people wish school had taught ([UK](https://www.highspeedtraining.co.uk/hub/wishful-skills-in-schools/), [US](https://www.fox10phoenix.com/news/us-students-want-financial-planning-life-skills-education-survey)) | Budget first, then mental health, insurance, taxes, home repair, cooking, cleaning. These are small surveys ordered by companies |
 | [Swedish advice on home preparedness](https://www.krisinformation.se/en/hazards-and-risks/home-preparedness/) | Water, food, heat and information for about a week |
 
-Project management, presentations and planning at work already have a home in domains 06, 08 and 13. Domain 14 links to them.
+Some practical skills belong to a university subject and are placed there: training, emotions, stress, learning, everyday nutrition, project management and presentations.
 
 ### Depth
 
@@ -98,21 +107,24 @@ The order is always Sweden, then Nordic, then EU, then the world. Swedish rules 
 The visual table of contents works like a software architecture. Lower layers do not depend on higher ones.
 
 ```text
- PRACTICE     13 Working life        14 Life and practical skills
- ---------------------------------------------------------------
- SOCIETY      05 Social   06 Business   07 Law   08 Humanities   09 Arts
- ---------------------------------------------------------------
- APPLIED      03 Engineering   04 Medicine   10 Agriculture
-              11 Interdisciplinary           12 Professional
- ---------------------------------------------------------------
- CORE         01 Natural sciences            02 Formal sciences
- ---------------------------------------------------------------
- BASE         00 Foundations: numbers, units, notation, method
+ LIFE         60 Home and household   61 Personal and social   62 Health, safety, outdoors
+ WORK         40 Working life
+ TRADE        20 Building and workshop       21 Driving and vehicles
+ =========================================================================
+ UNIVERSITY
+   Society    05 Social, education, media   06 Business   07 Law
+              08 Humanities                 09 Arts, architecture, design
+   Applied    03 Engineering   04 Medicine and health
+              10 Agriculture and environment   11 Services, safety, defense
+   Core       01 Natural sciences           02 Formal sciences
+   Base       00 Foundations: numbers, units, notation, method
+ =========================================================================
+ REFERENCE    90 Tables, symbols, standards, index
 ```
 
 There are three zoom levels, all generated from the catalog:
 
-1. **Book map:** domains as layers (one page).
+1. **Book map:** sources and domains as layers (one page).
 2. **Domain map:** disciplines as modules, with arrows to the modules they need.
 3. **Discipline map:** courses as services. Each shows what it needs and what it gives.
 
@@ -124,8 +136,8 @@ There are three zoom levels, all generated from the catalog:
 | 2. Pilot | Five courses of different kinds (below). | You approve the look on paper. |
 | 3. Your work | Priority 1 in [requests.md](requests.md), then leadership and change. | Each course meets the checklist in the writing guide. |
 | 4. Engineering | Priority 2, then the rest of domains 00 to 03. | Same |
-| 5. All other domains | One domain at a time. | Same |
-| 6. Life and practical skills | Domain 14. Can move earlier if you want. | Same |
+| 5. Other university domains | One domain at a time. | Same |
+| 6. Trade school, work and life | Domains 20 to 62. Can move earlier if you want. | Same |
 
 Pilot courses, one of each kind:
 
@@ -135,7 +147,7 @@ Pilot courses, one of each kind:
 - Timeline: `HIS10` Swedish and Nordic History
 - Practical skill: `COO02` Cooking Methods
 
-The pilot also measures how much usage one sheet costs. Use that number to plan phases 3 to 5.
+The pilot also measures how much usage one sheet costs. Use that number to plan phases 3 to 6.
 
 ## Working with subagents
 
@@ -144,6 +156,7 @@ The pilot also measures how much usage one sheet costs. Use that number to plan 
 - **One reviewer** who did not write the course checks facts, units, sources and the rendered page.
 - Each discipline has its own branch and worktree, with one commit per finished course.
 - Status is saved per course (`planned`, `draft`, `reviewed`). Work can stop when usage runs out and continue later without old chat history.
+- Before a discipline is written, its course list is compared with two real course catalogs. See [the rule](placement-rules.md#before-a-discipline-is-written).
 - Start with two or three writers. Add more when the merges go smoothly.
 
 Text to give a writer:
@@ -151,6 +164,7 @@ Text to give a writer:
 ```text
 Write course <CODE> in the reference book.
 Read docs/spec/writing-guide.md and the <DISCIPLINE> part of docs/spec/curriculum/<FILE>.
+Do not move or add courses. Report it if something is in the wrong place.
 Look at two finished sheets close to your subject before you start.
 Change only the src, assets and scripts/figures folders of this course.
 Search the catalog before you define a term. If it exists, link to it.
@@ -160,5 +174,6 @@ Finish with the checklist in the writing guide and report what you could not che
 ## Decisions
 
 - **Codes:** confirmed. Sheets get course codes such as `AUT09A` instead of `33A`.
-- **Size:** open. The full tree is about 5,086 sheets. Lower depth in domains 04 to 12 is the easiest way to make it smaller.
+- **Top level:** confirmed. The source comes first: university, trade school, work, life. [The rules](placement-rules.md) decide where everything goes.
+- **Size:** open. The full tree is about 5,087 sheets. Lower depth in domains 04 to 11 is the easiest way to make it smaller.
 - **Languages:** open. The list in `LAN` is a suggestion.

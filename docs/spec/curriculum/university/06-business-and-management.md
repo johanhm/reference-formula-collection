@@ -1,6 +1,6 @@
 # 06 Business and Management
 
-17 disciplines, 102 courses, about 390 sheets. See the [main spec](../README.md) for depth levels and rules.
+15 disciplines, 92 courses, about 340 sheets. See the [main spec](../../README.md) for depth levels and rules.
 
 ## BUS Business Administration
 
@@ -27,8 +27,7 @@ Depth A.
 - `LOC03` **Teamwork and Conflict**: Roles; Psychological safety; Conflict handling
 - `LOC04` **Organizational Change and Transformation**: Why organizations resist good ideas; Change models; Adoption; Follow-up
 - `LOC05` **Organizational Power and Politics**: Interests; Influence; Stakeholder map
-- `LOC06` **Personal Effectiveness and Prioritization**: Focus; Limits on work in progress; Planning
-- `LOC07` **Decision-Making under Uncertainty**: Decision types; Expected value; Pre-mortem; Bias
+- `LOC06` **Decision-Making under Uncertainty**: Decision types; Expected value; Pre-mortem; Bias
 
 ## PRM Project Management (new)
 
@@ -50,25 +49,6 @@ Depth A.
 - `ITM04` **New Product Development**: Concept; Prototype; Industrialization
 - `ITM05` **Intellectual Property Strategy**: Patents; Secrets; Licensing; Freedom to operate
 - `ITM06` **Adoption and Diffusion**: Adopter groups; Network effects; Switching cost
-
-## PDM Product Management (new)
-
-Depth A.
-
-- `PDM01` **Customer Discovery**: Problem interviews; Jobs to be done; Evidence
-- `PDM02` **Product Strategy and Positioning**: Segment; Value proposition; Alternatives
-- `PDM03` **Roadmaps and Prioritization**: Outcomes; Cost of delay; Trade-offs
-- `PDM04` **Product Metrics and Life Cycle**: Activation; Retention; Phase-out
-
-## CMM Commercial Management (new)
-
-Depth A.
-
-- `CMM01` **Sales Process**: Pipeline; Qualification; Closing; Forecast
-- `CMM02` **Negotiation**: Best alternative; Bargaining zone; Concessions; Preparation
-- `CMM03` **Tenders and Commercial Contracts**: Requirements; Price models; Risk sharing; Change terms
-- `CMM04` **Key Account and Supplier Relations**: Dependency; Reviews; Cooperation
-- `CMM05` **Retail and E-commerce**: Assortment; Conversion; Returns
 
 ## FIN Finance
 

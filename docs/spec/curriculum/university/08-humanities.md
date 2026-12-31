@@ -1,6 +1,6 @@
 # 08 Humanities
 
-11 disciplines, 115 courses, about 264 sheets. See the [main spec](../README.md) for depth levels and rules.
+12 disciplines, 117 courses, about 268 sheets. See the [main spec](../../README.md) for depth levels and rules.
 
 ## HIS History
 
@@ -171,3 +171,10 @@ Depth C.
 - `CUH03` **Area Studies**: Region profiles; Language, politics and economy; Sources
 - `CUH04` **Digital Humanities**: Text encoding; Corpus analysis; Historical maps
 - `CUH05` **Sami and Indigenous Studies**: History; Land; Culture
+
+## ITR Interpreting and Translation (new)
+
+Depth C.
+
+- `ITR01` **Interpreting**: Modes; Notes; Ethics
+- `ITR02` **Technical Translation**: Terminology; Quality checks; Tools

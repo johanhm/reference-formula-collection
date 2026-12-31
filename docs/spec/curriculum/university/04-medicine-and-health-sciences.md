@@ -1,6 +1,6 @@
 # 04 Medicine and Health Sciences
 
-19 disciplines, 154 courses, about 363 sheets. See the [main spec](../README.md) for depth levels and rules.
+19 disciplines, 160 courses, about 375 sheets. See the [main spec](../../README.md) for depth levels and rules.
 
 ## MED Medicine
 
@@ -41,7 +41,7 @@ Depth B.
 - `MED33` **Geriatrics** (new): Frailty; Falls; Multiple medicines
 - `MED34` **Family Medicine** (new): Common symptoms; Continuity; Prevention
 - `MED35` **Palliative Medicine** (new): Symptom relief; Communication; Goals of care
-- `MED36` **Addiction Medicine** (new): Dependence; Withdrawal; Treatment evidence
+- `MED36` **Addiction Medicine** (new): Dependence; Withdrawal; Treatment evidence; Alcohol and tobacco; Where to get help
 - `MED37` **Occupational Medicine** (new): Exposure; Work ability; Occupational disease
 - `MED38` **Forensic Medicine** (new): Cause of death; Injury documentation; Certificates
 - `MED39` **Evidence-Based Medicine** (new): Sensitivity and specificity; Number needed to treat; Trials
@@ -51,7 +51,7 @@ Depth B.
 - `MED43` **Surgical Specialties** (new): Neurosurgery; Thoracic; Plastic; Transplantation
 - `MED44` **Child and Adolescent Psychiatry** (new): ADHD; Autism; Anxiety
 - `MED45` **Rehabilitation and Pain Medicine** (new): Pain types; Function; Teamwork
-- `MED46` **Sleep Medicine** (new): Sleep stages; Insomnia; Apnea
+- `MED46` **Sleep Medicine** (new): Sleep stages; Insomnia; Apnea; Sleep habits
 - `MED47` **Travel and Tropical Medicine** (new): Malaria; Vaccines; Prevention
 - `MED48` **History of Medicine** (new): Main discoveries; Failed treatments; Lessons
 
@@ -208,6 +208,7 @@ Depth C.
 - `NTR04` **Metabolic Physiology**: Energy expenditure; Glucose regulation; Lipid metabolism
 - `NTR05` **Dietary Assessment and Guidelines** (new): Intake methods; Nordic recommendations; Energy need
 - `NTR06` **Food Allergy and Intolerance** (new): Mechanisms; Diagnosis; Labels
+- `NTR07` **Everyday Nutrition** (new): Energy; Protein; Fiber; Myths
 
 ## VET Veterinary Medicine
 
@@ -235,6 +236,11 @@ Depth C.
 - `SPO06` **Sport Psychology** (new): Motivation; Stress; Mental skills
 - `SPO07` **Testing and Performance Analysis** (new): Fitness tests; Validity; Anti-doping
 - `SPO08` **Sport Management and Outdoor Education** (new): Organization; Events; Learning outdoors
+- `SPO09` **Strength Training** (new): Main movements; Technique; Load; Progression
+- `SPO10` **Endurance Training** (new): Heart rate zones; Intervals; Running
+- `SPO11` **Mobility and Posture** (new): Joint range; Warm-up; Desk work
+- `SPO12` **Training Plans and Recovery** (new): Weekly plan; Overload; Rest
+- `SPO13` **Avoiding Training Injuries** (new): Load management; Common injuries; Return
 
 ## HIN Health Informatics (new)
 

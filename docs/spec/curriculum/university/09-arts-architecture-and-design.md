@@ -1,6 +1,6 @@
 # 09 Arts, Architecture and Design
 
-14 disciplines, 76 courses, about 168 sheets. See the [main spec](../README.md) for depth levels and rules.
+14 disciplines, 76 courses, about 168 sheets. See the [main spec](../../README.md) for depth levels and rules.
 
 ## ARK Architecture
 

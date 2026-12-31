@@ -1,6 +1,6 @@
 # 02 Formal Sciences
 
-6 disciplines, 119 courses, about 574 sheets. See the [main spec](../README.md) for depth levels and rules.
+8 disciplines, 129 courses, about 613 sheets. See the [main spec](../../README.md) for depth levels and rules.
 
 ## MAT Mathematics
 
@@ -150,3 +150,23 @@ Depth A.
 - `SYS10` **Discrete-Event Simulation** (new): Events; Queues; Output analysis
 - `SYS11` **Mechanism Design and Social Choice** (new): Auctions; Voting rules; Incentives
 - `SYS12` **Multi-Criteria Decision Analysis** (new): Weights; Pareto front; Sensitivity
+
+## DAT Data Science
+
+Depth A.
+
+- `DAT01` **Statistical Learning**: Regularization; Validation; Bias variance
+- `DAT02` **Machine Learning**: see `CSC15` Machine Learning (Computer Science)
+- `DAT03` **Data Engineering**: Pipelines; Data formats; Data quality
+- `DAT04` **Data Visualization**: Encodings; Exploration; Uncertainty visualization
+- `DAT05` **Data Mining** (new): Association rules; Anomaly detection; Text mining
+- `DAT06` **Machine Learning Operations** (new): Deployment; Drift; Monitoring
+- `DAT07` **Data Ethics** (new): Bias; Privacy; Transparency
+
+## CSE Computational Science (new)
+
+Depth B.
+
+- `CSE01` **Simulation Methods**: Finite differences; Particles; Multiscale
+- `CSE02` **Scientific Computing**: Precision; Reproducibility; Performance
+- `CSE03` **Physics-Informed Machine Learning**: Constraints; Surrogates; Validation

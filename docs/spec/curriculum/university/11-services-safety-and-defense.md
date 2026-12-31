@@ -1,6 +1,6 @@
-# 12 Professional and Applied Education
+# 11 Services, Safety and Defense
 
-11 disciplines, 66 courses, about 150 sheets. See the [main spec](../README.md) for depth levels and rules.
+8 disciplines, 53 courses, about 137 sheets. See the [main spec](../../README.md) for depth levels and rules.
 
 ## MIL Military Science
 
@@ -57,6 +57,9 @@ Depth A.
 - `OHS02` **Physical and Chemical Exposure**: Noise; Vibration; Dust; Limit values
 - `OHS03` **Organizational and Social Work Environment**: Workload; Harassment; Recovery
 - `OHS04` **Incident Investigation**: Causes; Barriers; Learning
+- `OHS05` **Machine and Electrical Safety**: Risk reduction; Guards; Lockout; Work on live parts
+- `OHS06` **Explosion Protection**: Zones; Equipment marking; Ignition sources
+- `OHS07` **Dangerous Goods**: Classes; Labels; Lithium batteries
 
 ## AVI Aviation
 
@@ -81,44 +84,13 @@ Depth C.
 - `NAU05` **Ship Engine Operation** (new): Engine room; Fuel; Monitoring
 - `NAU06` **Ports and Marine Communication** (new): Terminals; Distress system; Pilotage
 
-## LIS Library and Information Science
+## FOS Forensic Science
 
 Depth C.
 
-- `LIS01` **Information Retrieval**: Indexing; Ranking; Search evaluation
-- `LIS02` **Knowledge Organization**: Taxonomies; Classification; Metadata
-- `LIS03` **Archival Science**: Provenance; Appraisal; Preservation
-- `LIS04` **Information Preservation**: Digital formats; Integrity; Migration
-- `LIS05` **Research Data and Open Science** (new): Persistent identifiers; Metadata; Sharing
-
-## JOU Journalism
-
-Depth C.
-
-- `JOU01` **Investigative Journalism**: Research; Interviewing; Document analysis
-- `JOU02` **Source Verification**: Corroboration; Authenticity; Fact checking
-- `JOU03` **Data Journalism**: Data cleaning; Statistical interpretation; Visualization
-- `JOU04` **Media Law**: Defamation; Privacy; Press freedom
-- `JOU05` **News Writing and Editing** (new): Lead; Structure; Headline
-- `JOU06` **Media Ethics and History** (new): Press ethics; Independence; Ownership
-
-## TEA Teacher Education
-
-Depth C.
-
-- `TEA01` **Subject Didactics**: Subject representation; Misconceptions; Instruction
-- `TEA02` **Educational Psychology**: see `EDU02` Educational Psychology (Education Science)
-- `TEA03` **Teaching Methodology**: Lesson planning; Instruction; Classroom management
-- `TEA04` **Educational Assessment**: see `EDU04` Educational Assessment (Education Science)
-- `TEA05` **Preschool Education** (new): Play; Language; Care
-- `TEA06` **Special Needs Education** (new): Reading difficulty; Adaptation; Support
-- `TEA07` **Vocational and Adult Education** (new): Workplace learning; Validation; Motivation
-- `TEA08` **Study and Career Guidance** (new): Interview; Choice theory; Labor market information
-- `TEA09` **Folk High School and Driver Education** (new): Adult groups; Practical teaching; Assessment
-
-## ITR Interpreting and Translation (new)
-
-Depth C.
-
-- `ITR01` **Interpreting**: Modes; Notes; Ethics
-- `ITR02` **Technical Translation**: Terminology; Quality checks; Tools
+- `FOS01` **Forensic Chemistry**: Trace analysis; Spectroscopy; Chromatography
+- `FOS02` **Forensic Genetics**: DNA profiling; Mixtures; Statistical interpretation
+- `FOS03` **Forensic Toxicology**: Specimen analysis; Drug metabolism; Interpretation
+- `FOS04` **Digital Forensics**: Evidence preservation; File systems; Artifact analysis
+- `FOS05` **Crime Scene and Trace Evidence** (new): Documentation; Fingerprints; Error rates
+- `FOS06` **Evidence Evaluation** (new): Likelihood ratio; Bias; Reporting
