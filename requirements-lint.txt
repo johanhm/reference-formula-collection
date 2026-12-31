@@ -1,5 +1,0 @@
--r requirements-plots.txt
-PyMuPDF==1.27.2.2
-ruff==0.17.8
-scipy-stubs==1.17.0.2
-yamllint==1.38.0

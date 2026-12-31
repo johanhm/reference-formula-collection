@@ -9,40 +9,36 @@ The [chapter catalog](catalog.json) tracks all 63 chapters in 11 parts, with sou
 Every sheet has a code such as **33C**, printed at the top right, and every card a number such as **33C-02**. Cross-references in the text use these codes. The alphabetical index at the end links more than 1,500 terms to their printed pages.
 
 ## Build
-Install Typst CLI 0.15.1 or the pinned typst-py 0.15.2 compiler binding (which embeds Typst 0.15.1). The vector figures are checked in, so no additional Python packages are needed for an ordinary PDF compile.
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/). The first `uv run` fetches Python 3.14 and the packages pinned in `uv.lock`. No other Python setup is needed.
 
 ```sh
-mkdir -p build
-typst compile --ignore-system-fonts book.typ build/reference.pdf
+uv run scripts/build_pdf.py
 ```
+
+The PDF lands in `build/reference.pdf`. The Typst CLI 0.15.1 also works, because the vector figures are checked in: `typst compile --ignore-system-fonts book.typ build/reference.pdf`.
 
 For reproducible plot generation (optional):
 ```sh
-python -m pip install -r requirements-plots.txt
-python scripts/generate_all_figures.py
+uv run scripts/generate_all_figures.py
 ```
 
 ```sh
-python scripts/refresh_index.py
-python scripts/check_catalog.py
+uv run scripts/refresh_index.py
+uv run scripts/check_catalog.py
 ```
 
 ## Lint locally
 
-Use Python 3.12, Node.js 24, GNAT, GPRbuild, ShellCheck and actionlint. On Ubuntu or WSL, install the Ada and shell tools with `sudo apt-get install gnat gprbuild shellcheck`. Put the actionlint 1.7.12 binary on your PATH. [actionlint release](https://github.com/rhysd/actionlint/releases/tag/v1.7.12)
+Use uv, Node.js 24, GNAT, GPRbuild, ShellCheck and actionlint. On Ubuntu or WSL, install the Ada and shell tools with `sudo apt-get install gnat gprbuild shellcheck`. Put the actionlint 1.7.12 binary on your PATH. [actionlint release](https://github.com/rhysd/actionlint/releases/tag/v1.7.12)
 
 ```sh
-python3.12 -m venv .venv
-. .venv/bin/activate
-python -m pip install --require-hashes -r requirements-build-linux-x64.txt
-python -m pip install -r requirements-lint.txt
 npm ci --prefix tools/lint --ignore-scripts --no-audit --no-fund
-python scripts/lint.py
+uv run scripts/lint.py
 ```
 
 The lint workflow runs the same command. Ruff and Pyright strict check Python. Markdown and YAML have dedicated linters. Actionlint and ShellCheck check GitHub Actions and shell scripts. GPRbuild validates Ada projects and runs GNAT style checks with warnings treated as errors. The suite also checks Typst compiler warnings, JSON and TOML syntax, duplicate JSON keys, and SVG document syntax. [Ruff](https://docs.astral.sh/ruff/linter/) · [Pyright configuration](https://github.com/microsoft/pyright/blob/main/docs/configuration.md)
 
-Run `python scripts/lint.py --python-only` to run Ruff and Pyright strict across the Python tree. Both checks require a clean result.
+Run `uv run scripts/lint.py --python-only` to run Ruff and Pyright strict across the Python tree. Both checks require a clean result.
 
 ## Continuous integration
 
@@ -57,11 +53,11 @@ To publish a new edition, update `VERSION`, `CITATION.cff`, and the matching dat
 For a reproducible Linux x86-64 build:
 
 ```sh
-python -m pip install --require-hashes -r requirements-build-linux-x64.txt
+uv sync --locked --no-default-groups
 export SOURCE_DATE_EPOCH=$(git log -1 --format=%ct)
-python scripts/check_catalog.py
-python scripts/build_pdf.py
-python scripts/package_artifact.py
+uv run --no-sync scripts/check_catalog.py
+uv run --no-sync scripts/build_pdf.py
+uv run --no-sync scripts/package_artifact.py
 (cd build/artifact && sha256sum -c SHA256SUMS)
 ```
 

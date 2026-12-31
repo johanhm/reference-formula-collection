@@ -7,6 +7,7 @@ import os
 import platform
 import shutil
 import subprocess
+import tomllib
 from datetime import UTC, datetime
 from hashlib import sha256
 from importlib.metadata import version
@@ -17,12 +18,16 @@ from catalog_data import load_catalog, load_index
 
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = (ROOT / "VERSION").read_text().strip()
-REQUIREMENTS = ROOT / "requirements-build-linux-x64.txt"
 COMPILER = "0.15.1"  # upstream Cargo.lock from typst-py v0.15.2
 BINDING = "0.15.2"
 
 def digest(path: Path) -> str:
     return sha256(path.read_bytes()).hexdigest()
+
+def locked_wheel_hash(package: str, tag: str) -> str:
+    packages = tomllib.loads((ROOT/"uv.lock").read_text(encoding="utf-8"))["package"]
+    wheels = next(p["wheels"] for p in packages if p["name"] == package)
+    return next(w["hash"] for w in wheels if w["url"].endswith(tag)).removeprefix("sha256:")
 
 def write_json(path: Path, payload: object) -> None:
     path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -66,7 +71,7 @@ def main():
     epoch=int(os.environ.get("SOURCE_DATE_EPOCH","1798502400"))
     stamp=datetime.fromtimestamp(epoch,UTC).isoformat()
     source=commit()
-    pinned_hash=REQUIREMENTS.read_text().split("sha256:")[1].strip()
+    pinned_hash=locked_wheel_hash("typst","-cp39-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl")
     info={"project":"Reference Formula Collection","version":VERSION,
           "source_commit":source,"source_timestamp":stamp,"pdf_sha256":digest(pdf),
           "pdf_size_bytes":pdf.stat().st_size,"expected_a4_pages":expected,
@@ -87,11 +92,10 @@ def main():
     ]
     components[1]["hashes"]=[{"alg":"SHA-256","content":pinned_hash}]
     optional_licenses={"numpy":"BSD-3-Clause","scipy":"BSD-3-Clause","matplotlib":"name:Matplotlib license"}
-    for line in (ROOT/"requirements-plots.txt").read_text().splitlines():
-        if not line.strip():continue
-        name,v=line.split("==");components.append(component(f"plot-{name}",name,v,"library",optional_licenses.get(name),optional=True,purl=f"pkg:pypi/{name}@{v}",url=f"https://pypi.org/project/{name}/{v}/"))
-    for name,sha in [("checkout","11d5960a326750d5838078e36cf38b85af677262"),("setup-python","ece7cb06caefa5fff74198d8649806c4678c61a1"),("upload-artifact","ea165f8d65b6e75b540449e92b4886f43607fa02"),("download-artifact","d3f86a106a0bac45b974a628896c90dbdf5c8093")]:
-        components.append(component(f"action-{name}",f"actions/{name}",sha,"application","MIT",url=f"https://github.com/actions/{name}/tree/{sha}"))
+    for pin in tomllib.loads((ROOT/"pyproject.toml").read_text(encoding="utf-8"))["dependency-groups"]["plots"]:
+        name,v=pin.split("==");components.append(component(f"plot-{name}",name,v,"library",optional_licenses.get(name),optional=True,purl=f"pkg:pypi/{name}@{v}",url=f"https://pypi.org/project/{name}/{v}/"))
+    for name,sha in [("actions/checkout","11d5960a326750d5838078e36cf38b85af677262"),("astral-sh/setup-uv","36300bab3f61b84e19f32b6bd26b7897f3c7e951"),("actions/upload-artifact","ea165f8d65b6e75b540449e92b4886f43607fa02"),("actions/download-artifact","d3f86a106a0bac45b974a628896c90dbdf5c8093")]:
+        components.append(component(f"action-{name.split("/")[1]}",name,sha,"application","MIT",url=f"https://github.com/{name}/tree/{sha}"))
     bom={"bomFormat":"CycloneDX","specVersion":"1.6","version":1,
          "metadata":{"timestamp":stamp,"component":{"bom-ref":"reference-pdf","type":"file","name":"reference.pdf","version":VERSION,
             "hashes":[{"alg":"SHA-256","content":digest(pdf)}],

@@ -24,24 +24,25 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - name: Set up Python
-        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          python-version: '3.12'
+          version: "0.14.0"
+          enable-cache: false
       - name: Install pinned Typst compiler binding
-        run: python -m pip install --disable-pip-version-check --require-hashes -r requirements-build-linux-x64.txt
+        run: uv sync --locked --no-default-groups
       - name: Pin PDF build timestamp to source commit
         run: echo "SOURCE_DATE_EPOCH=$(git log -1 --format=%ct)" >> "$GITHUB_ENV"
       - name: Test CalVer and release-note validation
-        run: python scripts/test_calver.py
+        run: uv run --no-sync scripts/test_calver.py
       - name: Validate chapter catalog and exact glossary references
         run: |
-          python scripts/check_catalog.py
-          python scripts/test_reference_index.py
+          uv run --no-sync scripts/check_catalog.py
+          uv run --no-sync scripts/test_reference_index.py
       - name: Compile reference PDF
-        run: python scripts/build_pdf.py --output build/reference.pdf
+        run: uv run --no-sync scripts/build_pdf.py --output build/reference.pdf
       - name: Package PDF, release notes, SBOM and checksums
-        run: python scripts/package_artifact.py --pdf build/reference.pdf --output build/artifact
+        run: uv run --no-sync scripts/package_artifact.py --pdf build/reference.pdf --output build/artifact
       - name: Verify artifact integrity
         working-directory: build/artifact
         run: sha256sum -c SHA256SUMS

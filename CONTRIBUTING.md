@@ -8,9 +8,9 @@ This project values accurate, compact and reproducible reference material. Use E
 3. Edit the relevant Typst page and its associated reproducible vector figure/source where applicable. Keep terminology definitions canonical; mark draft and reviewed status honestly.
 4. Update `catalog.json`, then run:
    ```sh
-   python scripts/refresh_index.py
-   python scripts/check_catalog.py
-   python scripts/build_pdf.py
+   uv run scripts/refresh_index.py
+   uv run scripts/check_catalog.py
+   uv run scripts/build_pdf.py
    ```
 5. Figures are drawn with `scripts/figkit.py` in `scripts/generate_NN_*.py` and saved as `assets/chapters/NN/<card>.svg`. Labels print at about 7.5 pt. Cite other sheets by their code (`see 33C`), and give standards with their full official title in chapter 62.
 6. Render and review every affected page. Check formula variables, dimensions, sign conventions, validity limits, links, and plot examples. State what was verified and any limitations.
