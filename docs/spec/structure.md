@@ -1,0 +1,141 @@
+# Structure and build
+
+## Codes
+
+| Level | Example | Rule |
+| --- | --- | --- |
+| Domain | `03` | Two digits. Used for folders and volumes. |
+| Discipline | `AUT` | Three letters, unique in the whole book. |
+| Course | `AUT09` | Discipline plus two digits. |
+| Sheet | `AUT09A` | Course plus a letter. More than 26 sheets means the course must be split. |
+| Card | `AUT09A-03` | Sheet plus two digits. |
+
+- A code is permanent. It is never reused or renumbered, also when the reading order changes or a course is removed.
+- A new course gets the next free number in its discipline.
+- The reading order is the order in the discipline list, not the number.
+
+## Folders
+
+Text, figures and figure scripts use the same path: domain / discipline / course.
+
+```text
+src/
+  catalog.json                       # domains and disciplines: code, name, order
+  style/page.typ
+  03-engineering-and-technology/
+    aut-automotive-engineering/
+      09-tire-mechanics/
+        course.json                  # everything about this course
+        a-slip-and-grip.typ          # sheet AUT09A
+assets/
+  03-engineering-and-technology/aut-automotive-engineering/09-tire-mechanics/
+    AUT09A-01.svg
+scripts/
+  figkit.py  symbolkit.py            # shared drawing tools
+  figures.py                         # runs the figure scripts
+  figures/
+    03-engineering-and-technology/aut-automotive-engineering/09-tire-mechanics/
+      a_slip_and_grip.py             # draws the AUT09A figures
+editions/
+  core.json  vehicle.json  ...       # what goes in a printed book
+```
+
+## Catalog
+
+Today one `catalog.json` of 427 kB holds everything. Agents working in parallel would get conflicts there all the time. Split it:
+
+```json
+{
+  "code": "AUT09",
+  "title": "Tire Mechanics",
+  "status": "planned",
+  "needs": ["PHY01", "MEC01"],
+  "sheets": [],
+  "terms": [],
+  "sources": [],
+  "checked": null
+}
+```
+
+- `needs` lists the courses to read first. The maps are drawn from it. Circles are not allowed.
+- `terms` has the same fields as today: term, symbol, definition, card. The current study fields stay as they are.
+- `checked` is the date when facts that can change (law, medicine, standards, prices) were last checked.
+- Page numbers are no longer stored. They differ between editions, so Typst finds them when it compiles.
+- A course that is only a link has `"see": "MEC06"` and no sheets.
+- `scripts/refresh_index.py` joins all course files into one temporary catalog under `build/`. That file is not committed.
+
+## Flexible build
+
+```text
+python scripts/build_pdf.py --select AUT              # one discipline
+python scripts/build_pdf.py --select AUT09,PHY,07     # course, discipline, domain
+python scripts/build_pdf.py --edition vehicle         # a saved selection
+python scripts/build_pdf.py --all                     # every volume
+```
+
+An edition is a small file:
+
+```json
+{ "title": "Vehicle Engineering", "include": ["00", "AUT", "ELE", "MTX"], "exclude": ["AUT14"], "index": true }
+```
+
+How it works: the script turns the selection into a list of sheets and gives the path to Typst as an input (`sys_inputs`). `book.typ` reads that list instead of the whole catalog. Every selection gets its own contents, maps, page numbers and index.
+
+**Links to sheets that are not in the edition.** A reference prints `PHY01A, p. 12` with a link when the sheet is included. Otherwise it prints the code and title without a link. A missing sheet must never stop a build, but a code that does not exist anywhere must.
+
+Both parts were tried with the compiler version used here: the selection as an input, and the reference with and without its target.
+
+### Volumes
+
+Measured today on this PC: the full book takes 8 seconds, about 2.5 GB of memory at most, and gives a 13 MB PDF. If memory grows in step with the pages, about 20 times more content would need close to 50 GB. This was not tested, but plan for separate volumes from the start:
+
+- One volume has at most 400 sheets and is compiled alone.
+- Each domain is a volume. A larger domain is split between two disciplines.
+- Page numbers start at 1 in each volume. References between volumes use codes.
+- `--all` builds the volumes one by one and skips those that have not changed.
+- `reference.pdf` stays as the **core** edition with today's content, so the existing download link keeps working.
+
+### Index
+
+Today there are about 8 terms per sheet and 54 terms per index page. With 4,217 sheets that would be around 33,000 terms and 600 index pages. So there are three levels:
+
+1. **Course:** a short term list on the last sheet of the course.
+2. **Volume:** a full alphabetical index with definitions, as today.
+3. **All volumes:** a compact master index with only the term and its codes.
+
+One concept has one definition in one course. Words with different meanings get the field in brackets, for example "Activity (chemistry)".
+
+## Figure scripts
+
+```text
+python scripts/figures.py AUT09       # one course
+python scripts/figures.py AUT         # one discipline
+python scripts/figures.py --changed   # only scripts changed since the last commit
+```
+
+- One script per sheet. It writes only that sheet's figures and never Typst text.
+- The same script must give the same file on every computer. Round coordinates and write no dates. Today `08B-08`, `20B-03` and `38B-03` have uncommitted changes in the last decimals, probably from a rerun on another setup.
+- Shared drawing code goes in `figkit.py`. Course scripts do not import each other.
+- Aim for less than 30 kB per figure. The complete book will have more than 20,000 figures.
+
+## Checks and CI
+
+`check_catalog.py` must check:
+
+- codes are unique and match the folder and file names
+- `src`, `assets` and `scripts/figures` have the same course folders
+- every sheet, figure, term and reference exists
+- `needs` has no circles
+- a course marked as reviewed has sources, a term list and, when required, a "why and where" card (moved sheets lack these at first and stay as draft)
+
+It must no longer expect exactly 63 chapters.
+
+- **Pull request:** check everything, but compile only the volumes that changed.
+- **Master:** compile all volumes as parallel jobs.
+- **Release:** one PDF per volume, the core edition and the master index, with checksums as today.
+
+## Also change in phase 1
+
+- `AGENTS.md`, `README.md` and `CONTRIBUTING.md`: new paths, codes and commands. `AGENTS.md` says printed references use page numbers and not codes. The new rule is code plus page number.
+- `src/style/page.typ`: `card-figure` and `panel` find the chapter from the first two characters of the card number. They must look up the course folder instead.
+- Keep a table from old to new sheet codes ([migration.md](migration.md)), because printed copies use the old ones.

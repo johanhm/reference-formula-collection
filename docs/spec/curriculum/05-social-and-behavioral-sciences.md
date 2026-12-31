@@ -1,0 +1,162 @@
+# 05 Social and Behavioral Sciences
+
+12 disciplines, 99 courses, about 256 sheets. See the [main spec](../README.md) for depth levels and rules.
+
+## SNE Society: Sweden, Nordic and EU (new)
+
+Depth A.
+
+- `SNE01` **Swedish Government**: Parliament; Government; Agencies; Regions and municipalities; Elections
+- `SNE02` **Swedish Welfare System**: Social insurance; Pensions; Health care; Education
+- `SNE03` **Swedish Economy and Taxes**: Public finances; Income tax; VAT; Export industry
+- `SNE04` **Swedish Labor Market Model**: Social partners; Collective agreements; Unemployment insurance
+- `SNE05` **Swedish Population and Geography**: Population pyramid; Regions; Migration; Land use
+- `SNE06` **Rights and Civic Life**: Public access to documents; Equality; Associations; Free press
+- `SNE07` **Preparedness and Total Defense**: Civil defense; Home preparedness; Critical services
+- `SNE08` **Nordic Cooperation and Comparison**: Nordic Council; Free movement; Differences between the countries
+- `SNE09` **European Union Institutions and Policy**: Institutions; Law making; Budget; Single market
+- `SNE10` **Europe Beyond the EU**: EEA; Council of Europe; NATO; OSCE
+
+## PSY Psychology
+
+Depth B.
+
+- `PSY01` **Cognitive Psychology**: Memory; Attention; Reasoning
+- `PSY02` **Biological Psychology**: Neural mechanisms; Hormones; Behavior
+- `PSY03` **Developmental Psychology**: Cognitive development; Attachment; Lifespan
+- `PSY04` **Social Psychology**: Attitudes; Groups; Social influence
+- `PSY05` **Clinical Psychology**: Assessment; Evidence-based interventions; Outcomes
+- `PSY06` **Behavioral Psychology**: Conditioning; Reinforcement; Learning
+- `PSY07` **Neuropsychology**: Cognitive deficits; Assessment; Brain injury
+- `PSY08` **Psychometrics**: Validity; Reliability; Measurement
+- `PSY09` **Experimental Psychology**: Design; Replication; Inference
+- `PSY10` **Personality Psychology** (new): Big Five; Trait stability; Measurement
+- `PSY11` **Emotion and Motivation** (new): Emotion models; Needs; Self-regulation
+- `PSY12` **Perception** (new): Psychophysics; Illusions; Sensory limits
+- `PSY13` **Work and Organizational Psychology** (new): Stress; Selection; Work design
+- `PSY14` **Health Psychology** (new): Behavior change; Sleep; Coping
+- `PSY15` **Psychotherapy Methods** (new): Cognitive behavioral therapy; Evidence; Outcome measurement
+
+## SOC Sociology
+
+Depth C.
+
+- `SOC01` **Social Structures**: Institutions; Roles; Networks
+- `SOC02` **Social Stratification**: Class; Mobility; Inequality
+- `SOC03` **Demography**: Fertility; Mortality; Migration
+- `SOC04` **Organizational Sociology**: Bureaucracy; Institutions; Work
+- `SOC05` **Social Research Methods**: Surveys; Interviews; Sampling
+- `SOC06` **Sociological Theory** (new): Classical theory; Modern theory; Social action
+- `SOC07` **Family and Gender Sociology** (new): Family forms; Work division; Equality measures
+- `SOC08` **Migration and Ethnicity** (new): Integration; Discrimination; Data sources
+- `SOC09` **Digital Society** (new): Platforms; Trust; Digital divide
+
+## ECO Economics
+
+Depth B.
+
+- `ECO01` **Microeconomics**: Supply and demand; Elasticity; Market structures
+- `ECO02` **Macroeconomics**: GDP; Inflation; Unemployment
+- `ECO03` **Econometrics**: Regression; Identification; Panel data
+- `ECO04` **Monetary Economics**: Money supply; Interest rates; Central banking
+- `ECO05` **International Economics**: Trade; Exchange rates; Capital flows
+- `ECO06` **Labor Economics**: Wages; Employment; Human capital
+- `ECO07` **Behavioral Economics**: Biases; Preferences; Experiments
+- `ECO08` **Public Economics**: Taxation; Public goods; Externalities
+- `ECO09` **Development Economics**: Growth; Poverty; Institutions
+- `ECO10` **Industrial Organization** (new): Market power; Entry; Regulation
+- `ECO11` **Environmental and Energy Economics** (new): Carbon price; Abatement cost; Discounting
+- `ECO12` **Financial Crises and Economic Growth** (new): Credit cycles; Productivity; Institutions
+- `ECO13` **History of Economic Thought** (new): Main schools; Key ideas; Evidence
+
+## POL Political Science
+
+Depth C.
+
+- `POL01` **Political Theory**: Legitimacy; Justice; Authority
+- `POL02` **Comparative Politics**: Institutions; Electoral systems; Regimes
+- `POL03` **International Relations**: Cooperation; Conflict; International institutions
+- `POL04` **Public Administration**: Bureaucracy; Policy implementation; Accountability
+- `POL05` **Political Economy**: Institutions; Distribution; Markets
+- `POL06` **Public Policy Analysis** (new): Policy cycle; Instruments; Evaluation
+- `POL07` **Political Behavior** (new): Voting; Opinion; Parties
+- `POL08` **European Politics** (new): Party systems; EU policy; Welfare models
+
+## PCD Peace, Conflict and Development Studies (new)
+
+Depth C.
+
+- `PCD01` **Peace and Conflict Research**: Causes; Mediation; Conflict data
+- `PCD02` **Security Policy**: Deterrence; Alliances; Arms control
+- `PCD03` **Development Studies**: Measures; Aid; Institutions
+
+## ANT Anthropology
+
+Depth C.
+
+- `ANT01` **Biological Anthropology**: Primates; Human variation; Evolution
+- `ANT02` **Cultural Anthropology**: Kinship; Cultural practices; Institutions
+- `ANT03` **Human Evolution**: Hominins; Fossils; Adaptation
+- `ANT04` **Ethnographic Methods**: Participant observation; Interviews; Reflexivity
+- `ANT05` **Political and Economic Anthropology** (new): Exchange; Power; Property
+- `ANT06` **Medical Anthropology** (new): Illness; Healing practices; Culture and care
+
+## HGE Human Geography
+
+Depth C.
+
+- `HGE01` **Economic Geography**: Industrial location; Trade networks; Regional development
+- `HGE02` **Population Geography**: Migration; Distribution; Demography
+- `HGE03` **Urban Geography**: Urbanization; Segregation; Land use
+- `HGE04` **Geographic Information Systems**: Spatial data; Projections; Spatial analysis
+- `HGE05` **Political Geography** (new): Borders; States; Resources
+- `HGE06` **Transport and Rural Geography** (new): Accessibility; Commuting; Services
+
+## CRM Criminology
+
+Depth C.
+
+- `CRM01` **Criminal Behavior**: Risk factors; Developmental pathways; Offending patterns
+- `CRM02` **Crime Statistics**: Reporting bias; Measurement; Trends
+- `CRM03` **Victimology**: Victimization; Support; Survey methods
+- `CRM04` **Crime Prevention**: Situational prevention; Intervention evaluation; Recidivism
+- `CRM05` **Criminological Theory** (new): Strain; Control; Opportunity
+- `CRM06` **Penology and Rehabilitation** (new): Sanctions; Prison; Treatment effects
+- `CRM07` **Economic, Organized and Cybercrime** (new): Fraud; Networks; Investigation
+
+## EDU Education Science
+
+Depth C.
+
+- `EDU01` **Learning Theory**: Memory; Practice; Transfer
+- `EDU02` **Educational Psychology**: Motivation; Cognitive load; Development
+- `EDU03` **Curriculum Design**: Learning objectives; Sequencing; Alignment
+- `EDU04` **Educational Assessment**: Validity; Reliability; Feedback
+- `EDU05` **Pedagogy**: Instructional methods; Classroom interaction; Evaluation
+- `EDU06` **Adult and Workplace Learning** (new): Experience; Deliberate practice; Transfer
+- `EDU07` **Educational Technology** (new): Multimedia principles; Feedback systems; Evidence
+- `EDU08` **Education Policy and Systems** (new): Swedish school system; Comparisons; Equality
+
+## COM Communication Science
+
+Depth C.
+
+- `COM01` **Communication Theory**: Models; Channels; Feedback
+- `COM02` **Media Research**: Content analysis; Audience studies; Media effects
+- `COM03` **Information Dissemination**: Diffusion; Networks; Information access
+- `COM04` **Communication Psychology**: Persuasion; Comprehension; Social cognition
+- `COM05` **Strategic and Crisis Communication** (new): Audience; Message; Timing
+- `COM06` **Intercultural Communication** (new): Norms; Language; Misunderstanding
+- `COM07` **Digital and Political Communication** (new): Algorithms; Disinformation; Agenda setting
+
+## SWK Social Work
+
+Depth C.
+
+- `SWK01` **Social Policy**: Welfare systems; Eligibility; Policy evaluation
+- `SWK02` **Human Development**: Lifespan; Family systems; Social context
+- `SWK03` **Social Interventions**: Case management; Assessment; Outcome evaluation
+- `SWK04` **Social Welfare Systems**: Services; Coordination; Access
+- `SWK05` **Social Work Methods** (new): Interview; Investigation; Network work
+- `SWK06` **Child and Family Welfare** (new): Protection; Support; Law links
+- `SWK07` **Disability, Elderly and Addiction Services** (new): Support forms; Participation; Outcomes
