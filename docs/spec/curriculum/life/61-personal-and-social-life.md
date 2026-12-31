@@ -1,6 +1,6 @@
 # 61 Personal and Social Life
 
-6 disciplines, 33 courses, about 88 sheets. See the [main spec](../../README.md) for depth levels and rules.
+6 disciplines, 32 courses, about 86 sheets. See the [main spec](../../README.md) for depth levels and rules.
 
 ## PEO People Skills (new)
 
@@ -59,8 +59,7 @@ Depth B.
 Depth C.
 
 - `LEV01` **Moving Out and First Home**: Checklist; Contracts; Costs
-- `LEV02` **Job Search**: Resume; Interview; Offer
-- `LEV03` **Living Together, Marriage and Separation**: Agreements; Property; Children
-- `LEV04` **Death, Wills and Inheritance**: First steps; Estate; Will; Power of attorney
-- `LEV05` **Contacts with Authorities**: Applications; Decisions; Appeals
-- `LEV06` **Travel Planning**: Tickets; Time zones; Documents; Rights when delayed
+- `LEV02` **Living Together, Marriage and Separation**: Agreements; Property; Children
+- `LEV03` **Death, Wills and Inheritance**: First steps; Estate; Will; Power of attorney
+- `LEV04` **Contacts with Authorities**: Applications; Decisions; Appeals
+- `LEV05` **Travel Planning**: Tickets; Time zones; Documents; Rights when delayed

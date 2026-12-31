@@ -15,7 +15,7 @@
 | Quality | Partly: control charts and capability in `41C` | `IND07` Quality Management, `IND08` Six Sigma |
 | How long until things break? | Good for electronics: bathtub curve, Weibull and wear in `30R1` | `IND04` Reliability Engineering for all products |
 | Why and where is it used? | Not systematic | Rule in the [writing guide](writing-guide.md#why-and-where) |
-| Terms in each section | Only in the index at the end | Rule in the [writing guide](writing-guide.md#parts-of-a-course) |
+| Terms in each section | Only in the index at the end | At the end of every course and subject. See [terms and index](structure.md#terms-and-index) |
 | Visual table of contents in layers | Text list | [Map of the book](README.md#map-of-the-book) |
 | Class, interface, protocol, lambda, callback, overload | `39E` explains interfaces and design patterns, the rest is missing | `CSC18` Programming Language Concepts |
 | Syntax trees and code analysis | One term in `39C` | `CSC20` Program Analysis |
@@ -80,6 +80,24 @@ Added after the search: personal finance (`PFI`), digital life (`DIG`), prepared
 | Design | Only human factors, in `54C` | All of `GID` and `IDE` |
 | History | Missing | All of `HIS` |
 | Symbols and standards in their own subjects | `61A` to `62E` | [Symbols and standards](symbols-and-standards.md) |
+
+## Influence, social media and working life
+
+| Wish | Today | Where it goes |
+| --- | --- | --- |
+| Propaganda, troll farms, addictive feeds | Missing | All of `IFL` |
+| How people react in mass | Missing | `IFL04` Crowds and Mass Reactions, `IFL03` Why People Believe and Share |
+| Theory and literature on the dangers | Missing | `IFL11` Key Research and Books |
+| The law | Missing | `LEU06` Data Protection and Digital Law |
+| The security side | Missing | `MIL13` Irregular and Hybrid Warfare, `SEC01` Intelligence Analysis |
+| More about working life | `52A` to `55B` have parts | `EMP`, `WWO`, `EGP`, `HWL`, `WPC` |
+
+`IFL` must show how strong the evidence is. The methods and many campaigns are well documented, but studies disagree on how much feeds and troll farms change opinions or health. Starting points for the reading list, to be checked by the writer:
+
+- **Classic theory:** Lippmann, Bernays, Ellul, Arendt, and Herman and Chomsky.
+- **Spread and outrage:** Vosoughi and others 2018 on false news, Brady and others 2017 on moral emotion.
+- **Effect of leaving or changing the feed:** Allcott and others 2020, Guess and others 2023.
+- **Effect of troll farms:** Eady and others 2023, which found little measurable change in opinions.
 
 ## Priority 1: engineering work
 

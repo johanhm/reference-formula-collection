@@ -101,7 +101,7 @@ Both parts were tried with the compiler version used here: the selection as an i
 | 797 | 15 s | 4.5 GB | 46 MB |
 | 1,565 | 26 s | 7.2 GB | 90 MB |
 
-Memory grows evenly, about 0.35 GB per 100 pages. The whole tree with index is about 6,300 pages, so expect around 24 GB of memory, a minute or two, and a PDF of about 360 MB. That is calculated from the table, not tested. It fits in this PC's 32 GB, but WSL gets only 15 GB today and would need a higher limit.
+Memory grows evenly, about 0.35 GB per 100 pages. The whole tree with index is about 6,400 pages, so expect around 24 GB of memory, a minute or two, and a PDF of about 370 MB. That is calculated from the table, not tested. It fits in this PC's 32 GB, but WSL gets only 15 GB today and would need a higher limit.
 
 Volumes are still useful for printing, for small computers and for CI:
 
@@ -111,13 +111,16 @@ Volumes are still useful for printing, for small computers and for CI:
 - If one run needs too much memory, the volumes can be joined into one PDF afterwards. Links between volumes then need extra work.
 - `reference.pdf` stays as the **core** edition with today's content, so the existing download link keeps working.
 
-### Index
+### Terms and index
 
-Today there are about 8 terms per sheet and 54 terms per index page. With 5,416 sheets that would be around 43,000 terms and 790 index pages. So there are three levels:
+You should find a term close to the subject, not at the end of the book. All lists are built from `terms` in `course.json`:
 
-1. **Course:** a short term list on the last sheet of the course.
-2. **Volume:** a full alphabetical index with definitions, as today.
-3. **All volumes:** a compact master index with only the term and its codes.
+1. **Course:** up to 20 key terms with definitions on its last sheet.
+2. **Discipline:** every term of the subject with its definition, in alphabetical order, at the end of the subject. This is the main place to look. Terms that live in another subject are listed with a link.
+3. **Domain:** a short list with only the term and its code.
+4. **Whole book:** the last chapter has the same short list for everything. It has no definitions.
+
+Today there are about 8 terms per sheet and 54 terms with definitions per page. With 5,565 sheets that would be around 44,000 terms, or about 810 pages spread over the subjects.
 
 One concept has one definition in one course. Words with different meanings get the field in brackets, for example "Activity (chemistry)".
 

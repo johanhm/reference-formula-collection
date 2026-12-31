@@ -22,17 +22,17 @@ An agent that writes a course reads the writing guide and its own part of one cu
 
 ## Coverage
 
-The tree covers 194 disciplines and 1,700 courses. Your JSON was the starting example (12 domains, 104 disciplines, 613 courses), and everything in it is kept. The other 90 disciplines and 1,087 courses are marked "(new)". When a whole discipline is new, only its heading is marked.
+The tree covers 199 disciplines and 1,742 courses. Your JSON was the starting example (12 domains, 104 disciplines, 613 courses), and everything in it is kept. The other 95 disciplines and 1,129 courses are marked "(new)". When a whole discipline is new, only its heading is marked.
 
 | Domain | Disciplines | Courses | Sheets, about |
 | --- | ---: | ---: | ---: |
-| **University** | **154** | **1,512** | **4,899** |
+| **University** | **155** | **1,523** | **4,932** |
 | [00 Foundations and Tools](curriculum/university/00-foundations-and-tools.md) | 3 | 16 | 68 |
 | [01 Natural Sciences](curriculum/university/01-natural-sciences.md) | 14 | 165 | 496 |
 | [02 Formal Sciences](curriculum/university/02-formal-sciences.md) | 8 | 131 | 623 |
 | [03 Engineering and Technology](curriculum/university/03-engineering-and-technology.md) | 27 | 353 | 1,395 |
 | [04 Medicine and Health Sciences](curriculum/university/04-medicine-and-health-sciences.md) | 19 | 160 | 375 |
-| [05 Social Sciences, Education and Media](curriculum/university/05-social-sciences-education-and-media.md) | 19 | 158 | 379 |
+| [05 Social Sciences, Education and Media](curriculum/university/05-social-sciences-education-and-media.md) | 20 | 169 | 412 |
 | [06 Business and Management](curriculum/university/06-business-and-management.md) | 16 | 114 | 408 |
 | [07 Law](curriculum/university/07-law.md) | 5 | 87 | 393 |
 | [08 Humanities](curriculum/university/08-humanities.md) | 12 | 125 | 291 |
@@ -42,16 +42,16 @@ The tree covers 194 disciplines and 1,700 courses. Your JSON was the starting ex
 | **Trade school** | **8** | **33** | **99** |
 | [20 Building and Workshop Trades](curriculum/trade/20-building-and-workshop-trades.md) | 6 | 24 | 72 |
 | [21 Driving and Vehicle Trades](curriculum/trade/21-driving-and-vehicle-trades.md) | 2 | 9 | 27 |
-| **Work** | **4** | **16** | **80** |
-| [40 Working Life](curriculum/work/40-working-life.md) | 4 | 16 | 80 |
-| **Life** | **27** | **131** | **338** |
+| **Work** | **8** | **48** | **198** |
+| [40 Working Life](curriculum/work/40-working-life.md) | 8 | 48 | 198 |
+| **Life** | **27** | **130** | **336** |
 | [60 Home and Household](curriculum/life/60-home-and-household.md) | 5 | 32 | 89 |
-| [61 Personal and Social Life](curriculum/life/61-personal-and-social-life.md) | 6 | 33 | 88 |
+| [61 Personal and Social Life](curriculum/life/61-personal-and-social-life.md) | 6 | 32 | 86 |
 | [62 Health, Safety and Outdoors](curriculum/life/62-health-safety-and-outdoors.md) | 3 | 14 | 33 |
 | [63 Hobbies and Leisure](curriculum/life/63-hobbies-and-leisure.md) | 13 | 52 | 128 |
 | **Reference** | **1** | **8** | **0** |
 | [90 Compiled Tables](curriculum/reference/90-compiled-tables.md) | 1 | 8 | 0 |
-| **Total** | **194** | **1,700** | **5,416** |
+| **Total** | **199** | **1,742** | **5,565** |
 
 - 22 of the courses are only links, because the same course is listed in two disciplines. They get no sheets of their own.
 - 129 courses already have at least one sheet today.
@@ -73,7 +73,7 @@ This makes the list of fields close to complete. The list of courses can never b
 
 ### Outside university
 
-Trade school, work and life have 39 disciplines and 180 courses. They cover your own list, what the book already had about working life, and what these sources point to as essential:
+Trade school, work and life have 43 disciplines and 211 courses. They cover your own list, what the book already had about working life, and what these sources point to as essential:
 
 | Source | What it adds |
 | --- | --- |
@@ -181,6 +181,7 @@ Finish with the checklist in the writing guide and report what you could not che
 
 - **Codes:** confirmed. Sheets get course codes such as `AUT09A` instead of `33A`.
 - **Top level:** confirmed. The source comes first: university, trade school, work, life. [The rules](placement-rules.md) decide where everything goes.
-- **Symbols and standards:** confirmed. They live in the subject that uses them, and [the last chapter collects them](symbols-and-standards.md).
-- **Size:** open. The full tree is about 5,416 sheets. Lower depth in domains 04 to 11 is the easiest way to make it smaller.
+- **Symbols, standards and terms:** confirmed. They live in the subject that uses them, and [the last chapter collects them](symbols-and-standards.md).
+- **Planning:** changes to this spec go directly to `master`. Phases with code or sheets use their own branches.
+- **Size:** open. The full tree is about 5,565 sheets. Lower depth in domains 04 to 11 is the easiest way to make it smaller.
 - **Languages:** open. The list in `LAN` is a suggestion.

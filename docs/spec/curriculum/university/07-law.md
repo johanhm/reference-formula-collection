@@ -68,7 +68,7 @@ Depth A.
 - `LEU03` **Internal Market Law**: Free movement of goods; Persons; Services; Capital
 - `LEU04` **Competition Law**: Cartels; Abuse of dominance; Merger control; State aid
 - `LEU05` **Fundamental Rights**: EU Charter; Proportionality; Judicial protection
-- `LEU06` **Data Protection and Digital Law**: GDPR; Digital Services Act; Digital Markets Act; AI Act
+- `LEU06` **Data Protection and Digital Law**: GDPR; Digital Services Act; Digital Markets Act; AI Act; Political advertising
 - `LEU07` **Product and Technology Regulation**: CE marking; Type approval; Market surveillance; Battery Regulation; Battery passport
 - `LEU08` **Environmental and Energy Law**: Emissions trading; Waste law; Energy market; Climate legislation
 - `LEU09` **Consumer and Commercial Law**: Consumer contracts; Unfair terms; Product liability

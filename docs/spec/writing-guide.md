@@ -44,7 +44,7 @@ The main line and the picture change, but the card stays the same.
 | Common mix-ups | Where needed | Two similar terms side by side, such as accuracy and precision |
 | Terms | Last sheet, full width, one card row | At most 20 key terms with one-line definitions |
 
-The term list comes from `course.json`. Do not write the definitions twice.
+The term list comes from `course.json`, and so does the full list at the end of each discipline. Do not write the definitions twice.
 
 ### Why and where
 

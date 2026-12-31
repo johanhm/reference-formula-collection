@@ -1,6 +1,6 @@
 # 05 Social Sciences, Education and Media
 
-19 disciplines, 158 courses, about 379 sheets. See the [main spec](../../README.md) for depth levels and rules.
+20 disciplines, 169 courses, about 412 sheets. See the [main spec](../../README.md) for depth levels and rules.
 
 ## SNE Society: Sweden, Nordic and EU (new)
 
@@ -169,7 +169,7 @@ Depth C.
 - `COM04` **Communication Psychology**: Persuasion; Comprehension; Social cognition
 - `COM05` **Strategic and Crisis Communication** (new): Audience; Message; Timing
 - `COM06` **Intercultural Communication** (new): Norms; Language; Misunderstanding
-- `COM07` **Digital and Political Communication** (new): Algorithms; Disinformation; Agenda setting
+- `COM07` **Digital and Political Communication** (new): Agenda setting; Framing; Campaigns
 - `COM08` **Public Relations** (new): Relations; Press; Reputation
 - `COM09` **Science and Health Communication** (new): Risk numbers; Trust; Plain language
 - `COM10` **Interpersonal Communication** (new): Listening; Nonverbal signals; Relations
@@ -254,3 +254,19 @@ Depth C.
 - `LIS03` **Archival Science**: Provenance; Appraisal; Preservation
 - `LIS04` **Information Preservation**: Digital formats; Integrity; Migration
 - `LIS05` **Research Data and Open Science** (new): Persistent identifiers; Metadata; Sharing
+
+## IFL Influence, Propaganda and Social Media (new)
+
+Depth B.
+
+- `IFL01` **History of Propaganda**: World wars; Cold War; State media; Known campaigns
+- `IFL02` **Propaganda Techniques**: Repetition; Fear; Scapegoats; Half-truths; Loaded words; False balance
+- `IFL03` **Why People Believe and Share**: Repetition effect; Confirmation bias; Emotion; Social proof; Identity
+- `IFL04` **Crowds and Mass Reactions**: Conformity; Moral outrage; Polarization; Rumors; Panic myths
+- `IFL05` **Engagement Algorithms**: Ranking signals; Feedback loops; Attention economy; What is optimized
+- `IFL06` **Addictive Design**: Variable rewards; Infinite scroll; Notifications; Children; Evidence and its limits
+- `IFL07` **Troll Farms and Bot Networks**: Fake accounts; Coordination; Amplification; Known cases; Detection
+- `IFL08` **Foreign Influence Operations**: Actors; Goals; Methods; Weak points in society; Swedish psychological defense
+- `IFL09` **Disinformation and Synthetic Media**: Types; Deepfakes; Tracing a source; Checking images
+- `IFL10` **Resistance and Countermeasures**: Warning in advance; Fact-checking; Platform rules; Freedom of speech
+- `IFL11` **Key Research and Books**: Classic theory; Field experiments; Mixed results; Reading list

@@ -13,4 +13,4 @@ Built by the script from the other domains. Nothing is written here, so no sheet
 - `TAB05` **Mathematical Tables**: Identities; Transforms; Special functions
 - `TAB06` **Material and Element Data**: Periodic table; Materials
 - `TAB07` **Abbreviations and Codes**: Abbreviations; Signal codes; Marks
-- `TAB08` **Index of Terms**: Terms; Symbols; Sheet codes
+- `TAB08` **Index of Terms**: Term and sheet code only; Definitions are in each subject

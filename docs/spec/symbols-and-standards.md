@@ -1,6 +1,6 @@
-# Symbols, standards and tables
+# Symbols, standards, terms and tables
 
-**The rule:** every symbol, standard, law and constant lives in the subject that uses it. Domain 90 is the last chapter. It has no content of its own: the build collects the lists from all subjects and prints them together.
+**The rule:** every symbol, standard, law, constant and term lives in the subject that uses it. Domain 90 is the last chapter. It has no content of its own: the build collects the lists from all subjects and prints them together.
 
 ## How it works
 
@@ -30,7 +30,7 @@ Each course can have lists in its `course.json`:
 | `TAB05` Mathematical Tables | Identities, transforms, special functions |
 | `TAB06` Material and Element Data | Periodic table, materials |
 | `TAB07` Abbreviations and Codes | Abbreviations, signal codes, marks |
-| `TAB08` Index of Terms | Alphabetical index |
+| `TAB08` Index of Terms | Alphabetical list with only the term and its code. The definitions are [in each subject](structure.md#terms-and-index) |
 
 ## What the book has today
 
