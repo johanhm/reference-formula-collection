@@ -1,8 +1,8 @@
 """Draw communication (52A, 52B) and project-management (52C) figures."""
-from math import cos, exp, pi, sin
+from math import cos, log10, pi, sin
 
 import numpy as np
-from figkit import TALL, Fig, Point, span
+from figkit import TALL, Fig, span
 from scipy.stats import beta
 
 rng = np.random.default_rng(8)
@@ -44,11 +44,12 @@ for n, cx in ((4, 32), (8, 96)):
     f.text(cx, 82, f"{n} people: {n * (n - 1) // 2} paths", 7.5)
 a = f.axes(164, 8, 88, 62, (2, 20), (0, 200), "people", "", (2, 10, 20), (0, 45, 190)); a.curve(lambda n: n * (n - 1) / 2); a.dots([(10, 45), (20, 190)], 2); f.save("52A-04")
 
-f = Fig(); a = f.graph((0, 30), (0, 1.08), "days", "still remembered", (0, 1, 3, 8, 20, 30), (0, .5, 1)); scale, t0, pts = 2.0, 0, list[Point]()
-a.curve(lambda t: exp(-t / 2.0), dash=1)
-for t1 in (1, 3, 8, 20, 30):
-    pts += [(t, exp(-(t - t0) / scale)) for t in span(t0, t1, 40)]; t0 = t1; scale *= 2.3
-a.data(pts, 1.3); a.text(9.0, .62, "repeat after 1, 3, 8, 20 days", bg=True); a.text(6.2, .08, "once only (dashed)"); f.save("52A-05")
+# Ebbinghaus 1885, study time saved when relearning. Values from Murre and Dros 2015.
+MINUTES_AND_PERCENT_SAVED = ((20, 58.2), (60, 44.2), (540, 35.8), (1440, 33.7), (2880, 27.8), (8640, 25.4), (44640, 21.1))
+TIME_TICKS = ((20, "20 min"), (60, "1 h"), (540, "9 h"), (1440, "1 day"), (8640, "6 days"), (44640, "31 days"))
+f = Fig(); a = f.graph((10, 1e5), (0, 75), "time since learning", "study time saved [%]", TIME_TICKS, (0, 25, 50, 75), logx=True)
+a.curve(lambda minutes: 184 / (log10(minutes) ** 1.25 + 1.84))
+a.dots(MINUTES_AND_PERCENT_SAVED, 2.2); a.text(75, 53, "fast at first", ital=True); a.text(2400, 37, "then slowly", ital=True); f.save("52A-05")
 
 # ---- 52B
 f = Fig(); f.poly([(66, 6), (18, 84), (114, 84)], 1.1, 0, "w", True); f.line(46.3, 38, 85.7, 38, .8); f.line(33, 60, 99, 60, .8); f.text(66, 33.5, "answer", 7, bold=True); f.text(66, 52, "2–4 reasons", 7.5); f.text(66, 76, "data, details, history", 7.5); f.text(126, 24, "1  what I recommend or need", 7.5, "s", bold=True); f.text(126, 50, "2  why, in groups without overlap", 7.5, "s"); f.text(126, 76, "3  proof, for those who want it", 7.5, "s"); f.save("52B-01")

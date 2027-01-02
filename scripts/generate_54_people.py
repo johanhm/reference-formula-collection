@@ -45,7 +45,7 @@ pts = [(.6, .8), (1.9, 1.0), (2.2, 3.2), (3.6, 3.4), (3.9, 5.4), (5.1, 5.6)]; f.
 f = Fig(); a = f.axes(34, 8, 148, 62, (0, 5), (0, 100), "", "recalled [%]", [(1.1, "after 5 min"), (3.9, "after 1 week")], [0, 50, 100])
 for x0, v in ((1.1, (83, 78, 71)), (3.9, (40, 56, 61))):
     for k, q in enumerate(v): a.bars([(x0 + (k - 1) * .66, q)], .6, ("w", "g", "k")[k]); f.text(a.X(x0 + (k - 1) * .66), a.Y(q) - 2.5, q, 6.8)
-for i, (s, fl) in enumerate((("read 4 times", "w"), ("read 3, recall 1", "g"), ("read 1, recall 3", "k"))): f.rect(192, 14 + 15 * i, 8, 8, fl, .8); f.text(204, 21 + 15 * i, s, 7.2, "s")
+for i, (s, fl) in enumerate((("4 study periods", "w"), ("3 study, 1 recall", "g"), ("1 study, 3 recall", "k"))): f.rect(192, 14 + 15 * i, 8, 8, fl, .8); f.text(204, 21 + 15 * i, s, 7.2, "s")
 f.text(192, 66, "self-testing wins", 7.4, "s", bold=True); f.text(192, 76, "in the long run", 7.4, "s", bold=True); f.save("54A-05")
 
 f = Fig()

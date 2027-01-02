@@ -18,8 +18,8 @@
     [Exact count of pairs among $n$ people. Twice the people means about four times the paths. Hence small teams, one contact person per group and one shared place for information.],
     [Every line can carry a misunderstanding.]),
   fig-card("52A-05", "Forgetting & repetition",
-    [$ R = e^(-t\/S) $],
-    [Ebbinghaus model: share remembered $R$ after time $t$; stability $S$ grows with each recall. Active recall beats reading again. In projects: repeat the goal often, you are tired of it long before others know it.],
-    [Example with $S$ from 2 days, growing 2.3 times per recall.]),
+    [$ Q = 1.84 / ((log_10 t)^1.25 + 1.84) $],
+    [We forget fast at first, then slowly. $Q$ is the share of study time saved when the same list is learned again after $t$ minutes. Repeating with days between slows forgetting. In projects: repeat the goal often.],
+    [Dots: Ebbinghaus tested himself with nonsense syllables, 1885.]),
 )
 #page-footer([Shannon's capacity and coding theorems: see 40B. Guidance: ISO 24495-1 and ISO 10018, full titles in 62.])

@@ -9375,7 +9375,7 @@
             {
               "term": "Forgetting curve",
               "symbol": "",
-              "definition": "Fall of recall with time after learning, slowed by spaced repetition.",
+              "definition": "Loss of memory with time after learning, fast at first and then slow.",
               "ref": "52A-05"
             },
             {
@@ -9578,7 +9578,7 @@
             {
               "term": "Spaced repetition",
               "symbol": "",
-              "definition": "Reviewing at growing intervals, which makes memory last.",
+              "definition": "Reviewing with days or weeks between, which makes memory last longer.",
               "ref": "54A-05"
             },
             {

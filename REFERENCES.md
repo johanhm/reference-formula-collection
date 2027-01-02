@@ -362,6 +362,7 @@ Sources used to orient the chapter content. Equations and figures are authored a
 - <https://owl.purdue.edu/owl/general_writing/academic_writing/index.html>
 - <https://www.nasa.gov/reference/system-engineering-handbook-appendix/>
 - <https://openstax.org/details/books/principles-management>
+- <https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0120644> (forgetting curve)
 
 ## 53. Rhetoric & presenting
 
@@ -371,6 +372,7 @@ Sources used to orient the chapter content. Equations and figures are authored a
 
 - <https://openstax.org/details/books/psychology-2e>
 - <https://openstax.org/details/books/principles-management>
+- <https://psychology.ecu.edu/wp-content/pv-uploads/sites/216/2019/03/Roediger-Karpicke-2006.pdf> (recall against rereading)
 
 ## 55. Negotiation, decisions & ethics
 
