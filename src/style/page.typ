@@ -46,16 +46,22 @@
   #align(center)[#text(size: 7.2pt, style: "italic", caption)]
 ]
 
-// Chapter figures live at /assets/chapters/NN/<card id>.svg, where NN is the
-// two-digit chapter number that starts the card identifier.
-#let card-figure(id, height) = image("/assets/chapters/" + id.slice(0, 2) + "/" + id + ".svg", width: 100%, height: height, fit: "contain")
+// A card names its picture: "functions/linear-function" is
+// /assets/figures/functions/linear-function.svg. Chapters without picture names
+// still use /assets/chapters/NN/<card id>.svg, where NN is the chapter number.
+#let picture-file(id, picture) = if picture == none {
+  "/assets/chapters/" + id.slice(0, 2) + "/" + id + ".svg"
+} else {
+  "/assets/figures/" + picture + ".svg"
+}
+#let card-figure(id, height, picture: none) = image(picture-file(id, picture), width: 100%, height: height, fit: "contain")
 
-// Standard half-width card whose figure is found from its identifier.
-#let fig-card(id, title, formula, facts, caption) = card(id, title, formula, facts, card-figure(id, 33.6mm), caption)
+// Standard half-width card with a picture.
+#let fig-card(id, title, formula, facts, caption, picture: none) = card(id, title, formula, facts, card-figure(id, 33.6mm, picture: picture), caption)
 
 // Full-width card for a visual that carries the idea. It spans both columns and
 // one or two card rows, so it can replace two or four standard cards on a sheet.
-#let wide-card(id, title, formula, facts, caption, rows: 1, head: 14mm) = grid.cell(colspan: 2, block(width: 100%, height: 65.8mm * rows, breakable: false, inset: (x: 1.8mm, top: 1.6mm, bottom: 0mm))[
+#let wide-card(id, title, formula, facts, caption, picture: none, rows: 1, head: 14mm) = grid.cell(colspan: 2, block(width: 100%, height: 65.8mm * rows, breakable: false, inset: (x: 1.8mm, top: 1.6mm, bottom: 0mm))[
   #grid(columns: (1fr, auto), align: (left, right),
     text(size: 10.1pt, weight: "bold", title),
     text(size: 7.1pt, fill: luma(90), id))
@@ -65,13 +71,13 @@
   #block(width: 100%, height: head, inset: 0pt, grid(columns: (1fr, 1.1fr), column-gutter: 5mm, rows: 100%,
     align(horizon, fitted-formula(formula)),
     align(horizon + left)[#set text(size: 8.15pt); #facts]))
-  #align(center, card-figure(id, 65.8mm * rows - head - 12.6mm))
+  #align(center, card-figure(id, 65.8mm * rows - head - 12.6mm, picture: picture))
   #v(0.5mm)
   #align(center, text(size: 7.2pt, style: "italic", caption))
 ])
 
 // Full-width panel for a table or symbol chart: title, one note, then the figure.
-#let panel(id, title, note) = grid.cell(colspan: 2, block(width: 100%, breakable: false, inset: (x: 1.8mm, top: 1.6mm, bottom: 1.6mm))[
+#let panel(id, title, note, picture: none) = grid.cell(colspan: 2, block(width: 100%, breakable: false, inset: (x: 1.8mm, top: 1.6mm, bottom: 1.6mm))[
   #grid(columns: (1fr, auto), align: (left, right),
     text(size: 10.1pt, weight: "bold", title),
     text(size: 7.1pt, fill: luma(90), id))
@@ -80,7 +86,7 @@
   #v(0.6mm)
   #text(size: 7.6pt, note)
   #v(1mm)
-  #image("/assets/chapters/" + id.slice(0, 2) + "/" + id + ".svg", width: 100%)
+  #image(picture-file(id, picture), width: 100%)
 ])
 
 // Two-column sheet of standard and wide cards.

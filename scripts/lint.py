@@ -16,11 +16,13 @@ import typst
 ROOT = Path(__file__).resolve().parents[1]
 TOOLS = ROOT / "tools/lint"
 NODE_BIN = TOOLS / "node_modules/.bin"
+FORMATTED = ("scripts/draw.py", "scripts/old_figure_scripts.py", "scripts/drawing", "scripts/figures")
 
 
 def lint_python() -> bool:
     checks = [
         run_check("Ruff", sys.executable, "-m", "ruff", "check", "."),
+        run_check("Ruff format", sys.executable, "-m", "ruff", "format", "--check", *FORMATTED),
         run_check("Pyright strict", NODE_BIN / "pyright", "--pythonpath", sys.executable),
     ]
     return all(checks)

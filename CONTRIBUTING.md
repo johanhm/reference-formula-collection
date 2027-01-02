@@ -12,7 +12,7 @@ This project values accurate, compact and reproducible reference material. Use E
    uv run scripts/check_catalog.py
    uv run scripts/build_pdf.py
    ```
-5. Figures are drawn with `scripts/figkit.py` in `scripts/generate_NN_*.py` and saved as `assets/chapters/NN/<card>.svg`. Labels print at about 7.5 pt. Cite other sheets by their code (`see 33C`), and give standards with their full official title in chapter 62.
+5. Each figure is a function with `@picture()` in `scripts/figures/<topic>/<sheet>.py`. The function name is the file name: `linear_function` draws `assets/figures/functions/linear-function.svg`, and the card names it with `picture: "functions/linear-function"`. The docstring says what the reader should see. Draw it with `uv run scripts/draw.py linear-function`. Chapters that are not converted yet still use `scripts/generate_NN_*.py` and `scripts/figkit.py`. Labels print at about 7.5 pt. Cite other sheets by their code (`see 33C`), and give standards with their full official title in chapter 62.
 6. Render and review every affected page. Check formula variables, dimensions, sign conventions, validity limits, links, and plot examples. State what was verified and any limitations.
 7. Open a pull request with the rationale and rendered PDF evidence; the GitHub Actions build should pass.
 

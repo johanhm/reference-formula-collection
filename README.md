@@ -19,7 +19,10 @@ The PDF lands in `build/reference.pdf`. The Typst CLI 0.15.1 also works, because
 
 For reproducible plot generation (optional):
 ```sh
-uv run scripts/generate_all_figures.py
+uv run scripts/draw.py                  # everything
+uv run scripts/draw.py linear-function  # one picture
+uv run scripts/draw.py --changed        # what changed since the last commit
+uv run scripts/draw.py --list           # all names with a description
 ```
 
 ```sh
@@ -38,7 +41,7 @@ uv run scripts/lint.py
 
 The lint workflow runs the same command. Ruff and Pyright strict check Python. Markdown and YAML have dedicated linters. Actionlint and ShellCheck check GitHub Actions and shell scripts. GPRbuild validates Ada projects and runs GNAT style checks with warnings treated as errors. The suite also checks Typst compiler warnings, JSON and TOML syntax, duplicate JSON keys, and SVG document syntax. [Ruff](https://docs.astral.sh/ruff/linter/) · [Pyright configuration](https://github.com/microsoft/pyright/blob/main/docs/configuration.md)
 
-Run `uv run scripts/lint.py --python-only` to run Ruff and Pyright strict across the Python tree. Both checks require a clean result.
+Run `uv run scripts/lint.py --python-only` to run Ruff and Pyright strict across the Python tree. Both checks require a clean result. Format the drawing code with `uv run ruff format scripts/draw.py scripts/drawing scripts/figures`.
 
 ## Continuous integration
 
@@ -73,13 +76,17 @@ src/
   frontmatter.typ           # Compact contents and coverage
   chapters/NN-slug/         # Authored sheets, numbered in reading order
   appendices/terminology.typ # Alphabetical glossary; grows with chapters
-assets/chapters/NN/         # Reproducible vector figures, one per card (33C-02.svg)
+assets/figures/TOPIC/       # Vector figures with a name (functions/linear-function.svg)
+assets/chapters/NN/         # Figures of chapters that are not converted yet (33C-02.svg)
 REFERENCES.md              # Chapter-specific sources
 scripts/
-  figkit.py                 # Small drawing kit: axes, curves, arrows, boxes, labels
+  draw.py                   # Draws all figures, or some by name
+  drawing/                  # Drawing kit: figure, axes, labels, line styles and fills
+  figures/TOPIC/            # One file per sheet, one function per figure
+  old_figure_scripts.py     # Runs generate_NN_*.py until the last chapter is converted
+  figkit.py                 # Old drawing kit, used by generate_NN_*.py
   symbolkit.py              # Grid of drawing symbols for chapter 61
-  generate_NN_*.py          # Figures of chapter NN; writes figures only
-  generate_all_figures.py   # Runs all generators in parallel
+  generate_NN_*.py          # Figures of chapter NN, not converted yet
   refresh_index.py          # Page ranges and alphabetical index
   check_catalog.py          # Validates chapters, sheet codes and index
 build/reference.pdf         # Local build output (ignored; CI provides PDF artifact)
