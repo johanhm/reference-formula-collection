@@ -13,6 +13,7 @@ You find things by **source → domain → discipline → course → subject**. 
 | File | Use it for |
 | --- | --- |
 | [update-plan.md](update-plan.md) | Decisions, steps, and how the agents work |
+| [phase-a.md](phase-a.md) | **The checklist for now**: what we do first, ticked off when done |
 | [writing-guide.md](writing-guide.md) | How to write a card and a sheet, and the checklist |
 | [examples/page-design.typ](examples/page-design.typ) | How cards, learning paths and country pages look. [Build it](examples/collections.md) |
 | [structure.md](structure.md) | Folders, codes, catalog, picture code, flexible build, checks |

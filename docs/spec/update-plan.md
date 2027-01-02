@@ -2,6 +2,8 @@
 
 How we get from today's book to the new one. One lead agent plans, hands out work and merges. Subagents do the work in parallel, and never two in the same files.
 
+**We do this in phases over several months.** [Phase A](phase-a.md) is today's book plus the subjects the owner works with. That page is the checklist, and we tick things off there. The whole [curriculum](curriculum/) is a map of what can come later, not a promise.
+
 ## What is decided
 
 | Question | Decision | Rules |
@@ -32,14 +34,14 @@ How we get from today's book to the new one. One lead agent plans, hands out wor
 | **3c. Learning paths** | Background for the first disciplines, `learn.py`, the printed pages | 1 | No circles, and paths for ten courses read by a person |
 | **4. Pilot** | Five new courses of different kinds, and `24A` and `07B` redone with the new card | 3 writers, 1 reviewer | **You approve it on paper** |
 | **5. Old cards** | 1,226 cards get the new form. 90 made-up equations become a sentence | 3 to 6 writers, 1 reviewer | Each discipline is reviewed |
-| **6. New courses** | In your order: your work, engineering, then the rest | Same | The [checklist](writing-guide.md#checklist-before-a-course-is-done) is met |
-| **7. Attachments** | Countries first, then currencies, then the map atlas | 1 per PDF | Every number has a source, a year and a [license](attachments.md#may-we-print-the-data) |
+| **6. New courses** | Phase A: only the courses on the [checklist](phase-a.md#2-add-your-subjects). Later phases: you choose again | Same | The [checklist](writing-guide.md#checklist-before-a-course-is-done) is met |
+| **7. Attachments** | A later phase. Countries first, then currencies, then the map atlas | 1 per PDF | Every number has a source, a year and a [license](attachments.md#may-we-print-the-data) |
 
-Pilot courses: `AUT09` Tire Mechanics (formula), `CSC18` Programming Language Concepts (code), `LSE03` Contract Law (law), `HIS10` Swedish and Nordic History (timeline), `COO02` Cooking Methods (practical skill).
+Pilot courses, all from phase A: `AUT09` Tire Mechanics (formulas), `ELE13` Wiring, Connectors and Harness Design (tables and drawings), `AST03` Stellar Physics (modern physics), `PDM01` Customer Discovery (no formulas), `COO02` Cooking Methods (practical skill).
 
 **Why this order.** Pictures get their own names first, so moving a card no longer breaks its picture. The folders are moved before anything new is written, so nothing is written twice. Nothing large starts before you have seen the pilot on paper.
 
-**What to add first in step 6.** The [review](review.md#essentials-to-add-first) found gaps that matter more than new subjects: everyday numbers, finding and judging evidence, lost phone and accounts, unpaid bills, and helping a relative in care.
+**For later phases.** The [review](review.md#essentials-to-add-first) found gaps that matter more than new subjects: everyday numbers, finding and judging evidence, lost phone and accounts, unpaid bills, and helping a relative in care.
 
 ## How the agents work
 
