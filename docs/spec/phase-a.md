@@ -1,25 +1,29 @@
 # Phase A
 
-What we do first. Everything else in the [curriculum](curriculum/) waits for a later phase, and we choose that the same way.
+**First a solid foundation, then new subjects.** Phase A is today's book in the new structure, and after that automotive, electrical engineering, cabling and CAD. Everything else in the [curriculum](curriculum/) waits.
 
-`[x]` means done: written, reviewed and printed without faults.
+`[x]` means done: written or changed, reviewed, and printed without faults.
 
-## 1. Refactor what we already have
+## 1. The foundation: refactor what we already have
 
-All 192 sheets, 1,226 cards and 1,273 pictures in today's book. The steps are explained in the [update plan](update-plan.md#steps).
+All 192 sheets, 1,226 cards and 1,273 pictures in today's book, in this order. The [update plan](update-plan.md#steps) explains each step.
 
 - [ ] **Two wrong cards** corrected: `52A-05` and `54A-05`
-- [ ] **Picture code** readable and sorted by topic. Chapter 04 is converted and checked, the other chapters remain
+- [ ] **Picture code**, readable and sorted by topic
+  - [x] Chapter 04 as the model: 24 pictures, same file byte for byte
+  - [ ] Shared tools for circuits, symbols and embedded pictures
+  - [ ] Electrical and vehicle chapters: 27 to 31, 33, 41 and 46
+  - [ ] The other chapters
 - [ ] **Folders and numbers** changed for all sheets
 - [ ] **New card** in the page style
 - [ ] **Flexible build**: print one subject, one selection or everything
-- [ ] **Pilot**: five new courses that you approve on paper
+- [ ] **Pilot**: three new courses that you approve on paper, `AUT09`, `ELE13` and `AUT18`
 - [ ] **Old cards** in the new form
 - [ ] **Learning paths** for the courses in phase A
 
-## 2. Add your subjects
+## 2. Then add your subjects
 
-**This is a suggestion until you have chosen.** 120 courses, about 496 new sheets. Courses that already have enough sheets are not listed: `ELE12` Electronic Component Engineering.
+61 courses, about 279 new sheets. Courses that already have enough sheets are not listed: `ELE12` Electronic Component Engineering.
 
 ### Automotive
 
@@ -92,103 +96,21 @@ Maybe later: `ELE10` High Voltage Engineering, `ELE15` Integrated Circuit Design
 9 courses, about 43 new sheets.
 
 - [ ] `ELE13` **Wiring, Connectors and Harness Design**: 5 sheets
+- [ ] `ELE27` **Harness Manufacturing and Testing**: 5 sheets
+- [ ] `ELE28` **High-Voltage Cables and Connectors**: 5 sheets
+- [ ] `ELE29` **Electrical CAD**: 5 sheets
 - [ ] `MEC11` **Engineering Drawing and CAD**: 5 sheets
+- [ ] `MEC32` **3D CAD Modeling**: 5 sheets
 - [ ] `MEC12` **Geometric Dimensioning and Tolerancing**: 5 sheets
 - [ ] `MEC13` **Design for Manufacture and Assembly**: 5 sheets
 - [ ] `MEC31` **Drawing Symbols and Mechanical Standards**: 3 more sheets, 2 already written
-- [ ] **Harness Manufacturing and Testing** (not in the plan before): 5 sheets
-- [ ] **High-Voltage Cables and Connectors** (not in the plan before): 5 sheets
-- [ ] **Electrical CAD** (not in the plan before): 5 sheets
-- [ ] **3D CAD Modeling** (not in the plan before): 5 sheets
 
-### Modern physics and stars
+## Waiting for a later phase
 
-21 courses, about 65 new sheets.
+Chosen as interesting, but not now. 59 courses, about 217 sheets.
 
-- [ ] `PHY06` **Quantum Mechanics**: 2 more sheets, 3 already written
-- [ ] `PHY07` **Special Relativity**: 3 more sheets, 2 already written
-- [ ] `PHY08` **General Relativity**: 3 more sheets, 2 already written
-- [ ] `PHY09` **Nuclear Physics**: 3 more sheets, 2 already written
-- [ ] `PHY10` **Particle Physics**: 3 more sheets, 2 already written
-- [ ] `PHY11` **Solid State Physics**: 4 more sheets, 1 already written
-- [ ] `PHY18` **Atomic and Molecular Physics**: 5 sheets
-- [ ] `PHY22` **Quantum Field Theory**: 5 sheets
-- [ ] `AST01` **Astrophysics**: 3 sheets
-- [ ] `AST02` **Cosmology**: 1 more sheet, 2 already written
-- [ ] `AST03` **Stellar Physics**: 3 sheets
-- [ ] `AST04` **Galactic Dynamics**: 3 sheets
-- [ ] `AST05` **Planetary Science**: 3 sheets
-- [ ] `AST06` **Observational Astronomy**: 3 sheets
-- [ ] `AST07` **Solar System**: 3 sheets
-- [ ] `AST08` **Celestial Mechanics**: 3 sheets
-- [ ] `AST09` **Exoplanets**: 3 sheets
-- [ ] `AST10` **High-Energy Astrophysics**: 3 sheets
-- [ ] `AST11` **Radio and Gravitational-Wave Astronomy**: 3 sheets
-- [ ] `AST12` **Solar and Space Physics**: 3 sheets
-- [ ] `AST13` **Astrobiology**: 3 sheets
-
-Maybe later: `PHY13` Plasma Physics, `PHY24` Accelerator Physics, `PHY26` Quantum Optics, `QIS01` Quantum Computing, `NUC06` Fusion Engineering.
-
-### Trade school: electrician
-
-10 courses, about 33 new sheets.
-
-- [ ] `ELI01` **Home Electrical System**: 3 sheets
-- [ ] `ELI02` **Electrical Work at Home**: 3 sheets
-- [ ] `ELI03` **Lamps, Sockets and Switches**: 3 sheets
-- [ ] `ELI04` **Electrical Fault Finding**: 3 sheets
-- [ ] `ELI05` **Installation Symbols and Rules**: 3 sheets
-- [ ] `ELE20` **Electrical Installations and Safety**: 5 sheets
-- [ ] `OHS05` **Machine and Electrical Safety**: 4 more sheets, 1 already written
-- [ ] **Motor Control and Contactors** (not in the plan before): 3 sheets
-- [ ] **Solar, Battery and Charging Box Installation** (not in the plan before): 3 sheets
-- [ ] **Data, Network and Alarm Cabling** (not in the plan before): 3 sheets
-
-Maybe later: `ENR08` Solar Power, `BSE05` Building Services Symbols and Standards, `WSK01` Tools and Fasteners, `WSK05` Working Safely with Tools.
-
-### Work: product management
-
-14 courses, about 68 new sheets.
-
-- [ ] `PDM01` **Customer Discovery**: 5 sheets
-- [ ] `PDM02` **Product Strategy and Positioning**: 5 sheets
-- [ ] `PDM03` **Roadmaps and Prioritization**: 5 sheets
-- [ ] `PDM04` **Product Metrics and Life Cycle**: 5 sheets
-- [ ] `PDT01` **Part Numbers and Labels**: 4 more sheets, 1 already written
-- [ ] `PDT02` **Bills of Materials and Product Structure**: 5 sheets
-- [ ] `PDT03` **Technical Documentation**: 5 sheets
-- [ ] `PDT04` **Product Approval in Practice**: 4 more sheets, 1 already written
-- [ ] `EGP01` **Reading Specifications and Datasheets**: 5 sheets
-- [ ] `EGP02` **Design Reviews**: 5 sheets
-- [ ] `EGP03` **Test Plans and Reports**: 5 sheets
-- [ ] `EGP04` **Problem Reports and Follow-Up**: 5 sheets
-- [ ] `EGP05` **Working with Suppliers and Workshops**: 5 sheets
-- [ ] `EGP06` **From Prototype to Production**: 5 sheets
-
-Maybe later: `SYE10` Configuration and Change Management.
-
-### Work: production management
-
-5 courses, about 24 new sheets.
-
-- [ ] `IND01` **Production Engineering**: 5 sheets
-- [ ] `IND14` **Production Planning**: 5 sheets
-- [ ] `IND12` **Work Study and Factory Layout**: 5 sheets
-- [ ] `IND03` **Quality Engineering**: 5 sheets
-- [ ] `BUS03` **Operations Management**: 4 more sheets, 1 already written
-
-Maybe later: `IND06` Production Optimization, `IND07` Quality Management, `IND08` Six Sigma, `IND10` Maintenance Engineering, `LGS01` Supply Chain Management.
-
-### Life: cooking
-
-9 courses, about 27 new sheets.
-
-- [ ] `COO01` **Kitchen Skills and Tools**: 3 sheets
-- [ ] `COO02` **Cooking Methods**: 3 sheets
-- [ ] `COO03` **Food Safety at Home**: 3 sheets
-- [ ] `COO04` **Basic Recipes and Ratios**: 3 sheets
-- [ ] `COO05` **Baking**: 3 sheets
-- [ ] `COO06` **Preserving and Fermentation**: 3 sheets
-- [ ] `COO07` **Meal Planning**: 3 sheets
-- [ ] `COO08` **Swedish and World Cuisines**: 3 sheets
-- [ ] `COO09` **Coffee, Tea and Other Drinks**: 3 sheets
+- **Modern physics and stars**, about 65 sheets: `PHY06` Quantum Mechanics, `PHY07` Special Relativity, `PHY08` General Relativity, `PHY09` Nuclear Physics, `PHY10` Particle Physics, `PHY11` Solid State Physics, `PHY18` Atomic and Molecular Physics, `PHY22` Quantum Field Theory, `AST01` Astrophysics, `AST02` Cosmology, `AST03` Stellar Physics, `AST04` Galactic Dynamics, `AST05` Planetary Science, `AST06` Observational Astronomy, `AST07` Solar System, `AST08` Celestial Mechanics, `AST09` Exoplanets, `AST10` High-Energy Astrophysics, `AST11` Radio and Gravitational-Wave Astronomy, `AST12` Solar and Space Physics, `AST13` Astrobiology
+- **Trade school: electrician**, about 33 sheets: `ELI01` Home Electrical System, `ELI02` Electrical Work at Home, `ELI03` Lamps, Sockets and Switches, `ELI04` Electrical Fault Finding, `ELI05` Installation Symbols and Rules, `ELE20` Electrical Installations and Safety, `OHS05` Machine and Electrical Safety, Motor Control and Contactors (new idea), Solar, Battery and Charging Box Installation (new idea), Data, Network and Alarm Cabling (new idea)
+- **Work: product management**, about 68 sheets: `PDM01` Customer Discovery, `PDM02` Product Strategy and Positioning, `PDM03` Roadmaps and Prioritization, `PDM04` Product Metrics and Life Cycle, `PDT01` Part Numbers and Labels, `PDT02` Bills of Materials and Product Structure, `PDT03` Technical Documentation, `PDT04` Product Approval in Practice, `EGP01` Reading Specifications and Datasheets, `EGP02` Design Reviews, `EGP03` Test Plans and Reports, `EGP04` Problem Reports and Follow-Up, `EGP05` Working with Suppliers and Workshops, `EGP06` From Prototype to Production
+- **Work: production management**, about 24 sheets: `IND01` Production Engineering, `IND14` Production Planning, `IND12` Work Study and Factory Layout, `IND03` Quality Engineering, `BUS03` Operations Management
+- **Life: cooking**, about 27 sheets: `COO01` Kitchen Skills and Tools, `COO02` Cooking Methods, `COO03` Food Safety at Home, `COO04` Basic Recipes and Ratios, `COO05` Baking, `COO06` Preserving and Fermentation, `COO07` Meal Planning, `COO08` Swedish and World Cuisines, `COO09` Coffee, Tea and Other Drinks

@@ -137,7 +137,7 @@ You should find a term close to the subject, not at the end of the book. All lis
 3. **Public domain** lists terms with links to their canonical pages.
 4. **Whole book** lists each term with its subject page. Definitions stay with the subjects.
 
-Today there are about 8 terms per sheet and 54 terms with definitions per page. With 5,589 sheets that would be around 44,000 terms, or about 810 pages spread over the subjects.
+Today there are about 8 terms per sheet and 54 terms with definitions per page. With 5,609 sheets that would be around 44,000 terms, or about 810 pages spread over the subjects.
 
 One concept has one definition in one course. Words with different meanings get the field in brackets, for example "Activity (chemistry)".
 

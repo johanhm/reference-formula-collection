@@ -1,6 +1,6 @@
 # 07 Engineering, manufacturing and construction
 
-29 disciplines, 352 courses, about 1336 sheets. See the [main spec](../../README.md) for depth levels and rules.
+29 disciplines, 356 courses, about 1356 sheets. See the [main spec](../../README.md) for depth levels and rules.
 
 **Also look here:** `SYS` Systems Science is in 05. `SWE` Software Engineering is in 06. `EPH` Engineering Physics is in 05. `FPE` Fire Protection Engineering is in 10. `GMT` Geomatics and Surveying is in 05. `REA` Real Estate is in 04. `FTD` Fashion and Textile Design is in 02. `AVI` Aviation is in 10. `NAU` Maritime Studies is in 10.
 
@@ -82,6 +82,9 @@ Depth A. UNESCO field 0713 Electricity and energy.
 - `ELE24` **Lightning and Overvoltage Protection** (new): Surge paths; Arresters; Zones
 - `ELE25` **Audio and Electroacoustics** (new): Microphones; Loudspeakers; Room response
 - `ELE26` **Electrical Symbols and Standards** (new): Circuit symbols; Reference letters; IEC and EN lists; United States variants
+- `ELE27` **Harness Manufacturing and Testing** (new): Cut and strip; Crimp quality; Sealing; Form board; Pull and continuity tests
+- `ELE28` **High-Voltage Cables and Connectors** (new): Shielding; Insulation; Bend radius; Interlock; Color and marking
+- `ELE29` **Electrical CAD** (new): Schematics; Part libraries; Wire lists; From schematic to harness
 
 ## ENR Energy Engineering
 
@@ -218,7 +221,7 @@ Depth A. UNESCO field 0715 Mechanics and metal trades.
 - `MEC08` **Tribology**: Friction; Wear; Lubrication
 - `MEC09` **Finite Element Analysis**: Meshing; Shape functions; Convergence
 - `MEC10` **Manufacturing Technology**: Casting; Machining; Joining
-- `MEC11` **Engineering Drawing and CAD** (new): Projections; Sections; Dimensions; 3D models
+- `MEC11` **Engineering Drawing and CAD** (new): Projections; Sections; Dimensions; Drawings from a 3D model
 - `MEC12` **Geometric Dimensioning and Tolerancing** (new): Datums; Geometric tolerances; Fits; Tolerance stack-up
 - `MEC13` **Design for Manufacture and Assembly** (new): Part count; Process limits; Assembly time; Error proofing
 - `MEC14` **Mechanisms** (new): Linkages; Cams; Gear trains
@@ -239,6 +242,7 @@ Depth A. UNESCO field 0715 Mechanics and metal trades.
 - `MEC29` **Sheet Metal Forming** (new): Bending; Deep drawing; Springback
 - `MEC30` **Precision Engineering** (new): Kinematic mounts; Thermal drift; Error budget
 - `MEC31` **Drawing Symbols and Mechanical Standards** (new): Lines and views; Welds; Surface texture; ISO and EN lists
+- `MEC32` **3D CAD Modeling** (new): Sketches; Parametric parts; Assemblies; Cable routing in 3D; Exchange formats
 
 ## MTR Materials Engineering
 

@@ -2,7 +2,7 @@
 
 How we get from today's book to the new one. One lead agent plans, hands out work and merges. Subagents do the work in parallel, and never two in the same files.
 
-**We do this in phases over several months.** [Phase A](phase-a.md) is today's book plus the subjects the owner works with. That page is the checklist, and we tick things off there. The whole [curriculum](curriculum/) is a map of what can come later, not a promise.
+**We do this in phases over several months.** [Phase A](phase-a.md) builds the foundation first: today's book in the new structure. Then come automotive, electrical engineering, cabling and CAD. That page is the checklist, and we tick things off there. The whole [curriculum](curriculum/) is a map of what can come later, not a promise.
 
 ## What is decided
 
@@ -27,17 +27,17 @@ How we get from today's book to the new one. One lead agent plans, hands out wor
 | Step | Work | Agents | Done when |
 | --- | --- | --- | --- |
 | **0. Two wrong cards** | `52A-05` and `54A-05` say things the studies did not find. [Corrections](review.md#findings-in-the-existing-pages) | 1 | The cards match the studies |
-| **1. Picture code** | 70 scripts with 16,500 lines become small files with readable names. One chapter is converted first as a model | 6 to 8, each with its own scripts | Every picture is the same file, byte for byte. Only its name is new |
+| **1. Picture code** | 70 scripts with 16,500 lines become small files with readable names. One chapter is converted first as a model | 1 first for the shared tools and the electrical chapters. Then 2 or 3 at a time, each with its own scripts | Every picture is the same file, byte for byte. Only its name is new |
 | **2. Folders and numbers** | Move 192 sheets to course folders by script, split `catalog.json`, new codes, mixed sheets split | 1, nobody else works meanwhile | Every sheet looks the same except codes and page numbers. All links work |
 | **3a. New card** | Add the new card to `page.typ` beside the old one | 1 | The sample cards print as in the design |
 | **3b. Flexible build** | `--select`, editions, volumes, CI | 1 | One discipline, one edition and the whole book build |
 | **3c. Learning paths** | Background for the first disciplines, `learn.py`, the printed pages | 1 | No circles, and paths for ten courses read by a person |
-| **4. Pilot** | Five new courses of different kinds, and `24A` and `07B` redone with the new card | 3 writers, 1 reviewer | **You approve it on paper** |
+| **4. Pilot** | Three new courses of different kinds, and `24A` and `07B` redone with the new card | 3 writers, 1 reviewer | **You approve it on paper** |
 | **5. Old cards** | 1,226 cards get the new form. 90 made-up equations become a sentence | 3 to 6 writers, 1 reviewer | Each discipline is reviewed |
-| **6. New courses** | Phase A: only the courses on the [checklist](phase-a.md#2-add-your-subjects). Later phases: you choose again | Same | The [checklist](writing-guide.md#checklist-before-a-course-is-done) is met |
+| **6. New courses** | Phase A: only the courses on the [checklist](phase-a.md#2-then-add-your-subjects). Later phases: you choose again | Same | The [checklist](writing-guide.md#checklist-before-a-course-is-done) is met |
 | **7. Attachments** | A later phase. Countries first, then currencies, then the map atlas | 1 per PDF | Every number has a source, a year and a [license](attachments.md#may-we-print-the-data) |
 
-Pilot courses, all from phase A: `AUT09` Tire Mechanics (formulas), `ELE13` Wiring, Connectors and Harness Design (tables and drawings), `AST03` Stellar Physics (modern physics), `PDM01` Customer Discovery (no formulas), `COO02` Cooking Methods (practical skill).
+Pilot courses, all from phase A: `AUT09` Tire Mechanics (formulas), `ELE13` Wiring, Connectors and Harness Design (tables and drawings), `AUT18` Vehicle Diagnostics (a method, almost no formulas).
 
 **Why this order.** Pictures get their own names first, so moving a card no longer breaks its picture. The folders are moved before anything new is written, so nothing is written twice. Nothing large starts before you have seen the pilot on paper.
 
@@ -93,5 +93,5 @@ Look at every page as an image. Finish with the checklist, and report what you c
 
 ## Still open
 
-- **Size.** The full tree is about 5,589 sheets. Lower depth in business, law and the humanities is the easiest way to make it smaller.
+- **Size.** The full tree is about 5,609 sheets. Lower depth in business, law and the humanities is the easiest way to make it smaller.
 - **Languages.** The list in `LAN` is a suggestion.

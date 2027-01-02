@@ -34,11 +34,11 @@ You find things by **source → domain → discipline → course → subject**. 
 
 ## Coverage
 
-199 disciplines and 1,752 courses. The first plan had 104 disciplines and 613 courses. What was added is marked "(new)". When a whole discipline is new, only its heading is marked.
+199 disciplines and 1,756 courses. The first plan had 104 disciplines and 613 courses. What was added is marked "(new)". When a whole discipline is new, only its heading is marked.
 
 | Part | Disciplines | Courses | Sheets, about |
 | --- | ---: | ---: | ---: |
-| **University** | **155** | **1,531** | **4,956** |
+| **University** | **155** | **1,535** | **4,976** |
 | [Foundations](curriculum/university/foundations.md) | 3 | 16 | 68 |
 | [01 Education](curriculum/university/01-education.md) | 2 | 20 | 36 |
 | [02 Arts and humanities](curriculum/university/02-arts-and-humanities.md) | 23 | 201 | 478 |
@@ -46,7 +46,7 @@ You find things by **source → domain → discipline → course → subject**. 
 | [04 Business, administration and law](curriculum/university/04-business-administration-and-law.md) | 18 | 183 | 757 |
 | [05 Natural sciences, mathematics and statistics](curriculum/university/05-natural-sciences-mathematics-and-statistics.md) | 24 | 285 | 983 |
 | [06 Information and communication technologies](curriculum/university/06-information-and-communication-technologies.md) | 5 | 72 | 328 |
-| [07 Engineering, manufacturing and construction](curriculum/university/07-engineering-manufacturing-and-construction.md) | 29 | 352 | 1,336 |
+| [07 Engineering, manufacturing and construction](curriculum/university/07-engineering-manufacturing-and-construction.md) | 29 | 356 | 1,356 |
 | [08 Agriculture, forestry, fisheries and veterinary](curriculum/university/08-agriculture-forestry-fisheries-and-veterinary.md) | 6 | 39 | 76 |
 | [09 Health and welfare](curriculum/university/09-health-and-welfare.md) | 18 | 147 | 349 |
 | [10 Services](curriculum/university/10-services.md) | 10 | 73 | 181 |
@@ -62,9 +62,9 @@ You find things by **source → domain → discipline → course → subject**. 
 | [Personal and Social Life](curriculum/life/personal-and-social-life.md) | 6 | 32 | 86 |
 | **Reference** | **1** | **10** | **0** |
 | [Compiled Tables](curriculum/reference/compiled-tables.md) | 1 | 10 | 0 |
-| **Total** | **199** | **1,752** | **5,589** |
+| **Total** | **199** | **1,756** | **5,609** |
 
-- 1,720 courses can have sheets. The others are 22 links to another course and 10 compiled tables.
+- 1,724 courses can have sheets. The others are 22 links to another course and 10 compiled tables.
 - 128 courses get at least one of [today's sheets](migration.md).
 - The topics are a minimum. [Compare them with real syllabi](placement-rules.md#before-a-discipline-is-written) before writing.
 

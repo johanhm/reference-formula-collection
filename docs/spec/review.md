@@ -27,11 +27,11 @@ The [background metadata](prerequisites.md) distinguish **required** knowledge f
 | Count | What it measures |
 | ---: | --- |
 | 199 | Discipline headings, including the generated tables |
-| 1,752 | Unique course and reference codes in the plan |
+| 1,756 | Unique course and reference codes in the plan |
 | 22 | Redirects, all with real targets, 12 crossing local volume groups |
 | 10 | Generated reference lists |
-| 1,720 | Courses that can own material, with 507 at depth A, 628 at B and 585 at C |
-| 5,589 | Estimated authored sheets using the proposed depth weights, before indexes, compiled lists and optional appendices |
+| 1,724 | Courses that can own material, with 511 at depth A, 628 at B and 585 at C |
+| 5,609 | Estimated authored sheets using the proposed depth weights, before indexes, compiled lists and optional appendices |
 | 192 | Existing authored sheets mapped to 128 courses. A further row maps the generated index |
 
 The [field map](field-map.md) finds a named route in 72 of 80 fields, a partial route in seven and one deliberate exclusion. A field classification cannot establish what graduates can do. Sweden's [qualification descriptors](https://www.uhr.se/en/start/laws-and-regulations/Laws-and-regulations/The-Higher-Education-Ordinance/Annex-2/) include independent work, judgment and communication alongside knowledge. A compact book can cover the methods, decisions, vocabulary and artifacts used in that work. Studio, clinical, field and trade proficiency also require practice.
@@ -116,7 +116,7 @@ The two A4 proofs use the shared margins, font, header, footer and two-column gr
 1. **Test a small edition before the full migration.** Include a cross-volume alias such as PHY12 → MEC05, an omitted linked course, a split card, an ambiguous term and one generated table. Verify print page links after reordering. A course title alone cannot distinguish COM01 and TEL01, both named Communication Theory.
 2. **Protect subject identity.** Sheet and card numbers encode position. Keep a stable concept key behind each term, plus field, aliases and current location. Qualify overloaded symbols by meaning. The current [catalog types](../../scripts/catalog_data.py) use `ref`, which can target a sheet or a card. Define that conversion explicitly. The optional study fields have no populated records in the current catalog.
 3. **Allow partial migrations.** Of the 128 content destinations, 88 initially receive only one sheet. Preserve them as drafts without filling a second page to meet the course sizing rule. Keep redirects separate from prerequisites. The current core-to-applied arrows would otherwise misrepresent PHY12 and BIO09.
-4. **Budget the whole edition.** The 5,589 estimate leaves little room for repeated definitions and navigation. Keep full definitions at the canonical location. Generate short local term lists only where they fit. Make extended glossaries selectable. Split large volumes at discipline boundaries and verify the largest one before relying on extrapolated build costs.
+4. **Budget the whole edition.** The 5,609 estimate leaves little room for repeated definitions and navigation. Keep full definitions at the canonical location. Generate short local term lists only where they fit. Make extended glossaries selectable. Split large volumes at discipline boundaries and verify the largest one before relying on extrapolated build costs.
 5. **Exercise the pilots on paper.** The list has changed since, see the [update plan](update-plan.md#steps). The ideas still hold. For AUT09 show a tire contact patch and aligning moment. For CSC18 show how a callback passes control. For LSE03 show where a rule enters a contract timeline. For HIS10 pair a turning point with a primary source and a limit on interpretation. For COO02 compare methods by heat path, moisture and resulting texture. Try an everyday skill such as reading a payslip in the same round.
 
 Compare the current and proposed sheets at actual A4 size, including a monochrome copy. Observe time to locate a term from either its name or use, missed conditions, wrong turns between similar concepts and whether labels remain readable. Record what people can still apply on a later visit. Keep those observations in the design review. The reader's copy stays a cheat sheet.
