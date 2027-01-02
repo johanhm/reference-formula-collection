@@ -116,7 +116,7 @@ def load_dump_clamping(figure: Figure) -> None:
     )
     current = (101 - clamp_voltage) / source_resistance
     axes.text((0.13, 88), "generator without limiter (dashed)", anchor="start")
-    axes.text((0.24, 62), f"clamp takes {current:.0f} A and {energy:.0f} J", anchor="start")
+    axes.text((0.24, 62), f"clamp takes {current:.1f} A and {energy:.0f} J", anchor="start")
     axes.text((0.33, 41), "clamped to 36 V", anchor="start")
 
 

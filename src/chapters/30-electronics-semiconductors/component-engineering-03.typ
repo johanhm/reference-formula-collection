@@ -12,7 +12,7 @@
   wide-card("30R3-03", "Process capability", picture: "component-reliability/centered-and-shifted-capability",
     [$ C_p = ("USL" - "LSL")/(6 sigma), quad C_"pk" = min(("USL" - mu)/(3 sigma), (mu - "LSL")/(3 sigma)) $],
     [$C_p$ compares the tolerance with the spread; $C_"pk"$ also punishes a mean $mu$ off center. USL and LSL are the specification limits. Only valid for a stable, normally distributed process; estimate it from at least 100 values.],
-    [Moving the mean by 2σ turns 0.3 ppm into 1350 ppm without any change in spread.]),
+    [Moving the mean by 2σ turns 0.6 ppm outside the limits into 1350 ppm without any change in spread.]),
   fig-card("30R3-04", "Performance over time", picture: "component-reliability/capability-within-and-overall",
     [$ P_"pk" = min(("USL" - overline(x))/(3 s), (overline(x) - "LSL")/(3 s)) $],
     [$C_"pk"$ uses the spread $sigma$ inside small subgroups, $P_"pk"$ the total standard deviation $s$ of all parts. A large gap shows drift between lots, tools or shifts. Always ask the supplier which index is reported.],
