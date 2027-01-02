@@ -1,6 +1,6 @@
 """Points and plain number helpers."""
 
-from math import hypot
+from math import cos, hypot, radians, sin
 
 type Point = tuple[float, float]
 
@@ -14,6 +14,14 @@ def direction(start: Point, end: Point) -> Point:
     """Vector of length 1 from start to end, or (0, 0) when both points are the same."""
     length = hypot(end[0] - start[0], end[1] - start[1]) or 1
     return (end[0] - start[0]) / length, (end[1] - start[1]) / length
+
+
+def polar_point(center: Point, radius: float, angle: float) -> Point:
+    """Point on a circle; the angle is in degrees, counterclockwise from the right."""
+    return (
+        center[0] + radius * cos(radians(angle)),
+        center[1] - radius * sin(radians(angle)),
+    )
 
 
 def svg_number(value: float) -> str:

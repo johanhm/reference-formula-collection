@@ -81,11 +81,12 @@ assets/chapters/NN/         # Figures of chapters that are not converted yet (33
 REFERENCES.md              # Chapter-specific sources
 scripts/
   draw.py                   # Draws all figures, or some by name
-  drawing/                  # Drawing kit: figure, axes, labels, line styles and fills
+  drawing/                  # Drawing kit: figure, axes, circuits, waveforms, tables
   figures/TOPIC/            # One file per sheet, one function per figure
   old_figure_scripts.py     # Runs generate_NN_*.py until the last chapter is converted
   figkit.py                 # Old drawing kit, used by generate_NN_*.py
-  symbolkit.py              # Grid of drawing symbols for chapter 61
+  circuitkit.py             # Old circuit symbols for chapter 30
+  symbolkit.py              # Old grid of drawing symbols for chapter 61
   generate_NN_*.py          # Figures of chapter NN, not converted yet
   refresh_index.py          # Page ranges and alphabetical index
   check_catalog.py          # Validates chapters, sheet codes and index

@@ -11,8 +11,9 @@ All 192 sheets, 1,226 cards and 1,273 pictures in today's book, in this order. T
 - [x] **Two wrong cards** corrected: `52A-05` and `54A-05`
 - [ ] **Picture code**, readable and sorted by topic
   - [x] Chapter 04 as the model: 24 pictures, same file byte for byte
-  - [ ] Shared tools for circuits, symbols and embedded pictures
-  - [ ] Electrical and vehicle chapters: 27 to 31, 33, 41 and 46
+  - [x] Shared tools for circuits, symbols and embedded pictures
+  - [x] Electromagnetism, circuits and electrical machines, chapters 28, 29 and 31: 54 pictures, same file byte for byte
+  - [ ] Electronics and vehicle chapters: 27, 30, 33, 41 and 46
   - [ ] The other chapters
 - [ ] **Folders and numbers** changed for all sheets
 - [ ] **New card** in the page style

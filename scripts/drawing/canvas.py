@@ -1,20 +1,22 @@
 """The figure: lines, shapes and text at paper positions."""
 
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Generator, Iterable, Mapping, Sequence
+from contextlib import contextmanager
 from math import cos, hypot, pi, sin
 from typing import Literal
 
 from drawing.geometry import Point, direction, evenly_spaced, svg_number
+from drawing.images import grayscale_png
 from drawing.labels import label_to_svg, printed_length
 from drawing.styles import (
     CARD,
     DASH_ATTRIBUTES,
-    FILL_COLORS,
     PATTERN_DEFINITIONS,
     Anchor,
     Fill,
     LineStyle,
     Size,
+    svg_color,
 )
 
 LINE_SPACING = 1.16
@@ -25,7 +27,7 @@ def paint(fill: Fill, thickness: float, style: LineStyle) -> str:
     """SVG attributes for the inside and the outline of a shape; thickness 0 means no outline."""
     stroke = "black" if thickness else "none"
     return (
-        f'fill="{FILL_COLORS[fill]}" stroke="{stroke}" stroke-width="{thickness}"'
+        f'fill="{svg_color(fill)}" stroke="{stroke}" stroke-width="{thickness}"'
         f"{DASH_ATTRIBUTES[style]}"
     )
 
@@ -72,6 +74,16 @@ class Figure:
         """Add an SVG element that the kit has no method for."""
         self._elements.append(element)
 
+    @contextmanager
+    def transformed(self, transform: str) -> Generator[None]:
+        """Move, turn or scale all that is drawn inside the with block.
+
+        The text is an SVG transform, for example "translate(20 0) rotate(90)".
+        """
+        self.add_svg(f'<g transform="{transform}">')
+        yield
+        self.add_svg("</g>")
+
     # Lines
 
     def line(
@@ -80,10 +92,22 @@ class Figure:
         self.polyline([start, end], thickness=thickness, style=style)
 
     def polyline(
-        self, points: Iterable[Point], *, thickness: float = 0.9, style: LineStyle = "solid"
+        self,
+        points: Iterable[Point],
+        *,
+        fill: Fill = "none",
+        thickness: float = 0.9,
+        style: LineStyle = "solid",
     ) -> None:
-        """Straight pieces from point to point."""
-        self.path(joined(points), thickness=thickness, style=style)
+        """Straight pieces from point to point. A fill reaches from the last point to the first."""
+        self.path(joined(points), fill=fill, thickness=thickness, style=style)
+
+    def colored_line(self, start: Point, end: Point, *, color: Fill, thickness: float) -> None:
+        """Straight line in gray, or in white to cover what is behind it."""
+        self.add_svg(
+            f'<path d="{joined([start, end])}" stroke="{svg_color(color)}"'
+            f' stroke-width="{thickness}"/>'
+        )
 
     def path(
         self,
@@ -313,6 +337,20 @@ class Figure:
         """Black point."""
         self.circle(center, radius, fill="black", thickness=0)
 
+    def cross(self, center: Point, *, size: float, thickness: float) -> None:
+        """Diagonal cross; size is its width and height."""
+        (x, y), half = center, size / 2
+        self.line((x - half, y - half), (x + half, y + half), thickness=thickness)
+        self.line((x - half, y + half), (x + half, y - half), thickness=thickness)
+
+    def image(self, corner: Point, pixel_rows: Sequence[bytes], *, size: Size) -> None:
+        """Gray image from its top left corner; every byte is a pixel, 0 is black, 255 is white."""
+        (x, y), (width, height) = corner, size
+        self.add_svg(
+            f'<image x="{x}" y="{y}" width="{width}" height="{height}"'
+            f' preserveAspectRatio="none" href="{grayscale_png(pixel_rows)}"/>'
+        )
+
     # Text
 
     def text(
@@ -399,8 +437,7 @@ class Figure:
         """Circle with a cross, as in block diagrams; signs is for example {"left": "+"}."""
         x, y = center
         self.circle(center, 5, fill="white")
-        self.line((x - 3.5, y - 3.5), (x + 3.5, y + 3.5), thickness=0.5)
-        self.line((x - 3.5, y + 3.5), (x + 3.5, y - 3.5), thickness=0.5)
+        self.cross(center, size=7, thickness=0.5)
         offsets = {"left": (-9, -3), "top": (6, -7), "bottom": (6, 12)}
         for side, sign in (signs or {}).items():
             self.text((x + offsets[side][0], y + offsets[side][1]), sign, size=8)

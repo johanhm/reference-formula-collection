@@ -20,8 +20,8 @@ from math import (
     tanh,
 )
 
+from circuitkit import Ckt, par, rk
 from figkit import WIDE, Point, span
-from generate_29_circuits import Ckt, par, rk
 
 KB, QE = 1.380649e-23, 1.602176634e-19
 VT = KB * 300 / QE
