@@ -2,19 +2,21 @@
 
 12 disciplines, 125 courses, about 291 sheets. See the [main spec](../../README.md) for depth levels and rules.
 
+Use the [society review](../../society.md) for comparisons across traditions and forms of government. Link to the [world tables](../../world-tables.md) for dated observations.
+
 ## HIS History
 
 Depth B.
 
-- `HIS01` **Ancient History**: Early civilizations; Classical societies; Primary sources
-- `HIS02` **Medieval History**: Feudal institutions; Trade; Religious institutions
-- `HIS03` **Early Modern History**: State formation; Reformation; Global trade
-- `HIS04` **Modern History**: Industrialization; Nationalism; Decolonization
+- `HIS01` **Ancient History**: Early civilizations, city-states, assemblies, oligarchies, republics, empires, citizenship and primary sources
+- `HIS02` **Medieval History**: Lordship, vassalage, manors, limits of the term feudalism, estates, chartered towns, trade and religious institutions
+- `HIS03` **Early Modern History**: State formation, absolutism, taxation, representative assemblies, constitutional limits, Reformation and global trade
+- `HIS04` **Modern History**: Industrialization, nationalism, extension of suffrage, dictatorship, democratization, decolonization and independence
 - `HIS05` **Military History**: Institutions; Strategy; War and society
 - `HIS06` **Economic History**: Industrial growth; Trade; Financial crises
 - `HIS07` **History of Science**: Scientific institutions; Theory change; Instrumentation
 - `HIS08` **Historiography**: Source criticism; Historical interpretation; Periodization
-- `HIS09` **World History Timeline** (new): Main periods; Population; Trade routes; Technology
+- `HIS09` **World History Timeline** (new): Parallel regional timelines, political unions and breakups, population, trade routes and technology
 - `HIS10` **Swedish and Nordic History** (new): Viking Age; Kalmar Union; Great Power era; Welfare state
 - `HIS11` **European History** (new): States; Wars; Integration
 - `HIS12` **History of Ideas** (new): Enlightenment; Scientific revolution; Political ideas
@@ -25,7 +27,7 @@ Depth B.
 - `HIS17` **History of the Americas** (new): Early cultures; Colonies; State formation
 - `HIS18` **History of the Middle East** (new): Early empires; Caliphates; Ottoman Empire; Modern states
 - `HIS19` **World Wars and Cold War** (new): Causes; Turning points; Results
-- `HIS20` **Auxiliary Sciences of History** (new): Genealogy; Heraldry; Coins; Old handwriting
+- `HIS20` **Auxiliary Sciences of History** (new): Genealogy, heraldry, arms, seals, historical flags and banners, coins and old handwriting
 - `HIS21` **Modern Swedish History** (new): 1809 onward; Popular movements; Welfare state; Neutrality to NATO
 - `HIS22` **Russia and Eastern Europe** (new): Byzantium; Tsars; Soviet Union; After 1991
 - `HIS23` **Revolutions and Nation States** (new): American; French; 1848; Russian
@@ -64,7 +66,7 @@ Depth B.
 - `PHI03` **Ethics**: Consequentialism; Deontology; Virtue ethics
 - `PHI04` **Philosophy of Science**: Falsifiability; Explanation; Scientific realism
 - `PHI05` **Philosophy of Mind**: Consciousness; Intentionality; Mind body problem
-- `PHI06` **Political Philosophy**: Justice; Liberty; Authority
+- `PHI06` **Political Philosophy**: Justice, liberty, authority, moral example and competing accounts of legitimate rule across traditions
 - `PHI07` **Formal Logic**: see `LGC01` Propositional Logic (Logic)
 - `PHI08` **History of Philosophy** (new): Ancient; Medieval; Modern; Key arguments
 - `PHI09` **Philosophy of Language** (new): Reference; Meaning; Speech acts
@@ -86,9 +88,9 @@ Depth C.
 - `LNG06` **Pragmatics**: Context; Implicature; Speech acts
 - `LNG07` **Historical Linguistics**: Sound change; Language families; Reconstruction
 - `LNG08` **Computational Linguistics**: Parsing; Language models; Corpora
-- `LNG09` **Sociolinguistics** (new): Variation; Dialects; Language policy
+- `LNG09` **Sociolinguistics** (new): Variation, dialects, official status, first and home languages, proficiency, multilingualism and language shift
 - `LNG10` **Language Typology** (new): Word order types; Sound systems; Universals
-- `LNG11` **Writing Systems** (new): Alphabets; Syllabaries; Logographs
+- `LNG11` **Writing Systems** (new): Alphabets, syllabaries, logographs, writing direction and tactile writing systems including Braille
 - `LNG12` **Lexicography and Terminology** (new): Definitions; Term records; Standards
 - `LNG13` **Sign Languages** (new): Handshape; Space; Swedish Sign Language
 - `LNG14` **Discourse and Conversation Analysis** (new): Turn taking; Repair; Text structure
@@ -150,14 +152,14 @@ Depth B.
 Depth C.
 
 - `REL01` **History of Religions**: Origins; Institutions; Historical change
-- `REL02` **Comparative Religion**: Ritual; Traditions; Comparative methods
+- `REL02` **Comparative Religion**: Ritual, material culture, sacred objects, [symbols and variants](../../symbols-and-standards.md#flags-and-emblems), comparison across and within traditions
 - `REL03` **Religious Text Analysis**: Context; Genre; Textual criticism
-- `REL04` **Sociology of Religion**: Institutions; Secularization; Social practice
-- `REL05` **World Religions** (new): Main traditions; Texts; Calendars; Distribution
-- `REL06` **Religion, State and Society** (new): Freedom of religion; Secular state; Pluralism
+- `REL04` **Sociology of Religion**: Institutions, secularization, affiliation, belief, practice, multiple belonging, nonreligion and survey methods
+- `REL05` **World Religions** (new): [Traditions and branches](../../society.md#religion-and-worldviews), texts and oral transmission, calendars, festivals, pilgrimage and geographic distribution
+- `REL06` **Religion, State and Society** (new): Religious freedom, establishment, theocracy, secular government, pluralism and political movements
 - `REL07` **Judaism, Christianity and Islam** (new): Texts; Beliefs; Practice; Branches
-- `REL08` **Hinduism, Buddhism and East Asian Traditions** (new): Texts; Beliefs; Practice; Branches
-- `REL09` **Indigenous and New Religions** (new): Sami religion; Nature traditions; New movements
+- `REL08` **Hinduism, Buddhism and East Asian Traditions** (new): Hindu, Buddhist, Jain and Sikh traditions, Confucianism, Daoism, Shinto, texts, beliefs, practice and branches
+- `REL09` **Indigenous and New Religions** (new): Sámi and other named Indigenous traditions, African and diaspora traditions, new religious movements and community sources
 
 ## THE Theology
 
@@ -175,10 +177,10 @@ Depth C.
 Depth C.
 
 - `CUH01` **Ethnology and Folklore**: Customs; Tales; Everyday life
-- `CUH02` **Cultural Heritage and Museums**: Collections; Preservation; Exhibition
-- `CUH03` **Area Studies**: Region profiles; Language, politics and economy; Sources
+- `CUH02` **Cultural Heritage and Museums**: Collections, preservation, exhibition, cultural participation and access
+- `CUH03` **Area Studies**: Regional profiles, language, politics, economy, cultural work, local symbols and comparison of sources
 - `CUH04` **Digital Humanities**: Text encoding; Corpus analysis; Historical maps
-- `CUH05` **Sami and Indigenous Studies**: History; Land; Culture
+- `CUH05` **Sami and Indigenous Studies**: History, land, culture, self-government, representative bodies, flags and emblems across borders
 
 ## ITR Interpreting and Translation (new)
 

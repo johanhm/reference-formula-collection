@@ -73,7 +73,7 @@ Depth C.
 - `AVI04` **Aviation Safety**: Human factors; Safety management; Incident investigation
 - `AVI05` **Air Traffic Management** (new): Separation; Airspace; Communication
 - `AVI06` **Aircraft Maintenance and Operations** (new): Inspections; Weight and balance; Limits
-- `AVI07` **Airports and Ground Operations** (new): Runways; Capacity; Turnaround
+- `AVI07` **Airports and Ground Operations** (new): Runways, capacity, turnaround, passenger traffic, IATA codes and ICAO location indicators
 - `AVI08` **Aviation Charts, Signs and Codes** (new): Chart symbols; Runway markings; Weather codes; Light signals
 
 ## NAU Maritime Studies

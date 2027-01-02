@@ -1,6 +1,6 @@
 # Where today's sheets go
 
-All 193 sheets move without changes in content. They land in 129 courses. The letter in the new code follows today's order.
+The 193 rows account for 192 authored sheets moving into 128 courses and one generated index. The last row records chapter 63 for lookup. Rebuild its index as `TAB08` for the selected edition. Its 28 current pages do not become an authored sheet. The letter in each new sheet code follows today's order.
 
 This is the main home for each sheet. Some sheets contain cards that fit two courses. Move whole sheets in phase 1, and move single cards later when the other course is written.
 

@@ -1,0 +1,75 @@
+{
+  "id": "nordic-population-2025",
+  "owner": {
+    "course": "HGE02",
+    "subject": "population-density"
+  },
+  "snapshot": "2027-01-01",
+  "period": "2025",
+  "scope": "Six Nordic reporting areas. Area follows the cited profiles and excludes inland water.",
+  "dimensions": [
+    "place"
+  ],
+  "measures": {
+    "population": {
+      "unit": "people",
+      "source": "Nordic Cooperation"
+    },
+    "land": {
+      "unit": "km²",
+      "basis": "Profile land area or total area less inland water",
+      "source": "Nordic Cooperation"
+    },
+    "density": {
+      "unit": "people/km²",
+      "operation": "ratio",
+      "numerator": "population",
+      "denominator": "land",
+      "aggregate": "ratio-of-sums"
+    }
+  },
+  "observations": [
+    {
+      "place": "place:denmark",
+      "population": 5992734,
+      "land": 42962,
+      "source": "https://www.norden.org/en/information/facts-about-denmark"
+    },
+    {
+      "place": "place:faroe-islands",
+      "population": 54561,
+      "land": 1387,
+      "source": "https://www.norden.org/en/information/facts-about-faroe-islands",
+      "total_area": 1396,
+      "inland_water": 9
+    },
+    {
+      "place": "place:finland",
+      "population": 5635971,
+      "land": 303890,
+      "source": "https://www.norden.org/en/information/facts-about-finland"
+    },
+    {
+      "place": "place:iceland",
+      "population": 389444,
+      "land": 100836,
+      "source": "https://www.norden.org/en/information/facts-about-iceland",
+      "total_area": 103492,
+      "inland_water": 2656
+    },
+    {
+      "place": "place:norway",
+      "population": 5594340,
+      "land": 305420,
+      "source": "https://www.norden.org/en/information/facts-about-norway"
+    },
+    {
+      "place": "place:sweden",
+      "population": 10587710,
+      "land": 407311,
+      "source": "https://www.norden.org/en/information/facts-about-sweden",
+      "total_area": 447435,
+      "inland_water": 40124
+    }
+  ]
+}

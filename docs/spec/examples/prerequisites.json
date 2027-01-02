@@ -1,0 +1,1330 @@
+{
+  "status": "illustrative",
+  "baseline": "Ordinary reading, arithmetic, units and elementary graphs. Each field shows a selected focus. Links describe this sample only.",
+  "nodes": {
+    "domain:01": {
+      "name": "Education",
+      "scope": "Teaching and learning",
+      "background": {
+        "required": {},
+        "recommended": {
+          "domain:03": "Psychology and sociology give context for learning in groups."
+        }
+      }
+    },
+    "domain:03": {
+      "name": "Social sciences, journalism and information",
+      "scope": "Comparing institutions",
+      "background": {
+        "required": {},
+        "recommended": {
+          "domain:02": "Historical sources help explain institutional change."
+        }
+      }
+    },
+    "domain:02": {
+      "name": "Arts and humanities",
+      "scope": "Reading history and culture",
+      "background": {"required": {}, "recommended": {}}
+    },
+    "domain:05": {
+      "name": "Natural sciences, mathematics and statistics",
+      "scope": "Quantitative foundations",
+      "background": {"required": {}, "recommended": {}}
+    },
+    "domain:0531": {
+      "name": "Chemistry",
+      "scope": "Reactions and solutions",
+      "background": {"required": {}, "recommended": {}}
+    },
+    "domain:0511": {
+      "name": "Biology",
+      "scope": "Cells and organisms",
+      "background": {"required": {}, "recommended": {}}
+    },
+    "domain:0541": {
+      "name": "Mathematics",
+      "scope": "Algebra and calculus",
+      "background": {"required": {}, "recommended": {}}
+    },
+    "domain:0613": {
+      "name": "Programming",
+      "scope": "Working with data",
+      "background": {"required": {}, "recommended": {}}
+    },
+    "domain:0222": {
+      "name": "History",
+      "scope": "Modern states",
+      "background": {"required": {}, "recommended": {}}
+    },
+    "domain:0223": {
+      "name": "Philosophy",
+      "scope": "Ethics and authority",
+      "background": {"required": {}, "recommended": {}}
+    },
+    "domain:0512": {
+      "name": "Biochemistry",
+      "scope": "Cell metabolism",
+      "background": {
+        "required": {
+          "domain:0531": "Follow the chemical reactions in a pathway.",
+          "domain:0511": "Locate the pathway within the cell."
+        },
+        "recommended": {}
+      }
+    },
+    "domain:0521": {
+      "name": "Environmental science",
+      "scope": "Population models",
+      "background": {
+        "required": {
+          "domain:0511": "Identify the organisms and the processes that change population size.",
+          "domain:0541": "Read a growth equation."
+        },
+        "recommended": {}
+      }
+    },
+    "domain:0533": {
+      "name": "Physics",
+      "scope": "Classical mechanics",
+      "background": {
+        "required": {
+          "domain:0541": "Relate position, velocity and acceleration using derivatives."
+        },
+        "recommended": {}
+      }
+    },
+    "domain:0542": {
+      "name": "Statistics",
+      "scope": "Statistical inference",
+      "background": {
+        "required": {
+          "domain:0541": "Manipulate expressions for estimates and uncertainty."
+        },
+        "recommended": {
+          "domain:0613": "Reproduce an analysis with a script."
+        }
+      }
+    },
+    "domain:0311": {
+      "name": "Economics",
+      "scope": "Market models",
+      "background": {
+        "required": {
+          "domain:0541": "Solve supply and demand equations."
+        },
+        "recommended": {
+          "domain:0222": "Compare markets under different institutions."
+        }
+      }
+    },
+    "domain:0314": {
+      "name": "Sociology",
+      "scope": "Social structures",
+      "background": {
+        "required": {},
+        "recommended": {
+          "domain:0222": "Trace how institutions and roles have changed."
+        }
+      }
+    },
+    "domain:0312": {
+      "name": "Political science",
+      "scope": "Democracy",
+      "background": {
+        "required": {},
+        "recommended": {
+          "domain:0222": "Compare how different states extended voting rights.",
+          "domain:0223": "Examine arguments about legitimate authority."
+        }
+      }
+    },
+    "domain:0912": {
+      "name": "Medicine",
+      "scope": "Clinical toxicology",
+      "background": {
+        "required": {
+          "domain:0512": "Explain how a toxin disrupts cellular metabolism."
+        },
+        "recommended": {}
+      }
+    },
+    "domain:0712": {
+      "name": "Environmental tech.",
+      "scope": "Pollutant transport",
+      "background": {
+        "required": {
+          "domain:0533": "Apply conservation and flow principles."
+        },
+        "recommended": {
+          "domain:0521": "Relate exposure to population changes."
+        }
+      }
+    },
+    "domain:0715": {
+      "name": "Mechanical systems",
+      "scope": "Forces and motion",
+      "background": {
+        "required": {
+          "domain:0533": "Use force balances to predict motion."
+        },
+        "recommended": {}
+      }
+    },
+    "domain:1014": {
+      "name": "Sport",
+      "scope": "Performance analysis",
+      "background": {
+        "required": {
+          "domain:0542": "Distinguish a performance change from ordinary variation."
+        },
+        "recommended": {
+          "domain:0533": "Relate a measured movement to the forces behind it."
+        }
+      }
+    },
+    "domain:0412": {
+      "name": "Finance",
+      "scope": "Market risk",
+      "background": {
+        "required": {
+          "domain:0542": "Estimate uncertainty in returns."
+        },
+        "recommended": {
+          "domain:0311": "Relate returns to changes in the market."
+        }
+      }
+    },
+    "domain:0321": {
+      "name": "Journalism",
+      "scope": "Opinion polls",
+      "background": {
+        "required": {
+          "domain:0542": "Interpret sampling uncertainty."
+        },
+        "recommended": {
+          "domain:0314": "Interpret differences between social groups.",
+          "domain:0312": "Understand which voters an election poll represents."
+        }
+      }
+    },
+    "domain:0421": {
+      "name": "Law",
+      "scope": "Constitutional rights",
+      "background": {
+        "required": {},
+        "recommended": {
+          "domain:0312": "Compare the institutions that protect voting rights.",
+          "domain:0314": "Connect legal rules to social institutions."
+        }
+      }
+    },
+    "domain:0916": {
+      "name": "Pharmacy",
+      "scope": "Antidote selection",
+      "background": {
+        "required": {
+          "domain:0912": "Understand the toxic effects a treatment addresses."
+        },
+        "recommended": {}
+      }
+    },
+    "domain:1021": {
+      "name": "Sanitation",
+      "scope": "Drinking water",
+      "background": {
+        "required": {},
+        "recommended": {
+          "domain:0712": "Trace a contaminant from its source to a water supply.",
+          "domain:0912": "Recognize the potential consequences of chemical exposure."
+        }
+      }
+    },
+    "domain:0732": {
+      "name": "Civil engineering",
+      "scope": "Industrial site design",
+      "background": {
+        "required": {
+          "domain:0715": "Resolve forces and moments on a structure."
+        },
+        "recommended": {
+          "domain:0712": "Consider pollutant transport during site planning."
+        }
+      }
+    },
+    "domain:0716": {
+      "name": "Vehicle engineering",
+      "scope": "Vehicle dynamics",
+      "background": {
+        "required": {
+          "domain:0715": "Translate forces at the wheels into vehicle motion."
+        },
+        "recommended": {}
+      }
+    },
+    "domain:0413": {
+      "name": "Management",
+      "scope": "Financial risk",
+      "background": {
+        "required": {
+          "domain:0412": "Interpret exposure to market losses."
+        },
+        "recommended": {}
+      }
+    },
+    "domain:0923": {
+      "name": "Social work",
+      "scope": "Rights and advocacy",
+      "background": {
+        "required": {},
+        "recommended": {
+          "domain:0421": "Recognize the legal setting for advocacy.",
+          "domain:0321": "Evaluate claims about public opinion when presenting a case."
+        }
+      }
+    },
+    "domain:0522": {
+      "name": "Wildlife and habitats",
+      "background": null
+    },
+    "domain:0714": {
+      "name": "Electronics and automation",
+      "background": null
+    },
+    "domain:0731": {
+      "name": "Architecture and planning",
+      "background": null
+    },
+    "domain:0811": {
+      "name": "Crops and livestock",
+      "background": null
+    },
+    "course:CHE01": {
+      "name": "General Chemistry",
+      "parent": "domain:0531",
+      "short": "Chemistry",
+      "scope": "Bonds and reactions",
+      "background": {"required": {}, "recommended": {}}
+    },
+    "course:BIO01": {
+      "name": "Cell Biology",
+      "parent": "domain:0511",
+      "short": "Cell biology",
+      "scope": "Cell membranes",
+      "background": {"required": {}, "recommended": {}}
+    },
+    "course:BIO08": {
+      "name": "Ecology",
+      "parent": "domain:0511",
+      "short": "Ecology",
+      "scope": "Species interactions",
+      "background": {"required": {}, "recommended": {}}
+    },
+    "course:MAT17": {
+      "name": "Elementary Algebra",
+      "parent": "domain:0541",
+      "short": "Algebra",
+      "scope": "Solving equations",
+      "background": {"required": {}, "recommended": {}}
+    },
+    "course:CSC01": {
+      "name": "Programming",
+      "parent": "domain:0613",
+      "short": "Programming",
+      "scope": "Loops and functions",
+      "background": {"required": {}, "recommended": {}}
+    },
+    "course:NUM04": {
+      "name": "Reading Charts and Tables",
+      "parent": "domain:0541",
+      "short": "Charts",
+      "scope": "Axes and error bars",
+      "background": {"required": {}, "recommended": {}}
+    },
+    "course:HIS04": {
+      "name": "Modern History",
+      "parent": "domain:0222",
+      "short": "History",
+      "scope": "Industrialization",
+      "background": {"required": {}, "recommended": {}}
+    },
+    "course:PHI06": {
+      "name": "Political Philosophy",
+      "parent": "domain:0223",
+      "short": "Philosophy",
+      "scope": "Justice and authority",
+      "background": {"required": {}, "recommended": {}}
+    },
+    "course:LGM01": {
+      "name": "Legal Method",
+      "parent": "domain:0421",
+      "short": "Legal method",
+      "scope": "Interpreting laws",
+      "background": {"required": {}, "recommended": {}}
+    },
+    "course:CHE02": {
+      "name": "Organic Chemistry",
+      "parent": "domain:0531",
+      "short": "Organic chem.",
+      "scope": "Functional groups",
+      "background": {
+        "required": {
+          "course:CHE01": "Interpret bonding and chemical reactions."
+        },
+        "recommended": {}
+      }
+    },
+    "course:BCH01": {
+      "name": "Protein Chemistry",
+      "parent": "domain:0512",
+      "short": "Proteins",
+      "scope": "Folding and binding",
+      "background": {
+        "required": {
+          "course:CHE01": "Understand bonds in a protein."
+        },
+        "recommended": {
+          "course:BIO01": "Locate proteins in the cell."
+        }
+      }
+    },
+    "course:BIO03": {
+      "name": "Genetics",
+      "parent": "domain:0511",
+      "short": "Genetics",
+      "scope": "Inheritance and linkage",
+      "background": {
+        "required": {
+          "course:BIO01": "Follow chromosomes during cell division."
+        },
+        "recommended": {}
+      }
+    },
+    "course:ENS02": {
+      "name": "Ecosystem Science",
+      "parent": "domain:0521",
+      "short": "Ecosystems",
+      "scope": "Nutrient cycles",
+      "background": {
+        "required": {
+          "course:BIO08": "Relate organisms to their environment."
+        },
+        "recommended": {}
+      }
+    },
+    "course:CON03": {
+      "name": "Population Ecology",
+      "parent": "domain:0522",
+      "short": "Populations",
+      "scope": "Growth and survival",
+      "background": {
+        "required": {
+          "course:BIO08": "Interpret ecological interactions.",
+          "course:MAT17": "Read population growth equations."
+        },
+        "recommended": {}
+      }
+    },
+    "course:MAT18": {
+      "name": "Elementary Functions",
+      "parent": "domain:0541",
+      "short": "Functions",
+      "scope": "Graphs and inverses",
+      "background": {
+        "required": {
+          "course:MAT17": "Manipulate algebraic expressions."
+        },
+        "recommended": {}
+      }
+    },
+    "course:MAT02": {
+      "name": "Linear Algebra",
+      "parent": "domain:0541",
+      "short": "Linear algebra",
+      "scope": "Vectors and matrices",
+      "background": {
+        "required": {
+          "course:MAT17": "Solve simultaneous equations."
+        },
+        "recommended": {}
+      }
+    },
+    "course:STA01": {
+      "name": "Probability Theory",
+      "parent": "domain:0542",
+      "short": "Probability",
+      "scope": "Random variables",
+      "background": {
+        "required": {
+          "course:MAT17": "Work with probability expressions."
+        },
+        "recommended": {
+          "course:CSC01": "Simulate random events.",
+          "course:NUM04": "Read plots of distributions."
+        }
+      }
+    },
+    "course:CSC03": {
+      "name": "Data Structures",
+      "parent": "domain:0613",
+      "short": "Data structures",
+      "scope": "Arrays and trees",
+      "background": {
+        "required": {
+          "course:CSC01": "Build and traverse collections."
+        },
+        "recommended": {}
+      }
+    },
+    "course:ECO01": {
+      "name": "Microeconomics",
+      "parent": "domain:0311",
+      "short": "Microeconomics",
+      "scope": "Supply and demand",
+      "background": {
+        "required": {},
+        "recommended": {
+          "course:NUM04": "Compare supply and demand curves."
+        }
+      }
+    },
+    "course:SOC01": {
+      "name": "Social Structures",
+      "parent": "domain:0314",
+      "short": "Social structure",
+      "scope": "Institutions and roles",
+      "background": {
+        "required": {},
+        "recommended": {
+          "course:HIS04": "Compare institutions before and after industrialization."
+        }
+      }
+    },
+    "course:POL02": {
+      "name": "Comparative Politics",
+      "parent": "domain:0312",
+      "short": "Democracy",
+      "scope": "Electoral systems",
+      "background": {
+        "required": {},
+        "recommended": {
+          "course:HIS04": "Compare the origins of different regimes.",
+          "course:PHI06": "Consider competing accounts of legitimacy."
+        }
+      }
+    },
+    "course:POL01": {
+      "name": "Political Theory",
+      "parent": "domain:0312",
+      "short": "Political theory",
+      "scope": "Political legitimacy",
+      "background": {
+        "required": {},
+        "recommended": {
+          "course:PHI06": "Compare theories of justice.",
+          "course:HIS04": "Locate theories in their historical setting."
+        }
+      }
+    },
+    "course:LSE01": {
+      "name": "Constitutional Law",
+      "parent": "domain:0421",
+      "short": "Constitutions",
+      "scope": "Limits on state power",
+      "background": {
+        "required": {
+          "course:LGM01": "Use legal sources to interpret a constitutional rule."
+        },
+        "recommended": {
+          "course:HIS04": "Trace changes to institutions over time."
+        }
+      }
+    },
+    "course:PHA01": {
+      "name": "Medicinal Chemistry",
+      "parent": "domain:0916",
+      "short": "Drug chemistry",
+      "scope": "Structure and activity",
+      "background": {
+        "required": {
+          "course:CHE02": "Recognize functional groups."
+        },
+        "recommended": {
+          "course:BCH01": "Identify protein targets."
+        }
+      }
+    },
+    "course:BCH02": {
+      "name": "Enzymology",
+      "parent": "domain:0512",
+      "short": "Enzymes",
+      "scope": "Catalysis and inhibition",
+      "background": {
+        "required": {
+          "course:BCH01": "Relate a protein structure to an active site."
+        },
+        "recommended": {
+          "course:CHE02": "Interpret reaction mechanisms."
+        }
+      }
+    },
+    "course:AGR06": {
+      "name": "Plant Breeding",
+      "parent": "domain:0811",
+      "short": "Plant breeding",
+      "scope": "Crosses and selection",
+      "background": {
+        "required": {
+          "course:BIO03": "Predict inherited traits."
+        },
+        "recommended": {}
+      }
+    },
+    "course:CON01": {
+      "name": "Conservation Biology",
+      "parent": "domain:0522",
+      "short": "Conservation",
+      "scope": "Extinction risk",
+      "background": {
+        "required": {
+          "course:ENS02": "Relate a species to its habitat."
+        },
+        "recommended": {
+          "course:CON03": "Interpret population trends."
+        }
+      }
+    },
+    "course:MAT01": {
+      "name": "Calculus",
+      "parent": "domain:0541",
+      "short": "Calculus",
+      "scope": "Rates of change",
+      "background": {
+        "required": {
+          "course:MAT18": "Identify the functions being differentiated."
+        },
+        "recommended": {}
+      }
+    },
+    "course:MAT15": {
+      "name": "Numerical Analysis",
+      "parent": "domain:0541",
+      "short": "Numerics",
+      "scope": "Approximation error",
+      "background": {
+        "required": {
+          "course:MAT02": "Represent linear systems as matrices."
+        },
+        "recommended": {
+          "course:MAT18": "Interpret approximate solutions graphically."
+        }
+      }
+    },
+    "course:STA02": {
+      "name": "Mathematical Statistics",
+      "parent": "domain:0542",
+      "short": "Statistics",
+      "scope": "Confidence intervals",
+      "background": {
+        "required": {
+          "course:STA01": "Interpret a sampling distribution."
+        },
+        "recommended": {
+          "course:MAT02": "Read estimates in vector form."
+        }
+      }
+    },
+    "course:CSC02": {
+      "name": "Algorithms",
+      "parent": "domain:0613",
+      "short": "Algorithms",
+      "scope": "Search and sorting",
+      "background": {
+        "required": {
+          "course:CSC03": "Use the right data structure for a traversal."
+        },
+        "recommended": {}
+      }
+    },
+    "course:ECO06": {
+      "name": "Labor Economics",
+      "parent": "domain:0311",
+      "short": "Labor markets",
+      "scope": "Wages and employment",
+      "background": {
+        "required": {
+          "course:ECO01": "Apply supply and demand to labor."
+        },
+        "recommended": {
+          "course:SOC01": "Consider institutions that affect wages."
+        }
+      }
+    },
+    "course:SOC02": {
+      "name": "Social Stratification",
+      "parent": "domain:0314",
+      "short": "Stratification",
+      "scope": "Class and mobility",
+      "background": {
+        "required": {
+          "course:SOC01": "Recognize the social roles being compared."
+        },
+        "recommended": {}
+      }
+    },
+    "course:POL07": {
+      "name": "Political Behavior",
+      "parent": "domain:0312",
+      "short": "Voting",
+      "scope": "Public opinion",
+      "background": {
+        "required": {},
+        "recommended": {
+          "course:POL02": "Compare electoral rules.",
+          "course:SOC01": "Interpret group differences in political participation."
+        }
+      }
+    },
+    "course:POL04": {
+      "name": "Public Administration",
+      "parent": "domain:0312",
+      "short": "Public admin.",
+      "scope": "Agency accountability",
+      "background": {
+        "required": {},
+        "recommended": {
+          "course:POL01": "Connect authority to accountability.",
+          "course:LSE01": "Locate the legal limits of government powers."
+        }
+      }
+    },
+    "course:SNE01": {
+      "name": "Swedish Government",
+      "parent": "domain:0312",
+      "short": "Government",
+      "scope": "Swedish parliament",
+      "background": {
+        "required": {},
+        "recommended": {
+          "course:LSE01": "Look up the formal powers of the Swedish parliament."
+        }
+      }
+    },
+    "course:PHA03": {
+      "name": "Pharmacodynamics",
+      "parent": "domain:0916",
+      "short": "Drug effects",
+      "scope": "Potency and efficacy",
+      "background": {
+        "required": {},
+        "recommended": {
+          "course:PHA01": "Connect chemical structure to binding.",
+          "course:BCH02": "Recognize enzyme inhibition."
+        }
+      }
+    },
+    "course:BCH03": {
+      "name": "Metabolism",
+      "parent": "domain:0512",
+      "short": "Metabolism",
+      "scope": "Energy pathways",
+      "background": {
+        "required": {
+          "course:BCH02": "Follow enzyme-catalyzed steps in a pathway."
+        },
+        "recommended": {}
+      }
+    },
+    "course:AGR03": {
+      "name": "Crop Science",
+      "parent": "domain:0811",
+      "short": "Crop science",
+      "scope": "Plant growth and yield",
+      "background": {
+        "required": {},
+        "recommended": {
+          "course:AGR06": "Relate varietal choice to traits."
+        }
+      }
+    },
+    "course:CON04": {
+      "name": "Habitat Restoration",
+      "parent": "domain:0522",
+      "short": "Restoration",
+      "scope": "Habitat recovery",
+      "background": {
+        "required": {
+          "course:CON01": "Choose conservation goals for a habitat."
+        },
+        "recommended": {}
+      }
+    },
+    "course:PHY01": {
+      "name": "Classical Mechanics",
+      "parent": "domain:0533",
+      "short": "Physics",
+      "scope": "Classical mechanics",
+      "background": {
+        "required": {
+          "course:MAT01": "Differentiate position and integrate acceleration."
+        },
+        "recommended": {
+          "course:MAT15": "Approximate a trajectory numerically."
+        }
+      }
+    },
+    "course:MAT04": {
+      "name": "Differential Equations",
+      "parent": "domain:0541",
+      "short": "Diff. equations",
+      "scope": "Boundary conditions",
+      "background": {
+        "required": {
+          "course:MAT01": "Interpret derivatives in an equation."
+        },
+        "recommended": {
+          "course:MAT15": "Compute an approximate solution."
+        }
+      }
+    },
+    "course:STA04": {
+      "name": "Regression Analysis",
+      "parent": "domain:0542",
+      "short": "Regression",
+      "scope": "Linear models",
+      "background": {
+        "required": {
+          "course:STA02": "Interpret standard errors and confidence intervals."
+        },
+        "recommended": {}
+      }
+    },
+    "course:STA10": {
+      "name": "Sampling and Survey Methods",
+      "parent": "domain:0542",
+      "short": "Sampling",
+      "scope": "Survey weights",
+      "background": {
+        "required": {
+          "course:STA02": "Quantify uncertainty in survey estimates."
+        },
+        "recommended": {}
+      }
+    },
+    "course:CSC15": {
+      "name": "Machine Learning",
+      "parent": "domain:0613",
+      "short": "ML models",
+      "scope": "Generalization",
+      "background": {
+        "required": {
+          "course:STA02": "Interpret prediction error.",
+          "course:CSC02": "Read learning algorithms."
+        },
+        "recommended": {}
+      }
+    },
+    "course:ECO15": {
+      "name": "Inequality and Welfare Economics",
+      "parent": "domain:0311",
+      "short": "Inequality",
+      "scope": "Income distribution",
+      "background": {
+        "required": {
+          "course:ECO06": "Analyze differences in earnings."
+        },
+        "recommended": {
+          "course:SOC02": "Compare measures of social mobility."
+        }
+      }
+    },
+    "course:SOC03": {
+      "name": "Demography",
+      "parent": "domain:0314",
+      "short": "Demography",
+      "scope": "Births and migration",
+      "background": {
+        "required": {},
+        "recommended": {
+          "course:SOC02": "Compare population patterns across social groups."
+        }
+      }
+    },
+    "course:POL06": {
+      "name": "Public Policy Analysis",
+      "parent": "domain:0312",
+      "short": "Public policy",
+      "scope": "Evaluating policies",
+      "background": {
+        "required": {},
+        "recommended": {
+          "course:POL07": "Relate voter preferences to policy choices.",
+          "course:POL04": "Consider how agencies implement policy."
+        }
+      }
+    },
+    "course:SNE02": {
+      "name": "Swedish Welfare System",
+      "parent": "domain:0312",
+      "short": "Welfare system",
+      "scope": "Social insurance",
+      "background": {
+        "required": {},
+        "recommended": {
+          "course:SNE01": "Locate the public bodies that administer welfare.",
+          "course:POL04": "Compare service delivery arrangements."
+        }
+      }
+    },
+    "course:MED06": {
+      "name": "Pharmacology",
+      "parent": "domain:0912",
+      "short": "Pharmacology",
+      "scope": "Dose and response",
+      "background": {
+        "required": {
+          "course:PHA03": "Interpret dose-response relationships."
+        },
+        "recommended": {
+          "course:BCH03": "Relate metabolic pathways to drug clearance."
+        }
+      }
+    },
+    "course:SPO01": {
+      "name": "Exercise Physiology",
+      "parent": "domain:1014",
+      "short": "Exercise",
+      "scope": "Aerobic capacity",
+      "background": {
+        "required": {
+          "course:BCH03": "Explain where exercising muscles obtain energy."
+        },
+        "recommended": {}
+      }
+    },
+    "course:AGR07": {
+      "name": "Agroecology and Crop Protection",
+      "parent": "domain:0811",
+      "short": "Agroecology",
+      "scope": "Pest management",
+      "background": {
+        "required": {
+          "course:AGR03": "Recognize the requirements of the crop."
+        },
+        "recommended": {
+          "course:CON04": "Compare habitat restoration approaches."
+        }
+      }
+    },
+    "course:MEC05": {
+      "name": "Fluid Mechanics",
+      "parent": "domain:0715",
+      "short": "Fluid mechanics",
+      "scope": "Flow and pressure",
+      "background": {
+        "required": {
+          "course:PHY01": "Apply mechanical energy conservation to flow."
+        },
+        "recommended": {}
+      }
+    },
+    "course:MEC01": {
+      "name": "Engineering Mechanics",
+      "parent": "domain:0715",
+      "short": "Mechanics",
+      "scope": "Force balance",
+      "background": {
+        "required": {
+          "course:PHY01": "Construct force balances using Newton’s laws."
+        },
+        "recommended": {}
+      }
+    },
+    "course:MTX01": {
+      "name": "Control Theory",
+      "parent": "domain:0714",
+      "short": "Control",
+      "scope": "Feedback stability",
+      "background": {
+        "required": {
+          "course:MAT04": "Model a dynamic response with a differential equation."
+        },
+        "recommended": {
+          "course:PHY01": "Relate a model to a physical plant."
+        }
+      }
+    },
+    "course:ECO03": {
+      "name": "Econometrics",
+      "parent": "domain:0311",
+      "short": "Econometrics",
+      "scope": "Panel data",
+      "background": {
+        "required": {
+          "course:STA04": "Interpret regression coefficients."
+        },
+        "recommended": {
+          "course:STA10": "Check how a survey sample was drawn."
+        }
+      }
+    },
+    "course:JOU03": {
+      "name": "Data Journalism",
+      "parent": "domain:0321",
+      "short": "Data reporting",
+      "scope": "Interpreting polls",
+      "background": {
+        "required": {},
+        "recommended": {
+          "course:STA10": "Judge whether a poll represents its audience.",
+          "course:STA04": "Interpret adjusted associations."
+        }
+      }
+    },
+    "course:CSC24": {
+      "name": "Deep Learning",
+      "parent": "domain:0613",
+      "short": "Deep learning",
+      "scope": "Neural networks",
+      "background": {
+        "required": {
+          "course:CSC15": "Understand prediction loss and generalization."
+        },
+        "recommended": {}
+      }
+    },
+    "course:ECO09": {
+      "name": "Development Economics",
+      "parent": "domain:0311",
+      "short": "Development",
+      "scope": "Growth and poverty",
+      "background": {
+        "required": {},
+        "recommended": {
+          "course:ECO15": "Interpret distributional changes.",
+          "course:SOC03": "Connect growth to population changes."
+        }
+      }
+    },
+    "course:URB02": {
+      "name": "Land Use Planning",
+      "parent": "domain:0731",
+      "short": "Land use",
+      "scope": "Zoning",
+      "background": {
+        "required": {},
+        "recommended": {
+          "course:SOC03": "Estimate future demand from population trends.",
+          "course:POL06": "Compare planning instruments."
+        }
+      }
+    },
+    "course:SWK01": {
+      "name": "Social Policy",
+      "parent": "domain:0923",
+      "short": "Social policy",
+      "scope": "Benefit eligibility",
+      "background": {
+        "required": {},
+        "recommended": {
+          "course:POL06": "Compare policy options.",
+          "course:SNE02": "Locate the Swedish welfare institutions."
+        }
+      }
+    },
+    "course:SNE06": {
+      "name": "Rights and Civic Life",
+      "parent": "domain:0312",
+      "short": "Civic rights",
+      "scope": "Public records",
+      "background": {
+        "required": {},
+        "recommended": {
+          "course:SNE02": "Locate the public services used in a case."
+        }
+      }
+    },
+    "course:PHA06": {
+      "name": "Clinical Pharmacy",
+      "parent": "domain:0916",
+      "short": "Pharmacy",
+      "scope": "Drug interactions",
+      "background": {
+        "required": {
+          "course:MED06": "Interpret drug action in a clinical setting."
+        },
+        "recommended": {}
+      }
+    },
+    "course:SPO04": {
+      "name": "Training Science",
+      "parent": "domain:1014",
+      "short": "Training",
+      "scope": "Load and recovery",
+      "background": {
+        "required": {
+          "course:SPO01": "Relate training load to adaptation."
+        },
+        "recommended": {}
+      }
+    },
+    "course:AGR01": {
+      "name": "Agronomy",
+      "parent": "domain:0811",
+      "short": "Agronomy",
+      "scope": "Crop rotation",
+      "background": {
+        "required": {},
+        "recommended": {
+          "course:AGR07": "Connect management practices to the wider ecosystem."
+        }
+      }
+    },
+    "course:CIV06": {
+      "name": "Hydraulic Engineering",
+      "parent": "domain:0732",
+      "short": "Hydraulics",
+      "scope": "Open channel flow",
+      "background": {
+        "required": {
+          "course:MEC05": "Relate flow, head and losses."
+        },
+        "recommended": {}
+      }
+    },
+    "course:AUT01": {
+      "name": "Vehicle Dynamics",
+      "parent": "domain:0716",
+      "short": "Vehicle motion",
+      "scope": "Tire forces",
+      "background": {
+        "required": {
+          "course:MEC01": "Convert wheel forces into vehicle motion."
+        },
+        "recommended": {
+          "course:MEC05": "Estimate the effect of drag."
+        }
+      }
+    },
+    "course:MTX03": {
+      "name": "Robotics",
+      "parent": "domain:0714",
+      "short": "Robotics",
+      "scope": "Arm kinematics",
+      "background": {
+        "required": {
+          "course:MEC01": "Relate joint torques to link motion."
+        },
+        "recommended": {
+          "course:MTX01": "Connect tracking error to feedback."
+        }
+      }
+    },
+    "course:FIN14": {
+      "name": "Empirical Finance",
+      "parent": "domain:0412",
+      "short": "Finance",
+      "scope": "Event studies",
+      "background": {
+        "required": {
+          "course:ECO03": "Estimate and interpret models of returns."
+        },
+        "recommended": {}
+      }
+    },
+    "course:JOU01": {
+      "name": "Investigative Journalism",
+      "parent": "domain:0321",
+      "short": "Investigations",
+      "scope": "Document analysis",
+      "background": {
+        "required": {},
+        "recommended": {
+          "course:JOU03": "Evaluate evidence in public data."
+        }
+      }
+    },
+    "course:CSC26": {
+      "name": "Computer Vision",
+      "parent": "domain:0613",
+      "short": "Vision",
+      "scope": "Object detection",
+      "background": {
+        "required": {},
+        "recommended": {
+          "course:CSC24": "Compare learned and handcrafted image features."
+        }
+      }
+    },
+    "course:PCD03": {
+      "name": "Development Studies",
+      "parent": "domain:0312",
+      "short": "Foreign aid",
+      "scope": "Measuring development",
+      "background": {
+        "required": {},
+        "recommended": {
+          "course:ECO09": "Consider local economic conditions."
+        }
+      }
+    },
+    "course:URB06": {
+      "name": "Housing and Participation",
+      "parent": "domain:0731",
+      "short": "Housing",
+      "scope": "Residential segregation",
+      "background": {
+        "required": {},
+        "recommended": {
+          "course:URB02": "Relate housing to adjacent uses.",
+          "course:SWK01": "Consider barriers to participation."
+        }
+      }
+    },
+    "course:SWK04": {
+      "name": "Social Welfare Systems",
+      "parent": "domain:0923",
+      "short": "Welfare types",
+      "scope": "Access to services",
+      "background": {
+        "required": {},
+        "recommended": {
+          "course:SWK01": "Compare the goals of different welfare systems."
+        }
+      }
+    },
+    "course:SWK08": {
+      "name": "Community Work",
+      "parent": "domain:0923",
+      "short": "Community",
+      "scope": "Local participation",
+      "background": {
+        "required": {},
+        "recommended": {
+          "course:SNE06": "Recognize channels for civic participation.",
+          "course:SWK01": "Connect local issues to policy decisions."
+        }
+      }
+    },
+    "subject:function": {
+      "name": "Function",
+      "parent": "course:MAT18",
+      "background": {"required": {}, "recommended": {}}
+    },
+    "subject:derivative": {
+      "name": "Derivative",
+      "parent": "course:MAT01",
+      "background": {
+        "required": {
+          "subject:function": "Identify the function whose rate of change is sought."
+        },
+        "recommended": {}
+      }
+    },
+    "subject:velocity": {
+      "name": "Instantaneous velocity",
+      "parent": "course:PHY01",
+      "background": {
+        "required": {
+          "subject:derivative": "Differentiate position with respect to time."
+        },
+        "recommended": {}
+      }
+    },
+    "subject:acceleration": {
+      "name": "Instantaneous acceleration",
+      "parent": "course:PHY01",
+      "background": {
+        "required": {
+          "subject:velocity": "Differentiate the velocity function."
+        },
+        "recommended": {}
+      }
+    },
+    "subject:force-balance": {
+      "name": "Force balance",
+      "parent": "course:MEC01",
+      "background": {
+        "required": {
+          "subject:acceleration": "Relate the net force to acceleration in dynamics."
+        },
+        "recommended": {}
+      }
+    },
+    "subject:industrialization": {
+      "name": "Industrialization",
+      "parent": "course:HIS04",
+      "background": {"required": {}, "recommended": {}}
+    },
+    "subject:institutions": {
+      "name": "Social institutions",
+      "parent": "course:SOC01",
+      "background": {
+        "required": {},
+        "recommended": {
+          "subject:industrialization": "Compare institutions as work moved into factories."
+        }
+      }
+    },
+    "subject:democracy": {
+      "name": "Representative democracy",
+      "parent": "course:POL02",
+      "background": {
+        "required": {},
+        "recommended": {
+          "subject:institutions": "Place elections in their social context.",
+          "course:HIS04": "Compare changes in representation over time."
+        }
+      }
+    },
+    "subject:elections": {
+      "name": "Elections in representative democracies",
+      "parent": "course:POL02",
+      "background": {
+        "required": {
+          "subject:democracy": "Identify the role of an elected representative."
+        },
+        "recommended": {}
+      }
+    },
+    "subject:energy": {
+      "name": "Mechanical energy",
+      "parent": "course:PHY01",
+      "background": {"required": {}, "recommended": {}}
+    },
+    "subject:bernoulli": {
+      "name": "Bernoulli equation",
+      "parent": "course:MEC05",
+      "background": {
+        "required": {
+          "subject:energy": "Read the energy balance along a streamline."
+        },
+        "recommended": {
+          "subject:force-balance": "Compare the momentum and energy descriptions of flow."
+        }
+      }
+    },
+    "subject:continuity": {
+      "name": "Continuity",
+      "parent": "course:MEC05",
+      "background": {"required": {}, "recommended": {}}
+    },
+    "subject:hydrostatic": {
+      "name": "Hydrostatic pressure",
+      "parent": "course:MEC05",
+      "background": {"required": {}, "recommended": {}}
+    },
+    "subject:venturi": {
+      "name": "Venturi flowmeter with open liquid columns",
+      "parent": "course:MEC05",
+      "background": {
+        "required": {
+          "subject:bernoulli": "Convert pressure difference to a speed relationship.",
+          "subject:continuity": "Relate the two speeds through the areas.",
+          "subject:hydrostatic": "Convert a height difference to pressure."
+        },
+        "recommended": {}
+      }
+    }
+  }
+}

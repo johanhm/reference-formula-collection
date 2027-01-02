@@ -1,13 +1,15 @@
 # Where things go
 
-The book has four levels: **source / domain / discipline / course**. Every course has one place. Everyone who needs it from somewhere else gets a link, not a copy.
+Readers browse by **source → domain → course → subject**. Editors store courses under **source / local volume group / discipline / course**. Every course has one home. Other routes link to it.
 
-| Level | Question it answers | Example |
+| Reader level | Meaning | Example |
 | --- | --- | --- |
-| Source | Where do you normally learn this? | University |
-| Domain | Which large field is it? | Engineering and Technology |
-| Discipline | Which subject or profession is it? | Automotive Engineering (`AUT`) |
-| Course | Which part of the subject is it? | `AUT09` Tire Mechanics |
+| Source | Usual learning setting | University |
+| Domain | ISCED-F broad field | 07 Engineering, manufacturing and construction |
+| Course | Coherent set of outcomes | Tire Mechanics (`AUT09`) |
+| Subject | Lookup unit with a permanent key | Slip angle |
+
+The local folder is 03 Engineering and Technology. Automotive Engineering (`AUT`) is its discipline. These two editorial labels organize files and editions.
 
 ## Step 1: Source
 
@@ -20,33 +22,19 @@ The source is chosen for a whole **discipline**, never for a single course. Go f
 | 3 | Do you need it only in a job, and learn it there? | **Work** |
 | 4 | Is it something most adults need, or a hobby? | **Life** |
 
-A hobby that needs a certificate, such as hunting or flying, is still a hobby and goes in Life. It lists the university theory it builds on in `needs`.
+A hobby that needs a certificate, such as hunting or flying, is still a hobby and goes in Life. A practical skill can draw on university theory through its background metadata.
 
-**Reference** has no content of its own. Symbols, standards, laws and constants live in the subject that uses them, and the last chapter collects them. See [symbols and standards](symbols-and-standards.md).
+**Reference** contains the compiled symbol and standards registers, basic statistics, compact tables and index. Large directories such as countries and currencies have their own [attachment PDFs](attachments.md). A [cross-field appendix](prerequisites.md#optional-appendix) can follow the index if the edition requests it. Symbols, standards, laws and constants live with the subject that uses them. See [symbols and standards](symbols-and-standards.md).
 
 Because university comes first, a skill you use at home can still belong there. Training belongs to Sports Science, and handling emotions belongs to Psychology.
 
 ## Step 2: Domain
 
-- Place a discipline by **what it is about**, not by who uses it.
-- No leftover domains such as "Interdisciplinary" or "Other". A mixed subject goes to the field where most of its basic courses are.
-- When it is unclear, look the subject up in the international list ISCED-F 2013 and use this table:
+Use [ISCED-F 2013](classification.md) for the public domain across all sources. Classify each course by its main subject matter. Start with the [candidate fields](isced.json). Check the syllabus against UNESCO's inclusions and exclusions before selecting a detailed field. Its first three digits give the narrow field and the first two give the domain. For Tire Mechanics, the path is 07 → 071 → 0716.
 
-| ISCED-F field | Domain here |
-| --- | --- |
-| 00 Generic programs | 00 Foundations. Personal skills: 61 |
-| 01 Education | 05 |
-| 02 Arts and humanities | 08 or 09 |
-| 03 Social sciences, journalism and information | 05 |
-| 04 Business, administration and law | 06 or 07 |
-| 05 Natural sciences, mathematics and statistics | 01 or 02. Environment: 10 |
-| 06 Information and communication technologies | 02. Software and computer engineering: 03 |
-| 07 Engineering, manufacturing and construction | 03. Architecture: 09. Trades: 20 |
-| 08 Agriculture, forestry, fisheries and veterinary | 10. Veterinary: 04 |
-| 09 Health and welfare | 04. Social work, child and youth: 05 |
-| 10 Services | 11. Sports: 04. Tourism: 06. Driving: 21. Home: 60. Hobbies: 63 |
+Leave unsupported assignments open. Keep the course accessible through its source and name. Record the evidence for mixed courses. Never derive a field number from a folder, a course prefix or a prerequisite.
 
-A new domain needs at least two disciplines that do not fit anywhere else.
+Choose a local volume group for the discipline by content and practical print size. A new local group needs at least two disciplines that do not fit elsewhere. It cannot create a new UNESCO field.
 
 ## Step 3: Discipline
 
@@ -67,7 +55,11 @@ Otherwise it is a course in the closest discipline.
 
 ### Theory and practice
 
-The same subject may be in two sources only when the practical version has its own steps, tools or rules. Example: Electrical Engineering explains how current works. `ELI02` Electrical Work at Home shows how to change a switch and what the law lets you do. The practical course lists the theory in `needs` and does not repeat it.
+The same subject may be in two sources only when the practical version has its own steps, tools or rules. Example: Electrical Engineering explains how current works. `ELI02` Electrical Work at Home shows how to change a switch and what the law lets you do. Classify any knowledge the practical subject draws on as required or recommended in its metadata.
+
+## Step 5: Subject
+
+Give each separately searchable idea or skill a name, stable key, location, scope and [background metadata](prerequisites.md#what-authors-record). Use the same key wherever the subject appears. A course title alone cannot identify its required background.
 
 ## Examples of hard cases
 
@@ -93,7 +85,7 @@ The same subject may be in two sources only when the practical version has its o
 
 ## Before a discipline is written
 
-Compare its course list with the course catalogs of two real universities, or with the official training plan for a trade. Add what is missing, remove what does not belong, and note the two catalogs and the date in the discipline's sources.
+Compare the discipline with two university catalogs and their course syllabi, or use the official training plan for a trade. For everyday skills, check a recognized competence framework or a documented practical task. Record the program, level, course, version, date, required or optional status and assessed outcomes. Match these to the subjects, flag omissions and explain local additions. The [Tire Mechanics comparison](classification.md#building-the-curriculum-below-a-field) illustrates how two syllabi inform a course.
 
 ## Who decides
 

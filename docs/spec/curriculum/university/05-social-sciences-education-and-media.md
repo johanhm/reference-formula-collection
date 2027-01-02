@@ -2,11 +2,13 @@
 
 20 disciplines, 169 courses, about 412 sheets. See the [main spec](../../README.md) for depth levels and rules.
 
+The [society review](../../society.md) connects government, history, religion and political ideas. The [world tables](../../world-tables.md) collect country records and statistics from these subjects.
+
 ## SNE Society: Sweden, Nordic and EU (new)
 
 Depth A.
 
-- `SNE01` **Swedish Government**: Parliament; Government; Agencies; Regions and municipalities; Elections
+- `SNE01` **Swedish Government**: Constitutional monarchy and parliamentary democracy, elections, formation and removal of governments, agencies, regions and municipalities
 - `SNE02` **Swedish Welfare System**: Social insurance; Pensions; Health care; Education
 - `SNE03` **Swedish Economy and Taxes**: Public finances; Income tax; VAT; Export industry
 - `SNE04` **Swedish Labor Market Model**: Social partners; Collective agreements; Unemployment insurance
@@ -52,15 +54,15 @@ Depth C.
 
 - `SOC01` **Social Structures**: Institutions; Roles; Networks
 - `SOC02` **Social Stratification**: Class; Mobility; Inequality
-- `SOC03` **Demography**: Fertility; Mortality; Migration
+- `SOC03` **Demography**: Population and age structure, fertility, mortality, migration, census boundaries and estimates
 - `SOC04` **Organizational Sociology**: Bureaucracy; Institutions; Work
-- `SOC05` **Social Research Methods**: Surveys; Interviews; Sampling
+- `SOC05` **Social Research Methods**: Surveys, interviews, sampling, nonresponse, social trust and cross-cultural comparisons
 - `SOC06` **Sociological Theory** (new): Classical theory; Modern theory; Social action
 - `SOC07` **Family and Gender Sociology** (new): Family forms; Work division; Equality measures
 - `SOC08` **Migration and Ethnicity** (new): Integration; Discrimination; Data sources
 - `SOC09` **Digital Society** (new): Platforms; Trust; Digital divide
 - `SOC10` **Urban and Rural Sociology** (new): Neighborhoods; Segregation; Depopulation
-- `SOC11` **Political Sociology and Social Movements** (new): Mobilization; Power; Participation
+- `SOC11` **Political Sociology and Social Movements** (new): Mobilization, power, participation, movement flags and changing meanings of protest symbols
 - `SOC12` **Medical Sociology** (new): Health inequality; Professions; Illness roles
 
 ## ECO Economics
@@ -70,7 +72,7 @@ Depth B.
 - `ECO01` **Microeconomics**: Supply and demand; Elasticity; Market structures
 - `ECO02` **Macroeconomics**: GDP; Inflation; Unemployment
 - `ECO03` **Econometrics**: Regression; Identification; Panel data
-- `ECO04` **Monetary Economics**: Money supply; Interest rates; Central banking
+- `ECO04` **Monetary Economics**: Money supply, interest rates, central banking, currency names, symbols, codes, minor units, issuers, cash denominations and monetary unions
 - `ECO05` **International Economics**: Trade; Exchange rates; Capital flows
 - `ECO06` **Labor Economics**: Wages; Employment; Human capital
 - `ECO07` **Behavioral Economics**: Biases; Preferences; Experiments
@@ -89,15 +91,15 @@ Depth B.
 
 Depth C.
 
-- `POL01` **Political Theory**: Legitimacy; Justice; Authority
-- `POL02` **Comparative Politics**: Institutions; Electoral systems; Regimes
-- `POL03` **International Relations**: Cooperation; Conflict; International institutions
-- `POL04` **Public Administration**: Bureaucracy; Policy implementation; Accountability
+- `POL01` **Political Theory**: Legitimacy, justice, sovereignty, consent, coercion, authority and limits on power
+- `POL02` **Comparative Politics**: [Forms of government](../../society.md#how-people-govern-themselves), monarchy and republic, democracy and autocracy, hybrid regimes, electoral systems, regime change
+- `POL03` **International Relations**: Cooperation, conflict, international institutions, membership, flags and emblems
+- `POL04` **Public Administration**: Bureaucracy, implementation, local self-government, devolution, participatory budgeting and accountability
 - `POL05` **Political Economy**: Institutions; Distribution; Markets
 - `POL06` **Public Policy Analysis** (new): Policy cycle; Instruments; Evaluation
-- `POL07` **Political Behavior** (new): Voting; Opinion; Parties
+- `POL07` **Political Behavior** (new): Parties, voting rights, turnout, opinion surveys, seats and votes, electoral participation gaps
 - `POL08` **European Politics** (new): Party systems; EU policy; Welfare models
-- `POL09` **Political Ideologies** (new): Liberalism; Conservatism; Socialism; Others
+- `POL09` **Political Ideologies** (new): Liberalism, conservatism, socialism, nationalism, anarchism, fascism, feminism, green politics and [related traditions](../../society.md#political-ideas), historical cases and emblems
 - `POL10` **Political Psychology** (new): Polarization; Identity; Motivated reasoning
 
 ## PCD Peace, Conflict and Development Studies (new)
@@ -116,7 +118,7 @@ Depth C.
 - `ANT02` **Cultural Anthropology**: Kinship; Cultural practices; Institutions
 - `ANT03` **Human Evolution**: Hominins; Fossils; Adaptation
 - `ANT04` **Ethnographic Methods**: Participant observation; Interviews; Reflexivity
-- `ANT05` **Political and Economic Anthropology** (new): Exchange; Power; Property
+- `ANT05` **Political and Economic Anthropology** (new): Kinship, bands, tribes and chiefdoms in context, councils, consensus, customary authority, exchange, property and the commons
 - `ANT06` **Medical Anthropology** (new): Illness; Healing practices; Culture and care
 
 ## HGE Human Geography
@@ -124,12 +126,12 @@ Depth C.
 Depth C.
 
 - `HGE01` **Economic Geography**: Industrial location; Trade networks; Regional development
-- `HGE02` **Population Geography**: Migration; Distribution; Demography
+- `HGE02` **Population Geography**: Migration, distribution, demography and [population density](../../collection-model.md#one-observation-several-uses)
 - `HGE03` **Urban Geography**: Urbanization; Segregation; Land use
-- `HGE04` **Geographic Information Systems**: Spatial data; Projections; Spatial analysis
-- `HGE05` **Political Geography** (new): Borders; States; Resources
+- `HGE04` **Geographic Information Systems**: Spatial data, projections, spatial analysis, [thematic maps and comparable layers](../../collection-model.md#world-atlas)
+- `HGE05` **Political Geography** (new): States, nations, resources, borders, dependent and disputed territories, jurisdiction, state formation and succession
 - `HGE06` **Transport and Rural Geography** (new): Accessibility; Commuting; Services
-- `HGE07` **World Map** (new): Countries; Capitals; Seas; Mountains
+- `HGE07` **World Map** (new): Continents, regions, countries, territories, subdivisions, capitals, time zones, land borders, coasts, baselines, territorial seas, exclusive economic zones, disputed boundaries, mountains, geographic codes, national and territorial flags, variants and dates
 
 ## CRM Criminology
 
