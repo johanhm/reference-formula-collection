@@ -153,7 +153,7 @@ def complementary_filter_tilt_angle(figure: Figure) -> None:
 
 
 @picture()
-def linearised_and_sigma_point_uncertainty(figure: Figure) -> None:
+def linearized_and_sigma_point_uncertainty(figure: Figure) -> None:
     """An extended Kalman filter uses the tangent at the estimate, an unscented one sends points through the curve."""
     axes = Axes(
         figure,

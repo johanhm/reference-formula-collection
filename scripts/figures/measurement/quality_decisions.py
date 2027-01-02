@@ -5,7 +5,7 @@ from math import sqrt
 import numpy as np
 from scipy import stats
 
-from drawing import Axes, Figure, LineStyle, Point, evenly_spaced, picture
+from drawing import Axes, Figure, LineStyle, evenly_spaced, picture
 from drawing.uncertainty import normal_density
 
 
@@ -275,40 +275,21 @@ def control_chart_with_process_shift(figure: Figure) -> None:
     axes.text((1, -4.25), "gray: natural variation, leave the process alone", anchor="start")
 
 
-def baseline_axes(
-    figure: Figure,
-    corner: Point,
-    size: Point,
-    x_range: Point,
-    y_range: Point,
-    labels: dict[float, str] | None = None,
-) -> Axes:
-    """Axes that show only a base line with tick labels, without grid and vertical axis."""
-    # An Axes always draws both axis lines, so it draws them on a figure that is thrown away.
-    axes = Axes(
-        Figure(),
-        corner=corner,
-        size=size,
-        x_range=x_range,
-        y_range=y_range,
-        x_ticks=(),
-        y_ticks=(),
-        grid=False,
-    )
-    axes.figure = figure
-    for value, label in (labels or {}).items():
-        x = axes.paper_x(value)
-        figure.line((x, axes.bottom), (x, axes.bottom + 2), thickness=0.6)
-        figure.text((x, axes.bottom + 7 + 2.2), label, size=7)
-    figure.line((axes.left, axes.bottom), (axes.left + axes.width, axes.bottom), thickness=0.8)
-    return axes
-
-
 @picture()
-def process_capability_centred_or_shifted(figure: Figure) -> None:
+def process_capability_centered_or_shifted(figure: Figure) -> None:
     """The same spread fits the limits well when centered and poorly when shifted."""
     deviation = 1 / 5.0
-    axes = baseline_axes(figure, (8, 34), (238, 40), (-1.35, 1.35), (0, 2.05))
+    axes = Axes(
+        figure,
+        corner=(8, 34),
+        size=(238, 40),
+        x_range=(-1.35, 1.35),
+        y_range=(0, 2.05),
+        x_ticks=(),
+        y_ticks=(),
+        y_axis=False,
+        grid=False,
+    )
     curves: tuple[tuple[float, LineStyle], ...] = ((0, "solid"), (0.4, "dashed"))
     for mean, style in curves:
         axes.curve(lambda x, *, mean=mean: normal_density(x, mean, deviation), style=style)

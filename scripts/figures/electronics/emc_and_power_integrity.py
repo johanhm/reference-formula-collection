@@ -6,11 +6,8 @@ from math import log10, pi, sqrt
 
 from drawing import Axes, Figure, LineStyle, evenly_spaced, picture
 from drawing.circuits import Circuit, parallel
+from drawing.signals import decibels
 from drawing.waveforms import Waveform
-
-
-def decibels(ratio: complex) -> float:
-    return 20 * log10(abs(ratio))
 
 
 @picture()

@@ -25,7 +25,7 @@
     [$ g_k = (P_(k-1) phi_k)/(lambda + phi_k^T P_(k-1) phi_k), quad hat(theta)_k = hat(theta)_(k-1) + g_k (y_k - phi_k^T hat(theta)_(k-1)) $],
     [Updates the estimate with every sample, without storing old data; $P_k = (P_(k-1) - g_k phi_k^T P_(k-1))\/lambda$. Forgetting factor $lambda$ remembers about $1\/(1 - lambda)$ samples. Without excitation $P$ grows: pause then.],
     [Slowly changing plants: battery resistance, vehicle mass.]),
-  fig-card("33B-07", "Excitation & measured response", picture: "control/excitation-and-parameter-correlation",
+  fig-card("33B-07", "Excitation & measured response", picture: "control/measured-frequency-response-and-coherence",
     [$ hat(G)(f) = S_(u y)/S_(u u), quad gamma^2 = abs(S_(u y))^2/(S_(u u) S_(y y)) $],
     [Only frequencies present in the input can be identified (persistent excitation): use a sweep, a random binary signal or noise. $S$ are averaged spectra. Trust the result where the coherence $gamma^2$ is close to 1.],
     [First-order plant with 5 Hz corner frequency, 60 averages.]),

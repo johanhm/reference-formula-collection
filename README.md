@@ -85,7 +85,6 @@ scripts/
   figures/TOPIC/            # One file per sheet, one function per figure
   old_figure_scripts.py     # Runs generate_NN_*.py until the last chapter is converted
   figkit.py                 # Old drawing kit, used by generate_NN_*.py
-  circuitkit.py             # Old circuit symbols for chapter 30
   symbolkit.py              # Old grid of drawing symbols for chapter 61
   generate_NN_*.py          # Figures of chapter NN, not converted yet
   refresh_index.py          # Page ranges and alphabetical index

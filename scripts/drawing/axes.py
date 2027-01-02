@@ -47,7 +47,7 @@ class Axes:
 
     Without corner and size it fills the figure. Its methods take data values, not paper positions.
     Ticks are chosen automatically; give a list of values, a dictionary from value to label,
-    or () for none.
+    or () for none. With y_axis=False only the line at the bottom is drawn.
     """
 
     def __init__(
@@ -65,6 +65,7 @@ class Axes:
         x_logarithmic: bool = False,
         y_logarithmic: bool = False,
         grid: bool = True,
+        y_axis: bool = True,
         zero_lines: bool = False,
         text_size: float = 7,
     ) -> None:
@@ -79,7 +80,12 @@ class Axes:
         self._draw_y_ticks(label_ticks(y_ticks, y_range, logarithmic=y_logarithmic), grid=grid)
         left, right = svg_number(self.left), svg_number(self.left + self.width)
         top, bottom = svg_number(self.top), svg_number(self.bottom)
-        figure.path(f"M{left} {top}V{bottom}H{right}", thickness=0.8)
+        if y_axis:
+            figure.path(f"M{left} {top}V{bottom}H{right}", thickness=0.8)
+        else:
+            figure.line(
+                (self.left, self.bottom), (self.left + self.width, self.bottom), thickness=0.8
+            )
         if x_label:
             baseline = self.bottom + 2.1 * text_size + 3.4
             figure.text((self.center_x, baseline), x_label, size=text_size + 0.3)

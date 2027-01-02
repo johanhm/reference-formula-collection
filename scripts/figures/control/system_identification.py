@@ -227,7 +227,7 @@ def recursive_least_squares_convergence(figure: Figure) -> None:
 
 
 @picture()
-def excitation_and_parameter_correlation(figure: Figure) -> None:
+def measured_frequency_response_and_coherence(figure: Figure) -> None:
     """The measured frequency response lies on the true one where the coherence is high."""
     rng = np.random.default_rng(3)
     record_length, records = 256, 60

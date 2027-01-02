@@ -9,7 +9,7 @@
     [$ hat(theta)_k = alpha (hat(theta)_(k-1) + omega_k T) + (1-alpha) theta_"acc", quad alpha = tau/(tau + T) $],
     [Joins two sensors that are good in different frequency ranges. The two filters add up to one, so no phase is lost. One tuning value; the simplest useful sensor fusion for tilt angles.],
     [Gyroscope for fast motion, gravity for the long term.]),
-  fig-card("33E-03", "Nonlinear Kalman filters", picture: "control/linearised-and-sigma-point-uncertainty",
+  fig-card("33E-03", "Nonlinear Kalman filters", picture: "control/linearized-and-sigma-point-uncertainty",
     [$ F_k = lr((partial f)/(partial x) |)_(hat(x)), quad H_k = lr((partial h)/(partial x) |)_(hat(x)^-) $],
     [EKF: linearize at the estimate, then use the same equations. Can diverge after a poor start. UKF: pass $2 n + 1$ chosen points through the true function; no derivatives and more accurate for strong curvature.],
     [Radar, GPS and battery models are nonlinear.]),

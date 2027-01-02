@@ -1,15 +1,12 @@
 """Sensor signals: bridge amplifier, filters, transimpedance stage, NTC, shunt and ADC."""
 
 from functools import partial
-from math import exp, log, log10, pi, sqrt
+from math import exp, log, pi, sqrt
 
 from drawing import WIDE, Axes, Figure, LineStyle, picture
 from drawing.circuits import Circuit
+from drawing.signals import decibels
 from drawing.waveforms import Waveform
-
-
-def decibels(ratio: complex) -> float:
-    return 20 * log10(abs(ratio))
 
 
 @picture(size=WIDE)

@@ -25,7 +25,7 @@
     [$ "UCL, LCL" = overline(overline(x)) plus.minus 3 sigma/sqrt(n) $],
     [Mean of $n$ parts per sample over time. React to a point outside, or to eight in a row on one side. A stable process gives one false alarm in about 370 points. The limits come from the process, never from the tolerance.],
     [The process shifted after sample 16.]),
-  fig-card("41C-07", "Process capability", picture: "measurement/process-capability-centred-or-shifted",
+  fig-card("41C-07", "Process capability", picture: "measurement/process-capability-centered-or-shifted",
     [$ C_p = ("USL" - "LSL")/(6 sigma), quad C_(p k) = (min("USL" - mu, mu - "LSL"))/(3 sigma) $],
     [USL, LSL: specification limits. $C_p$ compares tolerance and spread, $C_(p k)$ also punishes a shifted mean. Often 1.33 is required, 1.67 for critical features. Valid only for a stable, roughly normal process.],
     [Same spread; the dashed process is no longer centered.]),

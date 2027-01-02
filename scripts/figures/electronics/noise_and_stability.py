@@ -4,17 +4,14 @@ import random
 from cmath import phase
 from collections.abc import Sequence
 from functools import partial
-from math import degrees, log10, pi, radians, sin, sqrt, tan
+from math import degrees, pi, radians, sin, sqrt, tan
 
 from drawing import Axes, Figure, LineStyle, Point, evenly_spaced, picture
 from drawing.circuits import Circuit
 from drawing.differential_equations import runge_kutta
+from drawing.signals import decibels
 
 BOLTZMANN = 1.380649e-23
-
-
-def decibels(ratio: complex) -> float:
-    return 20 * log10(abs(ratio))
 
 
 def noise_density(resistance: float, temperature: float = 300) -> float:

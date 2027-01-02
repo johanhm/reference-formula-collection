@@ -151,7 +151,7 @@ def noise_reduction_by_averaging(figure: Figure) -> None:
 
 @picture()
 def sensor_lag_and_response_time(figure: Figure) -> None:
-    """A sensor approaches the new value step by step and needs several time constants."""
+    """A sensor approaches the new value ever more slowly and needs several time constants."""
     axes = Axes(
         figure,
         x_range=(0, 6),

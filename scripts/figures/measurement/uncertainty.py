@@ -5,7 +5,7 @@ from math import exp, sqrt
 import numpy as np
 from scipy import stats
 
-from drawing import WIDE, Anchor, Axes, Figure, Fill, Gray, Point, evenly_spaced, picture
+from drawing import WIDE, Anchor, Axes, Figure, Fill, Gray, evenly_spaced, picture
 from drawing.uncertainty import normal_density
 
 
@@ -270,35 +270,6 @@ def resistance_uncertainty_budget(figure: Figure) -> None:
     )
 
 
-def baseline_axes(
-    figure: Figure,
-    corner: Point,
-    size: Point,
-    x_range: Point,
-    y_range: Point,
-    labels: dict[float, str] | None = None,
-) -> Axes:
-    """Axes that show only a base line with tick labels, without grid and vertical axis."""
-    # An Axes always draws both axis lines, so it draws them on a figure that is thrown away.
-    axes = Axes(
-        Figure(),
-        corner=corner,
-        size=size,
-        x_range=x_range,
-        y_range=y_range,
-        x_ticks=(),
-        y_ticks=(),
-        grid=False,
-    )
-    axes.figure = figure
-    for value, label in (labels or {}).items():
-        x = axes.paper_x(value)
-        figure.line((x, axes.bottom), (x, axes.bottom + 2), thickness=0.6)
-        figure.text((x, axes.bottom + 7 + 2.2), label, size=7)
-    figure.line((axes.left, axes.bottom), (axes.left + axes.width, axes.bottom), thickness=0.8)
-    return axes
-
-
 @picture()
 def coverage_factor_under_bell_curve(figure: Figure) -> None:
     """The wider the interval of k standard uncertainties, the larger the share of values it covers."""
@@ -311,7 +282,17 @@ def coverage_factor_under_bell_curve(figure: Figure) -> None:
         2: "+2*u*",
         3: "*y* + 3*u*",
     }
-    axes = baseline_axes(figure, (14, 6), (234, 44), (-3.6, 3.6), (0, 0.42), labels)
+    axes = Axes(
+        figure,
+        corner=(14, 6),
+        size=(234, 44),
+        x_range=(-3.6, 3.6),
+        y_range=(0, 0.42),
+        x_ticks=labels,
+        y_ticks=(),
+        y_axis=False,
+        grid=False,
+    )
     areas: tuple[tuple[int, Fill], ...] = ((3, "light-gray"), (2, "gray"), (1, "dark-gray"))
     for factor, fill in areas:
         axes.fill_area(

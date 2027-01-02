@@ -1,7 +1,6 @@
 """Run the generate_NN_*.py scripts of the chapters that are not in figures/ yet.
 
-Delete this file together with the last of those scripts, figkit.py, circuitkit.py and
-symbolkit.py.
+Delete this file together with the last of those scripts, figkit.py and symbolkit.py.
 """
 
 import os
@@ -15,7 +14,7 @@ SCRIPTS = Path(__file__).resolve().parent
 
 
 def old_scripts() -> dict[str, Path]:
-    """All old scripts by name, for example "generate_30_electronics"."""
+    """All old scripts by name, for example "generate_32_signals"."""
     return {file.stem: file for file in sorted(SCRIPTS.glob("generate_*.py"))}
 
 
@@ -28,7 +27,7 @@ def scripts_using(changed_modules: Iterable[str]) -> set[str]:
         )
         for name, file in old_scripts().items()
     }
-    imports |= {"circuitkit": {"figkit"}, "symbolkit": {"figkit"}}
+    imports |= {"symbolkit": {"figkit"}}
     while new := {name for name, used in imports.items() if used & affected} - affected:
         affected |= new
     return affected & set(old_scripts())

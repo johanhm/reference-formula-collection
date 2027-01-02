@@ -3,7 +3,7 @@
 draw.py                            everything
 draw.py functions                  all pictures of one folder
 draw.py functions/linear-function  one picture; the short name linear-function also works
-draw.py generate_30_electronics    an old script
+draw.py generate_01_foundations    an old script
 draw.py --changed                  what is affected by files changed since the last commit
 draw.py --list                     names and descriptions; draws nothing
 """
