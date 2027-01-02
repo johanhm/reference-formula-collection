@@ -1,10 +1,10 @@
-# 60 Home and Household
+# Home and Household
 
 5 disciplines, 32 courses, about 89 sheets. See the [main spec](../../README.md) for depth levels and rules.
 
 ## COO Cooking and Food (new)
 
-Depth B.
+Depth B. UNESCO field 1011 Domestic services.
 
 - `COO01` **Kitchen Skills and Tools**: Knives; Heat; Measuring; Order of work
 - `COO02` **Cooking Methods**: Boil; Fry; Roast; Braise; Core temperatures
@@ -18,7 +18,7 @@ Depth B.
 
 ## CLO Clothing and Textile Care (new)
 
-Depth C.
+Depth C. UNESCO field 1011 Domestic services.
 
 - `CLO01` **Laundry and Stains**: Care symbols; Temperatures; Stain types
 - `CLO02` **Sewing and Repair**: Stitches; Buttons; Hems; Zippers; Patches
@@ -28,7 +28,7 @@ Depth C.
 
 ## HOM Home and Household (new)
 
-Depth B.
+Depth B. UNESCO field 1011 Domestic services.
 
 - `HOM01` **Cleaning**: Surfaces; Acid and base cleaners; What not to mix; Routines
 - `HOM02` **Home Maintenance Calendar**: Filters; Gutters; Drains; Alarms; Moisture
@@ -41,7 +41,7 @@ Depth B.
 
 ## GAR Garden and Plants (new)
 
-Depth B.
+Depth B. UNESCO field 0812 Horticulture.
 
 - `GAR01` **Soil, Compost and Fertilizer**: Soil types; pH; Nutrients; Compost
 - `GAR02` **Garden Calendar and Growing Zones**: Swedish zones; Frost; Sowing times
@@ -54,7 +54,7 @@ Depth B.
 
 ## PAR Children and Parenting (new)
 
-Depth C.
+Depth C. UNESCO field 0031 Personal skills and development.
 
 - `PAR01` **Baby Care**: Feeding; Sleep; Safety
 - `PAR02` **Growing Up**: Play; Limits; School; Teenagers

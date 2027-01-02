@@ -77,7 +77,7 @@
   ],
   block(height: 202mm)[
     #heading("What readers can download")
-    #branch("Learning", (file("Prerequisites.pdf", "Graph and dependency counts", built: true),))
+    #branch("Learning", (file("Learning-paths.pdf", "What to learn first, and a table", built: true),))
     #v(1fr)
     #branch("Places", (
       file("Countries.pdf", "Profiles, capitals, land and sea borders", built: true),

@@ -1,15 +1,14 @@
 # Where things go
 
-Readers browse by **source → domain → course → subject**. Editors store courses under **source / local volume group / discipline / course**. Every course has one home. Other routes link to it.
+Everything follows **source → domain → discipline → course → subject**. Every course has one home. Other places link to it.
 
-| Reader level | Meaning | Example |
+| Level | Meaning | Example |
 | --- | --- | --- |
-| Source | Usual learning setting | University |
-| Domain | ISCED-F broad field | 07 Engineering, manufacturing and construction |
-| Course | Coherent set of outcomes | Tire Mechanics (`AUT09`) |
-| Subject | Lookup unit with a permanent key | Slip angle |
-
-The local folder is 03 Engineering and Technology. Automotive Engineering (`AUT`) is its discipline. These two editorial labels organize files and editions.
+| Source | Where you usually learn it | University |
+| Domain | At university the [UNESCO broad field](classification.md). Elsewhere a plain name | 07 Engineering, manufacturing and construction |
+| Discipline | Courses that belong together | Automotive Engineering (`AUT`) |
+| Course | One set of things to learn | Tire Mechanics (`AUT09`) |
+| Subject | One idea to look up, with a permanent key | Slip angle |
 
 ## Step 1: Source
 
@@ -30,11 +29,13 @@ Because university comes first, a skill you use at home can still belong there. 
 
 ## Step 2: Domain
 
-Use [ISCED-F 2013](classification.md) for the public domain across all sources. Classify each course by its main subject matter. Start with the [candidate fields](isced.json). Check the syllabus against UNESCO's inclusions and exclusions before selecting a detailed field. Its first three digits give the narrow field and the first two give the domain. For Tire Mechanics, the path is 07 → 071 → 0716.
+**University:** use the UNESCO field where most of the discipline's teaching belongs. Look it up in UNESCO's [detailed descriptions and alphabetical index](classification.md#other-lists-that-were-compared). Write the field and the reason in [fields.json](fields.json). The first two digits give the domain. For Automotive Engineering that is 0716, so domain 07.
 
-Leave unsupported assignments open. Keep the course accessible through its source and name. Record the evidence for mixed courses. Never derive a field number from a folder, a course prefix or a prerequisite.
+- The whole discipline goes to one field. A course that clearly belongs elsewhere gets its own number for searching, but stays with its discipline.
+- If a reader may look in another domain first, add that domain to `also`. The other file then starts with a link.
+- Units, notation and scientific method stay in Foundations, without a number.
 
-Choose a local volume group for the discipline by content and practical print size. A new local group needs at least two disciplines that do not fit elsewhere. It cannot create a new UNESCO field.
+**Trade school, work and life:** use the group with the closest name. A new group needs at least two disciplines that do not fit anywhere else. It gets a name, never a number.
 
 ## Step 3: Discipline
 

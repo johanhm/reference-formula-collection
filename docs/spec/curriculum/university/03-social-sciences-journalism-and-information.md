@@ -1,12 +1,34 @@
-# 05 Social Sciences, Education and Media
+# 03 Social sciences, journalism and information
 
-20 disciplines, 169 courses, about 412 sheets. See the [main spec](../../README.md) for depth levels and rules.
+17 disciplines, 143 courses, about 364 sheets. See the [main spec](../../README.md) for depth levels and rules.
 
-The [society review](../../society.md) connects government, history, religion and political ideas. The [world tables](../../world-tables.md) collect country records and statistics from these subjects.
+**Also look here:** `PMG` Public Management is in 04. `URB` Urban Planning is in 07.
+
+## ECO Economics
+
+Depth B. UNESCO field 0311 Economics.
+
+- `ECO01` **Microeconomics**: Supply and demand; Elasticity; Market structures
+- `ECO02` **Macroeconomics**: GDP; Inflation; Unemployment
+- `ECO03` **Econometrics**: Regression; Identification; Panel data
+- `ECO04` **Monetary Economics**: Money supply, interest rates, central banking, currency names, symbols, codes, minor units, issuers, cash denominations and monetary unions
+- `ECO05` **International Economics**: Trade; Exchange rates; Capital flows
+- `ECO06` **Labor Economics**: Wages; Employment; Human capital
+- `ECO07` **Behavioral Economics**: Biases; Preferences; Experiments
+- `ECO08` **Public Economics**: Taxation; Public goods; Externalities
+- `ECO09` **Development Economics**: Growth; Poverty; Institutions
+- `ECO10` **Industrial Organization** (new): Market power; Entry; Regulation
+- `ECO11` **Environmental and Energy Economics** (new): Carbon price; Abatement cost; Discounting
+- `ECO12` **Financial Crises and Economic Growth** (new): Credit cycles; Productivity; Institutions
+- `ECO13` **History of Economic Thought** (new): Main schools; Key ideas; Evidence
+- `ECO14` **Urban and Regional Economics** (new): Agglomeration; Land rent; Commuting
+- `ECO15` **Inequality and Welfare Economics** (new): Gini index; Redistribution; Efficiency
+- `ECO16` **Experimental Economics** (new): Lab and field tests; Fairness; Trust games
+- `ECO17` **Mathematical Economics** (new): Optimization; Equilibrium; Dynamic models
 
 ## SNE Society: Sweden, Nordic and EU (new)
 
-Depth A.
+Depth A. UNESCO field 0312 Political sciences and civics.
 
 - `SNE01` **Swedish Government**: Constitutional monarchy and parliamentary democracy, elections, formation and removal of governments, agencies, regions and municipalities
 - `SNE02` **Swedish Welfare System**: Social insurance; Pensions; Health care; Education
@@ -19,9 +41,32 @@ Depth A.
 - `SNE09` **European Union Institutions and Policy**: Institutions; Law making; Budget; Single market
 - `SNE10` **Europe Beyond the EU**: EEA; Council of Europe; NATO; OSCE
 
+## POL Political Science
+
+Depth C. UNESCO field 0312 Political sciences and civics.
+
+- `POL01` **Political Theory**: Legitimacy, justice, sovereignty, consent, coercion, authority and limits on power
+- `POL02` **Comparative Politics**: [Forms of government](../../society.md#how-people-govern-themselves), monarchy and republic, democracy and autocracy, hybrid regimes, electoral systems, regime change
+- `POL03` **International Relations**: Cooperation, conflict, international institutions, membership, flags and emblems
+- `POL04` **Public Administration**: Bureaucracy, implementation, local self-government, devolution, participatory budgeting and accountability
+- `POL05` **Political Economy**: Institutions; Distribution; Markets
+- `POL06` **Public Policy Analysis** (new): Policy cycle; Instruments; Evaluation
+- `POL07` **Political Behavior** (new): Parties, voting rights, turnout, opinion surveys, seats and votes, electoral participation gaps
+- `POL08` **European Politics** (new): Party systems; EU policy; Welfare models
+- `POL09` **Political Ideologies** (new): Liberalism, conservatism, socialism, nationalism, anarchism, fascism, feminism, green politics and [related traditions](../../society.md#political-ideas), historical cases and emblems
+- `POL10` **Political Psychology** (new): Polarization; Identity; Motivated reasoning
+
+## PCD Peace, Conflict and Development Studies (new)
+
+Depth C. UNESCO field 0312 Political sciences and civics.
+
+- `PCD01` **Peace and Conflict Research**: Causes; Mediation; Conflict data
+- `PCD02` **Security Policy**: Deterrence; Alliances; Arms control
+- `PCD03` **Development Studies**: Measures; Aid; Institutions
+
 ## PSY Psychology
 
-Depth B.
+Depth B. UNESCO field 0313 Psychology.
 
 - `PSY01` **Cognitive Psychology**: Memory; Attention; Reasoning
 - `PSY02` **Biological Psychology**: Neural mechanisms; Hormones; Behavior
@@ -48,9 +93,19 @@ Depth B.
 - `PSY23` **Grief, Crisis and Seeking Help** (new): Reactions; Support; Where to get help
 - `PSY24` **Well-Being and Happiness Research** (new): Life satisfaction; What helps; Limits of the evidence
 
+## COG Cognitive Science
+
+Depth C. UNESCO field 0313 Psychology.
+
+- `COG01` **Cognition**: see `PSY01` Cognitive Psychology (Psychology)
+- `COG02` **Computational Cognition**: Cognitive architectures; Learning models; Simulation
+- `COG03` **Neuroscience**: see `NEU03` Cognitive Neuroscience (Neuroscience)
+- `COG04` **Psycholinguistics**: Language processing; Acquisition; Comprehension
+- `COG05` **Decision Making and Judgment** (new): Heuristics; Risk perception; Models
+
 ## SOC Sociology
 
-Depth C.
+Depth C. UNESCO field 0314 Sociology and cultural studies.
 
 - `SOC01` **Social Structures**: Institutions; Roles; Networks
 - `SOC02` **Social Stratification**: Class; Mobility; Inequality
@@ -65,54 +120,9 @@ Depth C.
 - `SOC11` **Political Sociology and Social Movements** (new): Mobilization, power, participation, movement flags and changing meanings of protest symbols
 - `SOC12` **Medical Sociology** (new): Health inequality; Professions; Illness roles
 
-## ECO Economics
-
-Depth B.
-
-- `ECO01` **Microeconomics**: Supply and demand; Elasticity; Market structures
-- `ECO02` **Macroeconomics**: GDP; Inflation; Unemployment
-- `ECO03` **Econometrics**: Regression; Identification; Panel data
-- `ECO04` **Monetary Economics**: Money supply, interest rates, central banking, currency names, symbols, codes, minor units, issuers, cash denominations and monetary unions
-- `ECO05` **International Economics**: Trade; Exchange rates; Capital flows
-- `ECO06` **Labor Economics**: Wages; Employment; Human capital
-- `ECO07` **Behavioral Economics**: Biases; Preferences; Experiments
-- `ECO08` **Public Economics**: Taxation; Public goods; Externalities
-- `ECO09` **Development Economics**: Growth; Poverty; Institutions
-- `ECO10` **Industrial Organization** (new): Market power; Entry; Regulation
-- `ECO11` **Environmental and Energy Economics** (new): Carbon price; Abatement cost; Discounting
-- `ECO12` **Financial Crises and Economic Growth** (new): Credit cycles; Productivity; Institutions
-- `ECO13` **History of Economic Thought** (new): Main schools; Key ideas; Evidence
-- `ECO14` **Urban and Regional Economics** (new): Agglomeration; Land rent; Commuting
-- `ECO15` **Inequality and Welfare Economics** (new): Gini index; Redistribution; Efficiency
-- `ECO16` **Experimental Economics** (new): Lab and field tests; Fairness; Trust games
-- `ECO17` **Mathematical Economics** (new): Optimization; Equilibrium; Dynamic models
-
-## POL Political Science
-
-Depth C.
-
-- `POL01` **Political Theory**: Legitimacy, justice, sovereignty, consent, coercion, authority and limits on power
-- `POL02` **Comparative Politics**: [Forms of government](../../society.md#how-people-govern-themselves), monarchy and republic, democracy and autocracy, hybrid regimes, electoral systems, regime change
-- `POL03` **International Relations**: Cooperation, conflict, international institutions, membership, flags and emblems
-- `POL04` **Public Administration**: Bureaucracy, implementation, local self-government, devolution, participatory budgeting and accountability
-- `POL05` **Political Economy**: Institutions; Distribution; Markets
-- `POL06` **Public Policy Analysis** (new): Policy cycle; Instruments; Evaluation
-- `POL07` **Political Behavior** (new): Parties, voting rights, turnout, opinion surveys, seats and votes, electoral participation gaps
-- `POL08` **European Politics** (new): Party systems; EU policy; Welfare models
-- `POL09` **Political Ideologies** (new): Liberalism, conservatism, socialism, nationalism, anarchism, fascism, feminism, green politics and [related traditions](../../society.md#political-ideas), historical cases and emblems
-- `POL10` **Political Psychology** (new): Polarization; Identity; Motivated reasoning
-
-## PCD Peace, Conflict and Development Studies (new)
-
-Depth C.
-
-- `PCD01` **Peace and Conflict Research**: Causes; Mediation; Conflict data
-- `PCD02` **Security Policy**: Deterrence; Alliances; Arms control
-- `PCD03` **Development Studies**: Measures; Aid; Institutions
-
 ## ANT Anthropology
 
-Depth C.
+Depth C. UNESCO field 0314 Sociology and cultural studies.
 
 - `ANT01` **Biological Anthropology**: Primates; Human variation; Evolution
 - `ANT02` **Cultural Anthropology**: Kinship; Cultural practices; Institutions
@@ -123,7 +133,7 @@ Depth C.
 
 ## HGE Human Geography
 
-Depth C.
+Depth C. UNESCO field 0314 Sociology and cultural studies.
 
 - `HGE01` **Economic Geography**: Industrial location; Trade networks; Regional development
 - `HGE02` **Population Geography**: Migration, distribution, demography and [population density](../../collection-model.md#one-observation-several-uses)
@@ -135,7 +145,7 @@ Depth C.
 
 ## CRM Criminology
 
-Depth C.
+Depth C. UNESCO field 0314 Sociology and cultural studies.
 
 - `CRM01` **Criminal Behavior**: Risk factors; Developmental pathways; Offending patterns
 - `CRM02` **Crime Statistics**: Reporting bias; Measurement; Trends
@@ -145,25 +155,34 @@ Depth C.
 - `CRM06` **Penology and Rehabilitation** (new): Sanctions; Prison; Treatment effects
 - `CRM07` **Economic, Organized and Cybercrime** (new): Fraud; Networks; Investigation
 
-## EDU Education Science
+## GDS Gender Studies (new)
 
-Depth C.
+Depth C. UNESCO field 0314 Sociology and cultural studies.
 
-- `EDU01` **Learning Theory**: Memory; Practice; Transfer
-- `EDU02` **Educational Psychology**: Motivation; Cognitive load; Development
-- `EDU03` **Curriculum Design**: Learning objectives; Sequencing; Alignment
-- `EDU04` **Educational Assessment**: Validity; Reliability; Feedback
-- `EDU05` **Pedagogy**: Instructional methods; Classroom interaction; Evaluation
-- `EDU06` **Adult and Workplace Learning** (new): Experience; Deliberate practice; Transfer
-- `EDU07` **Educational Technology** (new): Multimedia principles; Feedback systems; Evidence
-- `EDU08` **Education Policy and Systems** (new): Swedish school system; Comparisons; Equality
-- `EDU09` **Multilingual Education** (new): Language support; Mother tongue; Evidence
-- `EDU10` **School Leadership** (new): Quality work; Organization; Legal duties
-- `EDU11` **Learning How to Learn** (new): Recall practice; Spacing; Sleep; Myths
+- `GDS01` **Gender and Society**: Concepts; Work and pay; Statistics
+- `GDS02` **History of Gender Equality**: Rights; Suffrage; Reforms
+- `GDS03` **Theories and Methods**: Main theories; Critique; Data
+
+## STS Science and Technology Studies (new)
+
+Depth C. UNESCO field 0314 Sociology and cultural studies.
+
+- `STS01` **Technology and Society**: Adoption; Responsibility; Unintended effects
+- `STS02` **Science Policy**: Funding; Expertise; Risk communication
+
+## CUH Cultural Studies and Heritage (new)
+
+Depth C. UNESCO field 0314 Sociology and cultural studies.
+
+- `CUH01` **Ethnology and Folklore**: Customs; Tales; Everyday life
+- `CUH02` **Cultural Heritage and Museums**: Collections, preservation, exhibition, cultural participation and access
+- `CUH03` **Area Studies**: Regional profiles, language, politics, economy, cultural work, local symbols and comparison of sources
+- `CUH04` **Digital Humanities**: Text encoding; Corpus analysis; Historical maps
+- `CUH05` **Sami and Indigenous Studies**: History, land, culture, self-government, representative bodies, flags and emblems across borders
 
 ## COM Communication Science
 
-Depth C.
+Depth C. UNESCO field 0321 Journalism and reporting.
 
 - `COM01` **Communication Theory**: Models; Channels; Feedback
 - `COM02` **Media Research**: Content analysis; Audience studies; Media effects
@@ -176,69 +195,9 @@ Depth C.
 - `COM09` **Science and Health Communication** (new): Risk numbers; Trust; Plain language
 - `COM10` **Interpersonal Communication** (new): Listening; Nonverbal signals; Relations
 
-## SWK Social Work
-
-Depth C.
-
-- `SWK01` **Social Policy**: Welfare systems; Eligibility; Policy evaluation
-- `SWK02` **Human Development**: Lifespan; Family systems; Social context
-- `SWK03` **Social Interventions**: Case management; Assessment; Outcome evaluation
-- `SWK04` **Social Welfare Systems**: Services; Coordination; Access
-- `SWK05` **Social Work Methods** (new): Interview; Investigation; Network work
-- `SWK06` **Child and Family Welfare** (new): Protection; Support; Law links
-- `SWK07` **Disability, Elderly and Addiction Services** (new): Support forms; Participation; Outcomes
-- `SWK08` **Community Work** (new): Mobilization; Cooperation; Prevention
-
-## CYF Child, Youth and Family Studies (new)
-
-Depth C.
-
-- `CYF01` **Child Development**: Milestones; Attachment; Play
-- `CYF02` **Youth Work**: Leisure; Participation; Prevention
-- `CYF03` **Family Science**: Family stages; Parenting research; Separation
-
-## GDS Gender Studies (new)
-
-Depth C.
-
-- `GDS01` **Gender and Society**: Concepts; Work and pay; Statistics
-- `GDS02` **History of Gender Equality**: Rights; Suffrage; Reforms
-- `GDS03` **Theories and Methods**: Main theories; Critique; Data
-
-## COG Cognitive Science
-
-Depth C.
-
-- `COG01` **Cognition**: see `PSY01` Cognitive Psychology (Psychology)
-- `COG02` **Computational Cognition**: Cognitive architectures; Learning models; Simulation
-- `COG03` **Neuroscience**: see `NEU03` Cognitive Neuroscience (Neuroscience)
-- `COG04` **Psycholinguistics**: Language processing; Acquisition; Comprehension
-- `COG05` **Decision Making and Judgment** (new): Heuristics; Risk perception; Models
-
-## STS Science and Technology Studies (new)
-
-Depth C.
-
-- `STS01` **Technology and Society**: Adoption; Responsibility; Unintended effects
-- `STS02` **Science Policy**: Funding; Expertise; Risk communication
-
-## TEA Teacher Education
-
-Depth C.
-
-- `TEA01` **Subject Didactics**: Subject representation; Misconceptions; Instruction
-- `TEA02` **Educational Psychology**: see `EDU02` Educational Psychology (Education Science)
-- `TEA03` **Teaching Methodology**: Lesson planning; Instruction; Classroom management
-- `TEA04` **Educational Assessment**: see `EDU04` Educational Assessment (Education Science)
-- `TEA05` **Preschool Education** (new): Play; Language; Care
-- `TEA06` **Special Needs Education** (new): Reading difficulty; Adaptation; Support
-- `TEA07` **Vocational and Adult Education** (new): Workplace learning; Validation; Motivation
-- `TEA08` **Study and Career Guidance** (new): Interview; Choice theory; Labor market information
-- `TEA09` **Folk High School and Driver Education** (new): Adult groups; Practical teaching; Assessment
-
 ## JOU Journalism
 
-Depth C.
+Depth C. UNESCO field 0321 Journalism and reporting.
 
 - `JOU01` **Investigative Journalism**: Research; Interviewing; Document analysis
 - `JOU02` **Source Verification**: Corroboration; Authenticity; Fact checking; Sender; Images; Bias
@@ -247,19 +206,9 @@ Depth C.
 - `JOU05` **News Writing and Editing** (new): Lead; Structure; Headline
 - `JOU06` **Media Ethics and History** (new): Press ethics; Independence; Ownership
 
-## LIS Library and Information Science
-
-Depth C.
-
-- `LIS01` **Information Retrieval**: Indexing; Ranking; Search evaluation
-- `LIS02` **Knowledge Organization**: Taxonomies; Classification; Metadata
-- `LIS03` **Archival Science**: Provenance; Appraisal; Preservation
-- `LIS04` **Information Preservation**: Digital formats; Integrity; Migration
-- `LIS05` **Research Data and Open Science** (new): Persistent identifiers; Metadata; Sharing
-
 ## IFL Influence, Propaganda and Social Media (new)
 
-Depth B.
+Depth B. UNESCO field 0321 Journalism and reporting.
 
 - `IFL01` **History of Propaganda**: World wars; Cold War; State media; Known campaigns
 - `IFL02` **Propaganda Techniques**: Repetition; Fear; Scapegoats; Half-truths; Loaded words; False balance
@@ -272,3 +221,13 @@ Depth B.
 - `IFL09` **Disinformation and Synthetic Media**: Types; Deepfakes; Tracing a source; Checking images
 - `IFL10` **Resistance and Countermeasures**: Warning in advance; Fact-checking; Platform rules; Freedom of speech
 - `IFL11` **Key Research and Books**: Classic theory; Field experiments; Mixed results; Reading list
+
+## LIS Library and Information Science
+
+Depth C. UNESCO field 0322 Library, information and archival studies.
+
+- `LIS01` **Information Retrieval**: Indexing; Ranking; Search evaluation
+- `LIS02` **Knowledge Organization**: Taxonomies; Classification; Metadata
+- `LIS03` **Archival Science**: Provenance; Appraisal; Preservation
+- `LIS04` **Information Preservation**: Digital formats; Integrity; Migration
+- `LIS05` **Research Data and Open Science** (new): Persistent identifiers; Metadata; Sharing

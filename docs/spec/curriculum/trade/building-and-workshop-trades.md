@@ -1,10 +1,10 @@
-# 20 Building and Workshop Trades
+# Building and Workshop Trades
 
 6 disciplines, 24 courses, about 72 sheets. See the [main spec](../../README.md) for depth levels and rules.
 
 ## ELI Electrical Installation (new)
 
-Depth B.
+Depth B. UNESCO field 0713 Electricity and energy.
 
 - `ELI01` **Home Electrical System**: Main panel; Fuses; Residual current device; Protective earth
 - `ELI02` **Electrical Work at Home**: What you may do yourself; Safe isolation; When to call an electrician
@@ -14,7 +14,7 @@ Depth B.
 
 ## PLB Plumbing and Heating (new)
 
-Depth B.
+Depth B. UNESCO field 0732 Building and civil engineering.
 
 - `PLB01` **Pipes and Fittings**: Pipe types; Joints; Tools
 - `PLB02` **Taps, Toilets and Drains**: Shut-off; Drain trap; Dripping tap; Blockage
@@ -23,7 +23,7 @@ Depth B.
 
 ## CAR Carpentry and Woodworking (new)
 
-Depth B.
+Depth B. UNESCO field 0732 Building and civil engineering.
 
 - `CAR01` **Woodworking**: Wood choice; Sawing; Joints; Glue; Surface treatment
 - `CAR02` **Walls, Ceilings and Floors**: Plasterboard; Filler; Flooring; Hanging heavy things
@@ -32,7 +32,7 @@ Depth B.
 
 ## PNT Painting and Decorating (new)
 
-Depth B.
+Depth B. UNESCO field 0732 Building and civil engineering.
 
 - `PNT01` **Preparation and Paint Types**: Cleaning; Primer; Gloss; Amount of paint
 - `PNT02` **Indoor Painting and Wallpapering**: Order of work; Edges; Patterns; Paste
@@ -40,7 +40,7 @@ Depth B.
 
 ## MAS Masonry, Tiling and Concrete (new)
 
-Depth B.
+Depth B. UNESCO field 0732 Building and civil engineering.
 
 - `MAS01` **Concrete and Mortar**: Mixing; Reinforcement; Curing
 - `MAS02` **Tiling and Wet Rooms**: Waterproof layer; Wet room rules; Grout
@@ -48,7 +48,7 @@ Depth B.
 
 ## WSK Workshop Skills (new)
 
-Depth B.
+Depth B. UNESCO field 0715 Mechanics and metal trades.
 
 - `WSK01` **Tools and Fasteners**: Hand tools; Power tools; Screws; Wall plugs
 - `WSK02` **Metalwork and Soldering**: Cutting; Threads; Soldering; Rust

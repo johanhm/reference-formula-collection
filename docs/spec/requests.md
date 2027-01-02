@@ -16,8 +16,8 @@
 | How long until things break? | Good for electronics: bathtub curve, Weibull and wear in `30R1` | `IND04` Reliability Engineering for all products |
 | Why and where is it used? | Not systematic | Rule in the [writing guide](writing-guide.md#why-and-where) |
 | Terms in each section | Only in the index at the end | At the end of every course and subject. See [terms and index](structure.md#terms-and-index) |
-| UNESCO field numbers | Local folder numbers differ | [Standard fields and course audit](classification.md) |
-| Find prerequisites and related fields | No catalog-wide learning relationships | [Required and recommended background at three levels](prerequisites.md) with an optional cross-field appendix |
+| UNESCO numbers instead of our own | Our own domain numbers | [Field numbers](classification.md). Done in the plan |
+| If I want to learn X, what do I need first? With statistics | Missing | [Learning paths](prerequisites.md#learning-paths) |
 | How people govern themselves across history | No dedicated comparison | [Councils, feudal institutions, absolutism, autocracy and democracy](society.md#how-people-govern-themselves) |
 | Religion and political ideologies | No dedicated sheets | [Traditions and worldviews](society.md#religion-and-worldviews) and [political ideas](society.md#political-ideas) |
 | Schematics, flags and religious and political symbols | Five technical symbol sheets plus mathematical notation | [Home subject and one compiled collection](symbols-and-standards.md#flags-and-emblems) in `TAB01` |
@@ -27,7 +27,9 @@
 | Currencies and other long directories as separate downloads | Missing | [Attachment plan](attachments.md) and [compiled examples](examples/collections.md). Keep symbols and basic statistics in the core |
 | Animals, flowers, fruits, crops, companies, cars, aircraft and tanks | No shared illustrated directories | [Entry designs, owners and sources](collection-model.md#illustrated-collections) and [download bundles](attachments.md#expanded-library) |
 | Regions, provinces, time zones, natural resources, people and society on world maps | No common atlas | [Linked geography and map layers](collection-model.md#geography-and-map-layers) backed by the same data as the statistics |
-| A memorable application, history or trivia | Varies across subjects | [One short note per card](writing-guide.md#one-subject-per-card) |
+| Trivia, use, an example or a safety note, but only where it fits | Varies | [The last line of a card](writing-guide.md#the-last-line) |
+| Who found it, when, Nobel Prize | In some texts | [A few gray words beside the title](writing-guide.md#the-parts-of-a-card) |
+| Readable picture code with proper names | 70 long scripts with names like `f` and `a` | [Picture code](structure.md#picture-code) |
 | Visual table of contents in layers | Text list | [Map of the book](README.md#map-of-the-book) |
 | Class, interface, protocol, lambda, callback, overload | `39E` explains interfaces and design patterns, the rest is missing | `CSC18` Programming Language Concepts |
 | Syntax trees and code analysis | One term in `39C` | `CSC20` Program Analysis |

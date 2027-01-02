@@ -1,6 +1,6 @@
 # Country profiles and comparative statistics
 
-[PDF layout](attachments.md) · [Geography and thematic maps](collection-model.md#geography-and-map-layers) · [Compiled tables](curriculum/reference/90-compiled-tables.md) · [Flags and emblems](symbols-and-standards.md#flags-and-emblems) · [Government, religion and political ideas](society.md)
+[PDF layout](attachments.md) · [Geography and thematic maps](collection-model.md#geography-and-map-layers) · [Compiled tables](curriculum/reference/compiled-tables.md) · [Flags and emblems](symbols-and-standards.md#flags-and-emblems) · [Government, religion and political ideas](society.md)
 
 **Proposed for the full edition.** Look up a place in `Countries.pdf` (`TAB09`), its money in `Currencies.pdf` or basic comparisons in the main book (`TAB10`). The two views share records with the teaching subjects and the symbol collection. Keep the world directory out of the main sequence of subject cards.
 

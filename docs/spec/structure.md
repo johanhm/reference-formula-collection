@@ -4,43 +4,42 @@
 
 | Level | Example | Rule |
 | --- | --- | --- |
-| Source | `university` | Usual learning setting and folder name. |
-| Public domain | `07` | [ISCED-F 2013](classification.md) broad field. Narrow `071` and detailed `0716` are optional reader filters. |
-| Local volume group | `03` | Folder and print grouping. Ranges are 00–19 university, 20–39 trade school, 40–59 work, 60–79 life, 90–99 reference. |
-| Discipline | `AUT` | Three letters, unique in the whole book. |
-| Course | `AUT09` | Discipline plus two digits. |
-| Subject | `slip-angle` | Globally unique key for the idea, independent of course and sheet. |
-| Sheet | `AUT09A` | Course plus a letter. More than 26 sheets means the course must be split. |
-| Card | `AUT09A-03` | Sheet plus two digits. |
+| Source | `university` | `university`, `trade`, `work`, `life` or `reference` |
+| Domain | `07` | At university the [UNESCO field number](classification.md). Elsewhere a name, such as `home-and-household` |
+| Discipline | `AUT` | Three letters, used once in the whole book |
+| Course | `AUT09` | Discipline plus two digits |
+| Subject | `slip-angle` | Permanent key for the idea. It does not change if the card moves |
+| Sheet | `AUT09A` | Course plus a letter. More than 26 sheets means the course must be split |
+| Card | `AUT09A-03` | Sheet plus two digits |
 
-- Local codes are fixed when phase 1 starts. After that a code is never reused or renumbered, even when the reading order changes or a course is removed.
+- Codes are fixed when phase 1 starts. After that a code is never reused or renumbered, even when the reading order changes or a course is removed.
 - A new course gets the next free number in its discipline.
 - The reading order is the order in the discipline list, not the number.
-- Generated lists in group 90 keep one table code across any number of pages. Use stable entry keys for links and let the edition paginate the lists. The 26-sheet limit applies to authored courses.
+- A compiled table such as `TAB02` keeps one code, however many pages it fills.
 
 ## Folders
 
-Text, figures and figure scripts use the same path under source / local volume group / discipline / course. [The placement rules](placement-rules.md) decide the path.
+Text lies in course folders. Pictures and the code that draws them lie in topic folders and are named after what they show, so a picture keeps its name when a card moves.
 
 ```text
 src/
-  catalog.json                       # sources, volume groups, fields and disciplines
+  catalog.json                       # sources, domains, fields and disciplines
   style/page.typ
   university/                        # also trade/, work/ and life/
-    03-engineering-and-technology/
+    07-engineering-manufacturing-and-construction/
       aut-automotive-engineering/
         09-tire-mechanics/
           course.json                # everything about this course
           a-slip-and-grip.typ        # sheet AUT09A
-assets/
-  university/03-engineering-and-technology/aut-automotive-engineering/09-tire-mechanics/
-    AUT09A-01.svg
+assets/figures/
+  tires/
+    slip-angle.svg                   # named after what it shows
 scripts/
-  figkit.py  symbolkit.py            # shared drawing tools
-  figures.py                         # runs the figure scripts
+  draw.py                            # draws pictures, see below
+  drawing/                           # shared tools: canvas, axes, labels, styles
   figures/
-    university/03-engineering-and-technology/aut-automotive-engineering/09-tire-mechanics/
-      a_slip_and_grip.py             # draws the AUT09A figures
+    tires/
+      slip_and_grip.py               # one function per picture
 editions/
   core.json  vehicle.json  ...       # what goes in a printed book
 ```
@@ -54,7 +53,6 @@ Today one `catalog.json` of 427 kB holds everything. Agents working in parallel 
   "code": "AUT09",
   "title": "Tire Mechanics",
   "status": "planned",
-  "field": {"scheme": "ISCED-F 2013", "code": "0716", "status": "candidate"},
   "background": null,
   "subjects": {
     "slip-angle": {"name": "Slip angle", "background": null, "card": null}
@@ -66,7 +64,7 @@ Today one `catalog.json` of 427 kB holds everything. Agents working in parallel 
 }
 ```
 
-- Store field codes as strings. Check the [candidate fields](isced.json) against the syllabus. A reviewed classification records its rationale and evidence. Derive the broader fields from the selected code. Leave unmatched courses accessible by name.
+- The field comes from the discipline in [fields.json](fields.json). A course has its own `field` only when it differs. Field numbers are text, so that 07 keeps its zero.
 - `subjects` holds each concept once. A planned subject can have an unknown location or requirements. Set `card` to its canonical destination once written.
 - Use [background metadata](prerequisites.md) on domain records in the shared catalog, on each course and on each subject. The `background` object has separate `required` and `recommended` links. A null value marks an unassessed record. See the [pilot records](examples/prerequisites.json).
 - Subject `references` point to measures, collections and illustrative records by stable ID. Keep them separate from required and recommended background. See the [source tree](collection-model.md#source-tree) and [population pilot](examples/population.json).
@@ -82,19 +80,19 @@ Today one `catalog.json` of 427 kB holds everything. Agents working in parallel 
 
 ```text
 uv run scripts/build_pdf.py --select AUT              # one discipline
-uv run scripts/build_pdf.py --select AUT09,PHY,07     # course, discipline, local volume group
+uv run scripts/build_pdf.py --select AUT09,PHY,07     # course, discipline, UNESCO field
 uv run scripts/build_pdf.py --select life             # a whole source
 uv run scripts/build_pdf.py --edition vehicle         # a saved selection
 uv run scripts/build_pdf.py --all                     # everything in one PDF
 uv run scripts/build_pdf.py --volumes                 # everything, one PDF per volume
 ```
 
-In this proposed interface, a bare number always selects a local volume group. For example, `07` selects the local law group and `isced:07` selects engineering, manufacturing and construction across sources using reviewed fields. Preserve leading zeros. Show candidate assignments only in a clearly labeled draft.
+A number always means a UNESCO field, and a longer number a smaller part: `07`, `071` or `0716`. Everything else is chosen by name, such as `life/home-and-household`.
 
 An edition is a small file.
 
 ```json
-{ "title": "Vehicle Engineering", "include": ["00", "AUT", "ELE", "MTX"], "exclude": ["AUT14"], "index": true }
+{ "title": "Vehicle Engineering", "include": ["foundations", "AUT", "ELE", "MTX"], "exclude": ["AUT14"], "index": true }
 ```
 
 The script turns the selection into a list of sheets and gives the path to Typst as an input (`sys_inputs`). `book.typ` reads that list instead of the whole catalog. Every selection gets its own contents, page numbers and index.
@@ -120,7 +118,7 @@ Memory grows evenly, about 0.35 GB per 100 pages. The whole tree with index is a
 
 Volumes are still useful for printing, for small computers and for CI:
 
-- One volume has at most 400 sheets. Split large local volume groups between disciplines.
+- One volume has about 400 sheets at most. Life, work and trade school are one volume each. At university each field is a volume. Fields 02, 04, 05 and 07 are larger and are split by narrow field, and 07 further by detailed field.
 - Page numbers start at 1 in each volume. References between volumes use codes.
 - `--volumes` skips volumes that have not changed.
 - If one run needs too much memory, the volumes can be joined into one PDF afterwards. Links between volumes then need extra work.
@@ -143,27 +141,44 @@ Today there are about 8 terms per sheet and 54 terms with definitions per page. 
 
 One concept has one definition in one course. Words with different meanings get the field in brackets, for example "Activity (chemistry)".
 
-## Figure scripts
+## Picture code
 
 ```text
-uv run scripts/figures.py AUT09       # one course
-uv run scripts/figures.py AUT         # one discipline
-uv run scripts/figures.py --changed   # only scripts changed since the last commit
+uv run scripts/draw.py                            # everything
+uv run scripts/draw.py functions                  # one topic
+uv run scripts/draw.py linear-function            # one picture
+uv run scripts/draw.py --changed                  # only what changed since the last commit
+uv run scripts/draw.py --list                     # all names with a description
 ```
 
-- One script per sheet. It writes only that sheet's figures and never Typst text.
-- The same script must give the same file on every computer. Round coordinates and write no dates. Today seven figures change in the last decimals when they are redrawn on another setup: `06B-01`, `06B-04`, `06B-05`, `08B-08`, `14A-06`, `20B-03` and `38B-03`.
-- Shared drawing code goes in `figkit.py`. Course scripts do not import each other.
-- Aim for less than 30 kB per figure. The complete book will have more than 20,000 figures.
+One function draws one picture. The function name becomes the file name, and the first line of the docstring says what the picture shows:
+
+```python
+@picture()
+def linear_function(figure: Figure) -> None:
+    """Four lines y = mx + 1: the slope m sets the steepness."""
+    axes = Axes(figure, x_range=(-3, 4), y_range=(-2, 4), x_label="*x*", y_label="*y*")
+```
+
+This draws `assets/figures/functions/linear-function.svg`. The card asks for it by name: `picture: "functions/linear-function"`.
+
+- **Names** say what something is: `figure`, `axes`, `slope`, `vertex_y`. No single letters such as `f`, except symbols from the formula itself.
+- **No card codes** in Python or in file names. A card may move, and the picture stays.
+- **One file per sheet or theme**, in a topic folder, with at most about 400 lines. There is no central list of pictures. The command finds them.
+- **Shared tools** lie in `scripts/drawing/`. Files with pictures do not import each other.
+- **A comment** explains a number that cannot be understood from its name, such as a position chosen to avoid a line.
+- **The same code gives the same file** on every computer. Round coordinates and write no dates. Today seven pictures change in the last decimals on another setup: `06B-01`, `06B-04`, `06B-05`, `08B-08`, `14A-06`, `20B-03` and `38B-03`.
+- **Ruff and Pyright** pass without exceptions.
+- Aim for less than 30 kB per picture. The complete book will have more than 20,000.
 
 ## Checks and CI
 
 `check_catalog.py` must check:
 
 - codes are unique and match the folder and file names
-- `src`, `assets` and `scripts/figures` have the same course folders
+- every picture on a card exists, and every picture is used
 - every sheet, figure, term and reference exists
-- each reviewed field is a valid code for its scheme and has supporting evidence
+- each discipline has a valid field and lies in the folder of that field
 - each reviewed subject resolves to one primary card
 - assessed domain, course and subject links resolve without self-links, duplicates or conflicting strengths
 - required links alone form an acyclic graph. Recommendations may be reciprocal
@@ -184,5 +199,5 @@ It must no longer expect exactly 63 chapters.
 ## Also change in phase 1
 
 - `AGENTS.md`, `README.md` and `CONTRIBUTING.md`: new paths, codes and commands. Keep linked page numbers for printed lookup references.
-- `src/style/page.typ`: `card-figure` and `panel` find the chapter from the first two characters of the card number. They must look up the course folder instead.
+- `src/style/page.typ`: `card-figure` and `panel` find a picture from the first two characters of the card number. A card must name its picture instead.
 - Keep a table from old to new sheet codes ([migration.md](migration.md)), because printed copies use the old ones.

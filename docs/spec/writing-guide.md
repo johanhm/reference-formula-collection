@@ -1,6 +1,6 @@
 # How to write a sheet
 
-The current sheets set the visual standard. Keep text and picture together, in black and white, with classic serif type on A4. [Flags may use color](symbols-and-standards.md#flags-and-emblems). The [standalone design proofs](examples/subject.typ) show how the same grid can carry a physical law or a research finding. See the [print notes and evidence](review.md#print-proofs).
+The current sheets set the look: text and picture together, black and white, classic serif type on A4. [Flags may use color](symbols-and-standards.md#flags-and-emblems). The size of a card stays the same. What changes is how a card is built, see below. [page-design.typ](examples/page-design.typ) shows eight finished cards, four of them beside today's version.
 
 Good examples to look at first: `33A` Feedback Control (formulas), `39E` Interfaces & Software Architecture (concepts), `57C` Software, Data & Battery Rules (rules).
 
@@ -8,28 +8,42 @@ Good examples to look at first: `33A` Feedback Control (formulas), `39E` Interfa
 
 One A4 page with a header, up to eight cards in two columns, and a footer with related sheets. Use the functions in `src/style/page.typ`: `card`, `fig-card`, `wide-card`, `panel`, `sheet` and `standards-table`.
 
-### One subject per card
+### The parts of a card
 
-| Place | Content |
-| --- | --- |
-| Title | Use the name people search for. Add common names as index entries. |
-| Main line | State the relationship, decision rule, finding or claim. Use a sentence for an idea that has no equation. |
-| Scope | Put the decisive condition beside the rule. Define symbols, units and direction. Include the exception that changes the choice. |
-| Visual | Put labels next to the relevant parts. Match the names and symbols in the text. A table, timeline or annotated passage can carry the idea. |
-| Caption | State what changes, what stays fixed, or what distinguishes similar cases. Omit a caption that only repeats a label. |
-| Application, history or trivia | Give the reader something memorable. Use a real application, a documented origin or a surprising fact that explains the idea in a line or two. |
+One card explains one idea.
 
-Prefer the application. Name the object or setting and explain what the idea lets someone do there. A historical note should say who did what and when. Distinguish an early observation, a publication, an invention and a later formulation. Credit shared or uncertain origins accurately. Keep the source with the claim.
+| Part | What it does | Needed |
+| --- | --- | --- |
+| Title | The name people search for. Other names go in the index | Always |
+| Source | A few gray words beside the title: who and when, the prize, or the law or standard. "Einstein 1905, Nobel Prize 1921" | If it is known and certain |
+| Main line | The formula. Without a formula, the idea in one sentence. Never a made-up equation such as "pattern = name for a proven solution" | Always |
+| Text | First the idea in bold, in everyday words. Then symbols with units, conditions and limits. At most three lines | Always |
+| Picture | Shows the idea. Names and symbols stand next to the thing they name, not in a list beside it. Use the same symbols as the formula | Always |
+| Last line | One of the five below, or none | By judgment |
 
-Use the space for reference material. Leave out worked numerical examples, quiz prompts and answer keys. Keep actual reference values, units, dates and scales when they are part of the subject. Verify calculations off the printed page.
+### The last line
 
-For instance, a Pitot tube card can end with *From rivers to aircraft*. Henri Pitot presented his river instrument in 1732. A pitot-static system now measures airspeed. The [source notes](review.md#print-proofs) document both uses.
+Choose **at most one**. Safety always goes first. Otherwise take the one that helps most.
 
-If the text does not fit, remove optional history first, then use a wide card or split the subject. Preserve the conditions and type size.
+| Kind | Use it when | Example |
+| --- | --- | --- |
+| **Safety** | Someone can get hurt or something expensive can break. Say what to do. White text on black, so it is found first | Cut the power before you touch the person. |
+| **Example** | One everyday case makes the rule clear. In plain words, without numbers | The offer is open until Friday. A yes that arrives on Monday is a new offer. |
+| **Used in** | The idea is abstract and the reader wonders what it is for | Natural frequencies, principal stresses, ranking of web pages. |
+| **Trivia** | There is something fun to remember that is about the idea itself | Ships have a separate load mark for fresh water, where they lie deeper. |
+| Caption | Something in the picture is easy to miss | Same slope for every metal. |
+
+- **Judge each card.** Many cards need no last line. An empty line is better than a forced one.
+- **Trivia must be about the idea.** Fun facts about something else lower what people learn, most of all on paper and beside a picture. See the [evidence](review.md#page-design-and-memory).
+- **No calculations.** Numbers in an example feel like noise. Use them only on the rare card where the idea cannot be understood without them. Real values, units and limits still belong in the text or the picture.
+- **Names and years must be right.** Separate who found it, who explained it and who gave it its name. If it is disputed, leave it out.
+- No quiz questions or answer keys. The book is for looking things up.
+
+If the text does not fit, drop the last line first, unless it is about safety. Then use a wide card or split the subject. Never make the text smaller.
 
 ## Subjects without formulas
 
-The main line and the picture change, but the card stays the same.
+The idea takes the formula's place, in one bold sentence. The rest of the card stays the same.
 
 | Subject | Main line | Picture |
 | --- | --- | --- |
@@ -75,8 +89,8 @@ This orientation is required for university courses outside the local Foundation
 
 Pictures that are wanted from the start:
 
-- **SI units** Pair each named derived unit with its use, such as a spring scale for the newton or a pressure gauge for the pascal.
-- **Number bases** Compare place values and digit sets across binary, octal, decimal and hexadecimal. Connect bit grouping to computing. Give non-integer bases a short note on their limits.
+- **SI units:** one small picture for each named unit, showing something you know that has about that size. One newton is the weight of a small apple.
+- **Number bases:** the same number in binary, octal, decimal and hexadecimal, with the place values drawn. Base e and base π get a card of their own that shows how they work and why they are rarely used.
 - **Solar system:** one figure with sizes to scale and one with distances to scale.
 - **Space travel:** the Moon trip with free return, and the Mars transfer with launch window, both with a delta-v budget.
 
@@ -114,16 +128,17 @@ Pictures that are wanted from the start:
 
 ## Checklist before a course is done
 
-- [ ] The [field code](classification.md) and subject list have supporting curriculum evidence. Flag open classifications.
+- [ ] The subject list is compared with two real syllabi. The [field](classification.md) is right, or the doubt is written down.
 - [ ] Check the course and subject metadata. Mark only indispensable knowledge as required. Keep useful background optional.
 - [ ] Give symbols a [home and a compiled entry](symbols-and-standards.md#how-it-works). Check that similar shapes remain distinguishable in black and white.
 - [ ] Check the relevant standards and their status with the publishers. Verify that every use reaches the domain list and the single entry for that edition in `TAB02`.
 - [ ] For [comparative statistics](world-tables.md#records-and-checks), give the geography, period, denominator, method and source. Mark missing values explicitly.
 - [ ] Every topic in the curriculum is covered, or the reason it is missing is written down.
 - [ ] Check units, limiting cases and a test calculation off the page.
-- [ ] The visual explains the idea, and any application or historical detail has a clear connection and a source.
+- [ ] The picture explains the idea on its own. The labels stand in the picture.
+- [ ] The last line was chosen by judgment, and safety is there when someone can get hurt. Names and years have a source.
 - [ ] Rules and facts: compared with the source.
-- [ ] Figures: created by the script, and they match the numbers in the text.
+- [ ] Pictures: drawn by [readable code](structure.md#picture-code) with names that say what they show, and they match the numbers in the text.
 - [ ] The opening sheet shows where the material is used when required. The term list fits on the last sheet.
 - [ ] No term is defined twice in the book.
 - [ ] The sheet was compiled, turned into an image and looked at: nothing is cut off, overlapping or too small.

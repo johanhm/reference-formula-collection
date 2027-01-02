@@ -59,7 +59,7 @@
     let name = nodes.at(key).name
     let values = counts(key)
     let code = if course {
-      link(label("graph-" + key), text(size: 7.8pt, weight: "bold", key.slice(7)))
+      text(size: 7.8pt, weight: "bold", key.slice(7))
     } else { [] }
     let title = [
       #metadata((id: key, values: values))#label("stats-" + key)
@@ -128,5 +128,5 @@
   #v(2.2mm)
   #statistics(group)
   #v(1fr)
-  #page-footer([Counts include courses and indented subjects. Optional totals include suggestions from prerequisites. Course codes link back to the graph.])
+  #page-footer([Counts include courses and indented subjects. Optional totals include suggestions from prerequisites.])
 ]

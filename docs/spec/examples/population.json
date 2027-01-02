@@ -60,16 +60,16 @@
     {
       "place": "place:norway",
       "population": 5594340,
-      "land": 305420,
-      "source": "https://www.norden.org/en/information/facts-about-norway"
+      "land": 304039,
+      "source": "https://www.ssb.no/en/statbank/table/09280"
     },
     {
       "place": "place:sweden",
       "population": 10587710,
-      "land": 407311,
-      "source": "https://www.norden.org/en/information/facts-about-sweden",
-      "total_area": 447435,
-      "inland_water": 40124
+      "land": 409628,
+      "source": "https://www.statistikdatabasen.scb.se/pxweb/en/ssd/START__MI__MI0802/Areal2025/",
+      "total_area": 450019,
+      "inland_water": 40391
     }
   ]
 }

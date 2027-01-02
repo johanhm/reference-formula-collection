@@ -819,7 +819,9 @@
       "background": {
         "required": {
           "course:STA02": "Interpret prediction error.",
-          "course:CSC02": "Read learning algorithms."
+          "course:CSC02": "Read learning algorithms.",
+          "course:MAT02": "Models are matrices.",
+          "course:MAT01": "Training follows the gradient."
         },
         "recommended": {}
       }

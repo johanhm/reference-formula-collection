@@ -1,10 +1,12 @@
-# 00 Foundations and Tools
+# Foundations
 
 3 disciplines, 16 courses, about 68 sheets. See the [main spec](../../README.md) for depth levels and rules.
 
+These come first in the book and in every edition. They have no field number because all fields use them.
+
 ## QTY Quantities and Measurement (new)
 
-Depth A.
+Depth A. UNESCO field 0533 Physics.
 
 - `QTY01` **SI Units**: Base units; Named derived units; Prefixes; One picture per unit
 - `QTY02` **Dimensional Analysis**: Dimensions; Unit checks; Buckingham pi theorem
@@ -15,7 +17,7 @@ Depth A.
 
 ## NUM Numbers and Notation (new)
 
-Depth A.
+Depth A. UNESCO field 0541 Mathematics.
 
 - `NUM01` **Number Systems and Bases**: Binary, octal, decimal, hexadecimal; Conversion; Signed and floating-point numbers; Non-integer bases such as e and π
 - `NUM02` **Scientific Notation and Rounding**: Powers of ten; Engineering notation; Significant figures
@@ -24,7 +26,7 @@ Depth A.
 
 ## SCI Scientific Method and Research (new)
 
-Depth B.
+Depth B. UNESCO field 0223 Philosophy and ethics.
 
 - `SCI01` **Scientific Method**: Hypothesis; Model; Law and theory; Falsification
 - `SCI02` **Research Design**: Controls; Randomization; Bias; Qualitative and quantitative methods

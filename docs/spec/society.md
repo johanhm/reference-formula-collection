@@ -1,6 +1,6 @@
 # Government, religion and political ideas
 
-[Social sciences](curriculum/university/05-social-sciences-education-and-media.md) · [Humanities](curriculum/university/08-humanities.md) · [Symbols](symbols-and-standards.md#flags-and-emblems) · [Country profiles and statistics](world-tables.md)
+[Social sciences](curriculum/university/03-social-sciences-journalism-and-information.md) · [Humanities](curriculum/university/02-arts-and-humanities.md) · [Symbols](symbols-and-standards.md#flags-and-emblems) · [Country profiles and statistics](world-tables.md)
 
 ## Coverage review
 
@@ -13,7 +13,7 @@ The current engineering book has no dedicated sheets on these topics. The findin
 | Political ideas | Ten political science courses. Only liberalism, conservatism and socialism were named in `POL09`. | No way to compare branches, recognize an emblem in context or distinguish a movement's program from the way a government actually rules. |
 | Country lookup | `HGE07` covered countries and capitals. `HIS20` covered heraldry. `NAU07` covered signal flags. | No national flag register, country profiles, dated state histories or comparable language and culture tables. |
 
-These are proposed minimum topics for existing courses. Test the densest comparisons in print. The two-sheet estimate for an overview course may need revision. Keep long inventories in the [compiled tables](curriculum/reference/90-compiled-tables.md).
+These are proposed minimum topics for existing courses. Test the densest comparisons in print. The two-sheet estimate for an overview course may need revision. Keep long inventories in the [compiled tables](curriculum/reference/compiled-tables.md).
 
 ## How people govern themselves
 

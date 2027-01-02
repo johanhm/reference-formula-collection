@@ -76,7 +76,7 @@
     field: rgb("#ba0c2f"), cross: rgb("#00205b"), parts: (6, 4, 12, 6), rim: 1,
     colors: "Blue on red, white trim",
     state: "Constitutional monarchy", house: "Storting", seats: 169,
-    languages: "Norwegian. Written forms include Bokmål and Nynorsk.",
+    languages: "Norwegian (Bokmål and Nynorsk) and Sámi.",
     events: (("1814", "Constitution adopted at Eidsvoll."),
              ("1905", "Union with Sweden ends.")),
     history: "https://www.stortinget.no/no/english/about-the-storting/historical-highlights/milestones-in-norways-democratic-history/",

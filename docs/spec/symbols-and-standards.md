@@ -1,6 +1,6 @@
 # Symbols, standards, terms and tables
 
-Each symbol, standard, law, constant and term has one home in the subject that explains it. Local group 90 collects the records from all subjects for the final chapter and [separate attachments](attachments.md). The [optional appendix](prerequisites.md#optional-appendix) is independent of these lists.
+Each symbol, standard, law, constant and term has one home in the subject that explains it. The reference part collects the records from all subjects for the final chapter and [separate attachments](attachments.md). The [optional appendix](prerequisites.md#optional-appendix) is independent of these lists.
 
 ## How it works
 
@@ -81,17 +81,17 @@ These examples guide the search for standards. The field identifies where a read
 
 | ISCED-F domain | Example to check | Reader's use |
 | --- | --- | --- |
-| 00 Generic programs and qualifications | [ISO 690](https://www.iso.org/standard/72642.html) | Identify a source in a bibliography |
-| 01 Education | [ISO 21001](https://www.iso.org/standard/21001) | Review how an educational organization manages its services |
-| 02 Arts and humanities | [ISO 639](https://www.iso.org/standard/74575.html) | Identify a language independently of a country |
-| 03 Social sciences, journalism and information | [ISO 2789](https://www.iso.org/standard/78525.html) | Compare library statistics under consistent definitions |
-| 04 Business, administration and law | [ISO 9001](https://www.iso.org/standard/9001) | Identify quality management requirements for a process |
-| 05 Natural sciences, mathematics and statistics | [ISO 80000-1](https://www.iso.org/standard/76921.html) | Interpret physical quantities and units |
-| 06 Information and communication technologies | [IEEE 754](https://standards.ieee.org/ieee/754/6210/) | Interpret floating-point formats and rounding |
-| 07 Engineering, manufacturing and construction | [ISO 1219-1](https://www.iso.org/standard/60184.html) | Read hydraulic and pneumatic symbols |
-| 08 Agriculture, forestry, fisheries and veterinary | [ISO 22005](https://www.iso.org/standard/36297.html) | Trace feed or food through a supply chain |
-| 09 Health and welfare | [ISO 15223-1](https://www.iso.org/standard/77326.html) | Read a symbol on a medical device label |
-| 10 Services | [ISO 7010](https://www.iso.org/standard/72424.html) | Identify a registered safety sign |
+| Generic programs and qualifications | [ISO 690](https://www.iso.org/standard/72642.html) | Identify a source in a bibliography |
+| Education | [ISO 21001](https://www.iso.org/standard/21001) | Review how an educational organization manages its services |
+| Arts and humanities | [ISO 639](https://www.iso.org/standard/74575.html) | Identify a language independently of a country |
+| Social sciences, journalism and information | [ISO 2789](https://www.iso.org/standard/78525.html) | Compare library statistics under consistent definitions |
+| Business, administration and law | [ISO 9001](https://www.iso.org/standard/9001) | Identify quality management requirements for a process |
+| Natural sciences, mathematics and statistics | [ISO 80000-1](https://www.iso.org/standard/76921.html) | Interpret physical quantities and units |
+| Information and communication technologies | [IEEE 754](https://standards.ieee.org/ieee/754/6210/) | Interpret floating-point formats and rounding |
+| Engineering, manufacturing and construction | [ISO 1219-1](https://www.iso.org/standard/60184.html) | Read hydraulic and pneumatic symbols |
+| Agriculture, forestry, fisheries and veterinary | [ISO 22005](https://www.iso.org/standard/36297.html) | Trace feed or food through a supply chain |
+| Health and welfare | [ISO 15223-1](https://www.iso.org/standard/77326.html) | Read a symbol on a medical device label |
+| Services | [ISO 7010](https://www.iso.org/standard/72424.html) | Identify a registered safety sign |
 
 **Build check.** For a given edition, the set of IDs in `TAB02` must equal the union of the domain lists. Resolve definitions against the full catalog, even when the owner is outside the selection. Link only to included pages. Test IEEE 754 in both numerical analysis and computing. It should appear in both domain lists and once in the register for the same edition. A computing-only volume should still resolve its title and local use.
 
@@ -173,29 +173,29 @@ Extend coverage to every documented item in each named collection below. Give th
 
 The original ownership table above has 38 rows mixing symbols, standards and laws. Seven groups had no specific course code in that table. Law had a general entry, and the later migration notes mentioned product labels at work. Health, society, personal life, outdoor skills and hobbies had no dedicated row. Some courses already included signs that were missing from the collection.
 
-The additions and cross-references below cover all 19 teaching volume groups. These are local folder numbers. Use the reviewed [ISCED-F fields](classification.md) in the reader's view.
+The additions and cross-references below cover all teaching areas. The codes show where each one lives.
 
-| Local group | Gap or missed connection | Proposed home and contents |
+| Area | Gap or missed connection | Proposed home and contents |
 | --- | --- | --- |
-| 00 Foundations | Measurement and evidence | `QTY01` unit and prefix symbols, `QTY04` uncertainty notation, `SCI04` argument maps. Link to values in `TAB04`. |
-| 01 Natural sciences | Symbols outside the laboratory | `AST06` sky charts, `AST07` planetary signs, `PHY14` optical paths, `PHY10` particle labels, `BIO26` pedigrees and tree legends |
-| 02 Formal sciences | Logic and reading data | `LGC01` connectives, `LGC02` quantifiers, `STA09` plot marks and conventions, `STA19` missing, suppressed and provisional values |
-| 03 Engineering | Details easily lost in broad drawing lists | `MEC12` datum and tolerance frames, `GMT02` survey marks, `CEN16` instrument tags, `BSE05` building services. Link equivalent marks used in trades. |
-| 04 Medicine and health | Clinical charts beyond device labels | `DEN01` tooth notation by system, `RMP04` image orientation and side markers, `NUR02` chart legends |
-| 05 Society and education | Flags, political emblems and accessible learning | [Flag and emblem collections](#flags-and-emblems), `TEA06` communication boards, `HGE04` thematic map legends |
-| 06 Business | Currency, workflow and scheduling | `FIN16` links to currency signs in `ECO04`, `PRM01` covers milestones and dependencies, `INF01` links to the process notation in `SWE20` |
-| 07 Law | Citation and humanitarian signs | `LGM01` section and paragraph marks, `LIN03` protective emblems in historical and legal context. Keep standards and laws in their respective lists. |
-| 08 Humanities | Writing, artifacts, belief and identity | `LNG11` scripts and Braille, `ARC04` excavation plans, `HIS20` heraldry and seals, `REL02` religious symbols |
-| 09 Arts and design | Public signs and creative notation | `GID07` wayfinding and accessibility, `GID03` interface icons, `FTD02` pattern markings, `PER03` movement notation, `FAR04` iconography |
-| 10 Agriculture and environment | Field maps and production labels | `AGR02` soil profiles, `FOR03` forestry maps, `FSC08` origin and certification marks linked to `ENV10` |
-| 11 Services and safety | Operational signs and flags | `EMG02` emergency map legends, `NAU07` signal flags, `AVI08` ground signals, `OHS07` transport labels distinct from `CHE22` lab pictograms |
-| 20 Building trades | Reading plans on site | `PLB01` links pipe and fitting marks to `BSE05`, `WSK03` links welding callouts to `MEC31`, `ELI05` links circuit symbols to `ELE26` |
-| 21 Driving and vehicles | Road surface and dashboard | `DRV01` road markings and signal indications, with vehicle indicators linked to `AUT27` |
-| 40 Work | Product identification and approval | `PDT01` barcodes and revision marks, `PDT04` conformity marks and `PDT03` links to safety legends |
-| 60 Home | Controls, recycling and patterns | `HOM05` appliance controls, `HOM06` local sorting linked to `ENV10` and `MTR23`, `CLO02` sewing references, `CLO05` knit and crochet charts |
-| 61 Personal and social life | Games and daily digital use | `CUL04` chess notation, card suits, sports signals and flags, `DIG02` file and sync states linked to `GID03` |
-| 62 Outdoors and safety | Outdoor navigation | `OUT02` trail blazes and route markers, with map and weather legends linked to `GEO04` and `ATM11` |
-| 63 Hobbies | Flags, radio and recreation | `HAM01` Morse and Q codes, `MTS02` local piste markings, `BOT02` and `DIV02` links to maritime flags, `FLY05` spelling alphabet linked to aviation codes |
+| Foundations | Measurement and evidence | `QTY01` unit and prefix symbols, `QTY04` uncertainty notation, `SCI04` argument maps. Link to values in `TAB04`. |
+| Natural sciences | Symbols outside the laboratory | `AST06` sky charts, `AST07` planetary signs, `PHY14` optical paths, `PHY10` particle labels, `BIO26` pedigrees and tree legends |
+| Formal sciences | Logic and reading data | `LGC01` connectives, `LGC02` quantifiers, `STA09` plot marks and conventions, `STA19` missing, suppressed and provisional values |
+| Engineering | Details easily lost in broad drawing lists | `MEC12` datum and tolerance frames, `GMT02` survey marks, `CEN16` instrument tags, `BSE05` building services. Link equivalent marks used in trades. |
+| Medicine and health | Clinical charts beyond device labels | `DEN01` tooth notation by system, `RMP04` image orientation and side markers, `NUR02` chart legends |
+| Society and education | Flags, political emblems and accessible learning | [Flag and emblem collections](#flags-and-emblems), `TEA06` communication boards, `HGE04` thematic map legends |
+| Business | Currency, workflow and scheduling | `FIN16` links to currency signs in `ECO04`, `PRM01` covers milestones and dependencies, `INF01` links to the process notation in `SWE20` |
+| Law | Citation and humanitarian signs | `LGM01` section and paragraph marks, `LIN03` protective emblems in historical and legal context. Keep standards and laws in their respective lists. |
+| Humanities | Writing, artifacts, belief and identity | `LNG11` scripts and Braille, `ARC04` excavation plans, `HIS20` heraldry and seals, `REL02` religious symbols |
+| Arts and design | Public signs and creative notation | `GID07` wayfinding and accessibility, `GID03` interface icons, `FTD02` pattern markings, `PER03` movement notation, `FAR04` iconography |
+| Agriculture and environment | Field maps and production labels | `AGR02` soil profiles, `FOR03` forestry maps, `FSC08` origin and certification marks linked to `ENV10` |
+| Services and safety | Operational signs and flags | `EMG02` emergency map legends, `NAU07` signal flags, `AVI08` ground signals, `OHS07` transport labels distinct from `CHE22` lab pictograms |
+| Building trades | Reading plans on site | `PLB01` links pipe and fitting marks to `BSE05`, `WSK03` links welding callouts to `MEC31`, `ELI05` links circuit symbols to `ELE26` |
+| Driving and vehicles | Road surface and dashboard | `DRV01` road markings and signal indications, with vehicle indicators linked to `AUT27` |
+| Work | Product identification and approval | `PDT01` barcodes and revision marks, `PDT04` conformity marks and `PDT03` links to safety legends |
+| Home | Controls, recycling and patterns | `HOM05` appliance controls, `HOM06` local sorting linked to `ENV10` and `MTR23`, `CLO02` sewing references, `CLO05` knit and crochet charts |
+| Personal and social life | Games and daily digital use | `CUL04` chess notation, card suits, sports signals and flags, `DIG02` file and sync states linked to `GID03` |
+| Outdoors and safety | Outdoor navigation | `OUT02` trail blazes and route markers, with map and weather legends linked to `GEO04` and `ATM11` |
+| Hobbies | Flags, radio and recreation | `HAM01` Morse and Q codes, `MTS02` local piste markings, `BOT02` and `DIV02` links to maritime flags, `FLY05` spelling alphabet linked to aviation codes |
 
 ## Sheets that must be split
 

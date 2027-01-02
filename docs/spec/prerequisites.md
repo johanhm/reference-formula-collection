@@ -59,21 +59,28 @@ uv run python docs/spec/examples/background.py subject:acceleration
 
 ## Optional appendix
 
-**Approved for the next revision.** The layout and counting rules below apply when an edition requests `"background_appendix": true`. The default is off. Generate the appendix from the same background records used for lookup. Place it after the index so enabling it leaves sheet numbers and index targets unchanged.
+Two kinds of pages can be printed from the same records. An edition asks for them with `"background_appendix": true`. They come after the index, so sheet numbers do not change. The default is off. They can also be a file of their own, `Learning-paths.pdf`.
 
-### Connections across fields
+### Learning paths
 
-Use one A4 page for a single [graph across fields](examples/prerequisites.typ). Show direct links only. If all courses cannot fit legibly, label the selection and show a connected subset of courses or a field overview. Use the fields' own background records for a field overview. The graph selection never limits the statistics.
+**"I want to learn X. What do I need to know first?"** One path answers that for one course. Draw only what X needs, never a map of everything. A map of 75 courses in one picture cannot be followed with the eye. See page 3 of [page-design.typ](examples/page-design.typ).
 
-- Draw arrows from earlier knowledge to the text of the item that uses it. Use solid lines with filled tips for required knowledge and dashed lines with hollow tips for recommendations. Include a small key.
-- Set each label on two lines. Use a short bold name and a small code on the first line, with an italic subtitle from `scope` below. Keep arrowheads clear of the type.
-- Leave labels unboxed. Leave the space below the graph free of tables and summaries.
+- Time runs from left to right. The goal is at the far right in a box.
+- Each course stands one step before the first course that needs it. An arrow means "needed for". Arrows never run through a name.
+- Show the name in bold and what you need from it in italics below. Codes stay small.
+- The heading says how much it is: "10 courses first, in 4 steps".
+- Useful but not required courses are one line of text below, without arrows.
+- If a path does not fit on a half page, show the last four steps and refer to the path of an earlier course.
+
+The edition chooses which paths are printed. `uv run scripts/learn.py AUT01` shows the path for any course on the screen.
+
+Two overviews follow the paths. **Learn these first** is a bar chart of the courses that most others build on. **Look up a course** is the table below.
 
 ### Dependency statistics
 
-Start the [statistics table](examples/statistics.typ) on a fresh A4 page. Include one row per course and one per recorded subject in the selected catalog, including items omitted from the drawing. Group by the course's [reviewed ISCED-F detailed field](classification.md#how-to-read-the-crosswalk), showing its code and name, then sort by course code. Keep courses awaiting classification together under **Unassigned**. Indent subjects under their owning course. Neither course membership nor a shared field creates a prerequisite.
+Start the [statistics table](examples/statistics.typ) on a fresh A4 page. Include one row per course and one per recorded subject in the selected catalog, including those without a printed path. Group by the course's [reviewed ISCED-F detailed field](classification.md), showing its code and name, then sort by course code. Keep courses awaiting classification together under **Unassigned**. Indent subjects under their owning course. Neither course membership nor a shared field creates a prerequisite.
 
-Repeat the column headings on each page. Keep a field together when it fits. When a field spans pages, repeat its heading and break between courses where possible. In the PDF, link each drawn course to its row and its table code back to the graph. Leave codes for undrawn courses unlinked.
+Repeat the column headings on each page. Keep a field together when it fits. When a field spans pages, repeat its heading and break between courses where possible.
 
 | Column | Direct | Total |
 | --- | --- | --- |
@@ -90,12 +97,12 @@ Flag unassessed records and incomplete paths wherever they affect a count. Reser
 
 ### Build the pilot
 
-The [sample relationships and field assignments](examples/prerequisites.json) are a draft. The pilot shows 75 courses and 100 direct links on the first page. Its two table pages cover those courses and 14 subjects across 27 detailed fields. The pilot rejects incomplete course and subject records. Its six columns are arranged by hand and assume links between adjacent columns. A general graph layout, splitting oversized fields and the edition switch are future work.
+The [sample relationships and field assignments](examples/prerequisites.json) are a draft. Gaps in them show up as paths that are too short: machine learning lacked linear algebra and calculus until the paths were drawn. The sample has 75 courses and 14 subjects in 27 detailed fields. The first page shows four paths, the next two the table. The code that draws the paths is written again with the [new picture tools](structure.md#picture-code) in step 3 of the [update plan](update-plan.md). Splitting oversized fields and the edition switch also come then.
 
 The CSV provides the same statistics without building the PDF. Import the ISCED-F column as text to preserve leading zeros.
 
 ```sh
 mkdir -p build/spec-review
 uv run python docs/spec/examples/background.py --csv > build/spec-review/dependency-statistics.csv
-uv run python -c "import typst; typst.compile('docs/spec/examples/prerequisites.typ', root='.', ignore_system_fonts=True, output='build/spec-review/prerequisites.pdf')"
+uv run python -c "import typst; typst.compile('docs/spec/examples/prerequisites.typ', root='.', ignore_system_fonts=True, output='build/spec-review/learning-paths.pdf')"
 ```

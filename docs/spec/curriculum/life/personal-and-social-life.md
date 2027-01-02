@@ -1,10 +1,10 @@
-# 61 Personal and Social Life
+# Personal and Social Life
 
 6 disciplines, 32 courses, about 86 sheets. See the [main spec](../../README.md) for depth levels and rules.
 
 ## PEO People Skills (new)
 
-Depth B.
+Depth B. UNESCO field 0031 Personal skills and development.
 
 - `PEO01` **Listening and Conversation**: Open questions; Small talk; Summarizing
 - `PEO02` **Empathy and Trust**: Perspective; Reliability; Repairing trust
@@ -15,7 +15,7 @@ Depth B.
 
 ## PLN Planning and Focus (new)
 
-Depth B.
+Depth B. UNESCO field 0031 Personal skills and development.
 
 - `PLN01` **Personal Planning**: Calendar; Task list; Weekly review
 - `PLN02` **Focus and Attention**: Distractions; Work blocks; Breaks
@@ -25,7 +25,7 @@ Depth B.
 
 ## PFI Personal Finance (new)
 
-Depth B.
+Depth B. UNESCO field 0412 Finance, banking and insurance.
 
 - `PFI01` **Budget and Saving**: Income and costs; Buffer; Savings goals
 - `PFI02` **Loans and Mortgages**: Interest; Repayment; Effective rate
@@ -37,7 +37,7 @@ Depth B.
 
 ## DIG Digital Life (new)
 
-Depth C.
+Depth C. UNESCO field 0611 Computer use.
 
 - `DIG01` **Accounts and Online Safety**: Passwords; Two-step login; Phishing
 - `DIG02` **Files, Photos and Backup**: Folder structure; Three copies; Formats
@@ -47,7 +47,7 @@ Depth C.
 
 ## CUL Culture and General Knowledge (new)
 
-Depth B.
+Depth B. UNESCO field 0314 Sociology and cultural studies.
 
 - `CUL01` **Swedish Customs and Holidays**: Year calendar; Traditions; Unwritten rules
 - `CUL02` **Manners at Home and Abroad**: Greetings; Table manners; Gifts; Taboos
@@ -56,7 +56,7 @@ Depth B.
 
 ## LEV Life Events and Paperwork (new)
 
-Depth C.
+Depth C. UNESCO field 0031 Personal skills and development.
 
 - `LEV01` **Moving Out and First Home**: Checklist; Contracts; Costs
 - `LEV02` **Living Together, Marriage and Separation**: Agreements; Property; Children

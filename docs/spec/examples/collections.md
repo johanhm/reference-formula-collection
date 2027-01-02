@@ -2,7 +2,7 @@
 
 [Proposed PDF tree](../attachments.md) · [Symbol inventory](../symbols-and-standards.md) · [Profiles and comparisons](../world-tables.md) · [Map data](maps.md)
 
-From the repository root, build all eight sample PDFs with [the proof builder](build_proofs.py).
+From the repository root, build all nine sample PDFs with [the proof builder](build_proofs.py).
 
 ```sh
 uv run docs/spec/examples/build_proofs.py
@@ -12,12 +12,13 @@ Open `docs/spec/examples/compiled/`. The PDFs are local, ignored build products.
 
 | Relative file | A4 pages | Contents |
 | --- | ---: | --- |
+| `Page-design.pdf` | 4 | [How the pages look](page-design.typ): cards today and after, cards without a formula, learning paths, countries. **This one decides the layout** when another sample differs |
 | `Library-plan.pdf` | 1 | [Printable trees](library-plan.typ) of subject metadata, shared records and proposed PDF bundles. Dots identify working design samples |
-| `Preview.pdf` | 4 | Cross-field graph, compact dependency statistics, symbols, country profiles. Select courses, course codes and flags to move between paired pages |
+| `Preview.pdf` | 4 | Learning paths, compact dependency statistics, symbols, country profiles. Select flags to move between paired pages |
 | `Reference.pdf` | 4 | Two [subject sheets](subject.typ), the symbol finder and [basic statistics](basic-statistics.typ). A design sample separate from the published book |
 | `attachments/Countries.pdf` | 2 | [Six profiles and a regional map](atlas.typ). Select any local map to inspect sea boundaries, then follow the return link |
 | `attachments/Currencies.pdf` | 1 | [Five currencies](currencies.typ), six places and a comparison of coins |
-| `attachments/Prerequisites.pdf` | 3 | [Same graph](prerequisites.typ) with larger type and two pages of statistics grouped by field |
+| `attachments/Learning-paths.pdf` | 3 | [Learning paths](learning-paths.typ) and two pages of statistics grouped by field |
 | `Collections.pdf` | 2 | [Symbols and countries](collections.typ) with reciprocal flag links |
 | `Subjects.pdf` | 2 | [Mechanics and learning](../review.md#print-proofs) |
 
@@ -33,6 +34,8 @@ The preview combines pages for review only. The collection proof shows 48 entrie
 - See the [Campaign for Nuclear Disarmament](https://cnduk.org/the-symbol/), the [International Centre for Research on Anarchism](https://www.cira.ch/media/bulletins/cira-bull-058.pdf#page=14) and the [Gilbert Baker Foundation](https://gilbertbaker.com/rainbow-flag-color-meanings/) for the history of the campaign symbols and the eight-stripe flag.
 
 ## Profiles
+
+The land areas of Norway (mainland) and Sweden come from [Statistics Norway](https://www.ssb.no/en/statbank/table/09280) and [Statistics Sweden](https://www.statistikdatabasen.scb.se/pxweb/en/ssd/START__MI__MI0802/Areal2025/) for 2025.
 
 [nordic.typ](nordic.typ) holds shared flag designs and joins [population and area observations](population.json) to each place. The [same series](../collection-model.md#one-observation-several-uses) drives the core comparison and the country attachment. Only flags use color. The captions on the symbol sheet give the cross color first, then the background and any edging. Inspect the pages in grayscale as well as color.
 

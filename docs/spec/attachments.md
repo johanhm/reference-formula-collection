@@ -11,7 +11,7 @@ Reference.pdf
 attachments/
 ├── Countries.pdf
 ├── Currencies.pdf
-├── Prerequisites.pdf
+├── Learning-paths.pdf
 └── World-statistics.pdf
 ```
 
@@ -22,10 +22,10 @@ This is the proposed reading set. The current published filename stays `referenc
 | `Reference.pdf` | Subject sheets with their diagrams, legends and local standards. Full symbol finder including flags, consolidated standards, laws, constants, formulas, essential material data, short code tables, basic statistics and index | Term, subject, symbol, standard or code |
 | `Countries.pdf` | One [profile per country or territory](world-tables.md#layout-for-tab09), capital, busiest airport, 2D map, land and maritime boundaries, history, government, languages and culture. Regional maps and a border index follow the profiles | Name, local name, ISO code, M49, neighbor pair or sea |
 | `Currencies.pdf` | [Currency directory](world-tables.md#currency-directory) with codes, minor units, issuers, coins, notes, monetary unions and historical changes. Reverse index by country or territory | Currency, ISO 4217, issuing authority or place |
-| `Prerequisites.pdf` | Optional [cross-field graph and dependency statistics](prerequisites.md#optional-appendix) generated from the same background records. The same pages can follow the index in a combined edition | Field, course or subject |
+| `Learning-paths.pdf` | [What you need to know first](prerequisites.md#learning-paths) for the courses you choose, and the table for all courses, from the same background records. The same pages can follow the index in a combined edition | Field, course or subject |
 | `World-statistics.pdf` | Longer [comparative series](world-tables.md#comparisons-for-tab10), trends and distributions with coverage, definitions, survey wording and source notes | Indicator, year or place |
 
-The small set of basic indicators in `TAB10` is part of every core edition. Dependency counts belong with the graph. The currency directory expands `TAB07` from `ECO04`. The place directory keeps its `TAB09` ID. Moving a list to its own file does not create a course or change existing IDs.
+The small set of basic indicators in `TAB10` is part of every core edition. The counts belong with the learning paths. The currency directory expands `TAB07` from `ECO04`. The place directory keeps its `TAB09` ID. Moving a list to its own file does not create a course or change existing IDs.
 
 ## Expanded library
 
@@ -35,7 +35,7 @@ See the [printable A4 plan](examples/library-plan.typ) in the [proof guide](exam
 Reference.pdf *                     subjects, symbols, standards, basic statistics
 attachments/
 ├── Learning
-│   └── Prerequisites.pdf *         cross-field graph and dependency counts
+│   └── Learning-paths.pdf *        what to learn first, and a table of all courses
 ├── Places
 │   ├── Countries.pdf *             profiles, capitals, airports and sea borders
 │   ├── Regions.pdf                 continents, regions, provinces and states
@@ -84,6 +84,22 @@ The first three extend the place profiles. The [illustrated guides](collection-m
 | 5 | `World-heritage.pdf` | Site ID, locator map, inscription year, criteria, historical context and all participating states. Find transboundary sites from either side | [UNESCO World Heritage List](https://whc.unesco.org/en/list/) |
 | 6 | `Animals.pdf` and `Plants.pdf` | Accepted scientific name, synonyms, rank, parent taxon and source checklist. Start with a defined region or group. Use a separate source for distribution and conservation status | [Catalogue of Life releases](https://www.catalogueoflife.org/data/download) |
 | 7 | `Planetary-systems.pdf` | Host star, confirmed planets, discovery method and date, orbital period, radius, mass and uncertainties. Compare planets around the same star. Keep alternate published estimates attached to their sources | [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu/docs/API_PS_columns.html) |
+
+## May we print the data?
+
+The book has the license CC BY 4.0, so anyone may sell copies. Data that only allow private or non-commercial use cannot be printed in it. Checked 2027-01-02:
+
+| Source | License | Print it? |
+| --- | --- | --- |
+| Natural Earth, IANA time zones, OurAirports | Public domain | Yes |
+| USGS, EIA | US public domain | Yes, but not pictures from others |
+| Marine Regions, GeoNames, WorldPop, FAO forest data | CC BY 4.0 | Yes, with credit |
+| Catalogue of Life, Kew checklist | CC BY 4.0 | Names yes. Check each list, and not Kew's texts or pictures |
+| geoBoundaries | Different for each layer | Check each layer |
+| Pew Research, religion | Only excerpts | A few rows, not a world map |
+| UN/LOCODE, FAO GAEZ | Unclear | Ask first |
+| IPU Parline, seats in parliaments | Forbids commercial use | No. Use each parliament's own page |
+| Fortune Global 500 | Personal use only | No. Use the companies' own reports |
 
 ## Publication rules
 

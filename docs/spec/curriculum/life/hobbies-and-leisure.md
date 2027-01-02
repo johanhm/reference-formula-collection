@@ -1,10 +1,10 @@
-# 63 Hobbies and Leisure
+# Hobbies and Leisure
 
 13 disciplines, 52 courses, about 128 sheets. See the [main spec](../../README.md) for depth levels and rules.
 
 ## DRK Wine, Beer and Spirits (new)
 
-Depth B.
+Depth B. UNESCO field 1013 Hotel, restaurants and catering.
 
 - `DRK01` **Tasting and Describing**: Look, smell and taste; Acid, tannin and body; Faults; Words to use
 - `DRK02` **Grapes and Wine Styles**: Main grapes; White, red, rosé and sparkling; Sweet and fortified; Aging
@@ -15,7 +15,7 @@ Depth B.
 
 ## HUN Hunting (new)
 
-Depth B.
+Depth B. UNESCO field 0821 Forestry.
 
 - `HUN01` **Hunting Exam and Law**: Theory and shooting tests; Hunting rights; Seasons; Firearm license
 - `HUN02` **Game Species and Tracks**: Mammals; Birds; Tracks and signs; Protected species
@@ -25,7 +25,7 @@ Depth B.
 
 ## FSH Fishing (new)
 
-Depth C.
+Depth C. UNESCO field 0831 Fisheries.
 
 - `FSH01` **Tackle, Knots and Methods**: Spinning; Fly; Ice fishing; Main knots
 - `FSH02` **Fish Species and Places**: Swedish species; Depth; Season; Bait choice
@@ -33,7 +33,7 @@ Depth C.
 
 ## BOT Boating and Sailing (new)
 
-Depth B.
+Depth B. UNESCO field 1041 Transport services.
 
 - `BOT01` **Rules at Sea and Sea Marks**: Right of way; Lights and shapes; Buoys; Sound signals
 - `BOT02` **Charts and Navigation**: Chart symbols; Course and bearing; Variation and deviation; Position
@@ -45,7 +45,7 @@ Depth B.
 
 ## FLY Flying (new)
 
-Depth B.
+Depth B. UNESCO field 1041 Transport services.
 
 - `FLY01` **Pilot Licenses and Air Law**: Light aircraft and private licenses; Medical; Airspace classes; Right of way
 - `FLY02` **Aircraft and Instruments**: Controls; Six basic instruments; Engine; Checklists
@@ -56,7 +56,7 @@ Depth B.
 
 ## DIV Diving (new)
 
-Depth C.
+Depth C. UNESCO field 1014 Sports.
 
 - `DIV01` **Pressure and Breathing Gas**: Pressure with depth; Gas laws; Air use; Buoyancy
 - `DIV02` **Dive Planning and Safety**: No-stop limits; Safety stop; Decompression sickness; Buddy check
@@ -64,21 +64,21 @@ Depth C.
 
 ## DRM Drones and Model Aircraft (new)
 
-Depth C.
+Depth C. UNESCO field 1041 Transport services.
 
 - `DRM01` **Drone Rules and Licenses**: Open and specific categories; Registration; Distance and height; Camera rules
 - `DRM02` **Drone Flying and Aerial Photos**: Preflight check; Battery; Wind; Camera moves
 
 ## HAM Amateur Radio (new)
 
-Depth C.
+Depth C. UNESCO field 0714 Electronics and automation.
 
 - `HAM01` **Amateur Radio Certificate and Operating**: Call signs; Q codes; Morse code; Bands
 - `HAM02` **Antennas and Range for Hobby Use**: Dipole length; Ground wave; Ionosphere; Safe distance
 
 ## MTS Climbing and Snow Sports (new)
 
-Depth C.
+Depth C. UNESCO field 1014 Sports.
 
 - `MTS01` **Climbing**: Grades; Belaying; Knots; Anchors; Certificates
 - `MTS02` **Skiing and Snowboarding**: Technique; Edge angle; Wax; Slope rules
@@ -86,14 +86,14 @@ Depth C.
 
 ## HRS Horses and Riding (new)
 
-Depth C.
+Depth C. UNESCO field 1014 Sports.
 
 - `HRS01` **Riding**: Gaits; Seat and aids; Rules in the arena; Tack
 - `HRS02` **Horse Care**: Feeding; Hooves; Behavior; Signs of illness
 
 ## SPL Sports to Learn (new)
 
-Depth C.
+Depth C. UNESCO field 1014 Sports.
 
 - `SPL01` **Golf**: Clubs; Swing; Etiquette; Handicap
 - `SPL02` **Racket Sports**: Tennis; Padel; Badminton; Scoring
@@ -103,7 +103,7 @@ Depth C.
 
 ## NHB Nature Hobbies (new)
 
-Depth C.
+Depth C. UNESCO field 1015 Travel, tourism and leisure.
 
 - `NHB01` **Birdwatching**: Field marks; Song; Calendar; Binoculars
 - `NHB02` **Stargazing**: Star maps; Telescopes; Moon and planets; Aurora
@@ -112,7 +112,7 @@ Depth C.
 
 ## MKR Making and Collecting (new)
 
-Depth C.
+Depth C. UNESCO field 1015 Travel, tourism and leisure.
 
 - `MKR01` **3D Printing at Home**: Printers; Materials; Settings; Common faults
 - `MKR02` **Hobby Electronics**: Breadboard; Microcontroller; Sensors; First projects

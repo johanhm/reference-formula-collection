@@ -1,10 +1,27 @@
-# 04 Medicine and Health Sciences
+# 09 Health and welfare
 
-19 disciplines, 160 courses, about 375 sheets. See the [main spec](../../README.md) for depth levels and rules.
+18 disciplines, 147 courses, about 349 sheets. See the [main spec](../../README.md) for depth levels and rules.
+
+**Also look here:** `BME` Biomedical Engineering is in 07. `VET` Veterinary Medicine is in 08. `SPO` Sports Science is in 10. `HIN` Health Informatics is in 06. `OHS` Occupational Health and Safety is in 10.
+
+## DEN Dentistry
+
+Depth C. UNESCO field 0911 Dental studies.
+
+- `DEN01` **Oral Anatomy**: Dentition; Jaw anatomy; Occlusion
+- `DEN02` **Oral Pathology**: Caries; Lesions; Oral cancer
+- `DEN03` **Orthodontics**: Malocclusion; Tooth movement; Appliances
+- `DEN04` **Periodontology**: Gingivitis; Periodontitis; Maintenance
+- `DEN05` **Dental Surgery**: Extraction; Anesthesia; Implants
+- `DEN06` **Restorative Dentistry and Endodontics** (new): Fillings; Root canal; Bonding
+- `DEN07` **Prosthodontics** (new): Crowns; Bridges; Dentures
+- `DEN08` **Dental Materials and Technology** (new): Composites; Ceramics; Digital manufacture
+- `DEN09` **Dental Hygiene and Prevention** (new): Plaque; Fluoride; Risk assessment
+- `DEN10` **Oral Radiology and Pediatric Dentistry** (new): Imaging; Tooth development; Child care
 
 ## MED Medicine
 
-Depth B.
+Depth B. UNESCO field 0912 Medicine.
 
 - `MED01` **Anatomy**: Organ systems; Regional anatomy; Neuroanatomy
 - `MED02` **Histology**: Epithelia; Connective tissue; Microscopy
@@ -55,38 +72,46 @@ Depth B.
 - `MED47` **Travel and Tropical Medicine** (new): Malaria; Vaccines; Prevention
 - `MED48` **History of Medicine** (new): Main discoveries; Failed treatments; Lessons
 
-## DEN Dentistry
+## NEU Neuroscience
 
-Depth C.
+Depth B. UNESCO field 0912 Medicine.
 
-- `DEN01` **Oral Anatomy**: Dentition; Jaw anatomy; Occlusion
-- `DEN02` **Oral Pathology**: Caries; Lesions; Oral cancer
-- `DEN03` **Orthodontics**: Malocclusion; Tooth movement; Appliances
-- `DEN04` **Periodontology**: Gingivitis; Periodontitis; Maintenance
-- `DEN05` **Dental Surgery**: Extraction; Anesthesia; Implants
-- `DEN06` **Restorative Dentistry and Endodontics** (new): Fillings; Root canal; Bonding
-- `DEN07` **Prosthodontics** (new): Crowns; Bridges; Dentures
-- `DEN08` **Dental Materials and Technology** (new): Composites; Ceramics; Digital manufacture
-- `DEN09` **Dental Hygiene and Prevention** (new): Plaque; Fluoride; Risk assessment
-- `DEN10` **Oral Radiology and Pediatric Dentistry** (new): Imaging; Tooth development; Child care
+- `NEU01` **Neuroanatomy**: Brain regions; Spinal cord; Neural pathways
+- `NEU02` **Neurophysiology**: Action potentials; Synapses; Neural circuits
+- `NEU03` **Cognitive Neuroscience**: Memory; Attention; Perception
+- `NEU04` **Computational Neuroscience**: Neural models; Coding; Network dynamics
+- `NEU05` **Neuropharmacology**: Neurotransmitters; Receptors; Drug effects
+- `NEU06` **Cellular and Molecular Neuroscience** (new): Ion channels; Plasticity; Glia
+- `NEU07` **Systems Neuroscience** (new): Vision; Hearing; Movement
+- `NEU08` **Neuroimaging** (new): Functional MRI; EEG; Interpretation limits
+- `NEU09` **Developmental and Clinical Neuroscience** (new): Brain development; Neurodegeneration; Repair
 
-## PHA Pharmacy
+## PUB Public Health
 
-Depth C.
+Depth C. UNESCO field 0912 Medicine.
 
-- `PHA01` **Medicinal Chemistry**: Drug structure; Structure activity relationships; Drug design
-- `PHA02` **Pharmacokinetics**: Absorption; Distribution; Metabolism; Excretion
-- `PHA03` **Pharmacodynamics**: Receptors; Potency; Efficacy
-- `PHA04` **Toxicology**: Dose response; Exposure; Toxic mechanisms
-- `PHA05` **Pharmaceutical Technology**: Formulation; Stability; Drug delivery
-- `PHA06` **Clinical Pharmacy** (new): Interactions; Medication review; Dose adjustment
-- `PHA07` **Drug Development and Regulation** (new): Trial phases; Approval; Safety monitoring
-- `PHA08` **Biopharmaceuticals** (new): Antibodies; Vaccines; Production
-- `PHA09` **Pharmacognosy** (new): Natural compounds; Extraction; Evidence
+- `PUB01` **Epidemiology**: Incidence; Study designs; Causal inference
+- `PUB02` **Biostatistics**: Survival analysis; Regression; Uncertainty
+- `PUB03` **Preventive Medicine**: Screening; Vaccination; Risk reduction
+- `PUB04` **Health Economics**: Cost effectiveness; Resource allocation; Equity
+- `PUB05` **Environmental Health**: Exposure; Pollution; Occupational risks
+- `PUB06` **Health Systems and Policy** (new): Financing; Swedish health care; Nordic comparison
+- `PUB07` **Infectious Disease Control** (new): Reproduction number; Herd immunity; Outbreak work
+- `PUB08` **Health Promotion and Social Determinants** (new): Living conditions; Behavior; Equality
+- `PUB09` **Global Health** (new): Burden of disease; Maternal health; Vaccination
+- `PUB10` **Health Care Management** (new): Flow; Quality registers; Patient safety
+
+## GER Gerontology (new)
+
+Depth C. UNESCO field 0912 Medicine.
+
+- `GER01` **Biology of Aging**: Cells; Organs; Life span
+- `GER02` **Aging and Society**: Demography; Work; Loneliness
+- `GER03` **Elderly Care**: Dementia; Daily function; Environment
 
 ## NUR Nursing
 
-Depth C.
+Depth C. UNESCO field 0913 Nursing and midwifery.
 
 - `NUR01` **Clinical Nursing**: Care planning; Infection control; Documentation
 - `NUR02` **Patient Assessment**: Vital signs; History; Clinical observation
@@ -101,15 +126,40 @@ Depth C.
 
 ## MID Midwifery (new)
 
-Depth C.
+Depth C. UNESCO field 0913 Nursing and midwifery.
 
 - `MID01` **Pregnancy Care**: Gestational age; Screening; Risk signs
 - `MID02` **Childbirth and Newborn Care**: Stages of labor; Apgar score; Breastfeeding
 - `MID03` **Sexual and Reproductive Health**: Contraception; Counseling; Prevention
 
+## POR Prosthetics and Orthotics (new)
+
+Depth C. UNESCO field 0914 Medical diagnostic and treatment technology.
+
+- `POR01` **Prosthetics**: Sockets; Joints; Gait
+- `POR02` **Orthotics**: Support; Alignment; Pressure
+- `POR03` **Podiatry and Foot Care**: Foot mechanics; Diabetes; Insoles
+
+## BLS Biomedical Laboratory Science (new)
+
+Depth C. UNESCO field 0914 Medical diagnostic and treatment technology.
+
+- `BLS01` **Laboratory Methods**: Sampling; Microscopy; Immunoassays; Quality control
+- `BLS02` **Transfusion and Histotechnology**: Blood typing; Staining; Sections
+- `BLS03` **Clinical Physiology Methods**: ECG; Lung function; Ultrasound
+
+## RMP Radiography and Medical Physics (new)
+
+Depth C. UNESCO field 0914 Medical diagnostic and treatment technology.
+
+- `RMP01` **Imaging Physics**: X-ray; MRI signal; Ultrasound; Image quality
+- `RMP02` **Radiotherapy**: Dose planning; Fractionation; Quality assurance
+- `RMP03` **Nuclear Medicine**: Tracers; PET; Dosimetry
+- `RMP04` **Radiographic Practice**: Positioning; Contrast media; Dose reduction
+
 ## PTH Physiotherapy
 
-Depth C.
+Depth C. UNESCO field 0915 Therapy and rehabilitation.
 
 - `PTH01` **Functional Anatomy**: Muscles; Joints; Movement
 - `PTH02` **Kinesiology**: Motion; Force; Motor control
@@ -120,7 +170,7 @@ Depth C.
 
 ## OCT Occupational Therapy
 
-Depth C.
+Depth C. UNESCO field 0915 Therapy and rehabilitation.
 
 - `OCT01` **Functional Assessment**: Daily activities; Participation; Assessment tools
 - `OCT02` **Rehabilitation Science**: Adaptation; Goal setting; Functional recovery
@@ -131,7 +181,7 @@ Depth C.
 
 ## SLH Speech, Language and Hearing Sciences (new)
 
-Depth C.
+Depth C. UNESCO field 0915 Therapy and rehabilitation.
 
 - `SLH01` **Audiology**: Audiogram; Hearing loss; Hearing aids
 - `SLH02` **Speech and Language Disorders**: Aphasia; Stuttering; Language development
@@ -139,68 +189,14 @@ Depth C.
 
 ## OPT Optometry and Vision Science (new)
 
-Depth C.
+Depth C. UNESCO field 0915 Therapy and rehabilitation.
 
 - `OPT01` **Visual Optics**: Refraction; Lens power; Accommodation
 - `OPT02` **Eye Examination and Correction**: Acuity; Glasses; Contact lenses
 
-## POR Prosthetics and Orthotics (new)
-
-Depth C.
-
-- `POR01` **Prosthetics**: Sockets; Joints; Gait
-- `POR02` **Orthotics**: Support; Alignment; Pressure
-- `POR03` **Podiatry and Foot Care**: Foot mechanics; Diabetes; Insoles
-
-## BLS Biomedical Laboratory Science (new)
-
-Depth C.
-
-- `BLS01` **Laboratory Methods**: Sampling; Microscopy; Immunoassays; Quality control
-- `BLS02` **Transfusion and Histotechnology**: Blood typing; Staining; Sections
-- `BLS03` **Clinical Physiology Methods**: ECG; Lung function; Ultrasound
-
-## RMP Radiography and Medical Physics (new)
-
-Depth C.
-
-- `RMP01` **Imaging Physics**: X-ray; MRI signal; Ultrasound; Image quality
-- `RMP02` **Radiotherapy**: Dose planning; Fractionation; Quality assurance
-- `RMP03` **Nuclear Medicine**: Tracers; PET; Dosimetry
-- `RMP04` **Radiographic Practice**: Positioning; Contrast media; Dose reduction
-
-## NEU Neuroscience
-
-Depth B.
-
-- `NEU01` **Neuroanatomy**: Brain regions; Spinal cord; Neural pathways
-- `NEU02` **Neurophysiology**: Action potentials; Synapses; Neural circuits
-- `NEU03` **Cognitive Neuroscience**: Memory; Attention; Perception
-- `NEU04` **Computational Neuroscience**: Neural models; Coding; Network dynamics
-- `NEU05` **Neuropharmacology**: Neurotransmitters; Receptors; Drug effects
-- `NEU06` **Cellular and Molecular Neuroscience** (new): Ion channels; Plasticity; Glia
-- `NEU07` **Systems Neuroscience** (new): Vision; Hearing; Movement
-- `NEU08` **Neuroimaging** (new): Functional MRI; EEG; Interpretation limits
-- `NEU09` **Developmental and Clinical Neuroscience** (new): Brain development; Neurodegeneration; Repair
-
-## PUB Public Health
-
-Depth C.
-
-- `PUB01` **Epidemiology**: Incidence; Study designs; Causal inference
-- `PUB02` **Biostatistics**: Survival analysis; Regression; Uncertainty
-- `PUB03` **Preventive Medicine**: Screening; Vaccination; Risk reduction
-- `PUB04` **Health Economics**: Cost effectiveness; Resource allocation; Equity
-- `PUB05` **Environmental Health**: Exposure; Pollution; Occupational risks
-- `PUB06` **Health Systems and Policy** (new): Financing; Swedish health care; Nordic comparison
-- `PUB07` **Infectious Disease Control** (new): Reproduction number; Herd immunity; Outbreak work
-- `PUB08` **Health Promotion and Social Determinants** (new): Living conditions; Behavior; Equality
-- `PUB09` **Global Health** (new): Burden of disease; Maternal health; Vaccination
-- `PUB10` **Health Care Management** (new): Flow; Quality registers; Patient safety
-
 ## NTR Nutrition Science
 
-Depth C.
+Depth C. UNESCO field 0915 Therapy and rehabilitation.
 
 - `NTR01` **Human Nutrition**: Macronutrients; Micronutrients; Energy balance
 - `NTR02` **Nutritional Biochemistry**: Metabolism; Nutrient absorption; Deficiency
@@ -210,49 +206,37 @@ Depth C.
 - `NTR06` **Food Allergy and Intolerance** (new): Mechanisms; Diagnosis; Labels
 - `NTR07` **Everyday Nutrition** (new): Energy; Protein; Fiber; Myths
 
-## VET Veterinary Medicine
+## PHA Pharmacy
 
-Depth C.
+Depth C. UNESCO field 0916 Pharmacy.
 
-- `VET01` **Animal Anatomy**: Comparative anatomy; Organ systems; Species differences
-- `VET02` **Animal Physiology**: Homeostasis; Reproduction; Digestion
-- `VET03` **Veterinary Pathology**: Inflammation; Infection; Neoplasia
-- `VET04` **Veterinary Pharmacology**: Species dosing; Drug metabolism; Adverse effects
-- `VET05` **Veterinary Surgery**: Asepsis; Anesthesia; Wound care
-- `VET06` **Veterinary Microbiology and Epidemiology** (new): Pathogens; Spread; Biosecurity
-- `VET07` **Zoonoses and Food Control** (new): Transmission; Inspection; One Health
-- `VET08` **Companion and Farm Animal Medicine** (new): Common disease; Herd health; Prevention
-- `VET09` **Veterinary Nursing** (new): Handling; Monitoring; Hygiene
+- `PHA01` **Medicinal Chemistry**: Drug structure; Structure activity relationships; Drug design
+- `PHA02` **Pharmacokinetics**: Absorption; Distribution; Metabolism; Excretion
+- `PHA03` **Pharmacodynamics**: Receptors; Potency; Efficacy
+- `PHA04` **Toxicology**: Dose response; Exposure; Toxic mechanisms
+- `PHA05` **Pharmaceutical Technology**: Formulation; Stability; Drug delivery
+- `PHA06` **Clinical Pharmacy** (new): Interactions; Medication review; Dose adjustment
+- `PHA07` **Drug Development and Regulation** (new): Trial phases; Approval; Safety monitoring
+- `PHA08` **Biopharmaceuticals** (new): Antibodies; Vaccines; Production
+- `PHA09` **Pharmacognosy** (new): Natural compounds; Extraction; Evidence
 
-## SPO Sports Science
+## CYF Child, Youth and Family Studies (new)
 
-Depth C.
+Depth C. UNESCO field 0922 Child care and youth services.
 
-- `SPO01` **Exercise Physiology**: Aerobic capacity; Energy systems; Adaptation
-- `SPO02` **Sports Biomechanics**: Motion analysis; Forces; Technique
-- `SPO03` **Motor Learning**: Practice; Feedback; Skill acquisition
-- `SPO04` **Training Science**: Periodization; Load; Recovery
-- `SPO05` **Sports Medicine**: Injury prevention; Assessment; Rehabilitation
-- `SPO06` **Sport Psychology** (new): Motivation; Stress; Mental skills
-- `SPO07` **Testing and Performance Analysis** (new): Fitness tests; Validity; Anti-doping
-- `SPO08` **Sport Management and Outdoor Education** (new): Organization; Events; Learning outdoors
-- `SPO09` **Strength Training** (new): Main movements; Technique; Load; Progression
-- `SPO10` **Endurance Training** (new): Heart rate zones; Intervals; Running
-- `SPO11` **Mobility and Posture** (new): Joint range; Warm-up; Desk work
-- `SPO12` **Training Plans and Recovery** (new): Weekly plan; Overload; Rest
-- `SPO13` **Avoiding Training Injuries** (new): Load management; Common injuries; Return
+- `CYF01` **Child Development**: Milestones; Attachment; Play
+- `CYF02` **Youth Work**: Leisure; Participation; Prevention
+- `CYF03` **Family Science**: Family stages; Parenting research; Separation
 
-## HIN Health Informatics (new)
+## SWK Social Work
 
-Depth C.
+Depth C. UNESCO field 0923 Social work and counseling.
 
-- `HIN01` **Health Records and Standards**: Structured data; Coding systems; Interoperability
-- `HIN02` **Clinical Decision Support**: Alerts; Prediction models; Safety
-
-## GER Gerontology (new)
-
-Depth C.
-
-- `GER01` **Biology of Aging**: Cells; Organs; Life span
-- `GER02` **Aging and Society**: Demography; Work; Loneliness
-- `GER03` **Elderly Care**: Dementia; Daily function; Environment
+- `SWK01` **Social Policy**: Welfare systems; Eligibility; Policy evaluation
+- `SWK02` **Human Development**: Lifespan; Family systems; Social context
+- `SWK03` **Social Interventions**: Case management; Assessment; Outcome evaluation
+- `SWK04` **Social Welfare Systems**: Services; Coordination; Access
+- `SWK05` **Social Work Methods** (new): Interview; Investigation; Network work
+- `SWK06` **Child and Family Welfare** (new): Protection; Support; Law links
+- `SWK07` **Disability, Elderly and Addiction Services** (new): Support forms; Participation; Outcomes
+- `SWK08` **Community Work** (new): Mobilization; Cooperation; Prevention

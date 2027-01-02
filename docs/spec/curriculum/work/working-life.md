@@ -1,10 +1,10 @@
-# 40 Working Life
+# Working Life
 
 8 disciplines, 48 courses, about 198 sheets. See the [main spec](../../README.md) for depth levels and rules.
 
 ## PDM Product Management (new)
 
-Depth A.
+Depth A. UNESCO field 0414 Marketing and advertising.
 
 - `PDM01` **Customer Discovery**: Problem interviews; Jobs to be done; Evidence
 - `PDM02` **Product Strategy and Positioning**: Segment; Value proposition; Alternatives
@@ -13,7 +13,7 @@ Depth A.
 
 ## CMM Commercial Management (new)
 
-Depth A.
+Depth A. UNESCO field 0416 Wholesale and retail sales.
 
 - `CMM01` **Sales Process**: Pipeline; Qualification; Closing; Forecast
 - `CMM02` **Negotiation**: Best alternative; Bargaining zone; Concessions; Preparation
@@ -22,7 +22,7 @@ Depth A.
 
 ## PDT Product Data and Approval (new)
 
-Depth A.
+Depth A. UNESCO field 0719 Engineering and engineering trades not elsewhere classified.
 
 - `PDT01` **Part Numbers and Labels**: Number systems; Revisions; Barcodes; Marking
 - `PDT02` **Bills of Materials and Product Structure**: Levels; Variants; Effectivity
@@ -31,7 +31,7 @@ Depth A.
 
 ## WPC Daily Work Skills (new)
 
-Depth A.
+Depth A. UNESCO field 0417 Work skills.
 
 - `WPC01` **Clear Writing and Listening**: Plain language; Structure; Questions
 - `WPC02` **Meetings and Reports**: Purpose; Decisions; Status report; Agenda; Minutes
@@ -47,7 +47,7 @@ Depth A.
 
 ## EMP Employment and Career (new)
 
-Depth B.
+Depth B. UNESCO field 0417 Work skills.
 
 - `EMP01` **Employment in Practice**: Contract types; Trial period; Collective agreement; Union; Notice
 - `EMP02` **Pay, Benefits and Salary Talks**: Pay review; Preparation; Occupational pension; Benefits
@@ -60,7 +60,7 @@ Depth B.
 
 ## WWO Working with Others (new)
 
-Depth B.
+Depth B. UNESCO field 0417 Work skills.
 
 - `WWO01` **Working with Your Manager**: Expectations; Status; Bad news; Saying no
 - `WWO02` **Feedback between Colleagues**: Giving; Receiving; Timing; Follow-up
@@ -72,7 +72,7 @@ Depth B.
 
 ## EGP Engineering Practice (new)
 
-Depth A.
+Depth A. UNESCO field 0719 Engineering and engineering trades not elsewhere classified.
 
 - `EGP01` **Reading Specifications and Datasheets**: Limits; Test conditions; Footnotes; Missing data
 - `EGP02` **Design Reviews**: Purpose; Preparation; Questions; Actions
@@ -83,7 +83,7 @@ Depth A.
 
 ## HWL Healthy Working Life (new)
 
-Depth C.
+Depth C. UNESCO field 1022 Occupational health and safety.
 
 - `HWL01` **Workload and Boundaries**: Early signs; Priorities; Availability; Recovery
 - `HWL02` **Desk and Workplace Setup**: Chair; Screen; Light; Movement

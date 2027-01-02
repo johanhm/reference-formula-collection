@@ -7,12 +7,13 @@ import typst
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 PROOFS = (
+    ("Page-design", "page-design", ""),
     ("Preview", "collections", "preview"),
     ("Library-plan", "library-plan", ""),
     ("Reference", "collections", "reference"),
     ("attachments/Countries", "collections", "countries"),
     ("attachments/Currencies", "currencies", ""),
-    ("attachments/Prerequisites", "prerequisites", ""),
+    ("attachments/Learning-paths", "prerequisites", ""),
     ("Collections", "collections", "paired"),
     ("Subjects", "subject", ""),
 )

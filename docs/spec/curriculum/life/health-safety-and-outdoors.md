@@ -1,10 +1,10 @@
-# 62 Health, Safety and Outdoors
+# Health, Safety and Outdoors
 
 3 disciplines, 14 courses, about 33 sheets. See the [main spec](../../README.md) for depth levels and rules.
 
 ## AID Health and First Aid (new)
 
-Depth B.
+Depth B. UNESCO field 0912 Medicine.
 
 - `AID01` **First Aid and CPR**: Airway; Bleeding; Burns; Choking; Defibrillator
 - `AID02` **Common Illness and When to Seek Care**: Fever; Infection; Warning signs; Where to call
@@ -14,7 +14,7 @@ Depth B.
 
 ## PRE Preparedness and Safety (new)
 
-Depth C.
+Depth C. UNESCO field 1032 Protection of persons and property.
 
 - `PRE01` **Home Preparedness**: Water; Food; Heat; Information; One week
 - `PRE02` **Fire Safety**: Smoke alarm; Extinguisher; Escape plan
@@ -23,7 +23,7 @@ Depth C.
 
 ## OUT Outdoor Life (new)
 
-Depth C.
+Depth C. UNESCO field 1015 Travel, tourism and leisure.
 
 - `OUT01` **Right of Public Access**: What is allowed; Fire bans; Consideration
 - `OUT02` **Map, Compass and Weather**: Bearings; Contours; Weather signs

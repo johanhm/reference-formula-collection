@@ -1,4 +1,4 @@
-# 90 Compiled Tables
+# Compiled Tables
 
 The catalog supplies these tables. An [optional cross-field appendix](../../prerequisites.md#optional-appendix) may follow the index. See the [main spec](../../README.md) for depth levels and rules.
 

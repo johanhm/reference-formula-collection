@@ -1,10 +1,10 @@
-# 21 Driving and Vehicle Trades
+# Driving and Vehicle Trades
 
 2 disciplines, 9 courses, about 27 sheets. See the [main spec](../../README.md) for depth levels and rules.
 
 ## DRV Driving (new)
 
-Depth B.
+Depth B. UNESCO field 1041 Transport services.
 
 - `DRV01` **Traffic Rules and Signs**: Priority; Speed; Sign groups; Swedish rules
 - `DRV02` **Driving and Stopping Distance**: Reaction; Braking; Curves; Winter
@@ -15,7 +15,7 @@ Depth B.
 
 ## VRP Vehicle Care and Repair (new)
 
-Depth B.
+Depth B. UNESCO field 0716 Motor vehicles, ships and aircraft.
 
 - `VRP01` **Basic Vehicle Repair**: Brakes; Battery; Filters; Tightening torque
 - `VRP02` **Car Care**: Tires; Fluids; Lights; Wheel change; Jump start; Inspection
