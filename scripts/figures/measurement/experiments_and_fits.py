@@ -336,7 +336,7 @@ def line_fit_confidence_and_prediction(figure: Figure) -> None:
 @picture()
 def residual_patterns(figure: Figure) -> None:
     """Residuals without pattern are fine, while a curve, a funnel or a step point to a fault in the model."""
-    rng = np.random.default_rng(46)
+    rng = np.random.default_rng(592)
     positions = np.linspace(0.04, 0.96, 26)
     noise = rng.normal(0, 1, 26)
     noise = np.clip(noise, -1.9, 1.9)
