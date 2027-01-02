@@ -15,7 +15,7 @@
     [Equal resistors, gain one.]),
   fig-card("30J-04", "Transimpedance amplifier", picture: "electronics/photodiode-transimpedance-amplifier",
     [$ v_o = I R_f, quad C_f approx sqrt(C_"in"/(2 pi R_f "GBW")) $],
-    [Turns the current of a photodiode into a voltage. The input capacitance $C_"in"$ (diode and amplifier) makes the circuit ring; this $C_f$ gives about 50° phase margin and 1.4 times more a flat response. Bandwidth: about $1\/(2 pi R_f C_f)$.],
+    [Turns the current of a photodiode into a voltage. The input capacitance $C_"in"$ (diode and amplifier) makes the circuit ring; this $C_f$ gives about 50° phase margin, and 1.4 times as much gives a flat response. Bandwidth: about $1\/(2 pi R_f C_f)$.],
     [100 kΩ, 50 pF, GBW = 10 MHz: $C_f$ = 2.8 pF.]),
   fig-card("30J-05", "Temperature sensor (NTC) & divider", picture: "electronics/ntc-temperature-divider",
     [$ R_T = R_25 e^(B (1\/T - 1\/T_25)), quad v = V (R_T)/(R_T + R_p) $],
