@@ -3,6 +3,8 @@
 from collections.abc import Collection, Iterable, Sequence
 
 from drawing.canvas import Figure
+from drawing.geometry import Point
+from drawing.styles import Anchor
 
 
 def text_table(
@@ -35,3 +37,44 @@ def text_table(
             )
         line_y = baseline + row_height * 0.3
         figure.line((left, line_y), (right, line_y), thickness=0.25)
+
+
+def ruled_table(
+    figure: Figure,
+    corner: Point,
+    columns: Sequence[tuple[float, Anchor]],
+    rows: Iterable[Sequence[str]],
+    *,
+    row_height: float = 11.8,
+    text_size: float = 7,
+    bold_first_column: bool = False,
+    row_lines: bool = True,
+) -> None:
+    """Table with equal rows and a strong line below the headings, which are the first row.
+
+    Columns are (width, side the text is aligned to).
+    """
+    left, top = corner
+    edges = [left]
+    for width, _ in columns:
+        edges.append(edges[-1] + width)
+    for row_number, row in enumerate(rows):
+        row_top = top + row_number * row_height
+        for index, text in enumerate(row):
+            width, anchor = columns[index]
+            text_x = {
+                "start": edges[index] + 3,
+                "middle": edges[index] + width / 2,
+                "end": edges[index + 1] - 3,
+            }[anchor]
+            figure.text(
+                (text_x, row_top + row_height / 2 + text_size * 0.32),
+                text,
+                size=text_size,
+                anchor=anchor,
+                bold=row_number == 0 or (bold_first_column and index == 0),
+            )
+        line_y = row_top + row_height
+        if row_number == 0 or row_lines:
+            thickness = 0.9 if row_number == 0 else 0.3
+            figure.line((left, line_y), (edges[-1], line_y), thickness=thickness)

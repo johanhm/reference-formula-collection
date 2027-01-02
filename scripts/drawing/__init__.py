@@ -7,7 +7,7 @@ One unit is one printed point, and y grows downwards on paper. Three things do t
 - ``Axes`` adds a graph to a figure and draws at data values.
 
 Special parts have a module of their own: circuits, waveforms, field_lines, mechanics, tables,
-symbol_grid, and the calculations in differential_equations and water.
+uncertainty, symbol_grid, and the calculations in differential_equations and water.
 
 Lines are solid, text is centered and shapes are empty unless the call says otherwise.
 """
